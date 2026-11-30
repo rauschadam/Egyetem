@@ -224,16 +224,7 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
     <details>
       <summary>Tétel</summary>
       <div class="sol">
-        <p><b>Jelölések.</b> \([a,b]\) mindig korlátos és zárt intervallum (\(a, b \in \R\), \(a \lt b\)), \(K[a,b] := \{f : [a,b] \to \R \mid f \text{ korlátos } [a,b]\text{-n}\}\). Az \([a,b]\) egy felosztása \(\tau = \{a = x_0 \lt x_1 \lt \dots \lt x_n = b\}\) \((n \in \mathbb{N}^+)\); a felosztások halmaza \(\mathcal{F}[a,b]\). Ha \(f \in K[a,b]\), \(\tau \in \mathcal{F}[a,b]\), akkor</p>
-        \[m_i := \inf_{[x_{i-1},x_i]} f, \qquad M_i := \sup_{[x_{i-1},x_i]} f \qquad (i = 1, \dots, n),\]
-        \[s(f,\tau) := \sum_{i=1}^{n} m_i\,(x_i - x_{i-1}), \qquad S(f,\tau) := \sum_{i=1}^{n} M_i\,(x_i - x_{i-1})\]
-        <p>az alsó, illetve felső közelítő összeg;</p>
-        \[I_*(f) := \sup\{s(f,\tau) \mid \tau \in \mathcal{F}[a,b]\}, \qquad I^*(f) := \inf\{S(f,\tau) \mid \tau \in \mathcal{F}[a,b]\}\]
-        <p>a Darboux-féle alsó, illetve felső integrál. \(f \in R[a,b]\) (Riemann-integrálható), ha \(I_*(f) = I^*(f)\), és ekkor \(\int_a^b f := I_*(f) = I^*(f)\).</p>
-        <p><b>Definíció.</b> Ha \(f \in K[a,b]\) és \(\tau \in \mathcal{F}[a,b]\), akkor</p>
-        \[\Omega(f,\tau) := S(f,\tau) - s(f,\tau)\]
-        <p>az \(f\) függvény \(\tau\) felosztáshoz tartozó <b>oszcillációs összege</b>.</p>
-        <p><b>Tétel.</b> Legyen \(f \in K[a,b]\). Ekkor</p>
+        <p>Legyen \(f \in K[a,b]\). Ekkor</p>
         \[f \in R[a,b] \iff \forall \varepsilon \gt 0\text{-hoz } \exists\,\tau \in \mathcal{F}[a,b] : \ \Omega(f,\tau) \lt \varepsilon.\]
       </div>
     </details>
