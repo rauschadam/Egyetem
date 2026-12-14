@@ -193,6 +193,9 @@ html { scroll-behavior: smooth; }
 .steps { display: grid; gap: 2px; }
 .note { background: var(--card); border: 1px dashed var(--mark); padding: 8px 12px; border-radius: 4px; font-size: 0.95rem; }
 .note b:first-child { color: var(--mark); font-family: var(--f-label); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-right: 6px; }
+.parts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.parts li { padding-left: 1.7em; text-indent: -1.7em; }
+.parts li > b:first-child { display: inline-block; width: 1.7em; text-indent: 0; color: var(--accent); font-family: var(--f-display); }
 </style>
 
 <div class="wrap">
@@ -361,7 +364,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="m-1">
     <div class="task-head"><span class="no">1.</span><span class="src">= <a href="#f8-1">8/1 c)</a></span><span class="pts">7 pont</span></div>
-    <p class="stmt">Keresse meg az <span class="m"><i>x</i><sup>8</sup> + <i>x</i><sup>7</sup> + <i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + 2<i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> ∈ ℤ<sub>3</sub>[<i>x</i>]</span> polinom többszörös gyökeit!</p>
+    <div class="stmt">Keresse meg az <span class="m"><i>x</i><sup>8</sup> + <i>x</i><sup>7</sup> + <i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + 2<i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> ∈ ℤ<sub>3</sub>[<i>x</i>]</span> polinom többszörös gyökeit!</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>Derivált</b> (az együtthatókat mod 3 vesszük): <span class="m"><i>f</i>' = 8<i>x</i><sup>7</sup> + 7<i>x</i><sup>6</sup> + 6<i>x</i><sup>5</sup> + 5<i>x</i><sup>4</sup> + 8<i>x</i><sup>3</sup> + 6<i>x</i><sup>2</sup> + 2<i>x</i> ≡ 2<i>x</i><sup>7</sup> + <i>x</i><sup>6</sup> + 2<i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + 2<i>x</i></span>.</p>
       <p><b>Euklideszi algoritmus</b> <span class="m"><i>f</i></span>-re és <span class="m"><i>f</i>'</span>-re:</p>
@@ -382,7 +385,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="m-2">
     <div class="task-head"><span class="no">2.</span><span class="src">= <a href="#f5-5">5/5</a></span><span class="pts">7 pont</span></div>
-    <p class="stmt">Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℤ<sub>5</sub></span> értékét úgy, hogy <span class="m"><i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + <i>a</i><i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 3<i>a</i><i>x</i> + 2</span>-vel ℤ<sub>5</sub> felett!</p>
+    <div class="stmt">Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℤ<sub>5</sub></span> értékét úgy, hogy <span class="m"><i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + <i>a</i><i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 3<i>a</i><i>x</i> + 2</span>-vel ℤ<sub>5</sub> felett!</div>
     <div class="note"><b>Megjegyzés</b>A mintán „7. feladatsor 5. feladat” áll, de ez szó szerint az <b>5.</b> feladatsor 5. feladata (a 7/5 a közös gyökös feladat). Vagyis a Zh az 5–8. sor anyagát kéri.</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>A hányados másodfokú, főegyütthatója 1: <span class="m">(<i>x</i><sup>2</sup> + <i>c</i><i>x</i> + <i>d</i>)(<i>x</i><sup>2</sup> + 3<i>a</i><i>x</i> + 2) = <i>x</i><sup>4</sup> + (3<i>a</i> + <i>c</i>)<i>x</i><sup>3</sup> + (2 + 3<i>a</i><i>c</i> + <i>d</i>)<i>x</i><sup>2</sup> + (2<i>c</i> + 3<i>a</i><i>d</i>)<i>x</i> + 2<i>d</i></span>.</p>
@@ -399,7 +402,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="m-3">
     <div class="task-head"><span class="no">3.</span><span class="src">= <a href="#f8-7">8/7</a></span><span class="pts">8 pont</span></div>
-    <p class="stmt">Mely <span class="m"><i>b</i> ∈ ℤ<sub>5</sub></span> értékekre van az <span class="m"><i>x</i><sup>4</sup> + <i>b</i><i>x</i><sup>3</sup> + 1</span> polinomnak többszörös gyöke?</p>
+    <div class="stmt">Mely <span class="m"><i>b</i> ∈ ℤ<sub>5</sub></span> értékekre van az <span class="m"><i>x</i><sup>4</sup> + <i>b</i><i>x</i><sup>3</sup> + 1</span> polinomnak többszörös gyöke?</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><span class="m"><i>c</i></span> többszörös gyök ⇔ <span class="m"><i>f</i>(<i>c</i>) = 0</span> és <span class="m"><i>f</i>'(<i>c</i>) = 0</span>. Itt <span class="m"><i>f</i>' = 4<i>x</i><sup>3</sup> + 3<i>b</i><i>x</i><sup>2</sup> = <i>x</i><sup>2</sup>(4<i>x</i> + 3<i>b</i>)</span>.</p>
       <ul>
@@ -418,7 +421,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="m-4">
     <div class="task-head"><span class="no">4.</span><span class="src">= <a href="#f8-4">8/4 a, c, d</a></span><span class="pts">8 pont</span></div>
-    <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span> irreducibilis polinom és legyen <span class="m">𝔽<sub>9</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>3</sub>[<i>x</i>]}</span>. Legyen <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i> + 1</span>. Számítsa ki a következő értékeket 𝔽<sub>9</sub>-ben: a) <span class="m"><i>a</i><sup>2</sup></span>; b) <span class="m">(2<i>a</i> + <i>b</i>)<sup>3</sup></span>; c) <span class="m"><i>a</i><sup>−1</sup></span>!</p>
+    <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span> irreducibilis polinom és legyen <span class="m">𝔽<sub>9</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>3</sub>[<i>x</i>]}</span>. Legyen <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i> + 1</span>. Számítsa ki a következő értékeket 𝔽<sub>9</sub>-ben:<ul class="parts"><li><b>a)</b> <span class="m"><i>a</i><sup>2</sup></span>;</li><li><b>b)</b> <span class="m">(2<i>a</i> + <i>b</i>)<sup>3</sup></span>;</li><li><b>c)</b> <span class="m"><i>a</i><sup>−1</sup></span>!</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>Mod <span class="m"><i>f</i></span>: <span class="m"><i>x</i><sup>2</sup> ≡ −1 = 2</span>.</p>
       <ul>
@@ -444,7 +447,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f5-1">
     <div class="task-head"><span class="no">5/1</span><span class="src">bemelegítő</span></div>
-    <p class="stmt">Írja fel <span class="m">ℤ<sub>2</sub></span>, <span class="m">ℤ<sub>3</sub></span>, <span class="m">ℤ<sub>5</sub></span> összeadó- és szorzótábláját! Adja meg az <span class="m"><i>a</i> ∈ ℤ<sub><i>p</i></sub></span> elem <span class="m"><i>a</i><sup>−1</sup></span> reciprokát (multiplikatív inverzét): a) <span class="m"><i>a</i> = 2</span>, <span class="m">ℤ<sub>3</sub></span>-ban; b) <span class="m"><i>a</i> = 2</span>, <span class="m">ℤ<sub>5</sub></span>-ben; c) <span class="m"><i>a</i> = 4</span>, <span class="m">ℤ<sub>5</sub></span>-ben; d) <span class="m"><i>a</i> = 4</span>, <span class="m">ℤ<sub>7</sub></span>-ben!</p>
+    <div class="stmt">Írja fel <span class="m">ℤ<sub>2</sub></span>, <span class="m">ℤ<sub>3</sub></span>, <span class="m">ℤ<sub>5</sub></span> összeadó- és szorzótábláját! Adja meg az <span class="m"><i>a</i> ∈ ℤ<sub><i>p</i></sub></span> elem <span class="m"><i>a</i><sup>−1</sup></span> reciprokát (multiplikatív inverzét):<ul class="parts"><li><b>a)</b> <span class="m"><i>a</i> = 2</span>, <span class="m">ℤ<sub>3</sub></span>-ban;</li><li><b>b)</b> <span class="m"><i>a</i> = 2</span>, <span class="m">ℤ<sub>5</sub></span>-ben;</li><li><b>c)</b> <span class="m"><i>a</i> = 4</span>, <span class="m">ℤ<sub>5</sub></span>-ben;</li><li><b>d)</b> <span class="m"><i>a</i> = 4</span>, <span class="m">ℤ<sub>7</sub></span>-ben!</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <div class="cays"><div class="caygroup"><span class="label">ℤ<sub>2</sub></span><div class="cay"><table><tr><th>+</th><th>0</th><th>1</th></tr><tr><th>0</th><td>0</td><td>1</td></tr><tr><th>1</th><td>1</td><td>0</td></tr></table><table><tr><th>·</th><th>0</th><th>1</th></tr><tr><th>0</th><td>0</td><td>0</td></tr><tr><th>1</th><td>0</td><td>1</td></tr></table></div></div><div class="caygroup"><span class="label">ℤ<sub>3</sub></span><div class="cay"><table><tr><th>+</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0</td><td>1</td><td>2</td></tr><tr><th>1</th><td>1</td><td>2</td><td>0</td></tr><tr><th>2</th><td>2</td><td>0</td><td>1</td></tr></table><table><tr><th>·</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0</td><td>0</td><td>0</td></tr><tr><th>1</th><td>0</td><td>1</td><td>2</td></tr><tr><th>2</th><td>0</td><td>2</td><td>1</td></tr></table></div></div><div class="caygroup"><span class="label">ℤ<sub>5</sub></span><div class="cay"><table><tr><th>+</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>0</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>0</td></tr><tr><th>2</th><td>2</td><td>3</td><td>4</td><td>0</td><td>1</td></tr><tr><th>3</th><td>3</td><td>4</td><td>0</td><td>1</td><td>2</td></tr><tr><th>4</th><td>4</td><td>0</td><td>1</td><td>2</td><td>3</td></tr></table><table><tr><th>·</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>0</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>1</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>2</th><td>0</td><td>2</td><td>4</td><td>1</td><td>3</td></tr><tr><th>3</th><td>0</td><td>3</td><td>1</td><td>4</td><td>2</td></tr><tr><th>4</th><td>0</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table></div></div></div>
       <ul>
@@ -464,10 +467,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f5-2">
     <div class="task-head"><span class="no">5/2</span><span class="src">bemelegítő</span></div>
-    <p class="stmt">Mennyi lesz az <span class="m"><i>f</i> · <i>g</i></span> szorzatpolinom foka, és mennyi a 0-ad, 2-od, 6-od és 7-ed fokú tag együtthatója?<br>
-      a) <span class="m"><i>f</i> = 3<i>x</i><sup>3</sup> + 5<i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>g</i> = −<i>x</i><sup>4</sup> + 5<i>x</i><sup>3</sup> − 9</span>, <span class="m">ℚ[<i>x</i>]</span>;<br>
-      b) <span class="m"><i>f</i> = 3<i>x</i><sup>4</sup> + 3<i>x</i><sup>4</sup> + 3<i>x</i> + 1</span>, <span class="m"><i>g</i> = 4<i>x</i><sup>3</sup> + 3<i>x</i><sup>4</sup> + 1</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>;<br>
-      c) <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 1</span>, <span class="m">ℤ<sub>2</sub>[<i>x</i>]</span>.</p>
+    <div class="stmt">Mennyi lesz az <span class="m"><i>f</i> · <i>g</i></span> szorzatpolinom foka, és mennyi a 0-ad, 2-od, 6-od és 7-ed fokú tag együtthatója?<ul class="parts"><li><b>a)</b> <span class="m"><i>f</i> = 3<i>x</i><sup>3</sup> + 5<i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>g</i> = −<i>x</i><sup>4</sup> + 5<i>x</i><sup>3</sup> − 9</span>, <span class="m">ℚ[<i>x</i>]</span>;</li><li><b>b)</b> <span class="m"><i>f</i> = 3<i>x</i><sup>4</sup> + 3<i>x</i><sup>4</sup> + 3<i>x</i> + 1</span>, <span class="m"><i>g</i> = 4<i>x</i><sup>3</sup> + 3<i>x</i><sup>4</sup> + 1</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>;</li><li><b>c)</b> <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 1</span>, <span class="m">ℤ<sub>2</sub>[<i>x</i>]</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>Képlet: <span class="m"><i>c</i><sub><i>k</i></sub> = Σ<sub><i>i</i>+<i>j</i>=<i>k</i></sub> <i>a</i><sub><i>i</i></sub> <i>b</i><sub><i>j</i></sub></span>. Csak azokat a párokat kell összeszedni, ahol mindkét együttható létezik.</p>
       <p><b>a)</b> <span class="m">deg = 3 + 4 = 7</span>.</p>
@@ -506,12 +506,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f5-3">
     <div class="task-head"><span class="no">5/3</span><span class="src">gyakorló</span></div>
-    <p class="stmt">Ossza el maradékosan <span class="m"><i>f</i></span>-et <span class="m"><i>g</i></span>-vel!<br>
-      a) <span class="m"><i>f</i> = 6<i>x</i><sup>6</sup> − 4<i>x</i><sup>5</sup> + 11<i>x</i><sup>4</sup> + 15<i>x</i><sup>3</sup> − 20<i>x</i><sup>2</sup> + 18<i>x</i> − 14</span>, <span class="m"><i>g</i> = 2<i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + 7<i>x</i> − 3</span>, <span class="m">ℚ[<i>x</i>]</span>;<br>
-      b) <span class="m"><i>f</i> = <i>x</i><sup>4</sup> − <i>x</i> + 2</span>, <span class="m"><i>g</i> = −2<i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m">ℚ[<i>x</i>]</span>;<br>
-      c) <span class="m"><i>f</i> = <i>x</i><sup>7</sup> + <i>x</i><sup>6</sup> + 2<i>x</i><sup>5</sup> + 2<i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i></span>, <span class="m"><i>g</i> = <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + 2<i>x</i><sup>2</sup> + 2</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>;<br>
-      d) <span class="m"><i>f</i> = 3<i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + 3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 4<i>x</i> + 1</span>, <span class="m"><i>g</i> = 2<i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i> + 3</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>;<br>
-      e) <span class="m"><i>f</i> = <i>x</i><sup>8</sup> + <i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i></span>, <span class="m"><i>g</i> = <i>x</i><sup>5</sup> + <i>x</i><sup>3</sup> + <i>x</i></span>, <span class="m">ℤ<sub>2</sub>[<i>x</i>]</span>.</p>
+    <div class="stmt">Ossza el maradékosan <span class="m"><i>f</i></span>-et <span class="m"><i>g</i></span>-vel!<ul class="parts"><li><b>a)</b> <span class="m"><i>f</i> = 6<i>x</i><sup>6</sup> − 4<i>x</i><sup>5</sup> + 11<i>x</i><sup>4</sup> + 15<i>x</i><sup>3</sup> − 20<i>x</i><sup>2</sup> + 18<i>x</i> − 14</span>, <span class="m"><i>g</i> = 2<i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + 7<i>x</i> − 3</span>, <span class="m">ℚ[<i>x</i>]</span>;</li><li><b>b)</b> <span class="m"><i>f</i> = <i>x</i><sup>4</sup> − <i>x</i> + 2</span>, <span class="m"><i>g</i> = −2<i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m">ℚ[<i>x</i>]</span>;</li><li><b>c)</b> <span class="m"><i>f</i> = <i>x</i><sup>7</sup> + <i>x</i><sup>6</sup> + 2<i>x</i><sup>5</sup> + 2<i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i></span>, <span class="m"><i>g</i> = <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + 2<i>x</i><sup>2</sup> + 2</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>;</li><li><b>d)</b> <span class="m"><i>f</i> = 3<i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + 3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 4<i>x</i> + 1</span>, <span class="m"><i>g</i> = 2<i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i> + 3</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>;</li><li><b>e)</b> <span class="m"><i>f</i> = <i>x</i><sup>8</sup> + <i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i></span>, <span class="m"><i>g</i> = <i>x</i><sup>5</sup> + <i>x</i><sup>3</sup> + <i>x</i></span>, <span class="m">ℤ<sub>2</sub>[<i>x</i>]</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>a)</b> A hányados tagjai: <span class="m">6<i>x</i><sup>6</sup> / 2<i>x</i><sup>4</sup> = 3<i>x</i><sup>2</sup></span>, majd <span class="m">−4<i>x</i><sup>5</sup> / 2<i>x</i><sup>4</sup> = −2<i>x</i></span>, végül <span class="m">2<i>x</i><sup>4</sup> / 2<i>x</i><sup>4</sup> = 1</span>.</p>
       <div class="pd"><table><tr><th></th><th><i>x</i><sup>6</sup></th><th><i>x</i><sup>5</sup></th><th><i>x</i><sup>4</sup></th><th><i>x</i><sup>3</sup></th><th><i>x</i><sup>2</sup></th><th><i>x</i></th><th>1</th></tr><tr class="top"><td class="lab"><i>f</i></td><td>6</td><td>−4</td><td>11</td><td>15</td><td>−20</td><td>18</td><td>−14</td></tr><tr class="prod"><td class="lab">− (3<i>x</i><sup>2</sup>)·<i>g</i></td><td>6</td><td>0</td><td>9</td><td>21</td><td>−9</td><td></td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td>−4</td><td>2</td><td>−6</td><td>−11</td><td>18</td><td>−14</td></tr><tr class="prod"><td class="lab">− (−2<i>x</i>)·<i>g</i></td><td></td><td>−4</td><td>0</td><td>−6</td><td>−14</td><td>6</td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td></td><td>2</td><td>0</td><td>3</td><td>12</td><td>−14</td></tr><tr class="prod"><td class="lab">− (1)·<i>g</i></td><td></td><td></td><td>2</td><td>0</td><td>3</td><td>7</td><td>−3</td></tr><tr class="rem fin"><td class="lab">=</td><td></td><td></td><td></td><td>0</td><td>0</td><td>5</td><td>−11</td></tr></table></div>
@@ -543,7 +538,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f5-4">
     <div class="task-head"><span class="no">5/4</span><span class="src">érdekes</span></div>
-    <p class="stmt">Hogyan kell megválasztani az <span class="m"><i>a</i></span>, <span class="m"><i>b</i></span>, <span class="m"><i>m</i></span> értékeket, hogy az <span class="m"><i>x</i><sup>3</sup> + <i>a</i><i>x</i> + <i>b</i></span> polinom <span class="m">ℂ</span> felett osztható legyen az <span class="m"><i>x</i><sup>2</sup> + <i>m</i><i>x</i> − 1</span> polinommal?</p>
+    <div class="stmt">Hogyan kell megválasztani az <span class="m"><i>a</i></span>, <span class="m"><i>b</i></span>, <span class="m"><i>m</i></span> értékeket, hogy az <span class="m"><i>x</i><sup>3</sup> + <i>a</i><i>x</i> + <i>b</i></span> polinom <span class="m">ℂ</span> felett osztható legyen az <span class="m"><i>x</i><sup>2</sup> + <i>m</i><i>x</i> − 1</span> polinommal?</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>1. út: maradékos osztás paraméterrel.</b> <span class="m"><i>x</i><sup>3</sup> / <i>x</i><sup>2</sup> = <i>x</i></span>: kivonjuk <span class="m"><i>x</i>(<i>x</i><sup>2</sup> + <i>m</i><i>x</i> − 1) = <i>x</i><sup>3</sup> + <i>m</i><i>x</i><sup>2</sup> − <i>x</i></span>-et, marad <span class="m">−<i>m</i><i>x</i><sup>2</sup> + (<i>a</i> + 1)<i>x</i> + <i>b</i></span>. Következő tag <span class="m">−<i>m</i></span>: kivonjuk <span class="m">−<i>m</i>(<i>x</i><sup>2</sup> + <i>m</i><i>x</i> − 1) = −<i>m</i><i>x</i><sup>2</sup> − <i>m</i><sup>2</sup> <i>x</i> + <i>m</i></span>-et:</p>
       <p class="mb"><i>r</i> = (<i>a</i> + 1 + <i>m</i><sup>2</sup>) <i>x</i> + (<i>b</i> − <i>m</i>)</p>
@@ -560,7 +555,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f5-5">
     <div class="task-head"><span class="no">5/5</span><span class="src">érdekes</span></div>
-    <p class="stmt">Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℤ<sub>5</sub></span> értékét úgy, hogy <span class="m"><i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + <i>a</i><i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 3<i>a</i><i>x</i> + 2</span>-vel <span class="m">ℤ<sub>5</sub></span> felett!</p>
+    <div class="stmt">Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℤ<sub>5</sub></span> értékét úgy, hogy <span class="m"><i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + <i>a</i><i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 3<i>a</i><i>x</i> + 2</span>-vel <span class="m">ℤ<sub>5</sub></span> felett!</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>A hányados másodfokú és főegyütthatója 1: <span class="m">(<i>x</i><sup>2</sup> + <i>c</i><i>x</i> + <i>d</i>)(<i>x</i><sup>2</sup> + 3<i>a</i><i>x</i> + 2)</span>. Kibontva:</p>
       <p class="mb"><i>x</i><sup>4</sup> + (3<i>a</i> + <i>c</i>)<i>x</i><sup>3</sup> + (2 + 3<i>a</i><i>c</i> + <i>d</i>)<i>x</i><sup>2</sup> + (2<i>c</i> + 3<i>a</i><i>d</i>)<i>x</i> + 2<i>d</i></p>
@@ -585,7 +580,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f5-6">
     <div class="task-head"><span class="no">5/6</span><span class="src">érdekes</span></div>
-    <p class="stmt">Mi a maradék, ha az <span class="m"><i>x</i><sup>64</sup> + <i>x</i><sup>54</sup> + <i>x</i><sup>14</sup> + 1 ∈ ℂ[<i>x</i>]</span> polinomot maradékosan elosztjuk az <span class="m"><i>x</i><sup>2</sup> − 1</span> polinommal?</p>
+    <div class="stmt">Mi a maradék, ha az <span class="m"><i>x</i><sup>64</sup> + <i>x</i><sup>54</sup> + <i>x</i><sup>14</sup> + 1 ∈ ℂ[<i>x</i>]</span> polinomot maradékosan elosztjuk az <span class="m"><i>x</i><sup>2</sup> − 1</span> polinommal?</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>Redukcióval.</b> <span class="m"><i>x</i><sup>2</sup> ≡ 1 mod (<i>x</i><sup>2</sup> − 1)</span>, így minden páros kitevőjű hatvány: <span class="m"><i>x</i><sup>2<i>k</i></sup> = (<i>x</i><sup>2</sup>)<sup><i>k</i></sup> ≡ 1</span>. Tehát <span class="m"><i>x</i><sup>64</sup> + <i>x</i><sup>54</sup> + <i>x</i><sup>14</sup> + 1 ≡ 1 + 1 + 1 + 1 = 4</span>.</p>
       <p><b>Gyökökkel.</b> A maradék <span class="m"><i>r</i> = <i>c</i><i>x</i> + <i>d</i></span> alakú (foka <span class="m">&lt; 2</span>). <span class="m"><i>x</i><sup>2</sup> − 1</span> gyökei <span class="m">±1</span>, és ezekben <span class="m"><i>f</i></span> és <span class="m"><i>r</i></span> megegyezik: <span class="m"><i>f</i>(1) = 4 = <i>c</i> + <i>d</i></span>, <span class="m"><i>f</i>(−1) = 4 = −<i>c</i> + <i>d</i></span>. Így <span class="m"><i>c</i> = 0</span>, <span class="m"><i>d</i> = 4</span>.</p>
@@ -604,7 +599,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f6-1">
     <div class="task-head"><span class="no">6/1</span><span class="src">bemelegítő</span></div>
-    <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 1 ∈ ℝ[<i>x</i>]</span>. Számolja ki: a) <span class="m"><i>x</i><sup>2</sup> mod <i>f</i></span>; b) <span class="m"><i>x</i><sup>3</sup> + <i>x</i> + 1 mod <i>f</i></span>; c) <span class="m"><i>x</i><sup>4</sup> mod <i>f</i></span>!</p>
+    <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 1 ∈ ℝ[<i>x</i>]</span>. Számolja ki:<ul class="parts"><li><b>a)</b> <span class="m"><i>x</i><sup>2</sup> mod <i>f</i></span>;</li><li><b>b)</b> <span class="m"><i>x</i><sup>3</sup> + <i>x</i> + 1 mod <i>f</i></span>;</li><li><b>c)</b> <span class="m"><i>x</i><sup>4</sup> mod <i>f</i></span>!</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><span class="m"><i>x</i><sup>2</sup> + 1 ≡ 0</span>, vagyis <span class="m"><i>x</i><sup>2</sup> ≡ −1 mod <i>f</i></span>.</p>
       <ul>
@@ -618,8 +613,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f6-2">
     <div class="task-head"><span class="no">6/2</span><span class="src">bemelegítő</span></div>
-    <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 2</span>, <span class="m"><i>g</i> = 2<i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m"><i>h</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>. Számítsa ki modulo <span class="m"><i>x</i><sup>2</sup> + 2<i>x</i> + 2</span>:<br>
-      a) <span class="m">(<i>f</i> + <i>g</i>)<sup>2</sup></span>; b) <span class="m"><i>g</i> · <i>h</i></span>; c) <span class="m">(<i>f</i> − <i>g</i>)(<i>g</i> − <i>h</i>)(<i>f</i> − <i>h</i>)</span>; d) <span class="m">(<i>f</i> − <i>g</i>)<sup>3</sup></span>.</p>
+    <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 2</span>, <span class="m"><i>g</i> = 2<i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m"><i>h</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>. Számítsa ki modulo <span class="m"><i>x</i><sup>2</sup> + 2<i>x</i> + 2</span>:<ul class="parts"><li><b>a)</b> <span class="m">(<i>f</i> + <i>g</i>)<sup>2</sup></span>;</li><li><b>b)</b> <span class="m"><i>g</i> · <i>h</i></span>;</li><li><b>c)</b> <span class="m">(<i>f</i> − <i>g</i>)(<i>g</i> − <i>h</i>)(<i>f</i> − <i>h</i>)</span>;</li><li><b>d)</b> <span class="m">(<i>f</i> − <i>g</i>)<sup>3</sup></span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>Redukciós szabály.</b> <span class="m"><i>x</i><sup>2</sup> + 2<i>x</i> + 2 ≡ 0</span> → <span class="m"><i>x</i><sup>2</sup> ≡ −2<i>x</i> − 2 = <i>x</i> + 1</span> (mod 3: <span class="m">−2 = 1</span>). Ebből <span class="m"><i>x</i><sup>3</sup> = <i>x</i> · <i>x</i><sup>2</sup> ≡ <i>x</i><sup>2</sup> + <i>x</i> ≡ 2<i>x</i> + 1</span>.</p>
       <p><b>Először a három polinomot redukáljuk:</b></p>
@@ -646,8 +640,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f6-3">
     <div class="task-head"><span class="no">6/3</span><span class="src">bemelegítő</span></div>
-    <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m"><i>g</i> = 3<i>x</i><sup>2</sup> + 4<i>x</i> + 1</span>, <span class="m"><i>h</i> = <i>x</i><sup>3</sup> + <i>x</i> + 4 ∈ ℤ<sub>5</sub>[<i>x</i>]</span>. Számítsa ki modulo <span class="m"><i>x</i><sup>3</sup> + 1</span>:<br>
-      a) <span class="m">(<i>f</i> + <i>g</i>)<sup>2</sup></span>; b) <span class="m"><i>f</i> · <i>g</i> + <i>g</i> · <i>h</i> + <i>f</i> · <i>h</i></span>; c) <span class="m">(<i>f</i> − <i>g</i>)(<i>g</i> − <i>h</i>)(<i>f</i> − <i>h</i>)</span>.</p>
+    <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m"><i>g</i> = 3<i>x</i><sup>2</sup> + 4<i>x</i> + 1</span>, <span class="m"><i>h</i> = <i>x</i><sup>3</sup> + <i>x</i> + 4 ∈ ℤ<sub>5</sub>[<i>x</i>]</span>. Számítsa ki modulo <span class="m"><i>x</i><sup>3</sup> + 1</span>:<ul class="parts"><li><b>a)</b> <span class="m">(<i>f</i> + <i>g</i>)<sup>2</sup></span>;</li><li><b>b)</b> <span class="m"><i>f</i> · <i>g</i> + <i>g</i> · <i>h</i> + <i>f</i> · <i>h</i></span>;</li><li><b>c)</b> <span class="m">(<i>f</i> − <i>g</i>)(<i>g</i> − <i>h</i>)(<i>f</i> − <i>h</i>)</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>Redukciós szabály.</b> <span class="m"><i>x</i><sup>3</sup> ≡ −1 = 4</span>, <span class="m"><i>x</i><sup>4</sup> ≡ −<i>x</i> = 4<i>x</i></span>. <span class="m"><i>f</i></span> és <span class="m"><i>g</i></span> már másodfokú, <span class="m"><i>h</i> ≡ 4 + <i>x</i> + 4 = <i>x</i> + 3</span>.</p>
       <p><b>a)</b> <span class="m"><i>f</i> + <i>g</i> = 4<i>x</i><sup>2</sup> + 2</span>. <span class="m">(4<i>x</i><sup>2</sup> + 2)<sup>2</sup> = 16<i>x</i><sup>4</sup> + 16<i>x</i><sup>2</sup> + 4 = <i>x</i><sup>4</sup> + <i>x</i><sup>2</sup> + 4 ≡ 4<i>x</i> + <i>x</i><sup>2</sup> + 4</span>.</p>
@@ -671,10 +664,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f6-4">
     <div class="task-head"><span class="no">6/4</span><span class="src">gyakorló</span></div>
-    <p class="stmt">Számolja ki <span class="m"><i>f</i></span> és <span class="m"><i>g</i></span> legnagyobb közös osztóját!<br>
-      a) <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> − <i>x</i> − 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> − 2<i>x</i> − 1</span>, <span class="m">ℚ[<i>x</i>]</span>;<br>
-      b) <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + 3<i>x</i> + 4</span>, <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 4</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>;<br>
-      c) <span class="m"><i>f</i> = <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + 4<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup></span>, <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 4<i>x</i> + 4</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>.</p>
+    <div class="stmt">Számolja ki <span class="m"><i>f</i></span> és <span class="m"><i>g</i></span> legnagyobb közös osztóját!<ul class="parts"><li><b>a)</b> <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> − <i>x</i> − 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> − 2<i>x</i> − 1</span>, <span class="m">ℚ[<i>x</i>]</span>;</li><li><b>b)</b> <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + 3<i>x</i> + 4</span>, <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 4</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>;</li><li><b>c)</b> <span class="m"><i>f</i> = <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + 4<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup></span>, <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 4<i>x</i> + 4</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>a)</b> Euklideszi algoritmus, a maradékot <span class="m">−1</span>-gyel szorozva:</p>
       <div class="steps">
@@ -709,10 +699,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f6-5">
     <div class="task-head"><span class="no">6/5</span><span class="src">érdekes</span></div>
-    <p class="stmt">Számítsa ki a következő maradékokat!<br>
-      a) <span class="m"><i>x</i><sup>100</sup> mod <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m">ℤ<sub>2</sub></span> fölött;<br>
-      b) <span class="m">(<i>x</i><sup>2</sup> + <i>x</i> + 1)<sup>100</sup> mod <i>x</i><sup>4</sup> + <i>x</i> + 1</span>, <span class="m">ℤ<sub>2</sub></span> fölött;<br>
-      c) <span class="m"><i>x</i><sup>1012</sup> mod <i>x</i><sup>3</sup> + <i>x</i> + 2</span>, <span class="m">ℤ<sub>3</sub></span> fölött.</p>
+    <div class="stmt">Számítsa ki a következő maradékokat!<ul class="parts"><li><b>a)</b> <span class="m"><i>x</i><sup>100</sup> mod <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m">ℤ<sub>2</sub></span> fölött;</li><li><b>b)</b> <span class="m">(<i>x</i><sup>2</sup> + <i>x</i> + 1)<sup>100</sup> mod <i>x</i><sup>4</sup> + <i>x</i> + 1</span>, <span class="m">ℤ<sub>2</sub></span> fölött;</li><li><b>c)</b> <span class="m"><i>x</i><sup>1012</sup> mod <i>x</i><sup>3</sup> + <i>x</i> + 2</span>, <span class="m">ℤ<sub>3</sub></span> fölött.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>a)</b> <span class="m"><i>x</i><sup>3</sup> − 1 = (<i>x</i> − 1)(<i>x</i><sup>2</sup> + <i>x</i> + 1)</span>, tehát <span class="m"><i>x</i><sup>3</sup> ≡ 1</span>. <span class="m">100 = 33 · 3 + 1</span>, így <span class="m"><i>x</i><sup>100</sup> = (<i>x</i><sup>3</sup>)<sup>33</sup> · <i>x</i> ≡ <i>x</i></span>.</p>
       <p><span class="ans"><span class="m"><i>x</i></span></span></p>
@@ -755,9 +742,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f7-1">
     <div class="task-head"><span class="no">7/1</span><span class="src">bemelegítő</span></div>
-    <p class="stmt">Számolja ki a következő polinomok legnagyobb közös osztóját:<br>
-      a) <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1</span>, <span class="m">ℚ[<i>x</i>]</span>;<br>
-      b) <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> − 3<i>x</i> − 2</span>, <span class="m">ℚ[<i>x</i>]</span>.</p>
+    <div class="stmt">Számolja ki a következő polinomok legnagyobb közös osztóját:<ul class="parts"><li><b>a)</b> <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1</span>, <span class="m">ℚ[<i>x</i>]</span>;</li><li><b>b)</b> <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> − 3<i>x</i> − 2</span>, <span class="m">ℚ[<i>x</i>]</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>a)</b> A nagyobb fokúval kezdünk:</p>
       <div class="steps">
@@ -784,10 +769,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f7-2">
     <div class="task-head"><span class="no">7/2</span><span class="src">bemelegítő</span></div>
-    <p class="stmt">Legyenek <span class="m"><i>f</i>, <i>g</i> ∈ ℚ[<i>x</i>]</span> az 1. feladatbeli polinomok, és oldja meg a következő egyenleteket <span class="m"><i>u</i>, <i>v</i></span> polinomokra:<br>
-      a) <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1</span>: <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = 1</span>;<br>
-      b) <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> − 3<i>x</i> − 2</span>: <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = 1</span>;<br>
-      c) ugyanezekre: <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = <i>x</i> + 1</span>.</p>
+    <div class="stmt">Legyenek <span class="m"><i>f</i>, <i>g</i> ∈ ℚ[<i>x</i>]</span> az 1. feladatbeli polinomok, és oldja meg a következő egyenleteket <span class="m"><i>u</i>, <i>v</i></span> polinomokra:<ul class="parts"><li><b>a)</b> <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1</span>: <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = 1</span>;</li><li><b>b)</b> <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> − 3<i>x</i> − 2</span>: <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = 1</span>;</li><li><b>c)</b> ugyanezekre: <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = <i>x</i> + 1</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>a)</b> Bővített euklideszi algoritmus. Az első két sor maga <span class="m"><i>g</i></span> és <span class="m"><i>f</i></span>:</p>
       <div class="eu"><table>
@@ -828,9 +810,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f7-3">
     <div class="task-head"><span class="no">7/3</span><span class="src">gyakorló</span></div>
-    <p class="stmt">Adott <span class="m"><i>f</i>, <i>g</i>, <i>h</i></span> polinomokra oldja meg az <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = <i>h</i></span> egyenletet!<br>
-      a) <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + 1</span>, <span class="m"><i>h</i> = <i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, <span class="m">ℤ<sub>3</sub>[<i>x</i>]</span>;<br>
-      b) <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> + 2<i>x</i> + 4</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1</span>, <span class="m"><i>h</i> = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>.</p>
+    <div class="stmt">Adott <span class="m"><i>f</i>, <i>g</i>, <i>h</i></span> polinomokra oldja meg az <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = <i>h</i></span> egyenletet!<ul class="parts"><li><b>a)</b> <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + 1</span>, <span class="m"><i>h</i> = <i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, <span class="m">ℤ<sub>3</sub>[<i>x</i>]</span>;</li><li><b>b)</b> <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> + 2<i>x</i> + 4</span>, <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1</span>, <span class="m"><i>h</i> = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>, <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>a)</b> ℤ<sub>3</sub>-ban (<span class="m">−1 = 2</span>):</p>
       <div class="eu"><table>
@@ -875,7 +855,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f7-4">
     <div class="task-head"><span class="no">7/4</span><span class="src">érdekes</span></div>
-    <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> − 2 ∈ ℚ[<i>x</i>]</span> és <span class="m"><i>g</i> = <i>x</i><sup>2</sup> − <i>a</i> ∈ ℚ[<i>x</i>]</span>. Milyen <span class="m"><i>a</i> ∈ ℚ</span> paraméterválasztásoknál lesz az <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = 1</span>, <span class="m"><i>u</i>, <i>v</i> ∈ ℚ[<i>x</i>]</span> egyenletnek mindig megoldása?</p>
+    <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> − 2 ∈ ℚ[<i>x</i>]</span> és <span class="m"><i>g</i> = <i>x</i><sup>2</sup> − <i>a</i> ∈ ℚ[<i>x</i>]</span>. Milyen <span class="m"><i>a</i> ∈ ℚ</span> paraméterválasztásoknál lesz az <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = 1</span>, <span class="m"><i>u</i>, <i>v</i> ∈ ℚ[<i>x</i>]</span> egyenletnek mindig megoldása?</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = 1</span> megoldható ⇔ <span class="m">(<i>f</i>, <i>g</i>) = 1</span> ⇔ <span class="m"><i>f</i></span>-nek és <span class="m"><i>g</i></span>-nek nincs közös gyöke (ℂ-ben).</p>
       <p><span class="m"><i>f</i> = (<i>x</i> − 1)(<i>x</i> + 2)</span>, gyökei <span class="m">1</span> és <span class="m">−2</span>. Közös gyök csak ezek közül lehet:</p>
@@ -893,7 +873,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f7-5">
     <div class="task-head"><span class="no">7/5</span><span class="src">érdekes</span></div>
-    <p class="stmt">Milyen <span class="m"><i>a</i> ∈ ℚ</span> értékek esetén lesz az <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> − 2 ∈ ℚ[<i>x</i>]</span> és <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>a</i><i>x</i> − 3 ∈ ℚ[<i>x</i>]</span> polinomoknak közös gyöke? Adjon példát legalább 2 különböző ilyen <span class="m"><i>a</i></span> értékre!</p>
+    <div class="stmt">Milyen <span class="m"><i>a</i> ∈ ℚ</span> értékek esetén lesz az <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> − 2 ∈ ℚ[<i>x</i>]</span> és <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>a</i><i>x</i> − 3 ∈ ℚ[<i>x</i>]</span> polinomoknak közös gyöke? Adjon példát legalább 2 különböző ilyen <span class="m"><i>a</i></span> értékre!</div>
     <div class="note"><b>Megjegyzés</b>Racionális <span class="m"><i>a</i></span>-ra csak egy ilyen érték van (<span class="m"><i>a</i> = 2</span>), a táblán is ez jött ki. Két további érték csak akkor van, ha <span class="m"><i>a</i> ∈ ℂ</span> is megengedett, lásd lent.</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><span class="m"><i>f</i>(1) = 1 + 1 − 2 = 0</span>, így <span class="m"><i>f</i> = (<i>x</i> − 1)(<i>x</i><sup>2</sup> + 2<i>x</i> + 2)</span>. A második tényező gyökei <span class="m">−1 ± <i>i</i></span> (nem valósak).</p>
@@ -921,10 +901,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f8-1">
     <div class="task-head"><span class="no">8/1</span><span class="src">bemelegítő · c) = minta 1.</span></div>
-    <p class="stmt">Keresse meg az alábbi polinomok többszörös gyökeit:<br>
-      a) <span class="m"><i>x</i><sup>4</sup> + 3<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup> + 3<i>x</i> + 1 ∈ ℚ[<i>x</i>]</span>;<br>
-      b) <span class="m"><i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>;<br>
-      c) <span class="m"><i>x</i><sup>8</sup> + <i>x</i><sup>7</sup> + <i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + 2<i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> ∈ ℤ<sub>3</sub>[<i>x</i>]</span>.</p>
+    <div class="stmt">Keresse meg az alábbi polinomok többszörös gyökeit:<ul class="parts"><li><b>a)</b> <span class="m"><i>x</i><sup>4</sup> + 3<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup> + 3<i>x</i> + 1 ∈ ℚ[<i>x</i>]</span>;</li><li><b>b)</b> <span class="m"><i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>;</li><li><b>c)</b> <span class="m"><i>x</i><sup>8</sup> + <i>x</i><sup>7</sup> + <i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + 2<i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> ∈ ℤ<sub>3</sub>[<i>x</i>]</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><b>a)</b> Racionális gyökjelöltek: <span class="m">±1</span>. <span class="m"><i>f</i>(1) = 12</span>, <span class="m"><i>f</i>(−1) = 1 − 3 + 4 − 3 + 1 = 0</span>. Horner <span class="m">−1</span>-gyel:</p>
       <div class="pd"><table>
@@ -967,9 +944,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f8-2">
     <div class="task-head"><span class="no">8/2</span><span class="src">bemelegítő</span></div>
-    <p class="stmt">Az alábbi polinomok közül válassza ki az irreducibiliseket!<br>
-      a) <span class="m"><i>x</i><sup>2</sup> + <i>x</i></span>, <span class="m"><i>x</i><sup>2</sup> + 2</span>, <span class="m"><i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>;<br>
-      b) <span class="m"><i>x</i><sup>3</sup> + 1</span>, <span class="m"><i>x</i><sup>3</sup> + 2</span>, <span class="m"><i>x</i><sup>3</sup> + <i>x</i> + 1</span>, <span class="m"><i>x</i><sup>3</sup> + <i>x</i> + 2 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>.</p>
+    <div class="stmt">Az alábbi polinomok közül válassza ki az irreducibiliseket!<ul class="parts"><li><b>a)</b> <span class="m"><i>x</i><sup>2</sup> + <i>x</i></span>, <span class="m"><i>x</i><sup>2</sup> + 2</span>, <span class="m"><i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>;</li><li><b>b)</b> <span class="m"><i>x</i><sup>3</sup> + 1</span>, <span class="m"><i>x</i><sup>3</sup> + 2</span>, <span class="m"><i>x</i><sup>3</sup> + <i>x</i> + 1</span>, <span class="m"><i>x</i><sup>3</sup> + <i>x</i> + 2 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>2- és 3-adfokú polinom irreducibilis ⇔ nincs gyöke. Értéktábla (<span class="m"><i>x</i> = 0, 1, 2</span>):</p>
       <div class="tbl"><table>
@@ -996,7 +971,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f8-3">
     <div class="task-head"><span class="no">8/3</span><span class="src">gyakorló</span></div>
-    <p class="stmt">Az alábbi ℤ<sub>2</sub> fölötti polinomok közül melyik lesz irreducibilis? <span class="m"><i>x</i><sup>4</sup> + 1</span>, <span class="m"><i>x</i><sup>4</sup> + <i>x</i></span>, <span class="m"><i>x</i><sup>4</sup> + <i>x</i> + 1</span>, <span class="m"><i>x</i><sup>4</sup> + <i>x</i><sup>2</sup> + 1 ∈ ℤ<sub>2</sub>[<i>x</i>]</span></p>
+    <div class="stmt">Az alábbi ℤ<sub>2</sub> fölötti polinomok közül melyik lesz irreducibilis? <span class="m"><i>x</i><sup>4</sup> + 1</span>, <span class="m"><i>x</i><sup>4</sup> + <i>x</i></span>, <span class="m"><i>x</i><sup>4</sup> + <i>x</i> + 1</span>, <span class="m"><i>x</i><sup>4</sup> + <i>x</i><sup>2</sup> + 1 ∈ ℤ<sub>2</sub>[<i>x</i>]</span></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>Negyedfokú irreducibilis ⇔ nincs gyöke <b>és</b> nem két irreducibilis másodfokú szorzata. ℤ<sub>2</sub> felett az egyetlen irreducibilis másodfokú <span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1</span>, és <span class="m">(<i>x</i><sup>2</sup> + <i>x</i> + 1)<sup>2</sup> = <i>x</i><sup>4</sup> + <i>x</i><sup>2</sup> + 1</span>.</p>
       <ul>
@@ -1015,7 +990,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f8-4">
     <div class="task-head"><span class="no">8/4</span><span class="src">gyakorló · a, c, d) = minta 4.</span></div>
-    <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span> irreducibilis polinom és legyen <span class="m">𝔽<sub>9</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>3</sub>[<i>x</i>]}</span>. Legyen <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i> + 1</span>. Számítsa ki a következő értékeket 𝔽<sub>9</sub>-ben: a) <span class="m"><i>a</i><sup>2</sup></span>; b) <span class="m"><i>b</i><sup>2</sup></span>; c) <span class="m">(2<i>a</i> + <i>b</i>)<sup>3</sup></span>; d) <span class="m"><i>a</i><sup>−1</sup></span>; e) <span class="m"><i>b</i><sup>−1</sup></span>.</p>
+    <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span> irreducibilis polinom és legyen <span class="m">𝔽<sub>9</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>3</sub>[<i>x</i>]}</span>. Legyen <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i> + 1</span>. Számítsa ki a következő értékeket 𝔽<sub>9</sub>-ben:<ul class="parts"><li><b>a)</b> <span class="m"><i>a</i><sup>2</sup></span>;</li><li><b>b)</b> <span class="m"><i>b</i><sup>2</sup></span>;</li><li><b>c)</b> <span class="m">(2<i>a</i> + <i>b</i>)<sup>3</sup></span>;</li><li><b>d)</b> <span class="m"><i>a</i><sup>−1</sup></span>;</li><li><b>e)</b> <span class="m"><i>b</i><sup>−1</sup></span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>𝔽<sub>9</sub> elemei a legfeljebb elsőfokú polinomok: <span class="m">0, 1, 2, <i>x</i>, <i>x</i> + 1, <i>x</i> + 2, 2<i>x</i>, 2<i>x</i> + 1, 2<i>x</i> + 2</span>. Szabály: <span class="m"><i>x</i><sup>2</sup> ≡ −1 = 2</span>.</p>
       <ul>
@@ -1035,7 +1010,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f8-5">
     <div class="task-head"><span class="no">8/5</span><span class="src">gyakorló</span></div>
-    <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1 ∈ ℤ<sub>5</sub>[<i>x</i>]</span> irreducibilis polinom és legyen <span class="m">𝔽<sub>125</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>5</sub>[<i>x</i>]}</span>. Legyen <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i><sup>2</sup> + 1</span>. Számítsa ki 𝔽<sub>125</sub>-ben: a) <span class="m">2<i>a</i> + 3<i>b</i></span>; b) <span class="m">2<i>a</i><sup>2</sup> + 3<i>b</i><sup>2</sup></span>; c) <span class="m"><i>a</i><sup>5</sup></span>; d) <span class="m"><i>a</i><sup>−1</sup></span>; e) <span class="m"><i>b</i><sup>−1</sup></span>.</p>
+    <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1 ∈ ℤ<sub>5</sub>[<i>x</i>]</span> irreducibilis polinom és legyen <span class="m">𝔽<sub>125</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>5</sub>[<i>x</i>]}</span>. Legyen <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i><sup>2</sup> + 1</span>. Számítsa ki 𝔽<sub>125</sub>-ben:<ul class="parts"><li><b>a)</b> <span class="m">2<i>a</i> + 3<i>b</i></span>;</li><li><b>b)</b> <span class="m">2<i>a</i><sup>2</sup> + 3<i>b</i><sup>2</sup></span>;</li><li><b>c)</b> <span class="m"><i>a</i><sup>5</sup></span>;</li><li><b>d)</b> <span class="m"><i>a</i><sup>−1</sup></span>;</li><li><b>e)</b> <span class="m"><i>b</i><sup>−1</sup></span>.</li></ul></div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>Szabályok: <span class="m"><i>x</i><sup>3</sup> ≡ −<i>x</i> − 1 = 4<i>x</i> + 4</span>, <span class="m"><i>x</i><sup>4</sup> = <i>x</i>  ·  <i>x</i><sup>3</sup> ≡ 4<i>x</i><sup>2</sup> + 4<i>x</i></span>.</p>
       <ul>
@@ -1055,7 +1030,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f8-6">
     <div class="task-head"><span class="no">8/6</span><span class="src">érdekes</span></div>
-    <p class="stmt">Mely <span class="m"><i>b</i> ∈ ℂ</span> értékekre van az <span class="m"><i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>b</i></span> polinomnak többszörös gyöke?</p>
+    <div class="stmt">Mely <span class="m"><i>b</i> ∈ ℂ</span> értékekre van az <span class="m"><i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>b</i></span> polinomnak többszörös gyöke?</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><span class="m"><i>f</i>' = 4<i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> = <i>x</i><sup>2</sup>(4<i>x</i> + 3)</span>, gyökei <span class="m">0</span> és <span class="m">−3/4</span>. Többszörös gyök csak ezek közül lehet:</p>
       <ul>
@@ -1073,7 +1048,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f8-7">
     <div class="task-head"><span class="no">8/7</span><span class="src">érdekes · = minta 3.</span></div>
-    <p class="stmt">Mely <span class="m"><i>b</i> ∈ ℤ<sub>5</sub></span> értékekre van az <span class="m"><i>x</i><sup>4</sup> + <i>b</i><i>x</i><sup>3</sup> + 1</span> polinomnak többszörös gyöke?</p>
+    <div class="stmt">Mely <span class="m"><i>b</i> ∈ ℤ<sub>5</sub></span> értékekre van az <span class="m"><i>x</i><sup>4</sup> + <i>b</i><i>x</i><sup>3</sup> + 1</span> polinomnak többszörös gyöke?</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>Ugyanaz a recept, mint 8/6-ban, de ℤ<sub>5</sub>-ben: <span class="m"><i>f</i>' = 4<i>x</i><sup>3</sup> + 3<i>b</i><i>x</i><sup>2</sup> = <i>x</i><sup>2</sup>(4<i>x</i> + 3<i>b</i>)</span>. Jelöltek: <span class="m">0</span> és <span class="m"><i>c</i> = −3<i>b</i>  ·  4<sup>−1</sup> = −3<i>b</i>  ·  4 = −12<i>b</i> ≡ 3<i>b</i></span>.</p>
       <ul>
@@ -1087,7 +1062,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task" id="f8-8">
     <div class="task-head"><span class="no">8/8</span><span class="src">érdekes</span></div>
-    <p class="stmt">Legyen <span class="m"><i>f</i></span> a 4. feladatban szereplő polinom. Oldja meg a <span class="m"><i>z</i><sup>2</sup> + <i>z</i> + 2 = 0</span> másodfokú egyenletet 𝔽<sub>9</sub>-ben!</p>
+    <div class="stmt">Legyen <span class="m"><i>f</i></span> a 4. feladatban szereplő polinom. Oldja meg a <span class="m"><i>z</i><sup>2</sup> + <i>z</i> + 2 = 0</span> másodfokú egyenletet 𝔽<sub>9</sub>-ben!</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p>Megoldóképlet (ℤ<sub>3</sub>-ban <span class="m">2 ≠ 0</span>, így lehet <span class="m">2</span>-vel osztani, <span class="m">2<sup>−1</sup> = 2</span>): <span class="m"><i>D</i> = 1 − 4  ·  2 = −7 ≡ 2</span>. 𝔽<sub>9</sub>-ben <span class="m"><i>x</i><sup>2</sup> = 2</span>, tehát <span class="m">√<i>D</i> = ±<i>x</i></span>.</p>
       <p class="mb"><i>z</i> = (−1 ± <i>x</i>) · 2<sup>−1</sup> = 2(−1 ± <i>x</i>) = −2 ± 2<i>x</i> = 1 ± 2<i>x</i></p>
@@ -1120,7 +1095,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">A1.</span><span class="src">a 8/1 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Keresse meg az <span class="m"><i>x</i><sup>5</sup> + 4<i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 4<i>x</i> + 4 ∈ ℤ<sub>5</sub>[<i>x</i>]</span> polinom többszörös gyökeit!</p>
+      <div class="stmt">Keresse meg az <span class="m"><i>x</i><sup>5</sup> + 4<i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 4<i>x</i> + 4 ∈ ℤ<sub>5</sub>[<i>x</i>]</span> polinom többszörös gyökeit!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p>Gyökök ℤ<sub>5</sub>-ben: <span class="m"><i>f</i>(0) = 4</span>, <span class="m"><i>f</i>(1) = 15 ≡ 0</span>, <span class="m"><i>f</i>(2) = 32 + 32 + 8 + 8 + 4 = 84 ≡ 4</span>, <span class="m"><i>f</i>(3) = 243 + 108 + 18 + 12 + 4 = 385 ≡ 0</span>, <span class="m"><i>f</i>(4) ≡ 2</span>. Jelöltek: <span class="m">1</span> és <span class="m">3</span>.</p>
         <div class="pd"><table>
@@ -1140,7 +1115,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">A2.</span><span class="src">az 5/5 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℤ<sub>5</sub></span> értékét úgy, hogy <span class="m"><i>x</i><sup>4</sup> + <i>a</i><i>x</i><sup>2</sup> + 3<i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 2<i>x</i> + 4</span>-gyel ℤ<sub>5</sub> felett!</p>
+      <div class="stmt">Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℤ<sub>5</sub></span> értékét úgy, hogy <span class="m"><i>x</i><sup>4</sup> + <i>a</i><i>x</i><sup>2</sup> + 3<i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 2<i>x</i> + 4</span>-gyel ℤ<sub>5</sub> felett!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">(<i>x</i><sup>2</sup> + <i>c</i><i>x</i> + <i>d</i>)(<i>x</i><sup>2</sup> + 2<i>x</i> + 4) = <i>x</i><sup>4</sup> + (2 + <i>c</i>)<i>x</i><sup>3</sup> + (4 + 2<i>c</i> + <i>d</i>)<i>x</i><sup>2</sup> + (4<i>c</i> + 2<i>d</i>)<i>x</i> + 4<i>d</i></span>.</p>
         <ul>
@@ -1155,7 +1130,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">A3.</span><span class="src">a 8/7 rokona</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Mely <span class="m"><i>b</i> ∈ ℤ<sub>5</sub></span> értékekre van az <span class="m"><i>x</i><sup>3</sup> + <i>b</i><i>x</i> + 1</span> polinomnak többszörös gyöke? Adja meg a többszörös gyököt is!</p>
+      <div class="stmt">Mely <span class="m"><i>b</i> ∈ ℤ<sub>5</sub></span> értékekre van az <span class="m"><i>x</i><sup>3</sup> + <i>b</i><i>x</i> + 1</span> polinomnak többszörös gyöke? Adja meg a többszörös gyököt is!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>f</i>' = 3<i>x</i><sup>2</sup> + <i>b</i></span>. Ha <span class="m"><i>c</i></span> többszörös gyök: <span class="m">3<i>c</i><sup>2</sup> + <i>b</i> = 0</span> és <span class="m"><i>c</i><sup>3</sup> + <i>b</i><i>c</i> + 1 = 0</span>.</p>
         <p>Az elsőből <span class="m"><i>b</i> = −3<i>c</i><sup>2</sup> = 2<i>c</i><sup>2</sup></span>. Beírva: <span class="m"><i>c</i><sup>3</sup> + 2<i>c</i><sup>3</sup> + 1 = 3<i>c</i><sup>3</sup> + 1 = 0</span> → <span class="m"><i>c</i><sup>3</sup> = −3<sup>−1</sup> = −2 = 3</span>.</p>
@@ -1166,7 +1141,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">A4.</span><span class="src">a 8/4 rokona</span><span class="pts">8 pont (2 + 3 + 3)</span></div>
-      <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 2 ∈ ℤ<sub>5</sub>[<i>x</i>]</span> irreducibilis polinom és <span class="m">𝔽<sub>25</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>5</sub>[<i>x</i>]}</span>. Legyen <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i> + 2</span>. Számítsa ki 𝔽<sub>25</sub>-ben: a) <span class="m"><i>b</i><sup>2</sup></span>; b) <span class="m">(<i>a</i> + 2<i>b</i>)<sup>3</sup></span>; c) <span class="m"><i>b</i><sup>−1</sup></span>!</p>
+      <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + 2 ∈ ℤ<sub>5</sub>[<i>x</i>]</span> irreducibilis polinom és <span class="m">𝔽<sub>25</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>5</sub>[<i>x</i>]}</span>. Legyen <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i> + 2</span>. Számítsa ki 𝔽<sub>25</sub>-ben:<ul class="parts"><li><b>a)</b> <span class="m"><i>b</i><sup>2</sup></span>;</li><li><b>b)</b> <span class="m">(<i>a</i> + 2<i>b</i>)<sup>3</sup></span>;</li><li><b>c)</b> <span class="m"><i>b</i><sup>−1</sup></span>!</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>x</i><sup>2</sup> ≡ −2 = 3</span>.</p>
         <ul>
@@ -1199,7 +1174,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">B1.</span><span class="src">a 8/1 a) rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Keresse meg az <span class="m"><i>f</i> = <i>x</i><sup>4</sup> − 2<i>x</i><sup>3</sup> + 2<i>x</i> − 1 ∈ ℚ[<i>x</i>]</span> polinom többszörös gyökeit, és határozza meg <span class="m">(<i>f</i>, <i>f</i>')</span>-t!</p>
+      <div class="stmt">Keresse meg az <span class="m"><i>f</i> = <i>x</i><sup>4</sup> − 2<i>x</i><sup>3</sup> + 2<i>x</i> − 1 ∈ ℚ[<i>x</i>]</span> polinom többszörös gyökeit, és határozza meg <span class="m">(<i>f</i>, <i>f</i>')</span>-t!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>f</i>(1) = 0</span>, <span class="m"><i>f</i>(−1) = 1 + 2 − 2 − 1 = 0</span>. Horner 1-gyel: <span class="m">1, −1, −1, 1, 0</span> → <span class="m"><i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − <i>x</i> + 1</span>; újra 1-gyel: <span class="m">1, 0, −1, 0</span> → <span class="m"><i>x</i><sup>2</sup> − 1</span>; újra: <span class="m">1, 1, 0</span> → <span class="m"><i>x</i> + 1</span>. Tehát <span class="m"><i>f</i> = (<i>x</i> − 1)<sup>3</sup> (<i>x</i> + 1)</span>.</p>
         <p><span class="ans"><span class="m">1</span> (háromszoros)</span>; a <span class="m">−1</span> egyszeres.</p>
@@ -1209,7 +1184,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">B2.</span><span class="src">a 7/3 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Oldja meg az <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = <i>h</i></span> egyenletet, ha <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 2</span>, <span class="m"><i>g</i> = <i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>h</i> = <i>x</i> + 2 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>!</p>
+      <div class="stmt">Oldja meg az <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = <i>h</i></span> egyenletet, ha <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 2</span>, <span class="m"><i>g</i> = <i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>h</i> = <i>x</i> + 2 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <div class="eu"><table>
           <thead><tr><th>r</th><th>q</th><th>u</th><th>v</th></tr></thead>
@@ -1228,7 +1203,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">B3.</span><span class="src">a 8/6 rokona</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Mely <span class="m"><i>b</i> ∈ ℂ</span> értékekre van az <span class="m"><i>x</i><sup>3</sup> − 3<i>x</i> + <i>b</i></span> polinomnak többszörös gyöke?</p>
+      <div class="stmt">Mely <span class="m"><i>b</i> ∈ ℂ</span> értékekre van az <span class="m"><i>x</i><sup>3</sup> − 3<i>x</i> + <i>b</i></span> polinomnak többszörös gyöke?</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>f</i>' = 3<i>x</i><sup>2</sup> − 3 = 3(<i>x</i> − 1)(<i>x</i> + 1)</span>, jelöltek: <span class="m">±1</span>.</p>
         <ul>
@@ -1241,7 +1216,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">B4.</span><span class="src">a 8/2 és 8/5 rokona</span><span class="pts">8 pont (2 + 2 + 2 + 2)</span></div>
-      <p class="stmt">a) Igazolja, hogy <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1 ∈ ℤ<sub>2</sub>[<i>x</i>]</span> irreducibilis! Legyen <span class="m">𝔽<sub>8</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>2</sub>[<i>x</i>]}</span>, <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i><sup>2</sup> + 1</span>. Számítsa ki 𝔽<sub>8</sub>-ban: b) <span class="m"><i>a</i>  ·  <i>b</i></span>; c) <span class="m"><i>b</i><sup>2</sup></span>; d) <span class="m"><i>b</i><sup>−1</sup></span>!</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> Igazolja, hogy <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i> + 1 ∈ ℤ<sub>2</sub>[<i>x</i>]</span> irreducibilis! Legyen <span class="m">𝔽<sub>8</sub> = {<i>g</i> mod <i>f</i> : <i>g</i> ∈ ℤ<sub>2</sub>[<i>x</i>]}</span>, <span class="m"><i>a</i> = <i>x</i></span>, <span class="m"><i>b</i> = <i>x</i><sup>2</sup> + 1</span>. Számítsa ki 𝔽<sub>8</sub>-ban:</li><li><b>b)</b> <span class="m"><i>a</i>  ·  <i>b</i></span>;</li><li><b>c)</b> <span class="m"><i>b</i><sup>2</sup></span>;</li><li><b>d)</b> <span class="m"><i>b</i><sup>−1</sup></span>!</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b>a)</b> Harmadfokú, így elég, hogy nincs gyöke: <span class="m"><i>f</i>(0) = 1</span>, <span class="m"><i>f</i>(1) = 3 ≡ 1</span>. <span class="ans">irreducibilis</span></p>
         <p>Mod <span class="m"><i>f</i></span>: <span class="m"><i>x</i><sup>3</sup> ≡ <i>x</i> + 1</span> (ℤ<sub>2</sub>-ben <span class="m">−1 = 1</span>), <span class="m"><i>x</i><sup>4</sup> ≡ <i>x</i><sup>2</sup> + <i>x</i></span>.</p>
@@ -1274,7 +1249,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">C1.</span><span class="src">az 5/3 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Ossza el maradékosan az <span class="m"><i>f</i> = 2<i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + 4</span> polinomot a <span class="m"><i>g</i> = 3<i>x</i><sup>2</sup> + <i>x</i> + 2</span> polinommal <span class="m">ℤ<sub>5</sub></span> felett!</p>
+      <div class="stmt">Ossza el maradékosan az <span class="m"><i>f</i> = 2<i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + 4</span> polinomot a <span class="m"><i>g</i> = 3<i>x</i><sup>2</sup> + <i>x</i> + 2</span> polinommal <span class="m">ℤ<sub>5</sub></span> felett!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>g</i></span> főegyütthatója 3, <span class="m">3<sup>−1</sup> = 2</span> ℤ<sub>5</sub>-ben. Hányadostagok: <span class="m">2 · 2 = 4</span> → <span class="m">4<i>x</i><sup>3</sup></span>; <span class="m">2 · 2 = 4</span> → <span class="m">4<i>x</i><sup>2</sup></span>; <span class="m">3 · 2 = 6 ≡ 1</span> → <span class="m"><i>x</i></span>; <span class="m">4 · 2 = 8 ≡ 3</span> → <span class="m">3</span>.</p>
         <div class="pd"><table><tr><th></th><th><i>x</i><sup>5</sup></th><th><i>x</i><sup>4</sup></th><th><i>x</i><sup>3</sup></th><th><i>x</i><sup>2</sup></th><th><i>x</i></th><th>1</th></tr><tr class="top"><td class="lab"><i>f</i></td><td>2</td><td>1</td><td>0</td><td>3</td><td>0</td><td>4</td></tr><tr class="prod"><td class="lab">− (4<i>x</i><sup>3</sup>)·<i>g</i></td><td>2</td><td>4</td><td>3</td><td></td><td></td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td>2</td><td>2</td><td>3</td><td>0</td><td>4</td></tr><tr class="prod"><td class="lab">− (4<i>x</i><sup>2</sup>)·<i>g</i></td><td></td><td>2</td><td>4</td><td>3</td><td></td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td></td><td>3</td><td>0</td><td>0</td><td>4</td></tr><tr class="prod"><td class="lab">− (<i>x</i>)·<i>g</i></td><td></td><td></td><td>3</td><td>1</td><td>2</td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td></td><td></td><td>4</td><td>3</td><td>4</td></tr><tr class="prod"><td class="lab">− (3)·<i>g</i></td><td></td><td></td><td></td><td>4</td><td>3</td><td>1</td></tr><tr class="rem fin"><td class="lab">=</td><td></td><td></td><td></td><td></td><td>0</td><td>3</td></tr></table></div>
@@ -1284,7 +1259,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">C2.</span><span class="src">a 6/4 rokona</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Határozza meg <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + <i>x</i> + 1</span> és <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1</span> legnagyobb közös osztóját <span class="m">ℚ[<i>x</i>]</span>-ben!</p>
+      <div class="stmt">Határozza meg <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + <i>x</i> + 1</span> és <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1</span> legnagyobb közös osztóját <span class="m">ℚ[<i>x</i>]</span>-ben!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <div class="steps">
           <p class="mb"><i>f</i> = 1 · <i>g</i> + (−<i>x</i><sup>3</sup> − <i>x</i>)  →  <i>r</i><sub>1</sub> = <i>x</i><sup>3</sup> + <i>x</i></p>
@@ -1298,7 +1273,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">C3.</span><span class="src">a 6/2 rokona</span><span class="pts">7 pont (2 + 2 + 3)</span></div>
-      <p class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> + 2</span>, <span class="m"><i>g</i> = 2<i>x</i><sup>3</sup> + <i>x</i> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>. Számítsa ki modulo <span class="m"><i>x</i><sup>2</sup> + 1</span>: a) <span class="m"><i>f</i> · <i>g</i></span>; b) <span class="m">(<i>f</i> + <i>g</i>)<sup>2</sup></span>; c) <span class="m">(<i>f</i> − <i>g</i>)<sup>3</sup></span>!</p>
+      <div class="stmt">Legyen <span class="m"><i>f</i> = <i>x</i><sup>2</sup> + <i>x</i> + 2</span>, <span class="m"><i>g</i> = 2<i>x</i><sup>3</sup> + <i>x</i> + 1 ∈ ℤ<sub>3</sub>[<i>x</i>]</span>. Számítsa ki modulo <span class="m"><i>x</i><sup>2</sup> + 1</span>:<ul class="parts"><li><b>a)</b> <span class="m"><i>f</i> · <i>g</i></span>;</li><li><b>b)</b> <span class="m">(<i>f</i> + <i>g</i>)<sup>2</sup></span>;</li><li><b>c)</b> <span class="m">(<i>f</i> − <i>g</i>)<sup>3</sup></span>!</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>x</i><sup>2</sup> ≡ −1 = 2</span>, <span class="m"><i>x</i><sup>3</sup> ≡ −<i>x</i> = 2<i>x</i></span>. Redukálva: <span class="m"><i>f</i> ≡ 2 + <i>x</i> + 2 = <i>x</i> + 1</span>, <span class="m"><i>g</i> ≡ 2 · 2<i>x</i> + <i>x</i> + 1 = 5<i>x</i> + 1 = 2<i>x</i> + 1</span>.</p>
         <ul>
@@ -1311,7 +1286,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">C4.</span><span class="src">a 6/5 és 5/5 rokona</span><span class="pts">8 pont (3 + 5)</span></div>
-      <p class="stmt">a) Mennyi <span class="m"><i>x</i><sup>2026</sup> mod <i>x</i><sup>2</sup> + <i>x</i> + 1</span> <span class="m">ℤ<sub>2</sub></span> fölött?<br>b) Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℤ<sub>5</sub></span> értékét úgy, hogy <span class="m"><i>x</i><sup>3</sup> + <i>a</i><i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 2<i>x</i> + 3</span>-mal <span class="m">ℤ<sub>5</sub></span> felett!</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> Mennyi <span class="m"><i>x</i><sup>2026</sup> mod <i>x</i><sup>2</sup> + <i>x</i> + 1</span> <span class="m">ℤ<sub>2</sub></span> fölött?</li><li><b>b)</b> Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℤ<sub>5</sub></span> értékét úgy, hogy <span class="m"><i>x</i><sup>3</sup> + <i>a</i><i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 2<i>x</i> + 3</span>-mal <span class="m">ℤ<sub>5</sub></span> felett!</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b>a)</b> <span class="m"><i>x</i><sup>3</sup> ≡ 1</span> (lásd 6/5 a), <span class="m">2026 = 675 · 3 + 1</span> → <span class="ans"><span class="m"><i>x</i></span></span></p>
         <p><b>b)</b> A hányados <span class="m"><i>x</i> + <i>c</i></span>: <span class="m">(<i>x</i> + <i>c</i>)(<i>x</i><sup>2</sup> + 2<i>x</i> + 3) = <i>x</i><sup>3</sup> + (2 + <i>c</i>)<i>x</i><sup>2</sup> + (3 + 2<i>c</i>)<i>x</i> + 3<i>c</i></span>.</p>
@@ -1341,7 +1316,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">D1.</span><span class="src">az 5/3 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Ossza el maradékosan az <span class="m"><i>f</i> = 2<i>x</i><sup>5</sup> − 3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> − 4</span> polinomot a <span class="m"><i>g</i> = <i>x</i><sup>2</sup> + <i>x</i> − 1</span> polinommal <span class="m">ℚ</span> felett!</p>
+      <div class="stmt">Ossza el maradékosan az <span class="m"><i>f</i> = 2<i>x</i><sup>5</sup> − 3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> − 4</span> polinomot a <span class="m"><i>g</i> = <i>x</i><sup>2</sup> + <i>x</i> − 1</span> polinommal <span class="m">ℚ</span> felett!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <div class="pd"><table><tr><th></th><th><i>x</i><sup>5</sup></th><th><i>x</i><sup>4</sup></th><th><i>x</i><sup>3</sup></th><th><i>x</i><sup>2</sup></th><th><i>x</i></th><th>1</th></tr><tr class="top"><td class="lab"><i>f</i></td><td>2</td><td>0</td><td>−3</td><td>1</td><td>0</td><td>−4</td></tr><tr class="prod"><td class="lab">− (2<i>x</i><sup>3</sup>)·<i>g</i></td><td>2</td><td>2</td><td>−2</td><td></td><td></td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td>−2</td><td>−1</td><td>1</td><td>0</td><td>−4</td></tr><tr class="prod"><td class="lab">− (−2<i>x</i><sup>2</sup>)·<i>g</i></td><td></td><td>−2</td><td>−2</td><td>2</td><td></td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td></td><td>1</td><td>−1</td><td>0</td><td>−4</td></tr><tr class="prod"><td class="lab">− (<i>x</i>)·<i>g</i></td><td></td><td></td><td>1</td><td>1</td><td>−1</td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td></td><td></td><td>−2</td><td>1</td><td>−4</td></tr><tr class="prod"><td class="lab">− (−2)·<i>g</i></td><td></td><td></td><td></td><td>−2</td><td>−2</td><td>2</td></tr><tr class="rem fin"><td class="lab">=</td><td></td><td></td><td></td><td></td><td>3</td><td>−6</td></tr></table></div>
         <p><span class="ans"><span class="m"><i>q</i> = 2<i>x</i><sup>3</sup> − 2<i>x</i><sup>2</sup> + <i>x</i> − 2</span>, <span class="m"><i>r</i> = 3<i>x</i> − 6</span></span></p>
@@ -1351,7 +1326,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">D2.</span><span class="src">a 6/4 rokona</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Határozza meg <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + 3<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup> + <i>x</i> + 4</span> és <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup> + 4<i>x</i> + 4</span> legnagyobb közös osztóját <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>-ben!</p>
+      <div class="stmt">Határozza meg <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + 3<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup> + <i>x</i> + 4</span> és <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 2<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup> + 4<i>x</i> + 4</span> legnagyobb közös osztóját <span class="m">ℤ<sub>5</sub>[<i>x</i>]</span>-ben!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <div class="steps">
           <p class="mb"><i>f</i> = 1 · <i>g</i> + (<i>x</i><sup>3</sup> + 2<i>x</i>)</p>
@@ -1365,7 +1340,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">D3.</span><span class="src">a 6/3 rokona</span><span class="pts">7 pont (3 + 4)</span></div>
-      <p class="stmt">Legyen <span class="m"><i>f</i> = 2<i>x</i><sup>2</sup> + <i>x</i> + 3</span>, <span class="m"><i>g</i> = <i>x</i><sup>2</sup> + 4<i>x</i> + 1 ∈ ℤ<sub>5</sub>[<i>x</i>]</span>. Számítsa ki modulo <span class="m"><i>x</i><sup>3</sup> + 2</span>: a) <span class="m"><i>f</i> · <i>g</i></span>; b) <span class="m">(<i>f</i> − <i>g</i>)<sup>2</sup></span>!</p>
+      <div class="stmt">Legyen <span class="m"><i>f</i> = 2<i>x</i><sup>2</sup> + <i>x</i> + 3</span>, <span class="m"><i>g</i> = <i>x</i><sup>2</sup> + 4<i>x</i> + 1 ∈ ℤ<sub>5</sub>[<i>x</i>]</span>. Számítsa ki modulo <span class="m"><i>x</i><sup>3</sup> + 2</span>:<ul class="parts"><li><b>a)</b> <span class="m"><i>f</i> · <i>g</i></span>;</li><li><b>b)</b> <span class="m">(<i>f</i> − <i>g</i>)<sup>2</sup></span>!</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>x</i><sup>3</sup> ≡ −2 = 3</span>, <span class="m"><i>x</i><sup>4</sup> ≡ 3<i>x</i></span>.</p>
         <p><b>a)</b> <span class="m"><i>f</i><i>g</i> = 2<i>x</i><sup>4</sup> + 9<i>x</i><sup>3</sup> + 9<i>x</i><sup>2</sup> + 13<i>x</i> + 3 = 2<i>x</i><sup>4</sup> + 4<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup> + 3<i>x</i> + 3</span> (mod 5). Redukálva: <span class="m">2 · 3<i>x</i> + 4 · 3 + 4<i>x</i><sup>2</sup> + 3<i>x</i> + 3 = 4<i>x</i><sup>2</sup> + 9<i>x</i> + 15 ≡</span> <span class="ans"><span class="m">4<i>x</i><sup>2</sup> + 4<i>x</i></span></span></p>
@@ -1375,7 +1350,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">D4.</span><span class="src">a 6/5 és 5/4 rokona</span><span class="pts">8 pont (5 + 3)</span></div>
-      <p class="stmt">a) Mennyi <span class="m"><i>x</i><sup>100</sup> mod <i>x</i><sup>3</sup> + 2<i>x</i> + 1</span> <span class="m">ℤ<sub>3</sub></span> fölött?<br>b) Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℝ</span> értékét úgy, hogy <span class="m"><i>x</i><sup>4</sup> + <i>a</i><i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 1</span>-gyel!</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> Mennyi <span class="m"><i>x</i><sup>100</sup> mod <i>x</i><sup>3</sup> + 2<i>x</i> + 1</span> <span class="m">ℤ<sub>3</sub></span> fölött?</li><li><b>b)</b> Határozza meg <span class="m"><i>a</i>, <i>b</i> ∈ ℝ</span> értékét úgy, hogy <span class="m"><i>x</i><sup>4</sup> + <i>a</i><i>x</i> + <i>b</i></span> osztható legyen <span class="m"><i>x</i><sup>2</sup> + 1</span>-gyel!</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b>a)</b> <span class="m"><i>x</i><sup>3</sup> ≡ −2<i>x</i> − 1 = <i>x</i> + 2</span>. <span class="m">ℤ<sub>3</sub></span>-ban <span class="m">(<i>a</i> + <i>b</i>)<sup>3</sup> = <i>a</i><sup>3</sup> + <i>b</i><sup>3</sup></span>, így</p>
         <p class="mb"><i>x</i><sup>9</sup> = (<i>x</i><sup>3</sup>)<sup>3</sup> ≡ (<i>x</i> + 2)<sup>3</sup> = <i>x</i><sup>3</sup> + 8 ≡ <i>x</i> + 2 + 2 = <i>x</i> + 1</p>

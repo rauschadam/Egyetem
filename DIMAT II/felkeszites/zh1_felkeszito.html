@@ -173,6 +173,9 @@ nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft)
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html { scroll-behavior: smooth; }
+.parts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.parts li { padding-left: 1.7em; text-indent: -1.7em; }
+.parts li > b:first-child { display: inline-block; width: 1.7em; text-indent: 0; color: var(--accent); font-family: var(--f-display); }
 </style>
 
 <div class="wrap">
@@ -375,7 +378,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task">
     <div class="task-head"><span class="no">1.</span><span class="src">2. feladatsor 5. feladat</span><span class="pts">8 pont</span></div>
-    <p class="stmt">Legyen <span class="m"><i>F</i><sub>0</sub> = 0, <i>F</i><sub>1</sub> = 1</span> és <span class="m"><i>n</i> ≥ 0</span> esetén <span class="m"><i>F</i><sub><i>n</i>+2</sub> = <i>F</i><sub><i>n</i>+1</sub> + <i>F<sub>n</sub></i></span>. Mi lesz <span class="m">(<i>F</i><sub><i>n</i>+2</sub>, <i>F<sub>n</sub></i>)</span>?</p>
+    <div class="stmt">Legyen <span class="m"><i>F</i><sub>0</sub> = 0, <i>F</i><sub>1</sub> = 1</span> és <span class="m"><i>n</i> ≥ 0</span> esetén <span class="m"><i>F</i><sub><i>n</i>+2</sub> = <i>F</i><sub><i>n</i>+1</sub> + <i>F<sub>n</sub></i></span>. Mi lesz <span class="m">(<i>F</i><sub><i>n</i>+2</sub>, <i>F<sub>n</sub></i>)</span>?</div>
     <details>
       <summary>Megoldás</summary>
       <div class="sol">
@@ -433,7 +436,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task">
     <div class="task-head"><span class="no">2.</span><span class="src">3. feladatsor 4. feladat</span><span class="pts">7 pont</span></div>
-    <p class="stmt">Pajkos százlábúak futkároznak a ládában. Az egyik fajtának 14 lába van, a másiknak 20. Összesen 232 lábat számoltunk meg. Hány százlábú van a ládában?</p>
+    <div class="stmt">Pajkos százlábúak futkároznak a ládában. Az egyik fajtának 14 lába van, a másiknak 20. Összesen 232 lábat számoltunk meg. Hány százlábú van a ládában?</div>
     <details>
       <summary>Megoldás</summary>
       <div class="sol">
@@ -502,7 +505,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task">
     <div class="task-head"><span class="no">3.</span><span class="src">4. feladatsor 3. feladat</span><span class="pts">7 pont</span></div>
-    <p class="stmt">Hány <em>lényegesen különböző</em> megoldása van az alábbi kongruenciarendszereknek?</p>
+    <div class="stmt">Hány <em>lényegesen különböző</em> megoldása van az alábbi kongruenciarendszereknek?</div>
     <p class="mb">(I)&nbsp; 3<i>x</i> ≡ 1 mod 7,&nbsp; 2<i>x</i> ≡ 4 mod 8&nbsp;&nbsp;&nbsp;&nbsp; (II)&nbsp; 5<i>x</i> ≡ 1 mod 6,&nbsp; 2<i>x</i> ≡ 8 mod 10</p>
     <details>
       <summary>Megoldás</summary>
@@ -525,7 +528,7 @@ html { scroll-behavior: smooth; }
 
   <article class="task">
     <div class="task-head"><span class="no">4.</span><span class="src">4. feladatsor 5. feladat</span><span class="pts">8 pont</span></div>
-    <p class="stmt">Határozza meg az utolsó két számjegyét a <span class="m">7<sup>3<sup>47</sup></sup></span> hatványnak!</p>
+    <div class="stmt">Határozza meg az utolsó két számjegyét a <span class="m">7<sup>3<sup>47</sup></sup></span> hatványnak!</div>
     <details>
       <summary>Megoldás</summary>
       <div class="sol">
@@ -593,7 +596,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">1/1</span><span class="src">bemelegítő</span></div>
-      <p class="stmt"><span class="m"><i>z</i><sup>3</sup>, <i>z</i><sup>13</sup>, <i>z</i><sup>135</sup></span>, ha <span class="m"><i>z</i> = <i>i</i></span>, <span class="m"><i>z</i> = (1+<i>i</i>)/√2</span>, ill. <span class="m"><i>z</i> = 1 − <i>i</i></span>. Indoklás a maradékos osztás tételével.</p>
+      <div class="stmt"><span class="m"><i>z</i><sup>3</sup>, <i>z</i><sup>13</sup>, <i>z</i><sup>135</sup></span>, ha <span class="m"><i>z</i> = <i>i</i></span>, <span class="m"><i>z</i> = (1+<i>i</i>)/√2</span>, ill. <span class="m"><i>z</i> = 1 − <i>i</i></span>. Indoklás a maradékos osztás tételével.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b><span class="m"><i>z</i> = <i>i</i></span>:</b> <span class="m"><i>i</i><sup>4</sup> = 1</span>, ezért <span class="m"><i>n</i> = 4<i>q</i> + <i>r</i></span> esetén <span class="m"><i>i<sup>n</sup></i> = (<i>i</i><sup>4</sup>)<sup><i>q</i></sup><i>i<sup>r</sup></i> = <i>i<sup>r</sup></i></span>. <span class="m">3 = 0·4+3, 13 = 3·4+1, 135 = 33·4+3</span>.</p>
         <p><span class="ans">−i, i, −i</span></p>
@@ -606,7 +609,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">1/2–3</span><span class="src">bemelegítő</span></div>
-      <p class="stmt">Írja fel a 25-öt 2, 3, 4, 5 alapú számrendszerben. Sorolja fel a prímeket 1 és 150 között.</p>
+      <div class="stmt">Írja fel a 25-öt 2, 3, 4, 5 alapú számrendszerben. Sorolja fel a prímeket 1 és 150 között.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">25 = 11001<sub>2</sub> = 221<sub>3</sub> = 121<sub>4</sub> = 100<sub>5</sub></span>. Módszer, pl. 3-ra: 25 = 8·3 + <b>1</b>, 8 = 2·3 + <b>2</b>, 2 = 0·3 + <b>2</b>, alulról olvasva 221.</p>
         <p>Eratoszthenész szitája: <span class="m">√150 &lt; 13</span>, elég 2, 3, 5, 7, 11 többszöröseit kihúzni. 35 prím:</p>
@@ -616,7 +619,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">1/4</span><span class="src">gyakorló</span></div>
-      <p class="stmt">a) <span class="m">13·15 + 31·42 + 51<sup>2</sup> mod 2</span>; b) <span class="m">73·82 + 17·71 mod 4</span>; c) <span class="m">123+594+931 mod 10</span>; d) <span class="m">123·594·931 mod 10</span>; e) <span class="m">17<sup>10</sup> mod 3</span>; f) <span class="m">3<sup>32</sup> mod 5</span>.</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> <span class="m">13·15 + 31·42 + 51<sup>2</sup> mod 2</span>;</li><li><b>b)</b> <span class="m">73·82 + 17·71 mod 4</span>;</li><li><b>c)</b> <span class="m">123+594+931 mod 10</span>;</li><li><b>d)</b> <span class="m">123·594·931 mod 10</span>;</li><li><b>e)</b> <span class="m">17<sup>10</sup> mod 3</span>;</li><li><b>f)</b> <span class="m">3<sup>32</sup> mod 5</span>.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p>Előbb mindent cserélj a maradékára, csak utána számolj.</p>
         <ul>
@@ -632,7 +635,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">1/5</span><span class="src">gyakorló</span></div>
-      <p class="stmt">Fibonacci-számok; <span class="m"><i>N</i> = Σ<sub><i>i</i>≥2</sub> <i>c<sub>i</sub>F<sub>i</sub></i></span>, <span class="m"><i>c<sub>i</sub></i> ∈ {0,1}</span> (Zeckendorf-felírás): létezés, nincs két szomszédos 1-es, egyértelműség.</p>
+      <div class="stmt">Fibonacci-számok; <span class="m"><i>N</i> = Σ<sub><i>i</i>≥2</sub> <i>c<sub>i</sub>F<sub>i</sub></i></span>, <span class="m"><i>c<sub>i</sub></i> ∈ {0,1}</span> (Zeckendorf-felírás): létezés, nincs két szomszédos 1-es, egyértelműség.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p>a) <span class="m"><i>F</i><sub>0</sub>, …, <i>F</i><sub>9</sub></span>: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34.</p>
         <p>b) <span class="m">7 = <i>F</i><sub>5</sub> + <i>F</i><sub>3</sub> = 5 + 2</span>; <span class="m">12 = <i>F</i><sub>6</sub> + <i>F</i><sub>4</sub> + <i>F</i><sub>2</sub> = 8 + 3 + 1</span>; <span class="m">15 = <i>F</i><sub>7</sub> + <i>F</i><sub>3</sub> = 13 + 2</span>.</p>
@@ -643,7 +646,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">1/6</span><span class="src">érdekes</span></div>
-      <p class="stmt"><span class="m"><i>F</i><sub>2</sub>, …, <i>F</i><sub>8</sub></span> és <span class="m"><i>F</i><sub>111</sub></span> utolsó jegye 2, 3, 4 alapú számrendszerben; utolsó két jegye kettes számrendszerben.</p>
+      <div class="stmt"><span class="m"><i>F</i><sub>2</sub>, …, <i>F</i><sub>8</sub></span> és <span class="m"><i>F</i><sub>111</sub></span> utolsó jegye 2, 3, 4 alapú számrendszerben; utolsó két jegye kettes számrendszerben.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p>Utolsó jegy <span class="m"><i>g</i></span> alapban = maradék mod <span class="m"><i>g</i></span>. A maradékok rekurzióval számolhatók, és periodikusak (a periódus akkor zárul, amikor újra (0, 1) jön).</p>
         <div class="tbl"><table>
@@ -660,7 +663,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">1/7</span><span class="src">érdekes</span></div>
-      <p class="stmt">Irányított 6-kör szomszédsági mátrixa, <span class="m"><i>M</i></span>; számolja ki <span class="m"><i>M</i><sup>2</sup>, <i>M</i><sup>3</sup>, <i>M</i><sup>6</sup>, <i>M</i><sup>24</sup>, <i>M</i><sup>113</sup></span>-at.</p>
+      <div class="stmt">Irányított 6-kör szomszédsági mátrixa, <span class="m"><i>M</i></span>; számolja ki <span class="m"><i>M</i><sup>2</sup>, <i>M</i><sup>3</sup>, <i>M</i><sup>6</sup>, <i>M</i><sup>24</sup>, <i>M</i><sup>113</sup></span>-at.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">(<i>M<sup>n</sup></i>)<sub><i>ij</i></sub></span> = az <span class="m"><i>i</i></span>-ből <span class="m"><i>j</i></span>-be vezető <span class="m"><i>n</i></span> hosszú séták száma. A körön minden lépés egyértelmű, így <span class="m">(<i>M<sup>n</sup></i>)<sub><i>ij</i></sub> = 1</span>, ha <span class="m"><i>j</i> ≡ <i>i</i> + <i>n</i> mod 6</span>, különben 0.</p>
         <ul>
@@ -678,7 +681,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">2/1</span><span class="src">bemelegítő</span></div>
-      <p class="stmt">Lnko euklideszi algoritmussal és lkkt: (13, 14), (16, 37), (90, 111), (168, 219).</p>
+      <div class="stmt">Lnko euklideszi algoritmussal és lkkt: (13, 14), (16, 37), (90, 111), (168, 219).</div>
       <details><summary>Megoldás</summary><div class="sol">
         <ul>
           <li><span class="m">14 = 1·13 + 1, 13 = 13·1</span> → lnko 1, lkkt 182.</li>
@@ -692,7 +695,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">2/2</span><span class="src">gyakorló</span></div>
-      <p class="stmt">a) <span class="m"><i>x</i> ≡ 1 mod 3</span>; b) <span class="m">2<i>x</i> ≡ 1 mod 3</span>; c) <span class="m">2<i>x</i> ≡ 1 mod 4</span>; d) <span class="m">2<i>x</i> ≡ 2 mod 4</span>; e) <span class="m"><i>x</i>(<i>x</i>−2) ≡ 0 mod 8</span>; f) <span class="m"><i>x</i><sup>2</sup> ≡ 1 mod 5</span>; g) <span class="m"><i>x</i><sup>2</sup> ≡ 1 mod 6</span>; h) <span class="m"><i>x</i><sup>4</sup> ≡ 1 mod 5</span>.</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> <span class="m"><i>x</i> ≡ 1 mod 3</span>;</li><li><b>b)</b> <span class="m">2<i>x</i> ≡ 1 mod 3</span>;</li><li><b>c)</b> <span class="m">2<i>x</i> ≡ 1 mod 4</span>;</li><li><b>d)</b> <span class="m">2<i>x</i> ≡ 2 mod 4</span>;</li><li><b>e)</b> <span class="m"><i>x</i>(<i>x</i>−2) ≡ 0 mod 8</span>;</li><li><b>f)</b> <span class="m"><i>x</i><sup>2</sup> ≡ 1 mod 5</span>;</li><li><b>g)</b> <span class="m"><i>x</i><sup>2</sup> ≡ 1 mod 6</span>;</li><li><b>h)</b> <span class="m"><i>x</i><sup>4</sup> ≡ 1 mod 5</span>.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <ul>
           <li>a) <span class="m"><i>x</i> = 3<i>k</i> + 1</span>.</li>
@@ -744,7 +747,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">2/3</span><span class="src">érdekes</span></div>
-      <p class="stmt"><span class="m"><i>z</i> = <i>i</i></span>, <span class="m"><i>w</i> = ½ + (√3/2)<i>i</i></span>. Mely <span class="m"><i>n</i></span> egészekre <span class="m"><i>z<sup>n</sup></i> = <i>w<sup>n</sup></i> = 1</span>?</p>
+      <div class="stmt"><span class="m"><i>z</i> = <i>i</i></span>, <span class="m"><i>w</i> = ½ + (√3/2)<i>i</i></span>. Mely <span class="m"><i>n</i></span> egészekre <span class="m"><i>z<sup>n</sup></i> = <i>w<sup>n</sup></i> = 1</span>?</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>z</i> = cos 90° + <i>i</i> sin 90°</span>: <span class="m"><i>z<sup>n</sup></i> = 1 ⇔ 4 | <i>n</i></span>. <span class="m"><i>w</i> = cos 60° + <i>i</i> sin 60°</span>: <span class="m"><i>w<sup>n</sup></i> = cos(<i>n</i>·60°) + <i>i</i> sin(<i>n</i>·60°) = 1 ⇔ 6 | <i>n</i></span>.</p>
         <p>Mindkettő ⇔ <span class="m">[4, 6] = 12 | <i>n</i></span>. <span class="ans">n = 12k, k ∈ ℤ</span> (negatív <span class="m"><i>k</i></span> is!)</p>
@@ -753,7 +756,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">2/4</span><span class="src">érdekes</span></div>
-      <p class="stmt">Mutassa meg: <span class="m">(<i>ca</i>,<i>cb</i>) = <i>c</i>(<i>a</i>,<i>b</i>)</span> és <span class="m">(<i>a</i>,<i>b</i>) = (<i>a</i>−<i>b</i>,<i>b</i>)</span>. Számolja ki <span class="m">(2<sup>13</sup>−1, 2<sup>8</sup>−1)</span> és <span class="m">(2<sup>15</sup>−1, 2<sup>9</sup>−1)</span>.</p>
+      <div class="stmt">Mutassa meg: <span class="m">(<i>ca</i>,<i>cb</i>) = <i>c</i>(<i>a</i>,<i>b</i>)</span> és <span class="m">(<i>a</i>,<i>b</i>) = (<i>a</i>−<i>b</i>,<i>b</i>)</span>. Számolja ki <span class="m">(2<sup>13</sup>−1, 2<sup>8</sup>−1)</span> és <span class="m">(2<sup>15</sup>−1, 2<sup>9</sup>−1)</span>.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b><span class="m">(<i>ca</i>,<i>cb</i>) = <i>c</i>(<i>a</i>,<i>b</i>)</span></b> (<span class="m"><i>c</i> ≥ 0</span>): <span class="m"><i>c</i>(<i>a</i>,<i>b</i>)</span> osztja <span class="m"><i>ca</i></span>-t és <span class="m"><i>cb</i></span>-t, tehát <span class="m"><i>c</i>(<i>a</i>,<i>b</i>) | (<i>ca</i>,<i>cb</i>)</span>. Fordítva: Bézout szerint <span class="m">(<i>a</i>,<i>b</i>) = <i>ax</i> + <i>by</i></span>, így <span class="m"><i>c</i>(<i>a</i>,<i>b</i>) = (<i>ca</i>)<i>x</i> + (<i>cb</i>)<i>y</i></span>, ezt <span class="m">(<i>ca</i>,<i>cb</i>)</span> osztja. Két nemnegatív szám, amelyek osztják egymást, egyenlő.</p>
         <p><b><span class="m">(<i>a</i>,<i>b</i>) = (<i>a</i>−<i>b</i>,<i>b</i>)</span></b>: lásd a minta Zh 1. feladatát.</p>
@@ -766,7 +769,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">2/5</span><span class="src">érdekes · volt a minta Zh-ban</span></div>
-      <p class="stmt"><span class="m">(<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = 1</span>; mi lesz <span class="m">(<i>F</i><sub><i>n</i>+2</sub>, <i>F<sub>n</sub></i>)</span> és <span class="m">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>)</span>?</p>
+      <div class="stmt"><span class="m">(<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = 1</span>; mi lesz <span class="m">(<i>F</i><sub><i>n</i>+2</sub>, <i>F<sub>n</sub></i>)</span> és <span class="m">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>)</span>?</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p>Lásd a <a href="#minta">minta Zh 1. feladatát</a>. <span class="ans">(F<sub>n+2</sub>, F<sub>n</sub>) = 1</span> és <span class="ans">(F<sub>n+3</sub>, F<sub>n</sub>) = 2, ha 3 | n, különben 1</span></p>
       </div></details>
@@ -824,7 +827,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">3/1–2</span><span class="src">bemelegítő</span></div>
-      <p class="stmt"><span class="m"><i>ax</i> + <i>by</i> = (<i>a</i>,<i>b</i>)</span>, majd <span class="m"><i>ax</i> + <i>by</i> = <i>c</i></span>: a) <span class="m">13, 14; <i>c</i> = 5</span>; b) <span class="m">16, 37; <i>c</i> = −2</span>; c) <span class="m">90, −111; <i>c</i> = 13</span>.</p>
+      <div class="stmt"><span class="m"><i>ax</i> + <i>by</i> = (<i>a</i>,<i>b</i>)</span>, majd <span class="m"><i>ax</i> + <i>by</i> = <i>c</i></span>:<ul class="parts"><li><b>a)</b> <span class="m">13, 14; <i>c</i> = 5</span>;</li><li><b>b)</b> <span class="m">16, 37; <i>c</i> = −2</span>;</li><li><b>c)</b> <span class="m">90, −111; <i>c</i> = 13</span>.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b>b) táblázattal</b> (<span class="m"><i>a</i> = 16, <i>b</i> = 37</span>), soronként <span class="m"><i>r</i> = 16<i>x</i> + 37<i>y</i></span>:</p>
         <div class="eu"><table>
@@ -880,7 +883,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">3/3</span><span class="src">gyakorló</span></div>
-      <p class="stmt">Kongruenciák segítségével: a) <span class="m">33<i>x</i> + 23<i>y</i> = 2</span>; b) <span class="m">33<i>x</i> + 15<i>y</i> = 6</span>; c) <span class="m">18<i>x</i> + 14<i>y</i> = 16</span>.</p>
+      <div class="stmt">Kongruenciák segítségével:<ul class="parts"><li><b>a)</b> <span class="m">33<i>x</i> + 23<i>y</i> = 2</span>;</li><li><b>b)</b> <span class="m">33<i>x</i> + 15<i>y</i> = 6</span>;</li><li><b>c)</b> <span class="m">18<i>x</i> + 14<i>y</i> = 16</span>.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b>Recept:</b> oszd le az lnko-val, vedd az egyenletet a kisebb együttható szerinti modulusban, oldd meg <span class="m"><i>x</i></span>-re, <span class="m"><i>y</i></span>-t visszahelyettesítéssel kapod.</p>
         <ul>
@@ -908,13 +911,13 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">3/4</span><span class="src">gyakorló · volt a minta Zh-ban</span></div>
-      <p class="stmt">Százlábúak: 14 és 20 láb, összesen 232.</p>
+      <div class="stmt">Százlábúak: 14 és 20 láb, összesen 232.</div>
       <details><summary>Megoldás</summary><div class="sol"><p>Lásd a <a href="#minta">minta Zh 2. feladatát</a>. <span class="ans">14 százlábú</span></p></div></details>
     </article>
 
     <article class="task">
       <div class="task-head"><span class="no">3/5</span><span class="src">gyakorló</span></div>
-      <p class="stmt">a) <span class="m">31<i>x</i> ≡ 4 mod 17</span>; b) <span class="m">31<i>x</i> ≡ 4 mod 117</span>; c) <span class="m">5<i>x</i> ≡ 10 mod 15</span>; d) <span class="m">17<i>x</i> ≡ 4 mod 2024</span>.</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> <span class="m">31<i>x</i> ≡ 4 mod 17</span>;</li><li><b>b)</b> <span class="m">31<i>x</i> ≡ 4 mod 117</span>;</li><li><b>c)</b> <span class="m">5<i>x</i> ≡ 10 mod 15</span>;</li><li><b>d)</b> <span class="m">17<i>x</i> ≡ 4 mod 2024</span>.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <ul>
           <li>a) <span class="m">31 ≡ −3 mod 17</span>: <span class="m">−3<i>x</i> ≡ 4 ⇒ 3<i>x</i> ≡ 13</span>. <span class="m">3<sup>−1</sup> ≡ 6</span> (18 ≡ 1), <span class="m"><i>x</i> ≡ 78 ≡ 10</span>. <span class="ans">x ≡ 10 mod 17</span></li>
@@ -927,7 +930,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">3/6</span><span class="src">érdekes</span></div>
-      <p class="stmt">a) <span class="m">8<sup><i>a</i></sup>·16<sup><i>b</i></sup> = 32</span>; b) <span class="m">27<sup><i>a</i></sup>·81<sup><i>b</i></sup> = 9</span>; c) <span class="m">16<sup><i>a</i></sup>·128<sup><i>b</i></sup> = 1024</span>; d) <span class="m">64<sup><i>a</i></sup>·512<sup><i>b</i></sup> = 2048</span>.</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> <span class="m">8<sup><i>a</i></sup>·16<sup><i>b</i></sup> = 32</span>;</li><li><b>b)</b> <span class="m">27<sup><i>a</i></sup>·81<sup><i>b</i></sup> = 9</span>;</li><li><b>c)</b> <span class="m">16<sup><i>a</i></sup>·128<sup><i>b</i></sup> = 1024</span>;</li><li><b>d)</b> <span class="m">64<sup><i>a</i></sup>·512<sup><i>b</i></sup> = 2048</span>.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p>Közös alapra írva a kitevők egyenlősége lineáris diofantikus egyenlet (<span class="m"><i>a</i>, <i>b</i></span> negatív is lehet).</p>
         <ul>
@@ -941,7 +944,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">3/7</span><span class="src">érdekes</span></div>
-      <p class="stmt">a) <span class="m">3<sup>3<i>n</i>+1</sup>5<sup>2<i>n</i>+1</sup> + 2<sup>5<i>n</i>+1</sup>11<sup><i>n</i></sup> ≡ 0 mod 17</span>; b) <span class="m">61<sup><i>k</i>+1</sup> + 11<sup><i>k</i></sup>7<sup>2<i>k</i></sup>3<sup>3<i>k</i></sup>2<sup>5<i>k</i>+3</sup> ≡ 0 mod 23</span>.</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> <span class="m">3<sup>3<i>n</i>+1</sup>5<sup>2<i>n</i>+1</sup> + 2<sup>5<i>n</i>+1</sup>11<sup><i>n</i></sup> ≡ 0 mod 17</span>;</li><li><b>b)</b> <span class="m">61<sup><i>k</i>+1</sup> + 11<sup><i>k</i></sup>7<sup>2<i>k</i></sup>3<sup>3<i>k</i></sup>2<sup>5<i>k</i>+3</sup> ≡ 0 mod 23</span>.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b>Ötlet:</b> mindkét tagot <span class="m"><i>C</i>·<i>q<sup>n</sup></i></span> alakra hozni; ha a <span class="m"><i>q</i></span>-k egyeznek, kiemelhető.</p>
         <p>a) <span class="m">3·5·(27·25)<sup><i>n</i></sup> + 2·(32·11)<sup><i>n</i></sup></span>. Mod 17: <span class="m">27·25 ≡ 10·8 = 80 ≡ 12</span> és <span class="m">32·11 ≡ 15·11 = 165 ≡ 12</span>. Összeg <span class="m">≡ (15 + 2)·12<sup><i>n</i></sup> = 17·12<sup><i>n</i></sup> ≡ 0</span> ✓.</p>
@@ -951,7 +954,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">3/8</span><span class="src">érdekes</span></div>
-      <p class="stmt"><span class="m"><i>z</i> = (1+<i>i</i>)/√2</span>. Oldja meg a <span class="m"><i>z</i><sup>3<i>x</i></sup> = <i>i</i></span> egyenletet egészekre.</p>
+      <div class="stmt"><span class="m"><i>z</i> = (1+<i>i</i>)/√2</span>. Oldja meg a <span class="m"><i>z</i><sup>3<i>x</i></sup> = <i>i</i></span> egyenletet egészekre.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>z</i> = cos 45° + <i>i</i> sin 45°</span>, <span class="m"><i>i</i> = <i>z</i><sup>2</sup></span>, <span class="m"><i>z</i></span> rendje 8. Tehát <span class="m"><i>z</i><sup>3<i>x</i></sup> = <i>z</i><sup>2</sup> ⇔ 3<i>x</i> ≡ 2 mod 8</span>. <span class="m">3<sup>−1</sup> ≡ 3 mod 8</span>, <span class="m"><i>x</i> ≡ 6 mod 8</span>.</p>
         <p><span class="ans">x = 6 + 8k, k ∈ ℤ</span></p>
@@ -966,7 +969,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">4/1</span><span class="src">bemelegítő</span></div>
-      <p class="stmt">A két legkisebb pozitív egész, amelynek a) 13-szorosa 7-es alapban …43-ra; b) 12-szerese 8-as alapban …21-re; c) 14-szerese 16-os alapban …34-re végződik.</p>
+      <div class="stmt">A két legkisebb pozitív egész, amelynek<ul class="parts"><li><b>a)</b> 13-szorosa 7-es alapban …43-ra;</li><li><b>b)</b> 12-szerese 8-as alapban …21-re;</li><li><b>c)</b> 14-szerese 16-os alapban …34-re végződik.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p>Az utolsó két jegy <span class="m"><i>g</i></span> alapban a maradék mod <span class="m"><i>g</i><sup>2</sup></span>.</p>
         <ul>
@@ -979,7 +982,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">4/2</span><span class="src">bemelegítő</span></div>
-      <p class="stmt">(i) <span class="m">5<i>x</i> ≡ 3 (7), 3<i>x</i> ≡ 7 (8)</span>; (ii) <span class="m">3<i>x</i> ≡ 2 (4), 4<i>x</i> ≡ 3 (5)</span>; (iii) <span class="m">5<i>x</i> ≡ 1 (6), 7<i>x</i> ≡ 9 (10)</span>; (iv) <span class="m"><i>x</i> ≡ 2 (3), <i>x</i> ≡ 3 (4), <i>x</i> ≡ 1 (5)</span>.</p>
+      <div class="stmt">(i) <span class="m">5<i>x</i> ≡ 3 (7), 3<i>x</i> ≡ 7 (8)</span>; (ii) <span class="m">3<i>x</i> ≡ 2 (4), 4<i>x</i> ≡ 3 (5)</span>; (iii) <span class="m">5<i>x</i> ≡ 1 (6), 7<i>x</i> ≡ 9 (10)</span>; (iv) <span class="m"><i>x</i> ≡ 2 (3), <i>x</i> ≡ 3 (4), <i>x</i> ≡ 1 (5)</span>.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <ul>
           <li>(i) <span class="m"><i>x</i> ≡ 3·3 = 9 ≡ 2 (7)</span>, <span class="m"><i>x</i> ≡ 3·7 = 21 ≡ 5 (8)</span>. <span class="m"><i>x</i> = 5 + 8<i>k</i> ≡ 2 (7) ⇒ <i>k</i> ≡ 4</span>. <span class="ans">x ≡ 37 mod 56</span></li>
@@ -1002,13 +1005,13 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">4/3</span><span class="src">gyakorló · volt a minta Zh-ban</span></div>
-      <p class="stmt">Lényegesen különböző megoldások száma.</p>
+      <div class="stmt">Lényegesen különböző megoldások száma.</div>
       <details><summary>Megoldás</summary><div class="sol"><p>Lásd a <a href="#minta">minta Zh 3. feladatát</a>. <span class="ans">(I): 2 (mod 56)</span> <span class="ans">(II): 1 (mod 30)</span></p></div></details>
     </article>
 
     <article class="task">
       <div class="task-head"><span class="no">4/4</span><span class="src">gyakorló</span></div>
-      <p class="stmt">a) <span class="m">2<sup>8</sup> mod 7</span>; b) <span class="m">3<sup>19</sup> mod 7</span>; c) <span class="m">4<sup>122</sup> mod 13</span>; d) <span class="m">5<sup>413</sup> mod 13</span>; e) <span class="m">6<sup>513</sup> mod 11</span>; f) <span class="m">7<sup>610</sup> mod 9</span>.</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> <span class="m">2<sup>8</sup> mod 7</span>;</li><li><b>b)</b> <span class="m">3<sup>19</sup> mod 7</span>;</li><li><b>c)</b> <span class="m">4<sup>122</sup> mod 13</span>;</li><li><b>d)</b> <span class="m">5<sup>413</sup> mod 13</span>;</li><li><b>e)</b> <span class="m">6<sup>513</sup> mod 11</span>;</li><li><b>f)</b> <span class="m">7<sup>610</sup> mod 9</span>.</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <ul>
           <li>a) <span class="m">2<sup>6</sup> ≡ 1</span>, <span class="m">8 = 6 + 2</span> → <span class="m">2<sup>2</sup></span> = <span class="ans">4</span></li>
@@ -1057,13 +1060,13 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">4/5</span><span class="src">érdekes · volt a minta Zh-ban</span></div>
-      <p class="stmt"><span class="m">7<sup>3<sup>47</sup></sup></span> utolsó két jegye.</p>
+      <div class="stmt"><span class="m">7<sup>3<sup>47</sup></sup></span> utolsó két jegye.</div>
       <details><summary>Megoldás</summary><div class="sol"><p>Lásd a <a href="#minta">minta Zh 4. feladatát</a>. <span class="ans">43</span></p></div></details>
     </article>
 
     <article class="task">
       <div class="task-head"><span class="no">4/6</span><span class="src">érdekes</span></div>
-      <p class="stmt"><span class="m">3<sup>1003</sup></span> utolsó három jegye.</p>
+      <div class="stmt"><span class="m">3<sup>1003</sup></span> utolsó három jegye.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p>Mod 1000 kell; <span class="m">1000 = 8 · 125</span>, a kettőt külön számolom, aztán kínai maradéktétel.</p>
         <ul>
@@ -1097,7 +1100,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">A1.</span><span class="src">a 2/5 rokona</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Legyen <span class="m"><i>F<sub>n</sub></i></span> a Fibonacci-sorozat. Határozza meg <span class="m">(<i>F</i><sub><i>n</i>+4</sub>, <i>F<sub>n</sub></i>)</span> értékét minden <span class="m"><i>n</i> ≥ 0</span>-ra!</p>
+      <div class="stmt">Legyen <span class="m"><i>F<sub>n</sub></i></span> a Fibonacci-sorozat. Határozza meg <span class="m">(<i>F</i><sub><i>n</i>+4</sub>, <i>F<sub>n</sub></i>)</span> értékét minden <span class="m"><i>n</i> ≥ 0</span>-ra!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>F</i><sub><i>n</i>+4</sub> = <i>F</i><sub><i>n</i>+3</sub> + <i>F</i><sub><i>n</i>+2</sub> = 3<i>F</i><sub><i>n</i>+1</sub> + 2<i>F<sub>n</sub></i></span>, így <span class="m">(<i>F</i><sub><i>n</i>+4</sub>, <i>F<sub>n</sub></i>) = (3<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>)</span>.</p>
         <p>Mivel <span class="m">(<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = 1</span> (bizonyítsd, lásd minta 1.), egy közös osztó <span class="m"><i>F</i><sub><i>n</i>+1</sub></span>-hez relatív prím, tehát a 3-at osztja: <span class="m">(3<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = (3, <i>F<sub>n</sub></i>)</span>.</p>
@@ -1108,7 +1111,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">A2.</span><span class="src">a 3/4 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Egy levélre pontosan 501 Ft értékű bélyeget kell ragasztani. 18 és 33 forintos bélyegünk van, mindkettőből bőven. Hányféleképpen lehet ezt megtenni?</p>
+      <div class="stmt">Egy levélre pontosan 501 Ft értékű bélyeget kell ragasztani. 18 és 33 forintos bélyegünk van, mindkettőből bőven. Hányféleképpen lehet ezt megtenni?</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">18<i>x</i> + 33<i>y</i> = 501</span>, <span class="m"><i>x</i>, <i>y</i> ≥ 0</span>. <span class="m">(18, 33) = 3 | 501</span> → <span class="m">6<i>x</i> + 11<i>y</i> = 167</span>.</p>
         <p>Mod 6: <span class="m">11<i>y</i> ≡ 167 ⇒ 5<i>y</i> ≡ 5 ⇒ <i>y</i> ≡ 1</span>. <span class="m"><i>y</i> = 1 + 6<i>t</i>, <i>x</i> = (167 − 11 − 66<i>t</i>)/6 = 26 − 11<i>t</i></span>.</p>
@@ -1119,7 +1122,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">A3.</span><span class="src">a 4/3 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Hány lényegesen különböző megoldása van a <span class="m">4<i>x</i> ≡ 6 mod 10, 9<i>x</i> ≡ 3 mod 12</span> rendszernek? Adja meg őket!</p>
+      <div class="stmt">Hány lényegesen különböző megoldása van a <span class="m">4<i>x</i> ≡ 6 mod 10, 9<i>x</i> ≡ 3 mod 12</span> rendszernek? Adja meg őket!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">4<i>x</i> ≡ 6 (10)</span>: <span class="m">(4,10) = 2 | 6</span> → <span class="m">2<i>x</i> ≡ 3 (5) ⇒ <i>x</i> ≡ 3·3 = 9 ≡ 4 (5)</span>.</p>
         <p><span class="m">9<i>x</i> ≡ 3 (12)</span>: <span class="m">(9,12) = 3 | 3</span> → <span class="m">3<i>x</i> ≡ 1 (4) ⇒ <i>x</i> ≡ 3 (4)</span>.</p>
@@ -1130,7 +1133,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">A4.</span><span class="src">a 4/5 rokona</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Határozza meg <span class="m">9<sup>9<sup>9</sup></sup></span> utolsó két számjegyét!</p>
+      <div class="stmt">Határozza meg <span class="m">9<sup>9<sup>9</sup></sup></span> utolsó két számjegyét!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">9<sup>2</sup> = 81</span>, <span class="m">9<sup>5</sup> = 81<sup>2</sup>·9 ≡ 61·9 = 549 ≡ 49</span>, <span class="m">9<sup>10</sup> ≡ 49<sup>2</sup> = 2401 ≡ 1 mod 100</span>. Kell <span class="m">9<sup>9</sup> mod 10</span>: <span class="m">9 ≡ −1</span>, páratlan kitevő → <span class="m">9<sup>9</sup> ≡ 9 mod 10</span>.</p>
         <p>Tehát <span class="m">9<sup>9<sup>9</sup></sup> ≡ 9<sup>9</sup> mod 100</span>, és <span class="m">9<sup>9</sup> = 9<sup>10</sup>·9<sup>−1</sup> ≡ 9<sup>−1</sup></span>. <span class="m">9·89 = 801 ≡ 1</span>, tehát <span class="m">9<sup>−1</sup> ≡ 89</span>.</p>
@@ -1159,7 +1162,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">B1.</span><span class="src">a 3/5 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Oldja meg a <span class="m">39<i>x</i> ≡ 15 mod 81</span> kongruenciát! Adja meg az összes inkongruens megoldást mod 81.</p>
+      <div class="stmt">Oldja meg a <span class="m">39<i>x</i> ≡ 15 mod 81</span> kongruenciát! Adja meg az összes inkongruens megoldást mod 81.</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">(39, 81) = 3 | 15</span>, tehát 3 megoldás lesz mod 81. Osztva: <span class="m">13<i>x</i> ≡ 5 mod 27</span>.</p>
         <p><span class="m">27 = 2·13 + 1</span> → <span class="m">13·(−2) ≡ 1</span>, <span class="m">13<sup>−1</sup> ≡ 25</span>. <span class="m"><i>x</i> ≡ 5·25 = 125 ≡ 17 mod 27</span>.</p>
@@ -1169,7 +1172,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">B2.</span><span class="src">a 4/1 rokona</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Határozza meg azt a két legkisebb pozitív egészt, amelynek 11-szeresét 6-os számrendszerben felírva az utolsó előtti jegy 5, az utolsó jegy 2!</p>
+      <div class="stmt">Határozza meg azt a két legkisebb pozitív egészt, amelynek 11-szeresét 6-os számrendszerben felírva az utolsó előtti jegy 5, az utolsó jegy 2!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">11<i>n</i> ≡ 5·6 + 2 = 32 mod 36</span>. <span class="m">(11, 36) = 1</span>; <span class="m">36 = 3·11 + 3, 11 = 3·3 + 2, 3 = 2 + 1</span>, visszafelé <span class="m">1 = 4·36 − 13·11</span>, így <span class="m">11<sup>−1</sup> ≡ −13 ≡ 23</span>.</p>
         <p><span class="m"><i>n</i> ≡ 32·23 = 736 ≡ 16 mod 36</span>. Ellenőrzés: <span class="m">11·16 = 176 = 4·36 + 5·6 + 2 = 452<sub>6</sub></span> ✓.</p>
@@ -1179,7 +1182,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">B3.</span><span class="src">a 3/7 és 4/4 rokona</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Mutassa meg, hogy <span class="m">2<sup>70</sup> + 3<sup>70</sup></span> osztható 13-mal!</p>
+      <div class="stmt">Mutassa meg, hogy <span class="m">2<sup>70</sup> + 3<sup>70</sup></span> osztható 13-mal!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">2<sup>12</sup> ≡ 1 mod 13</span> (Fermat), <span class="m">70 = 5·12 + 10</span> → <span class="m">2<sup>70</sup> ≡ 2<sup>10</sup> = 1024 = 78·13 + 10 ≡ 10</span>.</p>
         <p><span class="m">3<sup>3</sup> = 27 ≡ 1 mod 13</span>, <span class="m">70 = 23·3 + 1</span> → <span class="m">3<sup>70</sup> ≡ 3</span>.</p>
@@ -1189,7 +1192,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">B4.</span><span class="src">a 3/8 rokona</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Legyen <span class="m"><i>z</i> = √3/2 + <i>i</i>/2</span>. Oldja meg a <span class="m"><i>z</i><sup>5<i>x</i></sup> = −<i>i</i></span> egyenletet az egész számok körében!</p>
+      <div class="stmt">Legyen <span class="m"><i>z</i> = √3/2 + <i>i</i>/2</span>. Oldja meg a <span class="m"><i>z</i><sup>5<i>x</i></sup> = −<i>i</i></span> egyenletet az egész számok körében!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m"><i>z</i> = cos 30° + <i>i</i> sin 30°</span>, rendje 12. <span class="m">−<i>i</i> = cos 270° + <i>i</i> sin 270° = <i>z</i><sup>9</sup></span>.</p>
         <p><span class="m"><i>z</i><sup>5<i>x</i></sup> = <i>z</i><sup>9</sup> ⇔ 5<i>x</i> ≡ 9 mod 12</span>. <span class="m">5·5 = 25 ≡ 1</span>, <span class="m"><i>x</i> ≡ 45 ≡ 9 mod 12</span>.</p>
@@ -1218,7 +1221,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">C1.</span><span class="src">lnko</span><span class="pts">8 pont (4 + 4)</span></div>
-      <p class="stmt">a) Mutassa meg, hogy minden <span class="m"><i>n</i></span> egészre <span class="m">(21<i>n</i> + 4, 14<i>n</i> + 3) = 1</span>!<br>b) Határozza meg <span class="m">(2<sup>18</sup> − 1, 2<sup>12</sup> − 1)</span> értékét, indoklással!</p>
+      <div class="stmt"><ul class="parts"><li><b>a)</b> Mutassa meg, hogy minden <span class="m"><i>n</i></span> egészre <span class="m">(21<i>n</i> + 4, 14<i>n</i> + 3) = 1</span>!</li><li><b>b)</b> Határozza meg <span class="m">(2<sup>18</sup> − 1, 2<sup>12</sup> − 1)</span> értékét, indoklással!</li></ul></div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b>a)</b> Az <span class="m">(<i>a</i>, <i>b</i>) = (<i>a</i> − <i>kb</i>, <i>b</i>)</span> azonosságot többször alkalmazva (ez lényegében az euklideszi algoritmus):</p>
         <p class="mb">(21<i>n</i> + 4, 14<i>n</i> + 3) = (7<i>n</i> + 1, 14<i>n</i> + 3) = (7<i>n</i> + 1, 14<i>n</i> + 3 − 2(7<i>n</i> + 1)) = (7<i>n</i> + 1, 1) = 1</p>
@@ -1230,7 +1233,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">C2.</span><span class="src">diofantikus, szöveges</span><span class="pts">7 pont</span></div>
-      <p class="stmt">Egy csoport a büfében szendvicset (270 Ft/db) és kávét (330 Ft/db) vett, összesen 5100 Ft-ért. Több kávét vettek, mint szendvicset. Hány szendvicset és hány kávét vettek?</p>
+      <div class="stmt">Egy csoport a büfében szendvicset (270 Ft/db) és kávét (330 Ft/db) vett, összesen 5100 Ft-ért. Több kávét vettek, mint szendvicset. Hány szendvicset és hány kávét vettek?</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">270<i>x</i> + 330<i>y</i> = 5100</span>, <span class="m"><i>x</i>, <i>y</i> ≥ 0</span>. <span class="m">(270, 330) = 30 | 5100</span> → <span class="m">9<i>x</i> + 11<i>y</i> = 170</span>.</p>
         <p>Mod 9: <span class="m">11 ≡ 2</span>, <span class="m">170 = 18 · 9 + 8</span>, tehát <span class="m">2<i>y</i> ≡ 8 ⇒ <i>y</i> ≡ 4 mod 9</span> (2-vel szabad osztani, mert <span class="m">(2, 9) = 1</span>).</p>
@@ -1243,7 +1246,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">C3.</span><span class="src">kongruenciarendszer</span><span class="pts">7 pont (4 + 3)</span></div>
-      <p class="stmt">Hány lényegesen különböző megoldása van az alábbi rendszereknek? Adja meg őket!</p>
+      <div class="stmt">Hány lényegesen különböző megoldása van az alábbi rendszereknek? Adja meg őket!</div>
       <p class="mb">a)&nbsp; 6<i>x</i> ≡ 4 mod 10,&nbsp; 4<i>x</i> ≡ 8 mod 12&nbsp;&nbsp;&nbsp;&nbsp; b)&nbsp; <i>x</i> ≡ 1 mod 4,&nbsp; 3<i>x</i> ≡ 0 mod 6</p>
       <details><summary>Megoldás</summary><div class="sol">
         <p><b>a)</b> <span class="m">6<i>x</i> ≡ 4 (10)</span>: <span class="m">(6, 10) = 2 | 4</span> → <span class="m">3<i>x</i> ≡ 2 (5)</span> → <span class="m"><i>x</i> ≡ 4 (5)</span>, mert <span class="m">3 · 4 = 12 ≡ 2</span>.</p>
@@ -1259,7 +1262,7 @@ html { scroll-behavior: smooth; }
 
     <article class="task">
       <div class="task-head"><span class="no">C4.</span><span class="src">Euler–Fermat, torony</span><span class="pts">8 pont</span></div>
-      <p class="stmt">Határozza meg <span class="m">3<sup>3<sup>2026</sup></sup></span> utolsó két számjegyét!</p>
+      <div class="stmt">Határozza meg <span class="m">3<sup>3<sup>2026</sup></sup></span> utolsó két számjegyét!</div>
       <details><summary>Megoldás</summary><div class="sol">
         <p><span class="m">(3, 100) = 1</span>, <span class="m">φ(100) = 40</span>, tehát <span class="m">3<sup>40</sup> ≡ 1 mod 100</span>, és a kitevő mod 40 kell.</p>
         <p><span class="m">3<sup>2026</sup> mod 40</span>: <span class="m">3<sup>4</sup> = 81 ≡ 1 mod 40</span>, <span class="m">2026 = 506 · 4 + 2</span>, így <span class="m">3<sup>2026</sup> ≡ 3<sup>2</sup> = 9 mod 40</span>.</p>

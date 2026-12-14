@@ -1,0 +1,1085 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.setAttribute("data-theme", "dark");</script>
+<title>DIMAT II 3. Zh felkészítő</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+
+/* Layout: one reading column on squared exam paper; sticky section bar; solutions fold open like a turned page */
+:root {
+  --paper: #f5f7fa;
+  --grid: rgba(35, 70, 168, 0.06);
+  --card: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6574;
+  --rule: #d7dde6;
+  --accent: #2346a8;
+  --accent-soft: #e6ecfb;
+  --mark: #b8352a;
+  --mark-soft: #fbe9e6;
+  --ok: #2c7a4b;
+  --ok-soft: #e3f3e9;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-label: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f141b; --grid: rgba(143, 168, 255, 0.05); --card: #161c25; --ink: #e5e9f0; --muted: #9aa5b5;
+    --rule: #2a3442; --accent: #93abff; --accent-soft: #1d2846; --mark: #ff8b7b; --mark-soft: #3a1f1c;
+    --ok: #74d39c; --ok-soft: #173225; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f141b; --grid: rgba(143, 168, 255, 0.05); --card: #161c25; --ink: #e5e9f0; --muted: #9aa5b5;
+  --rule: #2a3442; --accent: #93abff; --accent-soft: #1d2846; --mark: #ff8b7b; --mark-soft: #3a1f1c;
+  --ok: #74d39c; --ok-soft: #173225; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: 18px; padding-block: 28px 80px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+.label { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+
+/* math */
+.m { font-family: var(--f-math); font-size: 1.04em; white-space: nowrap; }
+.m i { font-style: italic; }
+.mb { font-family: var(--f-math); font-size: 1.08em; display: block; padding: 6px 0 6px 14px; border-left: 2px solid var(--rule); margin: 8px 0; overflow-x: auto; }
+.mb i, .m i { font-style: italic; }
+sup, sub { line-height: 0; }
+
+/* header */
+header.hero { display: grid; gap: 14px; padding-block: 10px 26px; border-bottom: 2px solid var(--ink); }
+.hero .sub { color: var(--muted); max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.fact { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; min-width: 120px; }
+.fact b { font-family: var(--f-display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+
+nav.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin-inline: -18px; padding-inline: 18px; }
+nav.bar ul { list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+nav.bar a { display: block; white-space: nowrap; text-decoration: none; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink); padding: 6px 10px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); }
+nav.bar a:hover, nav.bar a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+section { padding-top: 44px; display: grid; gap: 18px; scroll-margin-top: 56px; }
+.section-head { display: grid; gap: 6px; }
+.section-head p { color: var(--muted); max-width: 64ch; }
+
+/* topic map table */
+.tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
+.pri { display: inline-block; font-family: var(--f-label); font-size: 0.7rem; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+.pri.hi { background: var(--mark-soft); color: var(--mark); }
+.pri.mid { background: var(--accent-soft); color: var(--accent); }
+.pri.lo { background: var(--ok-soft); color: var(--ok); }
+
+/* cheat sheet */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.rule-card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.rule-card h3 { font-size: 1rem; }
+.rule-card p, .rule-card li { font-size: 0.95rem; }
+.rule-card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* exercises */
+.task { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.task-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.task-head .no { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; }
+.task-head .src { font-family: var(--f-label); font-size: 0.72rem; color: var(--muted); }
+.task-head .pts { margin-left: auto; font-family: var(--f-label); font-size: 0.75rem; color: var(--accent); }
+.stmt { max-width: 70ch; }
+details { border-top: 1px dashed var(--rule); padding-top: 8px; }
+summary { cursor: pointer; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); list-style: none; display: inline-flex; gap: 8px; align-items: center; padding: 4px 0; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.8rem; }
+details[open] > summary::before { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sol { display: grid; gap: 8px; padding-top: 6px; max-width: 72ch; }
+.sol ol, .sol ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.ans { display: inline-block; background: var(--ok-soft); color: var(--ok); font-weight: 600; padding: 2px 9px; border-radius: 4px; }
+.warn { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
+.tip { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
+.sheetgroup { display: grid; gap: 12px; }
+.sheetgroup > h3 { padding-top: 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.sheetgroup > h3 .label { font-weight: 400; }
+
+/* euclid tables */
+.eu { overflow-x: auto; }
+.eu table { width: auto; font-family: var(--f-math); font-size: 1rem; background: transparent; }
+.eu td, .eu th { padding: 3px 12px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* cayley tables */
+.cay { display: flex; flex-wrap: wrap; gap: 14px; }
+.cay table { width: auto; font-family: var(--f-math); border: 1px solid var(--rule); }
+.cay td, .cay th { padding: 2px 9px; text-align: center; border: 1px solid var(--rule); }
+.cay th { font-family: var(--f-math); font-size: 0.95rem; text-transform: none; letter-spacing: 0; color: var(--ink); background: var(--accent-soft); }
+
+/* practice exam */
+.exam { display: grid; gap: 12px; }
+.exam-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; }
+.clock { font-family: var(--f-display); font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.clock.low { color: var(--mark); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font-family: var(--f-label); font-size: 0.8rem; padding: 7px 12px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--card); border-color: var(--accent); }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.score { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.95rem; }
+.score label { display: inline-flex; gap: 6px; align-items: center; font-family: var(--f-label); font-size: 0.75rem; color: var(--muted); }
+.score input { width: 3.4em; font-family: var(--f-math); font-size: 1rem; padding: 3px 5px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.verdict { font-family: var(--f-label); font-size: 0.8rem; padding: 4px 10px; border-radius: 4px; }
+.verdict.pass { background: var(--ok-soft); color: var(--ok); }
+.verdict.fail { background: var(--mark-soft); color: var(--mark); }
+
+.mistakes { display: grid; gap: 10px; counter-reset: none; }
+.mistake { display: grid; grid-template-columns: auto 1fr; gap: 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; }
+.mistake .x { font-family: var(--f-display); font-weight: 700; color: var(--mark); font-size: 1.2rem; line-height: 1.3; }
+
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.day { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.day ul { margin: 0; padding-left: 18px; font-size: 0.95rem; display: grid; gap: 3px; }
+
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
+
+
+/* back to subject page */
+.back { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--ink); text-decoration: none; font-family: var(--f-display); font-weight: 700; font-size: 1.02rem; line-height: 1; white-space: nowrap; transition: background .15s, color .15s; }
+.back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
+.back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
+.back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+@media (max-width: 520px) {
+  body { font-size: 1rem; }
+  .task { padding: 14px; }
+  .task-head .pts { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
+
+/* polynomial long division: one column per power of x */
+.pd { overflow-x: auto; }
+.pd table { width: auto; font-family: var(--f-math); font-size: 1rem; background: transparent; }
+.pd th, .pd td { padding: 2px 9px; text-align: right; font-variant-numeric: tabular-nums; border-bottom: 0; white-space: nowrap; }
+.pd th { font-family: var(--f-math); font-size: 0.88rem; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.pd td.lab { text-align: left; color: var(--muted); font-size: 0.9rem; padding-right: 18px; }
+.pd tr.prod td { color: var(--muted); }
+.pd tr.rem td { border-top: 1px solid var(--rule); }
+.pd tr.rem td.lab { border-top: 0; }
+.pd tr.fin td { color: var(--ok); font-weight: 600; }
+.sol { grid-template-columns: minmax(0, 1fr); }
+.sol .m { white-space: normal; }
+.caygroup { display: grid; gap: 4px; }
+.cays { display: flex; flex-wrap: wrap; gap: 18px; }
+.steps { display: grid; gap: 2px; }
+.note { background: var(--card); border: 1px dashed var(--mark); padding: 8px 12px; border-radius: 4px; font-size: 0.95rem; }
+.note b:first-child { color: var(--mark); font-family: var(--f-label); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-right: 6px; }
+.parts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.parts li { padding-left: 1.7em; text-indent: -1.7em; }
+.parts li > b:first-child { display: inline-block; width: 1.7em; text-indent: 0; color: var(--accent); font-family: var(--f-display); }
+
+/* matrices, binomials (3. Zh) */
+.mx { display: inline-table; vertical-align: middle; width: auto; border-collapse: separate; border-spacing: 0; margin: 3px 4px; font-family: var(--f-math); background: transparent; border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); border-radius: 8px; }
+.mx td { padding: 1px 7px; border: 0; text-align: center; font-size: 1rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.bn { display: inline-flex; flex-direction: column; vertical-align: middle; line-height: 1.05; font-size: 0.78em; text-align: center; margin: 0 1px; }
+div.mb .m, div.stmt .m { white-space: nowrap; }
+.sol .tbl td, .sol .tbl th { padding: 6px 10px; }
+.sol ol.qs { margin: 6px 0 12px; padding-left: 2em; display: grid; gap: 4px; }
+.sol ol.qs li::marker { color: var(--accent); font-weight: 600; }
+.sol .qset { color: var(--muted); font-size: 0.9em; }
+.parts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.parts li { padding-left: 1.7em; text-indent: -1.7em; }
+.parts li > b:first-child { display: inline-block; width: 1.7em; text-indent: 0; color: var(--accent); font-family: var(--f-display); }
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <a class="back" href="../../index.html#/dimat2"><span class="arr" aria-hidden="true">←</span>Vissza: Diszkrét matematika II.</a>
+  <span class="label">Diszkrét matematika II. · 3. zárthelyi</span>
+  <h1>Felkészítő a 3. Zh-ra</h1>
+  <p class="sub">A 3. Zh anyaga a 9–12. feladatsor, a kódelmélet: Hamming-távolság, hibajelzés és -javítás, barkochba hazugsággal, lineáris kódok generátor- és ellenőrző mátrixa, a Singleton- és a Hamming-korlát, MDS és perfekt kódok, végül a Reed–Solomon-kódok. A minta Zh mind a négy feladata szó szerint a feladatsorokból jött (9/5, 10/3, 11/4, 12/2), ezért itt mind a négy sor összes feladata ki van dolgozva. A végén két gyakorló Zh van a minta szerkezetében, órával. A jelölések a jegyzetet (Mérai) követik: oszlopvektorok, <span class="m"><i>G</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i>×<i>k</i></sup></span>, kódolás <span class="m"><i>u</i> ↦ <i>G</i><i>u</i></span>, ellenőrzés <span class="m"><i>H</i><i>c</i> = 0</span>.</p>
+  <div class="facts">
+    <div class="fact"><span class="label">Anyag</span><b>9–12. sor</b></div>
+    <div class="fact"><span class="label">Idő</span><b>60 perc</b></div>
+    <div class="fact"><span class="label">Max pont</span><b>30</b></div>
+    <div class="fact"><span class="label">Minimum</span><b>12 pont</b></div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Fejezetek">
+  <ul>
+    <li><a class="nav-back" href="../../index.html#/dimat2" aria-label="Vissza: Diszkrét matematika II.">← DIMAT II</a></li>
+    <li><a href="#terkep">Témák</a></li>
+    <li><a href="#keplet">Képletlap</a></li>
+    <li><a href="#minta">Minta Zh</a></li>
+    <li><a href="#sor9">9. feladatsor</a></li>
+    <li><a href="#sor10">10. feladatsor</a></li>
+    <li><a href="#sor11">11. feladatsor</a></li>
+    <li><a href="#sor12">12. feladatsor</a></li>
+    <li><a href="#gyakorlo">Gyakorló Zh-k</a></li>
+    <li><a href="#hibak">Gyakori hibák</a></li>
+  </ul>
+</nav>
+
+<!-- TÉMATÉRKÉP -->
+<section id="terkep">
+  <div class="section-head">
+    <span class="label">Mi lesz a Zh-ban</span>
+    <h2>Tématérkép</h2>
+    <p>A minta Zh alapján: 4 feladat, 7 + 7 + 8 + 8 pont, 60 perc, legalább 12 pont kell. Mind a négy feladat egy-egy feladatsorból jött, soronként egy.</p>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Típus</th><th>Feladat</th><th>Mintában</th><th>Prioritás</th></tr></thead>
+      <tbody>
+        <tr><td>Barkochba hazugsággal / kimaradó válasszal = hibajavító kód, kérdések megadása</td><td><a href="#f9-4">9/4</a>, <a href="#f9-5">9/5</a>, <a href="#f9-6">9/6</a></td><td>1. (7 p)</td><td><span class="pri hi">kötelező</span></td></tr>
+        <tr><td>Két különböző generátor- és ellenőrző mátrix</td><td><a href="#f10-2">10/2</a>, <a href="#f10-3">10/3</a>, <a href="#f10-4">10/4</a></td><td>2. (7 p)</td><td><span class="pri hi">kötelező</span></td></tr>
+        <tr><td>Létezik-e <span class="m">[<i>n</i>, <i>k</i>, <i>d</i>]<sub><i>q</i></sub></span> kód (Singleton, Hamming-korlát, példa)</td><td><a href="#f11-3">11/3</a>, <a href="#f11-4">11/4</a></td><td>3. (8 p)</td><td><span class="pri hi">kötelező</span></td></tr>
+        <tr><td>Reed–Solomon: <span class="m"><i>d</i></span>, kódolás, <span class="m"><i>G</i></span>, dekódolás, kódszó-e</td><td><a href="#f12-2">12/2</a>, <a href="#f12-3">12/3</a>, <a href="#f10-5">10/5</a></td><td>4. (8 p)</td><td><span class="pri hi">kötelező</span></td></tr>
+        <tr><td>Lineáris-e, <span class="m"><i>n</i></span>, <span class="m"><i>k</i></span>, <span class="m"><i>G</i></span>, <span class="m"><i>H</i></span>, MDS, perfekt</td><td><a href="#f11-1">11/1</a></td><td>–</td><td><span class="pri mid">valószínű</span></td></tr>
+        <tr><td>Kódtávolság <span class="m"><i>H</i></span> oszlopaiból (4.60. tétel)</td><td><a href="#f11-2">11/2</a>, <a href="#f12-1">12/1</a></td><td>–</td><td><span class="pri mid">valószínű</span></td></tr>
+        <tr><td>Kódtávolság, hibajelző és -javító képesség</td><td><a href="#f9-1">9/1</a>, <a href="#f9-2">9/2</a>, <a href="#f9-3">9/3</a>, <a href="#f11-5">11/5</a></td><td>eszköz</td><td><span class="pri mid">eszköz</span></td></tr>
+        <tr><td>Számolás <span class="m">𝔽<sub>4</sub></span>-ben, <span class="m">𝔽<sub><i>p</i></sub></span>-ben (inverz, egyenletrendszer)</td><td><a href="#f12-1">12/1</a>, <a href="#f10-1">10/1</a></td><td>mindenhol</td><td><span class="pri lo">eszköz</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- KÉPLETLAP -->
+<section id="keplet">
+  <div class="section-head">
+    <span class="label">Egy oldalon</span>
+    <h2>Képletlap</h2>
+    <p>Amit fejből kell tudni. A tételszámok a jegyzet (Mérai: Diszkrét matematika 2) számozását követik.</p>
+  </div>
+
+  <div class="sheet">
+    <div class="rule-card">
+      <span class="label">9/1–9/3 · 3.48, 4.51, 4.55</span>
+      <h3>Távolság, súly</h3>
+      <p>Hamming-távolság: <span class="m"><i>d</i>(<i>u</i>, <i>v</i>)</span> = hány helyen tér el a két szó. Kódtávolság: <span class="m"><i>d</i>(𝒞)</span> = a különböző kódszópárok távolságának minimuma.</p>
+      <p>Súly: <span class="m"><i>w</i>(<i>u</i>)</span> = nem nulla koordináták száma, <span class="m"><i>w</i>(𝒞)</span> = a nem nulla kódszavak súlyának minimuma. <span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = <i>w</i>(<i>u</i> − <i>v</i>)</span>.</p>
+      <p>Lineáris kódra <span class="m"><i>d</i>(𝒞) = <i>w</i>(𝒞)</span> (4.56. tétel): elég a nem nulla kódszavak súlyát nézni.</p>
+    </div>
+    <div class="rule-card">
+      <span class="label">8. megjegyzés</span>
+      <h3>Hibajelzés, hibajavítás</h3>
+      <ul>
+        <li><span class="m"><i>d</i> − 1</span> hibát <b>jelez</b>,</li>
+        <li><span class="m">⌊(<i>d</i> − 1)/2⌋</span> hibát <b>javít</b> (minimális távolságú dekódolás: a legközelebbi kódszóra).</li>
+        <li>Ha tudjuk, <b>hol</b> a hiba (kimaradt válasz, törlés): <span class="m"><i>d</i> − 1</span> törlés javítható.</li>
+      </ul>
+    </div>
+    <div class="rule-card">
+      <span class="label">4.53, 4.58</span>
+      <h3>Lineáris kód, generátormátrix</h3>
+      <p><span class="m">𝒞 ⊂ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span> lineáris, ha altér. <span class="m"><i>k</i> = dim 𝒞</span>, <span class="m">|𝒞| = <i>q</i><sup><i>k</i></sup></span>.</p>
+      <p><span class="m"><i>G</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i>×<i>k</i></sup></span>: <b>oszlopai</b> egy bázis, kódolás <span class="m"><i>u</i> ↦ <i>G</i><i>u</i></span>. A <span class="m"><i>j</i></span>-edik oszlop <span class="m"><i>e</i><sub><i>j</i></sub></span> képe; az <span class="m"><i>i</i></span>-edik sor az <span class="m"><i>i</i></span>-edik kimeneti koordináta együtthatói.</p>
+      <p>Másik <span class="m"><i>G</i></span>: oszlopcsere, oszlop szorzása <span class="m">≠ 0</span> skalárral, egy oszlophoz egy másik hozzáadása (más bázis, ugyanaz a kód).</p>
+      <p>Gyors linearitásteszt: <span class="m">0 ↦ 0</span> kell, és nem lehet benne konstans tag, <span class="m">max</span>, szorzat.</p>
+    </div>
+    <div class="rule-card">
+      <span class="label">4.59, 4.61, 4.62</span>
+      <h3>Ellenőrző mátrix</h3>
+      <p><span class="m"><i>H</i> ∈ 𝔽<sub><i>q</i></sub><sup>(<i>n</i>−<i>k</i>)×<i>n</i></sup></span>, <span class="m"><i>c</i> ∈ 𝒞 ⇔ <i>H</i><i>c</i> = 0</span>. Feltétel: <span class="m"><i>H</i><i>G</i> = 0</span> és <span class="m">rank <i>H</i> = <i>n</i> − <i>k</i></span>.</p>
+      <p><b>Szisztematikus</b> <span class="m"><i>G</i> = </span> <table class="mx"><tr><td><i>I</i><sub><i>k</i></sub></td></tr><tr><td><i>B</i></td></tr></table> esetén <span class="m"><i>H</i> = (−<i>B</i>, <i>I</i><sub><i>n</i>−<i>k</i></sub>)</span>. <span class="m">𝔽<sub>2</sub></span>-ben és <span class="m">𝔽<sub>4</sub></span>-ben <span class="m">−<i>B</i> = <i>B</i></span>.</p>
+      <p><b>Egyébként</b>: írd fel a kódszó koordinátáit, <span class="m"><i>k</i></span> darabból fejezd ki az üzenetet, írd be a maradék <span class="m"><i>n</i> − <i>k</i></span> koordinátába; <span class="m"><i>H</i></span> sorai ezeknek az egyenleteknek az együtthatói.</p>
+      <p>Másik <span class="m"><i>H</i></span>: sorműveletek (sor szorzása <span class="m">≠ 0</span>-val, sorok összeadása).</p>
+    </div>
+    <div class="rule-card">
+      <span class="label">4.60</span>
+      <h3><span class="m"><i>d</i></span> a <span class="m"><i>H</i></span> oszlopaiból</h3>
+      <p><span class="m"><i>d</i></span> = a legkisebb szám, ahány oszlopa <span class="m"><i>H</i></span>-nak lineárisan összefüggő.</p>
+      <ul>
+        <li>nincs nulla oszlop ⇒ <span class="m"><i>d</i> ≥ 2</span>,</li>
+        <li>nincs két arányos (egymás skalárszorosa) oszlop ⇒ <span class="m"><i>d</i> ≥ 3</span>,</li>
+        <li>találsz <span class="m"><i>d</i></span> összefüggőt (pl. <span class="m"><i>h</i><sub>1</sub> = <i>h</i><sub>4</sub> + <i>h</i><sub>5</sub></span>) ⇒ ennyi.</li>
+      </ul>
+    </div>
+    <div class="rule-card">
+      <span class="label">4.54, 4.57</span>
+      <h3>Korlátok</h3>
+      <p><b>Singleton</b>: <span class="m"><i>k</i> ≤ <i>n</i> − <i>d</i> + 1</span>. Egyenlőség: <b>MDS</b> kód.</p>
+      <p><b>Hamming</b> (<span class="m"><i>t</i> = ⌊(<i>d</i>−1)/2⌋</span> hibát javító kód):</p>
+      <div class="mb"><span class="m"><i>q</i><sup><i>k</i></sup> · Σ<sub><i>i</i>=0</sub><sup><i>t</i></sup> (<span class="bn"><span><i>n</i></span><span><i>i</i></span></span>)(<i>q</i> − 1)<sup><i>i</i></sup> ≤ <i>q</i><sup><i>n</i></sup></span></div>
+      <p>Egyenlőség: <b>perfekt</b> kód. <span class="m"><i>d</i> ≤ 2</span> esetén <span class="m"><i>t</i> = 0</span>, ilyenkor csak <span class="m"><i>k</i> = <i>n</i></span> lenne perfekt.</p>
+    </div>
+    <div class="rule-card">
+      <span class="label">Reed–Solomon · 4.66</span>
+      <h3>Reed–Solomon-kód</h3>
+      <p><span class="m">α<sub>0</sub>, …, α<sub><i>n</i>−1</sub> ∈ 𝔽<sub><i>q</i></sub></span> különböző alappontok (<span class="m"><i>n</i> ≤ <i>q</i></span>), üzenet <span class="m"><i>u</i> = <i>u</i><sub>0</sub> + <i>u</i><sub>1</sub><i>x</i> + … + <i>u</i><sub><i>k</i>−1</sub><i>x</i><sup><i>k</i>−1</sup></span>, kódszó <span class="m">(<i>u</i>(α<sub>0</sub>), …, <i>u</i>(α<sub><i>n</i>−1</sub>))</span>.</p>
+      <p><span class="m"><i>G</i></span> <span class="m"><i>i</i></span>-edik sora: <span class="m">(1, α<sub><i>i</i></sub>, α<sub><i>i</i></sub><sup>2</sup>, …, α<sub><i>i</i></sub><sup><i>k</i>−1</sup>)</span>. Mindig MDS: <span class="m"><i>d</i> = <i>n</i> − <i>k</i> + 1</span>.</p>
+      <p>Dekódolás / kódszó-e: interpolálj <span class="m"><i>k</i></span> pontra (egyenletrendszer vagy Lagrange), és nézd meg a többi koordinátát.</p>
+    </div>
+    <div class="rule-card">
+      <span class="label">2.9</span>
+      <h3>Lagrange-interpoláció</h3>
+      <div class="mb"><span class="m"><i>f</i>(<i>x</i>) = Σ<sub><i>i</i></sub> <i>y</i><sub><i>i</i></sub> · Π<sub><i>j</i> ≠ <i>i</i></sub> (<i>x</i> − <i>x</i><sub><i>j</i></sub>)/(<i>x</i><sub><i>i</i></sub> − <i>x</i><sub><i>j</i></sub>)</span></div>
+      <p>3 pontnál gyakran gyorsabb az egyenletrendszer: <span class="m"><i>u</i><sub>0</sub> + <i>u</i><sub>1</sub>α + <i>u</i><sub>2</sub>α<sup>2</sup> = <i>c</i></span> minden pontra. Ha <span class="m">0</span> alappont, <span class="m"><i>u</i><sub>0</sub></span> rögtön leolvasható.</p>
+    </div>
+    <div class="rule-card">
+      <span class="label">12/1</span>
+      <h3><span class="m">𝔽<sub>4</sub></span></h3>
+      <p><span class="m">𝔽<sub>4</sub> = ℤ<sub>2</sub>[<i>x</i>] mod <i>x</i><sup>2</sup> + <i>x</i> + 1 = {0, 1, <i>x</i>, <i>x</i> + 1}</span>, itt <span class="m"><i>x</i><sup>2</sup> = <i>x</i> + 1</span>, <span class="m">−<i>a</i> = <i>a</i></span>.</p>
+      <p>Szorzás: <span class="m"><i>x</i> · <i>x</i> = <i>x</i> + 1</span>, <span class="m"><i>x</i>(<i>x</i> + 1) = 1</span>, <span class="m">(<i>x</i> + 1)<sup>2</sup> = <i>x</i></span>. Inverzek: <span class="m"><i>x</i><sup>−1</sup> = <i>x</i> + 1</span>, <span class="m">(<i>x</i> + 1)<sup>−1</sup> = <i>x</i></span>.</p>
+    </div>
+    <div class="rule-card">
+      <span class="label">9/4–9/6</span>
+      <h3>Barkochba = kódolás</h3>
+      <p>Előre leírt <span class="m"><i>n</i></span> kérdés: minden gondolt számhoz egy <span class="m"><i>n</i></span> hosszú válaszszó tartozik, ezek a kódszavak (<span class="m"><i>M</i></span> darab).</p>
+      <ul>
+        <li><span class="m"><i>e</i></span> hazugság = <span class="m"><i>e</i></span> hiba: <span class="m"><i>d</i> ≥ 2<i>e</i> + 1</span> kell.</li>
+        <li><span class="m"><i>s</i></span> kimaradt válasz = <span class="m"><i>s</i></span> törlés: <span class="m"><i>d</i> ≥ <i>s</i> + 1</span> kell.</li>
+        <li>Alsó korlát: Hamming-korlát <span class="m"><i>M</i></span> kódszóval: <span class="m"><i>M</i> · Σ<sub><i>i</i>≤<i>e</i></sub> (<span class="bn"><span><i>n</i></span><span><i>i</i></span></span>)(<i>q</i>−1)<sup><i>i</i></sup> ≤ <i>q</i><sup><i>n</i></sup></span>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MINTA -->
+<section id="minta">
+  <div class="section-head">
+    <span class="label">3. Zh minta · 2025.12.15.</span>
+    <h2>A minta Zh megoldva</h2>
+    <p>Mind a négy feladat szó szerint a feladatsorokból jött. Itt a Zh-n elvárt megoldás áll; ahol a feladatsorban több rész van, a teljes levezetés a hivatkozott feladatnál.</p>
+  </div>
+<article class="task" id="m-1">
+  <div class="task-head"><span class="no">1.</span><span class="src">= <a href="#f9-5">9/5</a></span><span class="pts">7 pont</span></div>
+  <div class="stmt">Most Bob Cecile-lel játszik barkochbát, aki azonban nem feledékeny, hanem rosszindulatú: néha hazudik.<ul class="parts"><li><b>a)</b> Bobnak hány kérdést kell feltenni, hogy kitalálja a Cecile által gondolt számot 0 és 15 között, ha Cecile legfeljebb egyszer hazudik? Adja meg a kérdéseket is!</li><li><b>b)</b> Bobnak hány kérdést kell feltenni, ha Cecile legfeljebb 2-szer hazudik? És ha legfeljebb 16-szor?</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>Jelölés: a gondolt szám <span class="m"><i>N</i></span>, kettes számrendszerben 4 bit: <span class="m"><i>N</i> = 8<i>c</i><sub>1</sub> + 4<i>c</i><sub>2</sub> + 2<i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>. Például <span class="m">13 = 1101<sub>2</sub></span>, tehát <span class="m"><i>c</i><sub>1</sub> = 1</span>, <span class="m"><i>c</i><sub>2</sub> = 1</span>, <span class="m"><i>c</i><sub>3</sub> = 0</span>, <span class="m"><i>c</i><sub>4</sub> = 1</span>. A kérdések a bitekre vonatkoznak; zárójelben az is ott van, mely számokra „igen” a válasz.</p>
+      <p><b>a) 1 hazugság: 7 kérdés.</b></p>
+      <ol class="qs">
+        <li>Az 1. bit 1-es, vagyis <span class="m"><i>c</i><sub>1</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {8, 9, 10, 11, 12, 13, 14, 15}</span>?)</span></li>
+        <li>A 2. bit 1-es, vagyis <span class="m"><i>c</i><sub>2</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {4, 5, 6, 7, 12, 13, 14, 15}</span>?)</span></li>
+        <li>A 3. bit 1-es, vagyis <span class="m"><i>c</i><sub>3</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {2, 3, 6, 7, 10, 11, 14, 15}</span>?)</span></li>
+        <li>A 4. bit 1-es, vagyis <span class="m"><i>c</i><sub>4</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 5, 7, 9, 11, 13, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 4, 6, 8, 10, 13, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 5, 6, 8, 11, 12, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>2</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 4, 7, 9, 10, 12, 15}</span>?)</span></li>
+      </ol>
+      <p><b>Hogyan találja ki Bob?</b> Minden számra felírja, mit kellett volna válaszolni (7 igen/nem). Az a szám a jó, amelyiknél legfeljebb 1 válasz tér el.</p>
+      <p>6 kérdés nem elég (Hamming-korlát): <span class="m">16 · ((<span class="bn"><span>6</span><span>0</span></span>) + (<span class="bn"><span>6</span><span>1</span></span>)) = 16 · 7 = 112 &gt; 2<sup>6</sup> = 64</span>.</p>
+      <p><b>b) 2 hazugság: 11 kérdés.</b> Az első 4 ugyanaz, és még:</p>
+      <ol class="qs" start="5">
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>3</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {2, 3, 6, 7, 8, 9, 12, 13}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 4, 7, 8, 11, 13, 14}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 5, 7, 8, 10, 12, 14}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {2, 3, 4, 5, 8, 9, 14, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>2</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 4, 6, 9, 11, 12, 14}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {4, 5, 6, 7, 8, 9, 10, 11}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 5, 6, 9, 10, 13, 14}</span>?)</span></li>
+      </ol>
+      <p>Bármely két szám válaszai legalább 5 kérdésnél különböznek, így 2 hazugság után is a valódi szám van a legközelebb.</p>
+      <p>9 kérdés biztosan nem elég (Hamming-korlát): <span class="m">16 · ((<span class="bn"><span>9</span><span>0</span></span>) + (<span class="bn"><span>9</span><span>1</span></span>) + (<span class="bn"><span>9</span><span>2</span></span>)) = 16 · (1 + 9 + 36) = 736 &gt; 2<sup>9</sup> = 512</span>.</p>
+      <p><b>b) 16 hazugság: 64 kérdés.</b></p>
+      <ul>
+        <li>Minden nem üres <span class="m"><i>S</i> ⊆ {1, 2, 3, 4}</span> halmazra: „páratlan-e <span class="m">Σ<sub><i>i</i>∈<i>S</i></sub> <i>c</i><sub><i>i</i></sub></span>?”. Ez 15 kérdés, mindegyiket 4-szer tesszük fel: 60 kérdés.</li>
+        <li>A 4 bitkérdés még egyszer: 4 kérdés.</li>
+      </ul>
+      <p>Két különböző számnál a 15 kérdésből pontosan 8 válasz tér el, 4-szer ismételve ez 32. A bitkérdéseken még legalább 1: összesen legalább 33 = 2 · 16 + 1. Legalább 44 kérdés biztosan kell (Hamming-korlát): <span class="m">16 · ((<span class="bn"><span><i>n</i></span><span>0</span></span>) + (<span class="bn"><span><i>n</i></span><span>1</span></span>) + … + (<span class="bn"><span><i>n</i></span><span>16</span></span>)) ≤ 2<sup><i>n</i></sup></span> először <span class="m"><i>n</i> = 44</span>-re teljesül.</p>
+      <p><span class="ans">a) 7 · b) 2 hazugság: 11 · 16 hazugság: 64 (legalább 44)</span></p>
+  </div></details>
+</article><article class="task" id="m-2">
+  <div class="task-head"><span class="no">2.</span><span class="src">= <a href="#f10-3">10/3</a></span><span class="pts">7 pont</span></div>
+  <div class="stmt">Tekintsük az <span class="m">(<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>) ↦ (<i>u</i><sub>1</sub>, <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub>, <i>u</i><sub>1</sub> + <i>u</i><sub>3</sub>, <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub>)</span>, mint <span class="m">𝔽<sub>3</sub></span> fölötti kódolást. Adja meg két különböző generátor- és ellenőrző mátrixát a kódnak!</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>Generátormátrix.</b> Az oszlopok az egységvektorok képei: <span class="m"><i>e</i><sub>1</sub> ↦ (1, 1, 1, 0)<sup>T</sup></span>, <span class="m"><i>e</i><sub>2</sub> ↦ (0, 1, 0, 1)<sup>T</sup></span>, <span class="m"><i>e</i><sub>3</sub> ↦ (0, 0, 1, 1)<sup>T</sup></span>.</p>
+      <div class="mb"><span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr></table> <span class="m">∈ 𝔽<sub>3</sub><sup>4×3</sup></span>, &nbsp; <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>2</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr></table></div>
+      <p><span class="m"><i>G</i><sub>2</sub></span> oszlopai <span class="m"><i>g</i><sub>1</sub></span>, <span class="m"><i>g</i><sub>1</sub> + <i>g</i><sub>2</sub></span>, <span class="m"><i>g</i><sub>3</sub></span>: ez is bázis (a második oszlophoz hozzáadtuk az elsőt), tehát ugyanazt a kódot generálja.</p>
+      <p><b>Ellenőrző mátrix</b> (<span class="m"><i>n</i> − <i>k</i> = 1</span> sor). Legyen <span class="m"><i>w</i> = <i>G</i><i>u</i></span>: <span class="m"><i>w</i><sub>1</sub> = <i>u</i><sub>1</sub></span>, <span class="m"><i>w</i><sub>2</sub> = <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub></span>, <span class="m"><i>w</i><sub>3</sub> = <i>u</i><sub>1</sub> + <i>u</i><sub>3</sub></span>, <span class="m"><i>w</i><sub>4</sub> = <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub></span>. Ebből <span class="m"><i>u</i><sub>2</sub> = <i>w</i><sub>2</sub> − <i>w</i><sub>1</sub></span>, <span class="m"><i>u</i><sub>3</sub> = <i>w</i><sub>3</sub> − <i>w</i><sub>1</sub></span>, és</p>
+      <div class="mb"><span class="m"><i>w</i><sub>4</sub> = <i>w</i><sub>2</sub> + <i>w</i><sub>3</sub> − 2<i>w</i><sub>1</sub> = <i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> + <i>w</i><sub>3</sub></span> &nbsp;⇒&nbsp; <span class="m"><i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> + <i>w</i><sub>3</sub> + 2<i>w</i><sub>4</sub> = 0</span></div>
+      <div class="mb"><span class="m"><i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>2</td></tr></table>, &nbsp; <span class="m"><i>H</i><sub>2</sub> = 2<i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>2</td><td>2</td><td>2</td><td>1</td></tr></table></div>
+      <p>Ellenőrzés: <span class="m"><i>H</i><sub>1</sub><i>G</i><sub>1</sub></span> oszloponként <span class="m">1 + 1 + 1 = 3 ≡ 0</span>, <span class="m">1 + 2 = 3 ≡ 0</span>, <span class="m">1 + 2 = 3 ≡ 0</span> ✓, és <span class="m">rank <i>H</i><sub>1</sub> = 1 = <i>n</i> − <i>k</i></span>.</p>
+  </div></details>
+</article><article class="task" id="m-3">
+  <div class="task-head"><span class="no">3.</span><span class="src">= <a href="#f11-4">11/4</a></span><span class="pts">8 pont</span></div>
+  <div class="stmt">Legyen <span class="m"><i>n</i> = 5</span>, <span class="m"><i>k</i> = 2</span>, <span class="m"><i>d</i> = 4</span>. Milyen <span class="m"><i>q</i></span> esetén létezik <span class="m">[<i>n</i>, <i>k</i>, <i>d</i>]</span> paraméterű lineáris kód <span class="m">𝔽<sub><i>q</i></sub></span> fölött? Válaszát indokolja!</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>Singleton:</b> <span class="m"><i>k</i> ≤ <i>n</i> − <i>d</i> + 1 = 2</span>, ez teljesül (egyenlőséggel, a kód MDS lenne). Ez tehát nem zár ki semmit.</p>
+      <p><b>Jellemzés.</b> Legyen <span class="m"><i>G</i> ∈ 𝔽<sub><i>q</i></sub><sup>5×2</sup></span>, sorai <span class="m"><i>r</i><sub>1</sub>, …, <i>r</i><sub>5</sub> ∈ 𝔽<sub><i>q</i></sub><sup>2</sup></span>. Az <span class="m"><i>u</i></span> üzenet kódszava <span class="m"><i>c</i> = <i>G</i><i>u</i></span>, ahol <span class="m"><i>c</i><sub><i>i</i></sub> = <i>r</i><sub><i>i</i></sub><i>u</i></span>. <span class="m"><i>d</i> = 4</span> azt jelenti, hogy minden <span class="m"><i>u</i> ≠ 0</span>-ra legfeljebb egy <span class="m"><i>i</i></span>-re lehet <span class="m"><i>r</i><sub><i>i</i></sub><i>u</i> = 0</span>.</p>
+      <ul>
+        <li>Ha két sor arányos (vagy egy sor nulla), akkor van <span class="m"><i>u</i> ≠ 0</span>, amire mindkettő 0 (egy egyenlet, két ismeretlen). Ekkor <span class="m"><i>w</i>(<i>c</i>) ≤ 3</span>.</li>
+        <li>Ha a sorok páronként nem arányosak, akkor bármely két sor bázis <span class="m">𝔽<sub><i>q</i></sub><sup>2</sup></span>-ben, és <span class="m"><i>r</i><sub><i>i</i></sub><i>u</i> = <i>r</i><sub><i>j</i></sub><i>u</i> = 0</span>-ból <span class="m"><i>u</i> = 0</span> következik. Ekkor <span class="m"><i>d</i> ≥ 4</span>.</li>
+      </ul>
+      <p>Tehát 5 páronként nem arányos, nem nulla vektor kell <span class="m">𝔽<sub><i>q</i></sub><sup>2</sup></span>-ben. Ilyenből legfeljebb <span class="m">(<i>q</i><sup>2</sup> − 1)/(<i>q</i> − 1) = <i>q</i> + 1</span> van: <span class="m">(1, <i>a</i>)</span> minden <span class="m"><i>a</i> ∈ 𝔽<sub><i>q</i></sub></span>-ra és <span class="m">(0, 1)</span>. Kell <span class="m"><i>q</i> + 1 ≥ 5</span>, vagyis <span class="m"><i>q</i> ≥ 4</span>.</p>
+      <p><b>Példák.</b> <span class="m"><i>q</i> ≥ 5</span>: Reed–Solomon-kód 5 különböző alapponttal, <span class="m"><i>k</i> = 2</span>: <span class="m"><i>d</i> = 5 − 2 + 1 = 4</span>. <span class="m"><i>q</i> = 4</span>: <span class="m">𝔽<sub>4</sub> = {0, 1, <i>x</i>, <i>x</i> + 1}</span> fölött a sorok <span class="m">(0,1), (1,0), (1,1), (1,<i>x</i>), (1,<i>x</i>+1)</span>:</p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr><tr><td>1</td><td><i>x</i></td></tr><tr><td>1</td><td><i>x</i>+1</td></tr></table> <span class="m">∈ 𝔽<sub>4</sub><sup>5×2</sup></span></div>
+      <p><span class="ans">Pontosan akkor létezik, ha <span class="m"><i>q</i> ≥ 4</span></span> (<span class="m"><i>q</i></span> prímhatvány: 4, 5, 7, 8, 9, …). <span class="m"><i>q</i> = 2, 3</span> esetén nem.</p>
+  </div></details>
+</article><article class="task" id="m-4">
+  <div class="task-head"><span class="no">4.</span><span class="src">= <a href="#f12-2">12/2 a–d</a></span><span class="pts">8 pont</span></div>
+  <div class="stmt">Tekintsük a Reed–Solomon-kódot az <span class="m">𝔽<sub>7</sub></span> ábécé felett az <span class="m">α<sub>0</sub> = 0</span>, <span class="m">α<sub>1</sub> = 1</span>, <span class="m">α<sub>2</sub> = 4</span>, <span class="m">α<sub>3</sub> = 5</span> alappontokkal és <span class="m"><i>k</i> = 3</span> választással.<ul class="parts"><li><b>a)</b> Mi lesz a kód dimenziója, minimális távolsága?</li><li><b>b)</b> Mi lesz az <span class="m"><i>f</i><sub>1</sub> = <i>x</i><sup>2</sup> + 1</span> üzenetpolinom kódolása?</li><li><b>c)</b> Írja fel a kód egy generátormátrixát!</li><li><b>d)</b> Mi lesz az <span class="m">(1, 2, 5, 6)</span> kódszóhoz tartozó eredeti üzenetpolinom?</li></ul></div>
+  <div class="note"><b>Megjegyzés</b>A mintán „<span class="m">α<sub>2</sub> = 5</span>” áll kétszer; a második helyesen <span class="m">α<sub>3</sub> = 5</span> (a 12/2-ben így szerepel).</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <ul>
+        <li>a) <span class="m"><i>n</i> = 4</span>, dimenzió <span class="m"><i>k</i> = 3</span>, és az RS-kód MDS: <span class="m"><i>d</i> = <i>n</i> − <i>k</i> + 1 =</span> <span class="ans"><span class="m"><i>k</i> = 3</span>, <span class="m"><i>d</i> = 2</span></span></li>
+        <li>b) <span class="m"><i>f</i><sub>1</sub>(0) = 1</span>, <span class="m"><i>f</i><sub>1</sub>(1) = 2</span>, <span class="m"><i>f</i><sub>1</sub>(4) = 17 ≡ 3</span>, <span class="m"><i>f</i><sub>1</sub>(5) = 26 ≡ 5</span>: <span class="ans"><span class="m">(1, 2, 3, 5)</span></span></li>
+        <li>c) Sorok <span class="m">(1, α<sub><i>i</i></sub>, α<sub><i>i</i></sub><sup>2</sup>)</span>, <span class="m">4<sup>2</sup> = 16 ≡ 2</span>, <span class="m">5<sup>2</sup> = 25 ≡ 4</span>:</li>
+      </ul>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>4</td><td>2</td></tr><tr><td>1</td><td>5</td><td>4</td></tr></table> <span class="m">∈ 𝔽<sub>7</sub><sup>4×3</sup></span></div>
+      <p>d) <span class="m"><i>u</i> = <i>u</i><sub>0</sub> + <i>u</i><sub>1</sub><i>x</i> + <i>u</i><sub>2</sub><i>x</i><sup>2</sup></span> az első három pontban:</p>
+      <ul>
+        <li><span class="m"><i>u</i>(0) = <i>u</i><sub>0</sub> = 1</span></li>
+        <li><span class="m"><i>u</i>(1) = 1 + <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 2</span> ⇒ <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 1</span></li>
+        <li><span class="m"><i>u</i>(4) = 1 + 4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 5</span> ⇒ <span class="m">4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 4</span> ⇒ <span class="m">2<i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 2</span></li>
+      </ul>
+      <p>Kivonva: <span class="m"><i>u</i><sub>1</sub> = 1</span>, <span class="m"><i>u</i><sub>2</sub> = 0</span>. Ellenőrzés a negyedik pontban: <span class="m"><i>u</i>(5) = 1 + 5 = 6</span> ✓. <span class="ans"><span class="m"><i>u</i> = 1 + <i>x</i></span></span></p>
+  </div></details>
+</article>
+</section>
+
+<!-- 9. SOR -->
+<section id="sor9">
+  <div class="section-head">
+    <span class="label">9. feladatsor · 11.09–13.</span>
+    <h2>Távolság, hibajelzés, barkochba</h2>
+    <p>Minden feladat alatt lenyitható a megoldás. A távolságokat és a kérdéskészletek helyességét programmal is ellenőriztem (minden kódszópár végignézve).</p>
+  </div>
+<article class="task" id="f9-1">
+  <div class="task-head"><span class="no">9/1</span><span class="src">bemelegítő</span></div>
+  <div class="stmt">Tekintsük az alábbi bináris kódolást: <span class="m">00 ↦ 00000</span>, <span class="m">01 ↦ 01110</span>, <span class="m">10 ↦ 10101</span>, <span class="m">11 ↦ 11011</span>.<ul class="parts"><li><b>a)</b> Mekkora a <span class="m">01110</span> és a <span class="m">10101</span> kódszavak távolsága?</li><li><b>b)</b> Mekkora a kód távolsága?</li><li><b>c)</b> Mennyi a <span class="m">11011</span> kódszó súlya?</li><li><b>d)</b> Mennyi a kód súlya?</li><li><b>e)</b> Adja meg a <span class="m">00000</span> kódszóhoz legfeljebb 1 távolságra levő <span class="m">ℤ<sub>2</sub><sup>5</sup></span>-beli szavak halmazát!</li><li><b>f)</b> A <span class="m">01000</span> szót mire dekódoljuk minimális távolságú dekódolással?</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <ul>
+        <li>a) <span class="m">01110</span> és <span class="m">10101</span> az 1., 2., 4., 5. helyen tér el: <span class="ans">4</span></li>
+        <li>b) Páronként: <span class="m"><i>d</i>(00000, 01110) = 3</span>, <span class="m"><i>d</i>(00000, 10101) = 3</span>, <span class="m"><i>d</i>(00000, 11011) = 4</span>, <span class="m"><i>d</i>(01110, 10101) = 4</span>, <span class="m"><i>d</i>(01110, 11011) = 3</span>, <span class="m"><i>d</i>(10101, 11011) = 3</span>. A minimum <span class="ans"><span class="m"><i>d</i> = 3</span></span></li>
+        <li>c) Négy darab 1-es: <span class="ans"><span class="m"><i>w</i>(11011) = 4</span></span></li>
+        <li>d) A nem nulla kódszavak súlya 3, 3, 4: <span class="ans"><span class="m"><i>w</i>(𝒞) = 3</span></span></li>
+        <li>e) <span class="ans">{00000, 10000, 01000, 00100, 00010, 00001}</span> (6 szó)</li>
+        <li>f) A távolságok a négy kódszótól: 1, 2, 4, 3. A legközelebbi a <span class="ans"><span class="m">00000</span></span>, az üzenet <span class="m">00</span>.</li>
+      </ul>
+  </div></details>
+</article><article class="task" id="f9-2">
+  <div class="task-head"><span class="no">9/2</span><span class="src">gyakorló</span></div>
+  <div class="stmt">Az alábbi bináris kódok esetében állapítsa meg a kód távolságát, hibajelző és hibajavító képességét!<ul class="parts"><li><b>a)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub> + 1)</span>;</li><li><b>b)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub>, <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub>)</span>;</li><li><b>c)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub>, 1 − <i>c</i><sub>2</sub><i>c</i><sub>3</sub>)</span>;</li><li><b>d)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>)</span>;</li><li><b>e)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>, max{<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>})</span>.</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Lineáris?</th><th><span class="m"><i>d</i></span></th><th>Jelez (<span class="m"><i>d</i> − 1</span>)</th><th>Javít</th><th>Indok</th></tr></thead>
+        <tbody>
+          <tr><td>a)</td><td>nem (<span class="m">0 ↦ 0001</span>)</td><td>2</td><td>1</td><td>0</td><td>a paritásbites kód utolsó bitje negálva; a távolságok nem változnak. <span class="m">000 ↦ 0001</span>, <span class="m">001 ↦ 0010</span>: távolság 2.</td></tr>
+          <tr><td>b)</td><td>igen</td><td>2</td><td>1</td><td>0</td><td><span class="m">(0,1,1) ↦ (0,1,1,0,0)</span> súlya 2; 1 súlyú kódszó nincs (egy nem nulla <span class="m"><i>c</i><sub><i>i</i></sub></span> mindig két helyen jelenik meg).</td></tr>
+          <tr><td>c)</td><td>nem (<span class="m">0 ↦ 00001</span>)</td><td>1</td><td>0</td><td>0</td><td><span class="m">000 ↦ 00001</span> és <span class="m">001 ↦ 00101</span> csak a 3. helyen tér el.</td></tr>
+          <tr><td>d)</td><td>igen</td><td>2</td><td>1</td><td>0</td><td>paritásbites kód: <span class="m">01 ↦ 011</span> súlya 2.</td></tr>
+          <tr><td>e)</td><td>nem</td><td>2</td><td>1</td><td>0</td><td>kódszavak <span class="m">0000, 0111, 1011, 1101</span>; <span class="m"><i>d</i>(0111, 1011) = 2</span>.</td></tr>
+        </tbody></table></div>
+  </div></details>
+</article><article class="task" id="f9-3">
+  <div class="task-head"><span class="no">9/3</span><span class="src">gyakorló</span></div>
+  <div class="stmt">Tekintsük a <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub> + 2<i>c</i><sub>2</sub> + 3<i>c</i><sub>3</sub>)</span> kódot! Mennyi a kód távolsága, ha modulo 5, ill. modulo 4 értelmezzük a kódot?</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>Modulo 5.</b> Lineáris kód <span class="m">𝔽<sub>5</sub></span> fölött, szisztematikus: <span class="m"><i>B</i> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>2</td><td>3</td></tr></table>, <span class="m"><i>H</i> = (−<i>B</i>, <i>I</i><sub>2</sub>)</span>:</p>
+      <div class="mb"><span class="m"><i>H</i> =</span> <table class="mx"><tr><td>4</td><td>4</td><td>4</td><td>1</td><td>0</td></tr><tr><td>4</td><td>3</td><td>2</td><td>0</td><td>1</td></tr></table></div>
+      <p>Oszlopok normálva (első nem nulla elem 1): <span class="m">(1,1)</span>, <span class="m">(1,2)</span>, <span class="m">(1,3)</span>, <span class="m">(1,0)</span>, <span class="m">(0,1)</span>. Mind különböző, tehát nincs két arányos oszlop: <span class="m"><i>d</i> ≥ 3</span>. Singleton: <span class="m"><i>d</i> ≤ 5 − 3 + 1 = 3</span>. <span class="ans">mod 5: <span class="m"><i>d</i> = 3</span></span> (pl. <span class="m">(0,0,1) ↦ (0,0,1,1,3)</span>).</p>
+      <p><b>Modulo 4.</b> <span class="m">(0, 2, 0) ↦ (0, 2, 0, 2, 4) = (0, 2, 0, 2, 0)</span>, súlya 2. 1 súlyú kódszó nincs: ha pontosan egy <span class="m"><i>c</i><sub><i>i</i></sub> ≠ 0</span>, akkor a 4. koordináta is <span class="m"><i>c</i><sub><i>i</i></sub> ≠ 0</span>. Két kódszó különbsége is kódszó (a leképezés additív), így <span class="ans">mod 4: <span class="m"><i>d</i> = 2</span></span>.</p>
+  </div></details>
+</article><article class="task" id="f9-4">
+  <div class="task-head"><span class="no">9/4</span><span class="src">érdekes</span></div>
+  <div class="stmt">Alice gondolt egy számra 0 és 15 között, amit Bob szeretne kitalálni barkochbában (kérdésekre a lehetséges válasz: igen/nem).<ul class="parts"><li><b>a)</b> Bobnak hány kérdést kell feltenni?</li><li><b>b)</b> Hány kérdést kell feltenni, ha kérdéseit előre, írásban kell elküldenie Alicenak (azaz az adott kérdés nem függhet Alice korábbi válaszaitól)?</li><li><b>c)</b> Bob tudja, hogy Alice megbízhatatlan, és bizonyos kérdésekre elfelejt válaszolni. Hány kérdést kell feltenni, ha Alice legfeljebb egy kérdésre felejt el válaszolni?</li><li><b>d)</b> És ha Alice legfeljebb két kérdésre felejt el válaszolni? Adja meg a kérdéseket is!</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>Jelölés: a gondolt szám <span class="m"><i>N</i></span>, kettes számrendszerben 4 bit: <span class="m"><i>N</i> = 8<i>c</i><sub>1</sub> + 4<i>c</i><sub>2</sub> + 2<i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>. Például <span class="m">13 = 1101<sub>2</sub></span>, tehát <span class="m"><i>c</i><sub>1</sub> = 1</span>, <span class="m"><i>c</i><sub>2</sub> = 1</span>, <span class="m"><i>c</i><sub>3</sub> = 0</span>, <span class="m"><i>c</i><sub>4</sub> = 1</span>. A kérdések a bitekre vonatkoznak; zárójelben az is ott van, mely számokra „igen” a válasz.</p>
+      <p><b>a) 4 kérdés.</b> Minden kérdéssel felezzük a lehetőségeket: <span class="m">16 → 8 → 4 → 2 → 1</span>. Például: „Nagyobb-e 7-nél?”, utána a megmaradt 8 szám felére kérdezünk, és így tovább.</p>
+      <p><b>b) 4 kérdés.</b></p>
+      <ol class="qs">
+        <li>Az 1. bit 1-es, vagyis <span class="m"><i>c</i><sub>1</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {8, 9, 10, 11, 12, 13, 14, 15}</span>?)</span></li>
+        <li>A 2. bit 1-es, vagyis <span class="m"><i>c</i><sub>2</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {4, 5, 6, 7, 12, 13, 14, 15}</span>?)</span></li>
+        <li>A 3. bit 1-es, vagyis <span class="m"><i>c</i><sub>3</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {2, 3, 6, 7, 10, 11, 14, 15}</span>?)</span></li>
+        <li>A 4. bit 1-es, vagyis <span class="m"><i>c</i><sub>4</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 5, 7, 9, 11, 13, 15}</span>?)</span></li>
+      </ol>
+      <p>A 4 válasz (igen = 1, nem = 0) éppen <span class="m"><i>N</i></span> kettes számrendszerben. Például „nem, igen, nem, igen” esetén <span class="m"><i>N</i> = 0101<sub>2</sub> = 5</span>.</p>
+      <p><b>c) 5 kérdés.</b> A b) 4 kérdése, és még:</p>
+      <ol class="qs" start="5">
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 4, 7, 8, 11, 13, 14}</span>?)</span></li>
+      </ol>
+      <p>Ha az egyik bitre nem jön válasz, az 5. válaszból kiderül: a hiányzó bit annyi, hogy a négy bit összege páratlan legyen, ha az 5. válasz „igen”, és páros, ha „nem”. Ha az 5. válasz marad ki, a 4 bit úgyis megvan.</p>
+      <p>4 kérdés nem elég: ha egy kimarad, 3 válasz marad, az csak <span class="m">2<sup>3</sup> = 8</span> féle lehet, de 16 szám van.</p>
+      <p><b>d) 7 kérdés.</b> A b) 4 kérdése, és még:</p>
+      <ol class="qs" start="5">
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 4, 6, 8, 10, 13, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 5, 6, 8, 11, 12, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>2</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 4, 7, 9, 10, 12, 15}</span>?)</span></li>
+      </ol>
+      <p>Bármely két szám válaszai legalább 3 kérdésnél különböznek, így 2 kimaradt válasz után is marad különbség.</p>
+      <p>6 kérdés nem elég (Hamming-korlát): <span class="m">16 · ((<span class="bn"><span>6</span><span>0</span></span>) + (<span class="bn"><span>6</span><span>1</span></span>)) = 16 · 7 = 112 &gt; 2<sup>6</sup> = 64</span>.</p>
+      <p><span class="ans">a) 4 · b) 4 · c) 5 · d) 7</span></p>
+  </div></details>
+</article><article class="task" id="f9-5">
+  <div class="task-head"><span class="no">9/5</span><span class="src">érdekes · = minta 1.</span></div>
+  <div class="stmt">Most Bob Cecile-lel játszik barkochbát, aki azonban nem feledékeny, hanem rosszindulatú: néha hazudik.<ul class="parts"><li><b>a)</b> Hány kérdést kell feltenni, ha Cecile legfeljebb egyszer hazudik? Adja meg a kérdéseket is!</li><li><b>b)</b> Hány kérdést kell feltenni, ha legfeljebb 2-szer hazudik? És ha legfeljebb 16-szor?</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>Jelölés: a gondolt szám <span class="m"><i>N</i></span>, kettes számrendszerben 4 bit: <span class="m"><i>N</i> = 8<i>c</i><sub>1</sub> + 4<i>c</i><sub>2</sub> + 2<i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>. Például <span class="m">13 = 1101<sub>2</sub></span>, tehát <span class="m"><i>c</i><sub>1</sub> = 1</span>, <span class="m"><i>c</i><sub>2</sub> = 1</span>, <span class="m"><i>c</i><sub>3</sub> = 0</span>, <span class="m"><i>c</i><sub>4</sub> = 1</span>. A kérdések a bitekre vonatkoznak; zárójelben az is ott van, mely számokra „igen” a válasz.</p>
+      <p><b>a) 1 hazugság: 7 kérdés.</b></p>
+      <ol class="qs">
+        <li>Az 1. bit 1-es, vagyis <span class="m"><i>c</i><sub>1</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {8, 9, 10, 11, 12, 13, 14, 15}</span>?)</span></li>
+        <li>A 2. bit 1-es, vagyis <span class="m"><i>c</i><sub>2</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {4, 5, 6, 7, 12, 13, 14, 15}</span>?)</span></li>
+        <li>A 3. bit 1-es, vagyis <span class="m"><i>c</i><sub>3</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {2, 3, 6, 7, 10, 11, 14, 15}</span>?)</span></li>
+        <li>A 4. bit 1-es, vagyis <span class="m"><i>c</i><sub>4</sub> = 1</span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 5, 7, 9, 11, 13, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 4, 6, 8, 10, 13, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 5, 6, 8, 11, 12, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>2</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 4, 7, 9, 10, 12, 15}</span>?)</span></li>
+      </ol>
+      <p><b>Hogyan találja ki Bob?</b> Minden számra felírja, mit kellett volna válaszolni (7 igen/nem). Az a szám a jó, amelyiknél legfeljebb 1 válasz tér el.</p>
+      <p>6 kérdés nem elég (Hamming-korlát): <span class="m">16 · ((<span class="bn"><span>6</span><span>0</span></span>) + (<span class="bn"><span>6</span><span>1</span></span>)) = 16 · 7 = 112 &gt; 2<sup>6</sup> = 64</span>.</p>
+      <p><b>b) 2 hazugság: 11 kérdés.</b> Az első 4 ugyanaz, és még:</p>
+      <ol class="qs" start="5">
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>3</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {2, 3, 6, 7, 8, 9, 12, 13}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 4, 7, 8, 11, 13, 14}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 5, 7, 8, 10, 12, 14}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {2, 3, 4, 5, 8, 9, 14, 15}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>2</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 3, 4, 6, 9, 11, 12, 14}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {4, 5, 6, 7, 8, 9, 10, 11}</span>?)</span></li>
+        <li>Páratlan-e <span class="m"><i>c</i><sub>3</sub> + <i>c</i><sub>4</sub></span>? <span class="qset">(azaz <span class="m"><i>N</i> ∈ {1, 2, 5, 6, 9, 10, 13, 14}</span>?)</span></li>
+      </ol>
+      <p>Bármely két szám válaszai legalább 5 kérdésnél különböznek, így 2 hazugság után is a valódi szám van a legközelebb.</p>
+      <p>9 kérdés biztosan nem elég (Hamming-korlát): <span class="m">16 · ((<span class="bn"><span>9</span><span>0</span></span>) + (<span class="bn"><span>9</span><span>1</span></span>) + (<span class="bn"><span>9</span><span>2</span></span>)) = 16 · (1 + 9 + 36) = 736 &gt; 2<sup>9</sup> = 512</span>.</p>
+      <p><b>b) 16 hazugság: 64 kérdés.</b></p>
+      <ul>
+        <li>Minden nem üres <span class="m"><i>S</i> ⊆ {1, 2, 3, 4}</span> halmazra: „páratlan-e <span class="m">Σ<sub><i>i</i>∈<i>S</i></sub> <i>c</i><sub><i>i</i></sub></span>?”. Ez 15 kérdés, mindegyiket 4-szer tesszük fel: 60 kérdés.</li>
+        <li>A 4 bitkérdés még egyszer: 4 kérdés.</li>
+      </ul>
+      <p>Két különböző számnál a 15 kérdésből pontosan 8 válasz tér el, 4-szer ismételve ez 32. A bitkérdéseken még legalább 1: összesen legalább 33 = 2 · 16 + 1. Legalább 44 kérdés biztosan kell (Hamming-korlát): <span class="m">16 · ((<span class="bn"><span><i>n</i></span><span>0</span></span>) + (<span class="bn"><span><i>n</i></span><span>1</span></span>) + … + (<span class="bn"><span><i>n</i></span><span>16</span></span>)) ≤ 2<sup><i>n</i></sup></span> először <span class="m"><i>n</i> = 44</span>-re teljesül.</p>
+      <p><span class="ans">a) 7 · b) 2 hazugság: 11 · 16 hazugság: 64 (legalább 44)</span></p>
+  </div></details>
+</article><article class="task" id="f9-6">
+  <div class="task-head"><span class="no">9/6</span><span class="src">érdekes</span></div>
+  <div class="stmt">Most Denis, Eve és Florian játszik trikochbát (lehetséges válaszok A/B/C), mint Alice, Bob és Cecile a 4. és 5. feladatokban, de Denis ill. Florian egy 0 és 80 közötti számra gondol. Hány kérdést kell feltennie Eve-nek a fenti szituációkban?</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>Most 3 válasz van (A/B/C, vagyis 0/1/2) és <span class="m">81 = 3<sup>4</sup></span> szám. <span class="m"><i>N</i></span> hármas számrendszerben: <span class="m"><i>N</i> = 27<i>t</i><sub>1</sub> + 9<i>t</i><sub>2</sub> + 3<i>t</i><sub>3</sub> + <i>t</i><sub>4</sub></span>.</p>
+      <p><b>Jegykérdések</b> (ezek mindig kellenek): „Mi <span class="m"><i>N</i></span> <span class="m"><i>i</i></span>-edik jegye hármas számrendszerben?” (<span class="m"><i>i</i> = 1, 2, 3, 4</span>).</p>
+      <p><b>4a), 4b): 4 kérdés.</b> A 4 jegykérdés. 3 nem elég: <span class="m">3<sup>3</sup> = 27 &lt; 81</span>.</p>
+      <p><b>4c) 1 kimarad: 5 kérdés.</b> A 4 jegykérdés, és még:</p>
+      <ol class="qs" start="5"><li>Mennyi <span class="m"><i>t</i><sub>1</sub> + <i>t</i><sub>2</sub> + <i>t</i><sub>3</sub> + <i>t</i><sub>4</sub></span> mod 3?</li></ol>
+      <p><b>4d) 2 kimarad, 5a) 1 hazugság: 7 kérdés.</b> A 4 jegykérdés, és még:</p>
+      <ol class="qs" start="5">
+        <li>Mennyi <span class="m"><i>t</i><sub>1</sub> + <i>t</i><sub>2</sub> + <i>t</i><sub>4</sub></span> mod 3?</li>
+        <li>Mennyi <span class="m"><i>t</i><sub>1</sub> + <i>t</i><sub>3</sub> + <i>t</i><sub>4</sub></span> mod 3?</li>
+        <li>Mennyi <span class="m"><i>t</i><sub>2</sub> + <i>t</i><sub>3</sub> + <i>t</i><sub>4</sub></span> mod 3?</li>
+      </ol>
+      <p>6 nem elég: <span class="m">81 · ((<span class="bn"><span>6</span><span>0</span></span>) + (<span class="bn"><span>6</span><span>1</span></span>) · 2) = 81 · 13 = 1053 &gt; 3<sup>6</sup> = 729</span>.</p>
+      <p><b>5b) 2 hazugság: 9 kérdés.</b> A 4 jegykérdés, és még (mind mod 3):</p>
+      <ol class="qs" start="5">
+        <li>Mennyi <span class="m">2<i>t</i><sub>1</sub> + <i>t</i><sub>2</sub> + <i>t</i><sub>3</sub></span>?</li>
+        <li>Mennyi <span class="m">2<i>t</i><sub>1</sub> + 2<i>t</i><sub>3</sub> + <i>t</i><sub>4</sub></span>?</li>
+        <li>Mennyi <span class="m"><i>t</i><sub>1</sub> + 2<i>t</i><sub>2</sub> + <i>t</i><sub>4</sub></span>?</li>
+        <li>Mennyi <span class="m"><i>t</i><sub>1</sub> + <i>t</i><sub>2</sub> + <i>t</i><sub>3</sub> + <i>t</i><sub>4</sub></span>?</li>
+        <li>Mennyi <span class="m">2<i>t</i><sub>1</sub> + 2<i>t</i><sub>2</sub> + <i>t</i><sub>3</sub> + <i>t</i><sub>4</sub></span>?</li>
+      </ol>
+      <p>8 nem elég: <span class="m">81 · ((<span class="bn"><span>8</span><span>0</span></span>) + (<span class="bn"><span>8</span><span>1</span></span>) · 2 + (<span class="bn"><span>8</span><span>2</span></span>) · 2<sup>2</sup>) = 81 · (1 + 16 + 112) = 10449 &gt; 3<sup>8</sup> = 6561</span>.</p>
+      <p><b>5b) 16 hazugság: 53 kérdés.</b></p>
+      <ul>
+        <li>Minden <span class="m">(<i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, <i>a</i><sub>3</sub>, <i>a</i><sub>4</sub>) ≠ 0</span> együtthatóra, aminek az első nem nulla eleme 1: „Mennyi <span class="m"><i>a</i><sub>1</sub><i>t</i><sub>1</sub> + <i>a</i><sub>2</sub><i>t</i><sub>2</sub> + <i>a</i><sub>3</sub><i>t</i><sub>3</sub> + <i>a</i><sub>4</sub><i>t</i><sub>4</sub></span> mod 3?”. Ez 40 kérdés.</li>
+        <li>A 2 hazugságos 9 kérdés.</li>
+        <li>A 4 jegykérdés még egyszer.</li>
+      </ul>
+      <p>Két különböző számnál ezeken legalább <span class="m">27 + 5 + 1 = 33</span> válasz tér el. Legalább 35 kérdés biztosan kell (Hamming-korlát): <span class="m">81 · ((<span class="bn"><span><i>n</i></span><span>0</span></span>) + (<span class="bn"><span><i>n</i></span><span>1</span></span>) · 2 + … + (<span class="bn"><span><i>n</i></span><span>16</span></span>) · 2<sup>16</sup>) ≤ 3<sup><i>n</i></sup></span> először <span class="m"><i>n</i> = 35</span>-re teljesül.</p>
+      <p><span class="ans">4a) 4 · 4b) 4 · 4c) 5 · 4d) 7 · 5a) 7 · 5b) 9, ill. 16 hazugságnál 53</span></p>
+  </div></details>
+</article>
+</section>
+
+<!-- 10. SOR -->
+<section id="sor10">
+  <div class="section-head">
+    <span class="label">10. feladatsor · 11.16–20.</span>
+    <h2>Generátor- és ellenőrző mátrix</h2>
+    <p>A jegyzet konvenciója: <span class="m"><i>G</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i>×<i>k</i></sup></span> oszlopai bázis, kódolás <span class="m"><i>u</i> ↦ <i>G</i><i>u</i></span>, és <span class="m"><i>c</i> ∈ 𝒞 ⇔ <i>H</i><i>c</i> = 0</span>. Minden <span class="m"><i>H</i></span>-ra programmal ellenőriztem, hogy a magtere pontosan a kód.</p>
+  </div>
+<article class="task" id="f10-1">
+  <div class="task-head"><span class="no">10/1</span><span class="src">bemelegítő</span></div>
+  <div class="stmt">Tekintsük a következő generátormátrixokat: <span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr></table>, <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table> <span class="m">∈ 𝔽<sub>2</sub><sup>5×3</sup></span>. Mi lesz a <span class="m">(0,0,1)</span>, <span class="m">(1,0,1)</span> és <span class="m">(1,1,1)</span> szavak kódolása?</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><span class="m"><i>G</i><i>u</i> = <i>u</i><sub>1</sub><i>g</i><sub>1</sub> + <i>u</i><sub>2</sub><i>g</i><sub>2</sub> + <i>u</i><sub>3</sub><i>g</i><sub>3</sub></span> (az oszlopok kombinációja), mod 2.</p>
+      <div class="tbl"><table>
+        <thead><tr><th><span class="m"><i>u</i></span></th><th><span class="m"><i>G</i><sub>1</sub><i>u</i></span></th><th><span class="m"><i>G</i><sub>2</sub><i>u</i></span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="m">(0,0,1)</span></td><td><span class="m">(0,0,1,1,0)</span></td><td><span class="m">(0,0,1,1,0)</span></td></tr>
+          <tr><td><span class="m">(1,0,1)</span></td><td><span class="m">(1,0,1,0,0)</span></td><td><span class="m">(1,1,0,0,1)</span></td></tr>
+          <tr><td><span class="m">(1,1,1)</span></td><td><span class="m">(1,1,1,0,1)</span></td><td><span class="m">(1,0,1,0,0)</span></td></tr>
+        </tbody></table></div>
+  </div></details>
+</article><article class="task" id="f10-2">
+  <div class="task-head"><span class="no">10/2</span><span class="src">gyakorló</span></div>
+  <div class="stmt">Tekintsük az <span class="m">(<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>) ↦ (<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>, <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub>)</span> bináris paritásbites kódolást. Adja meg két különböző generátor- és ellenőrző mátrixát a kódnak.</div>
+  <div class="note"><b>Megjegyzés</b>Két különböző ellenőrző mátrix itt <b>nincs</b>. <span class="m"><i>H</i></span> mérete <span class="m">(<i>n</i> − <i>k</i>) × <i>n</i> = 1 × 4</span>, egy nem nulla sor, és <span class="m">𝔽<sub>2</sub></span>-ben az egyetlen nem nulla skalár az 1. A magtér akkor a kód, ha a sor merőleges mind a három bázisvektorra, és ezt csak <span class="m">(1,1,1,1)</span> teljesíti. Ezt érdemes a Zh-n így megindokolni.</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <div class="mb"><span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>, &nbsp; <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table></div>
+      <p><span class="m"><i>G</i><sub>2</sub></span> oszlopai <span class="m">(1,1,0,0)</span>, <span class="m">(0,1,1,0)</span>, <span class="m">(0,0,1,1)</span>: páros súlyú szavak, tehát kódszavak, és lineárisan függetlenek, így bázist alkotnak.</p>
+      <p>A kód: a páros súlyú szavak, <span class="m"><i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> + <i>w</i><sub>3</sub> + <i>w</i><sub>4</sub> = 0</span>. <span class="ans"><span class="m"><i>H</i> = (1 &nbsp; 1 &nbsp; 1 &nbsp; 1)</span></span></p>
+  </div></details>
+</article><article class="task" id="f10-3">
+  <div class="task-head"><span class="no">10/3</span><span class="src">gyakorló · = minta 2.</span></div>
+  <div class="stmt">Tekintsük az <span class="m">(<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>) ↦ (<i>u</i><sub>1</sub>, <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub>, <i>u</i><sub>1</sub> + <i>u</i><sub>3</sub>, <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub>)</span>, mint <span class="m">𝔽<sub>3</sub></span> fölötti kódolást. Adja meg két különböző generátor- és ellenőrző mátrixát a kódnak.</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>A teljes megoldás a <a href="#m-2">minta 2. feladatánál</a>. Röviden:</p>
+      <div class="mb"><span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr></table>, &nbsp; <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>2</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr></table>, &nbsp; <span class="m"><i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>2</td></tr></table>, &nbsp; <span class="m"><i>H</i><sub>2</sub> =</span> <table class="mx"><tr><td>2</td><td>2</td><td>2</td><td>1</td></tr></table></div>
+  </div></details>
+</article><article class="task" id="f10-4">
+  <div class="task-head"><span class="no">10/4</span><span class="src">gyakorló</span></div>
+  <div class="stmt">Tekintsük a következő kódokat. Adja meg a kódok 2-2 generátor- és ellenőrző mátrixát:<ul class="parts"><li><b>a)</b> <span class="m">𝒞 = {(0,0,0,0), (1,0,1,0), (0,1,0,1), (1,1,1,1)} ⊂ 𝔽<sub>2</sub><sup>4</sup></span>;</li><li><b>b)</b> <span class="m">𝒞 = {(0,0,0,0,0), (1,1,1,1,0), (1,0,1,0,1), (0,1,0,1,1)} ⊂ 𝔽<sub>2</sub><sup>5</sup></span>;</li><li><b>c)</b> <span class="m">𝒞 = {(0,0,0,0,0), (0,0,1,0,1), (0,1,0,1,1), (0,1,1,1,0), (1,0,0,1,0), (1,0,1,1,1), (1,1,0,0,1), (1,1,1,0,0)} ⊂ 𝔽<sub>2</sub><sup>5</sup></span>.</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>a)</b> <span class="m">|𝒞| = 4 = 2<sup>2</sup></span>, <span class="m"><i>k</i> = 2</span>, bázis <span class="m">(1,0,1,0)</span>, <span class="m">(0,1,0,1)</span>. A kódszavakra <span class="m"><i>w</i><sub>1</sub> = <i>w</i><sub>3</sub></span>, <span class="m"><i>w</i><sub>2</sub> = <i>w</i><sub>4</sub></span>.</p>
+      <div class="mb"><span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table>, <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td></tr></table>, &nbsp; <span class="m"><i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr></table>, <span class="m"><i>H</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+      <p><b>b)</b> <span class="m"><i>k</i> = 2</span>, bázis <span class="m"><i>g</i><sub>1</sub> = (1,1,1,1,0)</span>, <span class="m"><i>g</i><sub>2</sub> = (1,0,1,0,1)</span> (a harmadik szó az összegük). <span class="m"><i>a</i><i>g</i><sub>1</sub> + <i>b</i><i>g</i><sub>2</sub> = (<i>a</i> + <i>b</i>, <i>a</i>, <i>a</i> + <i>b</i>, <i>a</i>, <i>b</i>)</span>, ebből <span class="m"><i>w</i><sub>1</sub> = <i>w</i><sub>2</sub> + <i>w</i><sub>5</sub></span>, <span class="m"><i>w</i><sub>3</sub> = <i>w</i><sub>1</sub></span>, <span class="m"><i>w</i><sub>4</sub> = <i>w</i><sub>2</sub></span>.</p>
+      <div class="mb"><span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table>, <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td></tr></table>, &nbsp; <span class="m"><i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr></table>, <span class="m"><i>H</i><sub>2</sub> =</span> <table class="mx"><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div>
+      <p><b>c)</b> <span class="m">|𝒞| = 8</span>, <span class="m"><i>k</i> = 3</span>, bázis <span class="m">(1,0,0,1,0)</span>, <span class="m">(0,1,0,1,1)</span>, <span class="m">(0,0,1,0,1)</span>. <span class="m"><i>a</i><i>g</i><sub>1</sub> + <i>b</i><i>g</i><sub>2</sub> + <i>c</i><i>g</i><sub>3</sub> = (<i>a</i>, <i>b</i>, <i>c</i>, <i>a</i> + <i>b</i>, <i>b</i> + <i>c</i>)</span>, ebből <span class="m"><i>w</i><sub>4</sub> = <i>w</i><sub>1</sub> + <i>w</i><sub>2</sub></span>, <span class="m"><i>w</i><sub>5</sub> = <i>w</i><sub>2</sub> + <i>w</i><sub>3</sub></span>.</p>
+      <div class="mb"><span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr></table>, <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr></table>, &nbsp; <span class="m"><i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table>, <span class="m"><i>H</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+  </div></details>
+</article><article class="task" id="f10-5">
+  <div class="task-head"><span class="no">10/5</span><span class="src">érdekes · Reed–Solomon</span></div>
+  <div class="stmt">Tekintsük az <span class="m">𝔽<sub>5</sub></span> ábécé fölött a következő kódolást: adott <span class="m"><i>u</i> = (<i>u</i><sub>0</sub>, <i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>) ∈ 𝔽<sub>5</sub><sup>3</sup></span> üzenetet azonosítsunk az <span class="m"><i>u</i> = <i>u</i><sub>0</sub> + <i>u</i><sub>1</sub><i>x</i> + <i>u</i><sub>2</sub><i>x</i><sup>2</sup> ∈ 𝔽<sub>5</sub>[<i>x</i>]</span> polinommal, és legyen <span class="m"><i>u</i> ↦ <i>c</i> = (<i>u</i>(0), <i>u</i>(1), <i>u</i>(2), <i>u</i>(3))</span>. Írja fel a kódolás egy generátormátrixát. Mi lesz az <span class="m">(1, 2, 0, 0)</span> kódszó dekódoltja?</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>Sorok <span class="m">(1, α, α<sup>2</sup>)</span> az <span class="m">α = 0, 1, 2, 3</span> pontokra (<span class="m">3<sup>2</sup> = 9 ≡ 4</span>):</p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>2</td><td>4</td></tr><tr><td>1</td><td>3</td><td>4</td></tr></table> <span class="m">∈ 𝔽<sub>5</sub><sup>4×3</sup></span></div>
+      <p>Dekódolás: <span class="m"><i>u</i>(0) = <i>u</i><sub>0</sub> = 1</span>; <span class="m"><i>u</i>(1) = 1 + <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 2</span> ⇒ <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 1</span>; <span class="m"><i>u</i>(2) = 1 + 2<i>u</i><sub>1</sub> + 4<i>u</i><sub>2</sub> = 0</span> ⇒ <span class="m">2<i>u</i><sub>1</sub> + 4<i>u</i><sub>2</sub> = 4</span> ⇒ <span class="m"><i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 2</span>. Kivonva <span class="m"><i>u</i><sub>2</sub> = 1</span>, <span class="m"><i>u</i><sub>1</sub> = 0</span>.</p>
+      <p>Ellenőrzés: <span class="m"><i>u</i>(3) = 1 + 9 = 10 ≡ 0</span> ✓. <span class="ans"><span class="m"><i>u</i> = 1 + <i>x</i><sup>2</sup></span>, az üzenet <span class="m">(1, 0, 1)</span></span></p>
+  </div></details>
+</article><article class="task" id="f10-6">
+  <div class="task-head"><span class="no">10/6</span><span class="src">érdekes · ciklikus kód</span></div>
+  <div class="stmt">Tekintsük az <span class="m">𝔽<sub>5</sub></span> ábécé fölött a következő kódolást: adott <span class="m"><i>u</i> = (<i>u</i><sub>0</sub>, <i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>) ∈ 𝔽<sub>5</sub><sup>3</sup></span> üzenetet azonosítsunk az <span class="m"><i>u</i> = <i>u</i><sub>0</sub> + <i>u</i><sub>1</sub><i>x</i> + <i>u</i><sub>2</sub><i>x</i><sup>2</sup></span> polinommal, és legyen <span class="m"><i>u</i> ↦ <i>c</i> = <i>u</i> · (<i>x</i><sup>2</sup> − 1) mod <i>x</i><sup>4</sup> − 1</span>. Írja fel a kódolás egy generátor- és ellenőrző mátrixát.</div>
+  <div class="note"><b>Megjegyzés</b>A kódolás nem injektív: <span class="m">(1 + <i>x</i><sup>2</sup>)(<i>x</i><sup>2</sup> − 1) = <i>x</i><sup>4</sup> − 1 ≡ 0</span>, tehát az <span class="m">(1, 0, 1)</span> üzenet a nulla kódszóra megy. Ciklikus kódnál a <span class="m"><i>g</i> = <i>x</i><sup>2</sup> − 1</span> generátorpolinom mellett az üzenetek foka legfeljebb <span class="m"><i>n</i> − deg <i>g</i> − 1 = 1</span> lehet, vagyis <span class="m"><i>k</i> = 2</span>. A feladat 3 hosszú üzenete ezért „túl sok”; a jegyzet szerinti generátormátrix (bázis) <span class="m">4 × 2</span>-es.</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>A kódszó a maradék együtthatóvektora <span class="m">(<i>c</i><sub>0</sub>, <i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>)</span>. Az oszlopok az <span class="m">1, <i>x</i>, <i>x</i><sup>2</sup></span> képei (<span class="m"><i>x</i><sup>4</sup> ≡ 1</span>):</p>
+      <ul>
+        <li><span class="m">1 · (<i>x</i><sup>2</sup> − 1) = −1 + <i>x</i><sup>2</sup></span> → <span class="m">(4, 0, 1, 0)</span></li>
+        <li><span class="m"><i>x</i>(<i>x</i><sup>2</sup> − 1) = −<i>x</i> + <i>x</i><sup>3</sup></span> → <span class="m">(0, 4, 0, 1)</span></li>
+        <li><span class="m"><i>x</i><sup>2</sup>(<i>x</i><sup>2</sup> − 1) = <i>x</i><sup>4</sup> − <i>x</i><sup>2</sup> ≡ 1 − <i>x</i><sup>2</sup></span> → <span class="m">(1, 0, 4, 0)</span></li>
+      </ul>
+      <div class="mb">a kódolás mátrixa: <table class="mx"><tr><td>4</td><td>0</td><td>1</td></tr><tr><td>0</td><td>4</td><td>0</td></tr><tr><td>1</td><td>0</td><td>4</td></tr><tr><td>0</td><td>1</td><td>0</td></tr></table>, &nbsp; bázis (generátormátrix): <span class="m"><i>G</i> =</span> <table class="mx"><tr><td>4</td><td>0</td></tr><tr><td>0</td><td>4</td></tr><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table></div>
+      <p>A harmadik oszlop az első <span class="m">(−1)</span>-szerese, ezért a kód csak 2 dimenziós: <span class="m">𝒞 = {(<i>a</i>, <i>b</i>, −<i>a</i>, −<i>b</i>)}</span>. Ellenőrző egyenletek: <span class="m"><i>c</i><sub>0</sub> + <i>c</i><sub>2</sub> = 0</span>, <span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>3</sub> = 0</span>.</p>
+      <div class="mb"><span class="m"><i>H</i> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr></table>, &nbsp; <span class="m"><i>d</i> = 2</span></div>
+  </div></details>
+</article>
+</section>
+
+<!-- 11. SOR -->
+<section id="sor11">
+  <div class="section-head">
+    <span class="label">11. feladatsor · 11.22–27.</span>
+    <h2>Paraméterek, korlátok, MDS és perfekt kódok</h2>
+    <p>MDS: <span class="m"><i>k</i> = <i>n</i> − <i>d</i> + 1</span> (Singleton egyenlőséggel). Perfekt: a Hamming-korlát egyenlőséggel teljesül. A távolságokat programmal, az összes kódszó súlyával ellenőriztem.</p>
+  </div>
+<article class="task" id="f11-1">
+  <div class="task-head"><span class="no">11/1</span><span class="src">bemelegítő</span></div>
+  <div class="stmt">Tekintsük az alábbi kódokat. Ellenőrizze, hogy lineáris-e a kód, és abban az esetben írja fel a kód generátor- és ellenőrző mátrixát! Adja meg az <span class="m"><i>n</i>, <i>k</i></span> paramétereket! Ha a kód lineáris, ellenőrizze, hogy MDS ill. perfekt kód-e!<ul class="parts"><li><b>a)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub>)</span>, <span class="m">𝔽<sub>2</sub></span>;</li><li><b>b)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>, max{<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>})</span>, <span class="m">𝔽<sub>2</sub></span>;</li><li><b>c)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, 2<i>c</i><sub>1</sub> + 3<i>c</i><sub>2</sub>, <i>c</i><sub>1</sub> + 4<i>c</i><sub>3</sub>)</span>, <span class="m">𝔽<sub>5</sub></span>;</li><li><b>d)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub>, 1 − <i>c</i><sub>2</sub><i>c</i><sub>3</sub>)</span>, <span class="m">𝔽<sub>5</sub></span>;</li><li><b>e)</b> <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub> + 2<i>c</i><sub>2</sub>, <i>c</i><sub>2</sub> + 3<i>c</i><sub>3</sub>, 4<i>c</i><sub>1</sub> + <i>c</i><sub>3</sub>, 3<i>c</i><sub>2</sub> + <i>c</i><sub>3</sub>)</span>, <span class="m">𝔽<sub>5</sub></span>.</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>a)</b> Lineáris, <span class="m"><i>n</i> = 4</span>, <span class="m"><i>k</i> = 3</span>.</p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>, &nbsp; <span class="m"><i>H</i> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+      <p><span class="m"><i>d</i> = 2</span> (nincs nulla oszlop, de két oszlop egyenlő). MDS: <span class="m"><i>k</i> = 3 = 4 − 2 + 1</span> ✓. Perfekt: <span class="m"><i>t</i> = 0</span>, <span class="m">2<sup>3</sup> · (<span class="bn"><span>4</span><span>0</span></span>) = 8 ≠ 2<sup>4</sup> = 16</span> ✗. <span class="ans">MDS, nem perfekt</span></p>
+      <p><b>b)</b> <span class="ans">Nem lineáris</span>: <span class="m">01 ↦ 0111</span>, <span class="m">10 ↦ 1011</span>, összegük <span class="m">1100</span>, de <span class="m">11 ↦ 1101</span>. (<span class="m"><i>n</i> = 4</span>, 2 bites üzenet.)</p>
+      <p><b>c)</b> Lineáris, <span class="m"><i>n</i> = 5</span>, <span class="m"><i>k</i> = 3</span>, szisztematikus, <span class="m"><i>B</i> =</span> <table class="mx"><tr><td>2</td><td>3</td><td>0</td></tr><tr><td>1</td><td>0</td><td>4</td></tr></table>, <span class="m"><i>H</i> = (−<i>B</i>, <i>I</i><sub>2</sub>)</span>:</p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>3</td><td>0</td></tr><tr><td>1</td><td>0</td><td>4</td></tr></table>, &nbsp; <span class="m"><i>H</i> =</span> <table class="mx"><tr><td>3</td><td>2</td><td>0</td><td>1</td><td>0</td></tr><tr><td>4</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></table></div>
+      <p><span class="m"><i>H</i></span> 3. és 5. oszlopa egyaránt <span class="m">(0, 1)<sup>T</sup></span>, ezért <span class="m"><i>d</i> = 2</span> (pl. <span class="m">(0,0,1,0,4)</span> kódszó). MDS: <span class="m"><i>n</i> − <i>k</i> + 1 = 3 ≠ 2</span> ✗. Perfekt: <span class="m"><i>t</i> = 0</span> ✗. <span class="ans">sem MDS, sem perfekt</span></p>
+      <p><b>d)</b> <span class="ans">Nem lineáris</span>: <span class="m">(0,0,0) ↦ (0,0,0,0,1) ≠ 0</span>.</p>
+      <p><b>e)</b> Lineáris, <span class="m"><i>n</i> = 4</span>, <span class="m"><i>k</i> = 3</span> (<span class="m">rank <i>G</i> = 3</span>).</p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>2</td><td>0</td></tr><tr><td>0</td><td>1</td><td>3</td></tr><tr><td>4</td><td>0</td><td>1</td></tr><tr><td>0</td><td>3</td><td>1</td></tr></table>, &nbsp; <span class="m"><i>H</i> =</span> <table class="mx"><tr><td>1</td><td>3</td><td>1</td><td>0</td></tr></table></div>
+      <p><span class="m"><i>H</i></span> 4. oszlopa nulla, tehát <span class="m">(0,0,0,1) ∈ 𝒞</span>, <span class="m"><i>d</i> = 1</span>. MDS: <span class="m"><i>n</i> − <i>k</i> + 1 = 2 ≠ 1</span> ✗, perfekt ✗. <span class="ans">sem MDS, sem perfekt</span></p>
+  </div></details>
+</article><article class="task" id="f11-2">
+  <div class="task-head"><span class="no">11/2</span><span class="src">gyakorló</span></div>
+  <div class="stmt">Tekintsük a <span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>, <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr></table>, <span class="m"><i>G</i><sub>3</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table> mátrixokhoz, mint generátormátrixokhoz tartozó bináris <span class="m">(<i>n</i>, <i>k</i>)</span> lineáris kódokat. Adja meg az <span class="m"><i>n</i></span>, <span class="m"><i>k</i></span> és a kódtávolság értékeit! Adja meg valamelyik ellenőrző mátrixát!</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b><span class="m"><i>G</i><sub>1</sub></span></b>: <span class="m"><i>n</i> = 7</span>, <span class="m"><i>k</i> = 4</span>, szisztematikus, <span class="m"><i>H</i> = (<i>B</i>, <i>I</i><sub>3</sub>)</span> (<span class="m">−<i>B</i> = <i>B</i></span>):</p>
+      <div class="mb"><span class="m"><i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table></div>
+      <p>A 3. és a 7. oszlop is <span class="m">(0,0,1)<sup>T</sup></span>: <span class="ans"><span class="m"><i>n</i> = 7</span>, <span class="m"><i>k</i> = 4</span>, <span class="m"><i>d</i> = 2</span></span> (kódszó pl. <span class="m">(0,0,1,0,0,0,1)</span>).</p>
+      <p><b><span class="m"><i>G</i><sub>2</sub></span></b>: <span class="m"><i>n</i> = 7</span>, <span class="m"><i>k</i> = 3</span>, <span class="m"><i>H</i> = (<i>B</i>, <i>I</i><sub>4</sub>)</span>:</p>
+      <div class="mb"><span class="m"><i>H</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table></div>
+      <p>Oszlopok: <span class="m">(1,1,1,0)</span>, <span class="m">(1,0,1,1)</span>, <span class="m">(1,0,1,0)</span> és az egységvektorok: nincs nulla, nincs két egyenlő, tehát <span class="m"><i>d</i> ≥ 3</span>. <span class="m"><i>h</i><sub>3</sub> = <i>e</i><sub>1</sub> + <i>e</i><sub>3</sub> = <i>h</i><sub>4</sub> + <i>h</i><sub>6</sub></span>: <span class="ans"><span class="m"><i>n</i> = 7</span>, <span class="m"><i>k</i> = 3</span>, <span class="m"><i>d</i> = 3</span></span></p>
+      <p><b><span class="m"><i>G</i><sub>3</sub></span></b>: <span class="m"><i>n</i> = 5</span>, <span class="m"><i>k</i> = 3</span>, nem szisztematikus. <span class="m"><i>w</i><sub>1</sub> = <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub></span>, <span class="m"><i>w</i><sub>2</sub> = <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub></span>, <span class="m"><i>w</i><sub>3</sub> = <i>u</i><sub>3</sub></span>, <span class="m"><i>w</i><sub>4</sub> = <i>u</i><sub>1</sub></span>, <span class="m"><i>w</i><sub>5</sub> = <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub></span>. Innen <span class="m"><i>u</i><sub>3</sub> = <i>w</i><sub>3</sub></span>, <span class="m"><i>u</i><sub>2</sub> = <i>w</i><sub>2</sub> + <i>w</i><sub>3</sub></span>, <span class="m"><i>u</i><sub>1</sub> = <i>w</i><sub>4</sub></span>, és</p>
+      <div class="mb"><span class="m"><i>w</i><sub>1</sub> = <i>w</i><sub>4</sub> + <i>w</i><sub>2</sub></span>, &nbsp; <span class="m"><i>w</i><sub>5</sub> = <i>w</i><sub>4</sub> + <i>w</i><sub>2</sub> + <i>w</i><sub>3</sub></span> &nbsp;⇒&nbsp; <span class="m"><i>H</i><sub>3</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+      <p>A 2. és 4. oszlop is <span class="m">(1,1)<sup>T</sup></span>: <span class="ans"><span class="m"><i>n</i> = 5</span>, <span class="m"><i>k</i> = 3</span>, <span class="m"><i>d</i> = 2</span></span> (kódszó <span class="m">(0,1,0,1,0)</span>).</p>
+  </div></details>
+</article><article class="task" id="f11-3">
+  <div class="task-head"><span class="no">11/3</span><span class="src">érdekes</span></div>
+  <div class="stmt">Döntse el, hogy az alábbi <span class="m"><i>n</i>, <i>k</i>, <i>d</i></span> választással létezik-e <span class="m">𝔽<sub><i>q</i></sub></span> feletti <span class="m">[<i>n</i>, <i>k</i>, <i>d</i>]</span> lineáris kód! Ha nem, indokoljon, ha igen, mutasson példát!<ul class="parts"><li><b>a)</b> <span class="m">[7, 6, 2]</span>, <span class="m"><i>q</i> = 5</span>;</li><li><b>b)</b> <span class="m">[8, 6, 3]</span>, <span class="m"><i>q</i> = 2</span>;</li><li><b>c)</b> <span class="m">[8, 6, 3]</span>, <span class="m"><i>q</i> = 9</span>;</li><li><b>d)</b> <span class="m">[6, 4, 3]</span>, <span class="m"><i>q</i> = 2</span>;</li><li><b>e)</b> <span class="m">[6, 4, 3]</span>, <span class="m"><i>q</i> = 5</span>.</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>Hamming-korlát:</b> <span class="m"><i>q</i><sup><i>k</i></sup> · ((<span class="bn"><span><i>n</i></span><span>0</span></span>) + (<span class="bn"><span><i>n</i></span><span>1</span></span>)(<i>q</i> − 1) + … + (<span class="bn"><span><i>n</i></span><span><i>t</i></span></span>)(<i>q</i> − 1)<sup><i>t</i></sup>) ≤ <i>q</i><sup><i>n</i></sup></span>, ahol <span class="m"><i>t</i> = ⌊(<i>d</i> − 1)/2⌋</span>.</p>
+      <ul>
+        <li>a) <span class="m">[7, 6, 2]</span>, <span class="m"><i>q</i> = 5</span>: <span class="m"><i>t</i> = 0</span>, és <span class="m">5<sup>6</sup> · (<span class="bn"><span>7</span><span>0</span></span>) = 5<sup>6</sup> ≤ 5<sup>7</sup></span> ✓ <span class="ans">létezik</span></li>
+        <li>b) <span class="m">[8, 6, 3]</span>, <span class="m"><i>q</i> = 2</span>: <span class="m"><i>t</i> = 1</span>, és <span class="m">2<sup>6</sup> · ((<span class="bn"><span>8</span><span>0</span></span>) + (<span class="bn"><span>8</span><span>1</span></span>)) = 64 · 9 = 576 &gt; 2<sup>8</sup> = 256</span> ✗ <span class="ans">nem létezik</span></li>
+        <li>c) <span class="m">[8, 6, 3]</span>, <span class="m"><i>q</i> = 9</span>: <span class="m"><i>t</i> = 1</span>, és <span class="m">9<sup>6</sup> · ((<span class="bn"><span>8</span><span>0</span></span>) + (<span class="bn"><span>8</span><span>1</span></span>) · 8) = 9<sup>6</sup> · 65 ≤ 9<sup>6</sup> · 81 = 9<sup>8</sup></span> ✓ <span class="ans">létezik</span></li>
+        <li>d) <span class="m">[6, 4, 3]</span>, <span class="m"><i>q</i> = 2</span>: <span class="m"><i>t</i> = 1</span>, és <span class="m">2<sup>4</sup> · ((<span class="bn"><span>6</span><span>0</span></span>) + (<span class="bn"><span>6</span><span>1</span></span>)) = 16 · 7 = 112 &gt; 2<sup>6</sup> = 64</span> ✗ <span class="ans">nem létezik</span></li>
+        <li>e) <span class="m">[6, 4, 3]</span>, <span class="m"><i>q</i> = 5</span>: <span class="m"><i>t</i> = 1</span>, és <span class="m">5<sup>4</sup> · ((<span class="bn"><span>6</span><span>0</span></span>) + (<span class="bn"><span>6</span><span>1</span></span>) · 4) = 625 · 25 = 15625 = 5<sup>6</sup></span> ✓, egyenlőség: perfekt kód. <span class="ans">létezik</span></li>
+      </ul>
+  </div></details>
+</article><article class="task" id="f11-4">
+  <div class="task-head"><span class="no">11/4</span><span class="src">érdekes · = minta 3.</span></div>
+  <div class="stmt">Legyen <span class="m"><i>n</i> = 5</span>, <span class="m"><i>k</i> = 2</span>, <span class="m"><i>d</i> = 4</span>. Milyen <span class="m"><i>q</i></span> esetén létezik <span class="m">[<i>n</i>, <i>k</i>, <i>d</i>]</span> paraméterű lineáris kód <span class="m">𝔽<sub><i>q</i></sub></span> fölött? Válaszát indokolja!</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>A teljes megoldás a <a href="#m-3">minta 3. feladatánál</a>. <span class="ans"><span class="m"><i>q</i> ≥ 4</span></span>: 5 páronként nem arányos sor kell <span class="m"><i>G</i></span>-ben, és <span class="m">𝔽<sub><i>q</i></sub><sup>2</sup></span>-ben csak <span class="m"><i>q</i> + 1</span> irány van.</p>
+  </div></details>
+</article><article class="task" id="f11-5">
+  <div class="task-head"><span class="no">11/5</span><span class="src">érdekes</span></div>
+  <div class="stmt">Tekintsük a <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>) ↦ (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>3</sub>, <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub>)</span> bináris kódolást! Mennyi lesz a kód távolsága? Hány olyan tetszőleges szó (azaz nem feltétlenül kódszó) van <span class="m">𝔽<sub>2</sub><sup>5</sup></span>-ben, ami minden kódszótól legalább 2 távolságra van?</div>
+  <div class="note"><b>Megjegyzés</b>A kódszavak 6 hosszúak, ezért a feladatban <span class="m">𝔽<sub>2</sub><sup>5</sup></span> helyett <span class="m">𝔽<sub>2</sub><sup>6</sup></span> a helyes.</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>Távolság.</b> Egy 1-es az üzenetben: kódszó súlya 3 (pl. <span class="m">100110</span>). Két 1-es: 4 (pl. <span class="m">110011</span>). Három: <span class="m">111000</span>, súlya 3. <span class="ans"><span class="m"><i>d</i> = 3</span></span></p>
+      <p><b>Távoli szavak.</b> <span class="m"><i>d</i> = 3</span>, ezért a kódszavak körüli 1 sugarú gömbök diszjunktak. Egy gömb <span class="m">(<span class="bn"><span>6</span><span>0</span></span>) + (<span class="bn"><span>6</span><span>1</span></span>) = 1 + 6 = 7</span> szó. Kódszó, vagyis gömb <span class="m">2<sup>3</sup> = 8</span> van, ezek együtt <span class="m">8 · 7 = 56</span> szó. A többi <span class="m">2<sup>6</sup> − 56 =</span> <span class="ans">8 szó</span> van minden kódszótól legalább 2 távolságra.</p>
+  </div></details>
+</article>
+</section>
+
+<!-- 12. SOR -->
+<section id="sor12">
+  <div class="section-head">
+    <span class="label">12. feladatsor · 12.01–</span>
+    <h2><span class="m">𝔽<sub>4</sub></span> fölötti kódok, Reed–Solomon-kódok</h2>
+    <p>A Reed–Solomon-kódolásokat, dekódolásokat és a kódszó-ellenőrzéseket programmal is végignéztem (az összes üzenetpolinom kódszavával).</p>
+  </div>
+<article class="task" id="f12-1">
+  <div class="task-head"><span class="no">12/1</span><span class="src">bemelegítő</span></div>
+  <div class="stmt">Legyen <span class="m">𝔽<sub>4</sub> = {<i>g</i> mod <i>x</i><sup>2</sup> + <i>x</i> + 1, <i>g</i> ∈ ℤ<sub>2</sub>[<i>x</i>]}</span> és tekintsük az alábbi <span class="m">𝔽<sub>4</sub></span> feletti lineáris kódolást:<ul class="parts"><li><b>a)</b> <span class="m">(<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>) ↦ (<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>, <i>u</i><sub>1</sub> + <i>x</i> · <i>u</i><sub>2</sub>, <i>u</i><sub>1</sub> + <i>x</i> · <i>u</i><sub>3</sub>, <i>u</i><sub>2</sub> + <i>x</i> · <i>u</i><sub>3</sub>)</span>;</li><li><b>b)</b> <span class="m">(<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>) ↦</span> <span class="m">(<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>,</span> <span class="m"><i>u</i><sub>1</sub> + <i>x</i> · <i>u</i><sub>2</sub> + (<i>x</i> + 1)<i>u</i><sub>3</sub>,</span> <span class="m"><i>u</i><sub>1</sub> + (<i>x</i> + 1)<i>u</i><sub>2</sub> + <i>x</i> · <i>u</i><sub>3</sub>,</span> <span class="m">(<i>x</i> + 1)<i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> + <i>x</i> · <i>u</i><sub>3</sub>)</span>. Írja fel a kódoláshoz tartozó generátormátrixot. Határozza meg a megfelelő kód ellenőrző mátrixát és adja meg a kód minimális távolságát.</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><span class="m">𝔽<sub>4</sub> = {0, 1, <i>x</i>, <i>x</i> + 1}</span>, <span class="m"><i>x</i><sup>2</sup> = <i>x</i> + 1</span>, és <span class="m">−<i>a</i> = <i>a</i></span>, ezért <span class="m"><i>H</i> = (<i>B</i>, <i>I</i><sub>3</sub>)</span>.</p>
+      <p><b>a)</b></p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td><i>x</i></td><td>0</td></tr><tr><td>1</td><td>0</td><td><i>x</i></td></tr><tr><td>0</td><td>1</td><td><i>x</i></td></tr></table>, &nbsp; <span class="m"><i>H</i> =</span> <table class="mx"><tr><td>1</td><td><i>x</i></td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td><i>x</i></td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td><i>x</i></td><td>0</td><td>0</td><td>1</td></tr></table></div>
+      <p>Oszlopok: <span class="m">(1,1,0)</span>, <span class="m">(<i>x</i>,0,1)</span>, <span class="m">(0,<i>x</i>,<i>x</i>) ∼ (0,1,1)</span> és <span class="m"><i>e</i><sub>1</sub>, <i>e</i><sub>2</sub>, <i>e</i><sub>3</sub></span>. Nincs nulla, nincs két arányos: <span class="m"><i>d</i> ≥ 3</span>. <span class="m"><i>h</i><sub>1</sub> = <i>e</i><sub>1</sub> + <i>e</i><sub>2</sub> = <i>h</i><sub>4</sub> + <i>h</i><sub>5</sub></span>: <span class="ans"><span class="m"><i>d</i> = 3</span></span></p>
+      <p><b>b)</b></p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td><i>x</i></td><td><i>x</i>+1</td></tr><tr><td>1</td><td><i>x</i>+1</td><td><i>x</i></td></tr><tr><td><i>x</i>+1</td><td>1</td><td><i>x</i></td></tr></table>, &nbsp; <span class="m"><i>H</i> =</span> <table class="mx"><tr><td>1</td><td><i>x</i></td><td><i>x</i>+1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td><i>x</i>+1</td><td><i>x</i></td><td>0</td><td>1</td><td>0</td></tr><tr><td><i>x</i>+1</td><td>1</td><td><i>x</i></td><td>0</td><td>0</td><td>1</td></tr></table></div>
+      <p>Az első három oszlop normálva (első elem 1): <span class="m"><i>h</i><sub>1</sub> = (1, 1, <i>x</i> + 1)</span>, <span class="m"><i>x</i><sup>−1</sup><i>h</i><sub>2</sub> = (<i>x</i> + 1)<i>h</i><sub>2</sub> = (1, <i>x</i>, <i>x</i> + 1)</span>, <span class="m">(<i>x</i> + 1)<sup>−1</sup><i>h</i><sub>3</sub> = <i>x</i><i>h</i><sub>3</sub> = (1, <i>x</i> + 1, <i>x</i> + 1)</span>. Mind különböző, és egyik sem egységvektor-irány: <span class="m"><i>d</i> ≥ 3</span>. <span class="m"><i>h</i><sub>1</sub> + <i>h</i><sub>2</sub> + <i>h</i><sub>3</sub> = 0</span> (minden koordinátában <span class="m">1 + <i>x</i> + (<i>x</i> + 1) = 0</span>): <span class="ans"><span class="m"><i>d</i> = 3</span></span></p>
+  </div></details>
+</article><article class="task" id="f12-2">
+  <div class="task-head"><span class="no">12/2</span><span class="src">gyakorló · a–d = minta 4.</span></div>
+  <div class="stmt">Tekintsük a Reed–Solomon-kódot az <span class="m">𝔽<sub>7</sub></span> ábécé felett az <span class="m">α<sub>0</sub> = 0</span>, <span class="m">α<sub>1</sub> = 1</span>, <span class="m">α<sub>2</sub> = 4</span>, <span class="m">α<sub>3</sub> = 5</span> alappontokkal és <span class="m"><i>k</i> = 3</span> választással.<ul class="parts"><li><b>a)</b> Mi lesz a kód dimenziója, minimális távolsága?</li><li><b>b)</b> Mi lesz az <span class="m"><i>f</i><sub>1</sub> = <i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>f</i><sub>2</sub> = 2<i>x</i><sup>2</sup> + <i>x</i></span>, <span class="m"><i>f</i><sub>3</sub> = <i>x</i> + 4</span> üzenetpolinomok kódolása?</li><li><b>c)</b> Írja fel a kód egy generátormátrixát!</li><li><b>d)</b> Mik lesznek az <span class="m">(1,2,5,6)</span>, <span class="m">(0,2,4,1)</span>, <span class="m">(0,2,1,3)</span> kódszavakhoz tartozó üzenetpolinomok?</li><li><b>e)</b> Ellenőrizze, hogy a <span class="m">(3,5,4,6)</span>, <span class="m">(1,4,1,6)</span>, <span class="m">(4,6,4,0)</span> szavak kódszavak-e!</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>a) <span class="m"><i>k</i> = 3</span>, <span class="m"><i>d</i> = 4 − 3 + 1 = 2</span>. c) <span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>4</td><td>2</td></tr><tr><td>1</td><td>5</td><td>4</td></tr></table> (lásd <a href="#m-4">minta 4.</a>)</p>
+      <p><b>b)</b> Értékek a <span class="m">0, 1, 4, 5</span> pontokban:</p>
+      <ul>
+        <li><span class="m"><i>f</i><sub>1</sub> = <i>x</i><sup>2</sup> + 1</span>: <span class="ans"><span class="m">(1, 2, 3, 5)</span></span></li>
+        <li><span class="m"><i>f</i><sub>2</sub> = 2<i>x</i><sup>2</sup> + <i>x</i></span>: <span class="m">0</span>, <span class="m">3</span>, <span class="m">32 + 4 = 36 ≡ 1</span>, <span class="m">50 + 5 = 55 ≡ 6</span>: <span class="ans"><span class="m">(0, 3, 1, 6)</span></span></li>
+        <li><span class="m"><i>f</i><sub>3</sub> = <i>x</i> + 4</span>: <span class="m">4</span>, <span class="m">5</span>, <span class="m">8 ≡ 1</span>, <span class="m">9 ≡ 2</span>: <span class="ans"><span class="m">(4, 5, 1, 2)</span></span></li>
+      </ul>
+      <p><b>d)</b> Minden esetben <span class="m"><i>u</i><sub>0</sub> = <i>c</i><sub>0</sub></span>, aztán <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = <i>c</i><sub>1</sub> − <i>u</i><sub>0</sub></span> és <span class="m">4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = <i>c</i><sub>2</sub> − <i>u</i><sub>0</sub></span>:</p>
+      <ul>
+        <li><span class="m">(1,2,5,6)</span>: <span class="ans"><span class="m">1 + <i>x</i></span></span> (minta 4.)</li>
+        <li><span class="m">(0,2,4,1)</span>: <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 2</span>, <span class="m">4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 4</span> ⇒ <span class="m">2<i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 2</span> ⇒ <span class="m"><i>u</i><sub>1</sub> = 0</span>, <span class="m"><i>u</i><sub>2</sub> = 2</span>: <span class="ans"><span class="m">2<i>x</i><sup>2</sup></span></span> (ellenőrzés: <span class="m">2 · 25 = 50 ≡ 1</span> ✓)</li>
+        <li><span class="m">(0,2,1,3)</span>: <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 2</span>, <span class="m">4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 1</span> ⇒ <span class="m">2<i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 4</span> ⇒ <span class="m"><i>u</i><sub>1</sub> = 2</span>, <span class="m"><i>u</i><sub>2</sub> = 0</span>: <span class="ans"><span class="m">2<i>x</i></span></span> (ellenőrzés: <span class="m">10 ≡ 3</span> ✓)</li>
+      </ul>
+      <p><b>e)</b> Interpolálunk az első három pontra, és megnézzük az <span class="m">α<sub>3</sub> = 5</span> pontot:</p>
+      <ul>
+        <li><span class="m">(3,5,4,6)</span>: <span class="m"><i>u</i><sub>0</sub> = 3</span>, <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 2</span>, <span class="m">4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 1</span> ⇒ <span class="m"><i>u</i><sub>1</sub> = 2</span>, <span class="m"><i>u</i><sub>2</sub> = 0</span>; <span class="m"><i>u</i>(5) = 3 + 10 = 13 ≡ 6</span> ✓ <span class="ans">kódszó (<span class="m">3 + 2<i>x</i></span>)</span></li>
+        <li><span class="m">(1,4,1,6)</span>: <span class="m"><i>u</i><sub>0</sub> = 1</span>, <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 3</span>, <span class="m">4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 0</span> ⇒ <span class="m"><i>u</i><sub>1</sub> = 4</span>, <span class="m"><i>u</i><sub>2</sub> = 6</span>; <span class="m"><i>u</i>(5) = 1 + 20 + 150 = 171 ≡ 3 ≠ 6</span> <span class="ans">nem kódszó</span></li>
+        <li><span class="m">(4,6,4,0)</span>: <span class="m"><i>u</i><sub>0</sub> = 4</span>, <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 2</span>, <span class="m">4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 0</span> ⇒ <span class="m"><i>u</i><sub>1</sub> = 5</span>, <span class="m"><i>u</i><sub>2</sub> = 4</span>; <span class="m"><i>u</i>(5) = 4 + 25 + 100 = 129 ≡ 3 ≠ 0</span> <span class="ans">nem kódszó</span></li>
+      </ul>
+  </div></details>
+</article><article class="task" id="f12-3">
+  <div class="task-head"><span class="no">12/3</span><span class="src">gyakorló</span></div>
+  <div class="stmt">Tekintsük a Reed–Solomon-kódot az <span class="m">𝔽<sub>7</sub></span> ábécé felett az <span class="m">α<sub>0</sub> = 4</span>, <span class="m">α<sub>1</sub> = 3</span>, <span class="m">α<sub>2</sub> = 2</span>, <span class="m">α<sub>3</sub> = 1</span>, <span class="m">α<sub>4</sub> = 0</span> alappontokkal és <span class="m"><i>k</i> = 4</span> választással.<ul class="parts"><li><b>a)</b> Mi lesz a kód dimenziója, minimális távolsága?</li><li><b>b)</b> Mi lesz az <span class="m"><i>f</i><sub>1</sub> = <i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>f</i><sub>2</sub> = 2<i>x</i><sup>2</sup> + <i>x</i></span>, <span class="m"><i>f</i><sub>3</sub> = <i>x</i> + 4</span> üzenetpolinomok kódolása?</li><li><b>c)</b> Írja fel a kód egy generátormátrixát!</li><li><b>d)</b> Mik lesznek a <span class="m">(2,0,2,2,1)</span>, <span class="m">(2,5,2,2,0)</span>, <span class="m">(6,1,3,5,0)</span> kódszavakhoz tartozó üzenetpolinomok?</li><li><b>e)</b> Ellenőrizze, hogy a <span class="m">(3,6,6,4,1)</span>, <span class="m">(5,1,4,3,0)</span>, <span class="m">(5,4,2,3,6)</span> szavak kódszavak-e!</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>a)</b> <span class="ans"><span class="m"><i>k</i> = 4</span>, <span class="m"><i>d</i> = 5 − 4 + 1 = 2</span></span></p>
+      <p><b>b)</b> Értékek a <span class="m">4, 3, 2, 1, 0</span> pontokban:</p>
+      <ul>
+        <li><span class="m"><i>f</i><sub>1</sub></span>: <span class="m">17 ≡ 3</span>, <span class="m">10 ≡ 3</span>, <span class="m">5</span>, <span class="m">2</span>, <span class="m">1</span>: <span class="ans"><span class="m">(3, 3, 5, 2, 1)</span></span></li>
+        <li><span class="m"><i>f</i><sub>2</sub></span>: <span class="m">36 ≡ 1</span>, <span class="m">21 ≡ 0</span>, <span class="m">10 ≡ 3</span>, <span class="m">3</span>, <span class="m">0</span>: <span class="ans"><span class="m">(1, 0, 3, 3, 0)</span></span></li>
+        <li><span class="m"><i>f</i><sub>3</sub></span>: <span class="m">8 ≡ 1</span>, <span class="m">7 ≡ 0</span>, <span class="m">6</span>, <span class="m">5</span>, <span class="m">4</span>: <span class="ans"><span class="m">(1, 0, 6, 5, 4)</span></span></li>
+      </ul>
+      <p><b>c)</b> Sorok <span class="m">(1, α, α<sup>2</sup>, α<sup>3</sup>)</span>; <span class="m">4<sup>2</sup> ≡ 2</span>, <span class="m">4<sup>3</sup> ≡ 1</span>, <span class="m">3<sup>2</sup> ≡ 2</span>, <span class="m">3<sup>3</sup> ≡ 6</span>, <span class="m">2<sup>3</sup> = 8 ≡ 1</span>:</p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>4</td><td>2</td><td>1</td></tr><tr><td>1</td><td>3</td><td>2</td><td>6</td></tr><tr><td>1</td><td>2</td><td>4</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr></table> <span class="m">∈ 𝔽<sub>7</sub><sup>5×4</sup></span></div>
+      <p><b>d)</b> Az utolsó koordináta <span class="m"><i>u</i>(0) = <i>u</i><sub>0</sub></span>. A többi három pontból (<span class="m">1, 2, 3</span>) egy <span class="m">3 × 3</span>-as rendszer:</p>
+      <ul>
+        <li><span class="m">(2,0,2,2,1)</span>: <span class="m"><i>u</i><sub>0</sub> = 1</span>; <span class="m"><i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub> = 1</span>, <span class="m">2<i>u</i><sub>1</sub> + 4<i>u</i><sub>2</sub> + <i>u</i><sub>3</sub> = 1</span>, <span class="m">3<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> + 6<i>u</i><sub>3</sub> = 6</span> ⇒ <span class="m"><i>u</i><sub>1</sub> = <i>u</i><sub>2</sub> = 0</span>, <span class="m"><i>u</i><sub>3</sub> = 1</span>: <span class="ans"><span class="m">1 + <i>x</i><sup>3</sup></span></span></li>
+        <li><span class="m">(2,5,2,2,0)</span>: <span class="ans"><span class="m">2<i>x</i><sup>3</sup></span></span> (ellenőrzés: <span class="m">2 · 64 = 128 ≡ 2</span>, <span class="m">2 · 27 = 54 ≡ 5</span>, <span class="m">16 ≡ 2</span>, <span class="m">2</span>, <span class="m">0</span> ✓)</li>
+        <li><span class="m">(6,1,3,5,0)</span>: <span class="ans"><span class="m">5<i>x</i></span></span> (ellenőrzés: <span class="m">20 ≡ 6</span>, <span class="m">15 ≡ 1</span>, <span class="m">10 ≡ 3</span>, <span class="m">5</span>, <span class="m">0</span> ✓)</li>
+      </ul>
+      <p><b>e)</b> Interpolálunk az első négy pontra (<span class="m">4, 3, 2, 1</span>), és megnézzük a <span class="m">0</span> pontot:</p>
+      <ul>
+        <li><span class="m">(3,6,6,4,1)</span>: <span class="m"><i>u</i> = 1 + 2<i>x</i> + <i>x</i><sup>3</sup></span>, <span class="m"><i>u</i>(0) = 1</span> ✓ <span class="ans">kódszó</span></li>
+        <li><span class="m">(5,1,4,3,0)</span>: <span class="m"><i>u</i> = 1 + 5<i>x</i> + <i>x</i><sup>2</sup> + 3<i>x</i><sup>3</sup></span>, <span class="m"><i>u</i>(0) = 1 ≠ 0</span> <span class="ans">nem kódszó</span></li>
+        <li><span class="m">(5,4,2,3,6)</span>: <span class="m"><i>u</i> = 4 + 2<i>x</i><sup>2</sup> + 4<i>x</i><sup>3</sup></span>, <span class="m"><i>u</i>(0) = 4 ≠ 6</span> <span class="ans">nem kódszó</span></li>
+      </ul>
+  </div></details>
+</article><article class="task" id="f12-4">
+  <div class="task-head"><span class="no">12/4</span><span class="src">érdekes</span></div>
+  <div class="stmt">Adott egy <span class="m">𝒞 ⊂ 𝔽<sub>7</sub><sup>5</sup></span>, <span class="m"><i>k</i> = 3</span> dimenziójú lineáris kód. A kód néhány kódszava: <span class="m">(2,3,4,5,1)</span>, <span class="m">(3,5,0,2,1)</span>, <span class="m">(2,6,5,6,0)</span>, <span class="m">(0,3,1,1,6)</span>, <span class="m">(4,2,2,4,1)</span>, … Mennyi a kód kódtávolsága? Lehet-e ez a kód egy Reed–Solomon-kód?</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>Ötlet.</b> Az első szó <span class="m">(2,3,4,5,1)</span> olyan, mint a <span class="m">2 + <i>x</i></span> polinom értékei a <span class="m">0, 1, 2, 3</span> pontokban, és az utolsó <span class="m">1 = 2 + 6</span>: az ötödik pont <span class="m">6 = −1</span>. Próbáljuk az <span class="m">α = (0, 1, 2, 3, 6)</span> alappontokat, <span class="m"><i>k</i> = 3</span>-mal:</p>
+      <ul>
+        <li><span class="m">(2,3,4,5,1)</span> = <span class="m">2 + <i>x</i></span> értékei ✓</li>
+        <li><span class="m">(3,5,0,2,1)</span> = <span class="m">3 + 2<i>x</i></span> értékei (<span class="m">7 ≡ 0</span>, <span class="m">9 ≡ 2</span>, <span class="m">15 ≡ 1</span>) ✓</li>
+        <li><span class="m">(2,6,5,6,0)</span> = <span class="m">2 + 3<i>x</i> + <i>x</i><sup>2</sup></span> értékei ✓</li>
+        <li><span class="m">(0,3,1,1,6)</span> = <span class="m">2<i>x</i> + <i>x</i><sup>2</sup></span> értékei ✓</li>
+        <li><span class="m">(4,2,2,4,1)</span> = <span class="m">4 + 4<i>x</i> + <i>x</i><sup>2</sup></span> értékei ✓</li>
+      </ul>
+      <p>Az első három szó lineárisan független (a polinomjaik <span class="m">2 + <i>x</i></span>, <span class="m">3 + 2<i>x</i></span>, <span class="m">2 + 3<i>x</i> + <i>x</i><sup>2</sup></span> függetlenek), így kifeszítik a 3 dimenziós <span class="m">𝒞</span>-t. Mind benne vannak a 3 dimenziós RS-kódban is, ezért <span class="m">𝒞</span> = RS-kód.</p>
+      <p><span class="ans">Igen, RS-kód az <span class="m">α = (0, 1, 2, 3, 6)</span> alappontokkal; <span class="m"><i>d</i> = 5 − 3 + 1 = 3</span></span></p>
+  </div></details>
+</article><article class="task" id="f12-5">
+  <div class="task-head"><span class="no">12/5</span><span class="src">érdekes</span></div>
+  <div class="stmt">Adjon példát olyan kódokra, melyek generátor- és ellenőrző mátrixa megegyezik, pontosabban <span class="m"><i>G</i> = <i>H</i><sup>T</sup></span>.</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>Méretek</b>: <span class="m"><i>G</i></span> <span class="m"><i>n</i> × <i>k</i></span>-s, <span class="m"><i>H</i><sup>T</sup></span> <span class="m"><i>n</i> × (<i>n</i> − <i>k</i>)</span>-s, tehát <span class="m"><i>k</i> = <i>n</i> − <i>k</i></span>, <span class="m"><i>n</i> = 2<i>k</i></span>. A feltétel <span class="m"><i>H</i><i>G</i> = <i>G</i><sup>T</sup><i>G</i> = 0</span>: <span class="m"><i>G</i></span> oszlopai egymásra és önmagukra is merőlegesek, és <span class="m">rank <i>G</i> = <i>k</i></span>.</p>
+      <ul>
+        <li><span class="m">𝔽<sub>2</sub></span>, <span class="m"><i>n</i> = 2</span>: <span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td></tr><tr><td>1</td></tr></table>, <span class="m"><i>H</i> = (1 &nbsp; 1)</span>. <span class="m"><i>H</i><i>G</i> = 1 + 1 = 0</span> ✓, a kód <span class="m">{00, 11}</span>.</li>
+        <li><span class="m">𝔽<sub>5</sub></span>, <span class="m"><i>n</i> = 2</span>: <span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td></tr><tr><td>2</td></tr></table>, <span class="m"><i>H</i> = (1 &nbsp; 2)</span>. <span class="m">1 + 4 = 5 ≡ 0</span> ✓.</li>
+        <li><span class="m">𝔽<sub>2</sub></span>, <span class="m"><i>n</i> = 4</span>: <span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td></tr></table>, <span class="m"><i>H</i> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr></table>. <span class="m"><i>H</i><i>G</i> = 0</span> ✓, <span class="m">rank = 2</span> ✓.</li>
+      </ul>
+  </div></details>
+</article>
+</section>
+
+<!-- GYAKORLÓ -->
+<section id="gyakorlo">
+  <div class="section-head">
+    <span class="label">Új feladatok, a feladatsorok mintájára</span>
+    <h2>Gyakorló Zh-k</h2>
+    <p>Mindkét változat a minta szerkezetét követi: 4 feladat, 7 + 7 + 8 + 8 = 30 pont. Indítsd az órát, papíron dolgozz, és csak a végén nyisd le a megoldásokat, utána írd be a pontjaidat. Minden eredményt programmal ellenőriztem.</p>
+  </div>
+<div class="exam" data-exam="A">
+  <div class="exam-bar">
+    <div><span class="label">A változat · a minta szerkezetében</span><div class="clock" id="clockA">60:00</div></div>
+    <div class="btns">
+      <button type="button" class="primary" id="startA">Indítás</button>
+      <button type="button" id="resetA">Újra</button>
+    </div>
+  </div>
+<article class="task">
+  <div class="task-head"><span class="no">A1.</span><span class="src">a 9/4–9/5 rokona</span><span class="pts">7 pont</span></div>
+  <div class="stmt">Alice egy 0 és 7 közötti számra gondol, Bob igen/nem kérdésekkel, előre leírt kérdéssorral szeretné kitalálni.<ul class="parts"><li><b>a)</b> Hány kérdés kell, ha Alice legfeljebb egyszer hazudik? Adja meg a kérdéseket is!</li><li><b>b)</b> Hány kérdés kell, ha Alice nem hazudik, de legfeljebb két kérdésre nem válaszol?</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>a)</b> 8 kódszó, <span class="m"><i>d</i> ≥ 3</span>. Hamming-korlát: <span class="m">8 · ((<span class="bn"><span><i>n</i></span><span>0</span></span>) + (<span class="bn"><span><i>n</i></span><span>1</span></span>)) ≤ 2<sup><i>n</i></sup></span>; <span class="m"><i>n</i> = 5</span>: <span class="m">8 · (1 + 5) = 48 &gt; 2<sup>5</sup> = 32</span> ✗, <span class="m"><i>n</i> = 6</span>: <span class="m">8 · (1 + 6) = 56 ≤ 2<sup>6</sup> = 64</span> ✓, tehát legalább 6. A <span class="m">(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>, <i>c</i><sub>1</sub> + <i>c</i><sub>3</sub>, <i>c</i><sub>2</sub> + <i>c</i><sub>3</sub>)</span> kód (11/5) távolsága 3. <span class="m"><i>N</i> = 4<i>c</i><sub>1</sub> + 2<i>c</i><sub>2</sub> + <i>c</i><sub>3</sub></span>, a kérdések: „<span class="m"><i>N</i></span> benne van-e?”</p>
+      <div class="tbl"><table><thead><tr><th>Kérdés</th><th>Bit</th><th>Igen, ha <span class="m"><i>N</i></span> ∈</th></tr></thead><tbody>
+        <tr><td>1.</td><td><span class="m"><i>c</i><sub>1</sub></span></td><td>{4, 5, 6, 7}</td></tr>
+        <tr><td>2.</td><td><span class="m"><i>c</i><sub>2</sub></span></td><td>{2, 3, 6, 7}</td></tr>
+        <tr><td>3.</td><td><span class="m"><i>c</i><sub>3</sub></span></td><td>{1, 3, 5, 7}</td></tr>
+        <tr><td>4.</td><td><span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>2</sub></span></td><td>{2, 3, 4, 5}</td></tr>
+        <tr><td>5.</td><td><span class="m"><i>c</i><sub>1</sub> + <i>c</i><sub>3</sub></span></td><td>{1, 3, 4, 6}</td></tr>
+        <tr><td>6.</td><td><span class="m"><i>c</i><sub>2</sub> + <i>c</i><sub>3</sub></span></td><td>{1, 2, 5, 6}</td></tr>
+      </tbody></table></div>
+      <p><span class="ans">a) 6 kérdés</span></p>
+      <p><b>b)</b> 2 kimaradó válasz: <span class="m"><i>d</i> ≥ 3</span> kell, a Hamming-korlát ugyanúgy <span class="m"><i>n</i> ≥ 6</span>-ot ad, és ugyanez a kérdéssor jó. <span class="ans">b) 6 kérdés</span></p>
+  </div></details>
+</article><article class="task">
+  <div class="task-head"><span class="no">A2.</span><span class="src">a 10/3 rokona</span><span class="pts">7 pont</span></div>
+  <div class="stmt">Tekintsük az <span class="m">(<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>3</sub>) ↦ (<i>u</i><sub>1</sub> + <i>u</i><sub>2</sub>, <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub>, <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> + <i>u</i><sub>3</sub>, <i>u</i><sub>1</sub> + 2<i>u</i><sub>3</sub>)</span>, mint <span class="m">𝔽<sub>3</sub></span> fölötti kódolást. Adja meg két különböző generátor- és ellenőrző mátrixát a kódnak!</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>Oszlopok: <span class="m"><i>e</i><sub>1</sub> ↦ (1,0,1,1)</span>, <span class="m"><i>e</i><sub>2</sub> ↦ (1,1,1,0)</span>, <span class="m"><i>e</i><sub>3</sub> ↦ (0,1,1,2)</span>; a második <span class="m"><i>G</i></span>-ben az első oszlop kétszerese.</p>
+      <div class="mb"><span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>2</td></tr></table>, &nbsp; <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>2</td><td>0</td><td>2</td></tr></table></div>
+      <p><span class="m"><i>H</i></span>: <span class="m"><i>u</i><sub>3</sub> = <i>w</i><sub>3</sub> − <i>w</i><sub>1</sub></span>, <span class="m"><i>u</i><sub>1</sub> = <i>w</i><sub>3</sub> − <i>w</i><sub>2</sub></span>, és <span class="m"><i>w</i><sub>4</sub> = <i>u</i><sub>1</sub> + 2<i>u</i><sub>3</sub> = <i>w</i><sub>3</sub> − <i>w</i><sub>2</sub> + 2<i>w</i><sub>3</sub> − 2<i>w</i><sub>1</sub> ≡ <i>w</i><sub>1</sub> + 2<i>w</i><sub>2</sub></span>. Tehát <span class="m"><i>w</i><sub>1</sub> + 2<i>w</i><sub>2</sub> − <i>w</i><sub>4</sub> = 0</span>:</p>
+      <div class="mb"><span class="m"><i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>2</td><td>0</td><td>2</td></tr></table>, &nbsp; <span class="m"><i>H</i><sub>2</sub> = 2<i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>2</td><td>1</td><td>0</td><td>1</td></tr></table></div>
+      <p>Ellenőrzés <span class="m"><i>H</i><sub>1</sub><i>G</i><sub>1</sub></span>: <span class="m">1 + 0 + 0 + 2 = 3</span>, <span class="m">1 + 2 + 0 + 0 = 3</span>, <span class="m">0 + 2 + 0 + 4 = 6</span>, mind <span class="m">≡ 0</span> ✓.</p>
+  </div></details>
+</article><article class="task">
+  <div class="task-head"><span class="no">A3.</span><span class="src">a 11/4 rokona</span><span class="pts">8 pont</span></div>
+  <div class="stmt">Milyen <span class="m"><i>q</i></span> esetén létezik <span class="m">[6, 2, 5]</span> paraméterű lineáris kód <span class="m">𝔽<sub><i>q</i></sub></span> fölött? Válaszát indokolja!</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p>Singleton: <span class="m">2 ≤ 6 − 5 + 1 = 2</span> ✓ (MDS). <span class="m"><i>G</i> ∈ 𝔽<sub><i>q</i></sub><sup>6×2</sup></span> sorai <span class="m"><i>r</i><sub>1</sub>, …, <i>r</i><sub>6</sub></span>. <span class="m"><i>d</i> = 5</span> ⇔ minden <span class="m"><i>u</i> ≠ 0</span>-ra legfeljebb egy <span class="m"><i>r</i><sub><i>i</i></sub><i>u</i> = 0</span> ⇔ a 6 sor páronként nem arányos és nem nulla.</p>
+      <p><span class="m">𝔽<sub><i>q</i></sub><sup>2</sup></span>-ben <span class="m"><i>q</i> + 1</span> irány van, tehát kell <span class="m"><i>q</i> + 1 ≥ 6</span>, <span class="m"><i>q</i> ≥ 5</span>. Példa <span class="m"><i>q</i> = 5</span>-re: sorok <span class="m">(0,1), (1,0), (1,1), (1,2), (1,3), (1,4)</span>. <span class="m"><i>q</i> ≥ 7</span>-re RS-kód is jó (6 alappont, <span class="m"><i>k</i> = 2</span>).</p>
+      <p><span class="ans">Pontosan <span class="m"><i>q</i> ≥ 5</span> esetén</span> (<span class="m"><i>q</i> = 2, 3, 4</span>: csak 3, 4, 5 irány van).</p>
+  </div></details>
+</article><article class="task">
+  <div class="task-head"><span class="no">A4.</span><span class="src">a 12/2 rokona</span><span class="pts">8 pont (2 + 2 + 2 + 2)</span></div>
+  <div class="stmt">Tekintsük a Reed–Solomon-kódot <span class="m">𝔽<sub>7</sub></span> felett az <span class="m">α<sub>0</sub> = 1</span>, <span class="m">α<sub>1</sub> = 2</span>, <span class="m">α<sub>2</sub> = 3</span>, <span class="m">α<sub>3</sub> = 6</span> alappontokkal és <span class="m"><i>k</i> = 3</span> választással.<ul class="parts"><li><b>a)</b> Mi a kód dimenziója és minimális távolsága?</li><li><b>b)</b> Mi az <span class="m"><i>f</i> = 2<i>x</i><sup>2</sup> + 3</span> kódolása?</li><li><b>c)</b> Írja fel a kód egy generátormátrixát!</li><li><b>d)</b> Melyik üzenetpolinomhoz tartozik a <span class="m">(4, 0, 4, 1)</span> kódszó?</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <ul>
+        <li>a) <span class="ans"><span class="m"><i>k</i> = 3</span>, <span class="m"><i>d</i> = 2</span></span></li>
+        <li>b) <span class="m"><i>f</i>(1) = 5</span>, <span class="m"><i>f</i>(2) = 11 ≡ 4</span>, <span class="m"><i>f</i>(3) = 21 ≡ 0</span>, <span class="m"><i>f</i>(6) = 75 ≡ 5</span>: <span class="ans"><span class="m">(5, 4, 0, 5)</span></span></li>
+        <li>c) <span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>2</td><td>4</td></tr><tr><td>1</td><td>3</td><td>2</td></tr><tr><td>1</td><td>6</td><td>1</td></tr></table></li>
+      </ul>
+      <p>d) <span class="m"><i>u</i><sub>0</sub> + <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub> = 4</span>, <span class="m"><i>u</i><sub>0</sub> + 2<i>u</i><sub>1</sub> + 4<i>u</i><sub>2</sub> = 0</span>, <span class="m"><i>u</i><sub>0</sub> + 3<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 4</span>. Különbségek: <span class="m"><i>u</i><sub>1</sub> + 3<i>u</i><sub>2</sub> = 3</span>, <span class="m"><i>u</i><sub>1</sub> − 2<i>u</i><sub>2</sub> = 4</span>, ebből <span class="m">5<i>u</i><sub>2</sub> = −1 = 6</span>, <span class="m"><i>u</i><sub>2</sub> = 6 · 5<sup>−1</sup> = 6 · 3 = 18 ≡ 4</span>, <span class="m"><i>u</i><sub>1</sub> = 3 − 12 = −9 ≡ 5</span>, <span class="m"><i>u</i><sub>0</sub> = 4 − 5 − 4 ≡ 2</span>. Ellenőrzés: <span class="m"><i>u</i>(6) = 2 + 30 + 144 = 176 ≡ 1</span> ✓.</p>
+      <p><span class="ans"><span class="m"><i>u</i> = 4<i>x</i><sup>2</sup> + 5<i>x</i> + 2</span></span></p>
+  </div></details>
+</article>  <div class="exam-bar score" id="scoreA">
+    <label for="pA1">A1 <input id="pA1" type="number" min="0" max="7" inputmode="numeric"></label>
+    <label for="pA2">A2 <input id="pA2" type="number" min="0" max="7" inputmode="numeric"></label>
+    <label for="pA3">A3 <input id="pA3" type="number" min="0" max="8" inputmode="numeric"></label>
+    <label for="pA4">A4 <input id="pA4" type="number" min="0" max="8" inputmode="numeric"></label>
+    <span>Összesen: <b id="sumA">0</b> / 30</span>
+    <span class="verdict" id="verdictA" hidden></span>
+  </div>
+</div>
+<div class="exam" data-exam="B">
+  <div class="exam-bar">
+    <div><span class="label">B változat · a minta szerkezetében</span><div class="clock" id="clockB">60:00</div></div>
+    <div class="btns">
+      <button type="button" class="primary" id="startB">Indítás</button>
+      <button type="button" id="resetB">Újra</button>
+    </div>
+  </div>
+<article class="task">
+  <div class="task-head"><span class="no">B1.</span><span class="src">a 9/6 rokona</span><span class="pts">7 pont</span></div>
+  <div class="stmt">Denis egy 0 és 8 közötti számra gondol, Eve A/B/C válaszú, előre leírt kérdésekkel szeretné kitalálni.<ul class="parts"><li><b>a)</b> Hány kérdés kell, ha Denis legfeljebb egyszer hazudik? Adja meg a kérdéseket is!</li><li><b>b)</b> Hány kérdés kell, ha nem hazudik, de legfeljebb két kérdésre nem válaszol?</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><b>a)</b> <span class="m"><i>q</i> = 3</span>, 9 kódszó, <span class="m"><i>d</i> ≥ 3</span>. Hamming-korlát: <span class="m">9 · ((<span class="bn"><span><i>n</i></span><span>0</span></span>) + (<span class="bn"><span><i>n</i></span><span>1</span></span>) · 2) ≤ 3<sup><i>n</i></sup></span>; <span class="m"><i>n</i> = 3</span>: <span class="m">9 · (1 + 3 · 2) = 63 &gt; 3<sup>3</sup> = 27</span> ✗, <span class="m"><i>n</i> = 4</span>: <span class="m">9 · (1 + 4 · 2) = 81 ≤ 3<sup>4</sup> = 81</span> ✓ (egyenlőség: perfekt kód kell). <span class="m"><i>N</i> = 3<i>t</i><sub>1</sub> + <i>t</i><sub>2</sub></span>, kód: <span class="m">(<i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, <i>t</i><sub>1</sub> + <i>t</i><sub>2</sub>, <i>t</i><sub>1</sub> + 2<i>t</i><sub>2</sub>)</span> mod 3, ez a <span class="m">[4, 2, 3]<sub>3</sub></span> Hamming-kód. A = 0, B = 1, C = 2:</p>
+      <div class="tbl"><table><thead><tr><th>Kérdés</th><th>Jegy</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
+        <tr><td>1.</td><td><span class="m"><i>t</i><sub>1</sub></span></td><td>{0, 1, 2}</td><td>{3, 4, 5}</td><td>{6, 7, 8}</td></tr>
+        <tr><td>2.</td><td><span class="m"><i>t</i><sub>2</sub></span></td><td>{0, 3, 6}</td><td>{1, 4, 7}</td><td>{2, 5, 8}</td></tr>
+        <tr><td>3.</td><td><span class="m"><i>t</i><sub>1</sub> + <i>t</i><sub>2</sub></span></td><td>{0, 5, 7}</td><td>{1, 3, 8}</td><td>{2, 4, 6}</td></tr>
+        <tr><td>4.</td><td><span class="m"><i>t</i><sub>1</sub> + 2<i>t</i><sub>2</sub></span></td><td>{0, 4, 8}</td><td>{2, 3, 7}</td><td>{1, 5, 6}</td></tr>
+      </tbody></table></div>
+      <p><span class="ans">a) 4 kérdés</span></p>
+      <p><b>b)</b> <span class="m"><i>d</i> ≥ 3</span> kell; 2 kimaradás után <span class="m"><i>n</i> − 2</span> válasznak 9 esetet kell elválasztani: <span class="m">3<sup><i>n</i> − 2</sup> ≥ 9</span>, <span class="m"><i>n</i> ≥ 4</span>. A fenti kérdéssor jó. <span class="ans">b) 4 kérdés</span></p>
+  </div></details>
+</article><article class="task">
+  <div class="task-head"><span class="no">B2.</span><span class="src">a 10/4 rokona</span><span class="pts">7 pont</span></div>
+  <div class="stmt">Legyen <span class="m">𝒞 = {(0,0,0,0), (1,0,1,2), (2,0,2,1), (0,1,1,1), (0,2,2,2), (1,1,2,0), (2,2,1,0), (1,2,0,1), (2,1,0,2)} ⊂ 𝔽<sub>3</sub><sup>4</sup></span>. Adja meg a kód két különböző generátor- és ellenőrző mátrixát, és a kód távolságát!</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <p><span class="m">|𝒞| = 9 = 3<sup>2</sup></span>, <span class="m"><i>k</i> = 2</span>. Bázis: <span class="m"><i>g</i><sub>1</sub> = (1,0,1,2)</span>, <span class="m"><i>g</i><sub>2</sub> = (0,1,1,1)</span>. <span class="m"><i>a</i><i>g</i><sub>1</sub> + <i>b</i><i>g</i><sub>2</sub> = (<i>a</i>, <i>b</i>, <i>a</i> + <i>b</i>, 2<i>a</i> + <i>b</i>)</span>, ezért <span class="m"><i>w</i><sub>3</sub> = <i>w</i><sub>1</sub> + <i>w</i><sub>2</sub></span> és <span class="m"><i>w</i><sub>4</sub> = 2<i>w</i><sub>1</sub> + <i>w</i><sub>2</sub></span>.</p>
+      <div class="mb"><span class="m"><i>G</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>1</td></tr></table>, <span class="m"><i>G</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>0</td></tr></table>, &nbsp; <span class="m"><i>H</i><sub>1</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>2</td><td>0</td></tr><tr><td>2</td><td>1</td><td>0</td><td>2</td></tr></table>, <span class="m"><i>H</i><sub>2</sub> =</span> <table class="mx"><tr><td>1</td><td>1</td><td>2</td><td>0</td></tr><tr><td>0</td><td>2</td><td>2</td><td>2</td></tr></table></div>
+      <p><span class="m"><i>G</i><sub>2</sub></span> oszlopai <span class="m"><i>g</i><sub>1</sub></span> és <span class="m"><i>g</i><sub>1</sub> + <i>g</i><sub>2</sub></span>; <span class="m"><i>H</i><sub>2</sub></span> második sora <span class="m"><i>r</i><sub>2</sub> − 2<i>r</i><sub>1</sub></span>. A nem nulla kódszavak súlya 3: <span class="ans"><span class="m"><i>d</i> = 3</span></span> (MDS, sőt perfekt: <span class="m">9 · ((<span class="bn"><span>4</span><span>0</span></span>) + (<span class="bn"><span>4</span><span>1</span></span>) · 2) = 9 · 9 = 81 = 3<sup>4</sup></span>).</p>
+  </div></details>
+</article><article class="task">
+  <div class="task-head"><span class="no">B3.</span><span class="src">a 11/3 rokona</span><span class="pts">8 pont (4 × 2)</span></div>
+  <div class="stmt">Döntse el, létezik-e <span class="m">𝔽<sub><i>q</i></sub></span> feletti <span class="m">[<i>n</i>, <i>k</i>, <i>d</i>]</span> lineáris kód! Ha nem, indokoljon, ha igen, mutasson példát!<ul class="parts"><li><b>a)</b> <span class="m">[5, 3, 3]</span>, <span class="m"><i>q</i> = 2</span>;</li><li><b>b)</b> <span class="m">[5, 3, 3]</span>, <span class="m"><i>q</i> = 5</span>;</li><li><b>c)</b> <span class="m">[4, 5, 1]</span>, <span class="m"><i>q</i> = 7</span>;</li><li><b>d)</b> <span class="m">[6, 5, 2]</span>, <span class="m"><i>q</i> = 3</span>.</li></ul></div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <ul>
+        <li>a) <span class="ans">nem</span>: Hamming-korlát: <span class="m">2<sup>3</sup> · ((<span class="bn"><span>5</span><span>0</span></span>) + (<span class="bn"><span>5</span><span>1</span></span>)) = 8 · 6 = 48 &gt; 2<sup>5</sup> = 32</span>.</li>
+        <li>b) <span class="ans">igen</span>: RS-kód <span class="m">𝔽<sub>5</sub></span> fölött mind az 5 alapponttal, <span class="m"><i>k</i> = 3</span>: <span class="m"><i>d</i> = 5 − 3 + 1 = 3</span>.</li>
+        <li>c) <span class="ans">nem</span>: <span class="m"><i>k</i> ≤ <i>n</i></span> kell, egy 5 dimenziós altér nem fér el <span class="m">𝔽<sub>7</sub><sup>4</sup></span>-ben (Singletonnal: <span class="m">5 ≤ 4 − 1 + 1</span> hamis).</li>
+        <li>d) <span class="ans">igen</span>: <span class="m"><i>H</i> = (1 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1 &nbsp; 1)</span> <span class="m">𝔽<sub>3</sub></span> fölött: <span class="m"><i>k</i> = 5</span>, nincs nulla oszlop, két oszlop egyenlő, <span class="m"><i>d</i> = 2</span>.</li>
+      </ul>
+  </div></details>
+</article><article class="task">
+  <div class="task-head"><span class="no">B4.</span><span class="src">a 12/1 rokona</span><span class="pts">8 pont</span></div>
+  <div class="stmt"><span class="m">𝔽<sub>4</sub> = {<i>g</i> mod <i>x</i><sup>2</sup> + <i>x</i> + 1 : <i>g</i> ∈ ℤ<sub>2</sub>[<i>x</i>]}</span> fölött tekintsük az <span class="m">(<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>) ↦ (<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub>, <i>u</i><sub>1</sub> + <i>x</i> · <i>u</i><sub>2</sub>)</span> kódolást. Írja fel a generátormátrixát, egy ellenőrző mátrixát, és adja meg a kód minimális távolságát! MDS-e a kód?</div>
+  <details><summary>Megoldás</summary><div class="sol">
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td></tr><tr><td>1</td><td><i>x</i></td></tr></table>, &nbsp; <span class="m"><i>H</i> = (<i>B</i>, <i>I</i><sub>2</sub>) =</span> <table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td><i>x</i></td><td>0</td><td>1</td></tr></table></div>
+      <p><span class="m"><i>H</i></span> oszlopai <span class="m">(1,1)</span>, <span class="m">(1,<i>x</i>)</span>, <span class="m">(1,0)</span>, <span class="m">(0,1)</span>: nincs nulla, páronként nem arányosak (első koordinátájuk 1, a második mind különböző, illetve az utolsó <span class="m">(0,1)</span>), így <span class="m"><i>d</i> ≥ 3</span>. Singleton: <span class="m"><i>d</i> ≤ 4 − 2 + 1 = 3</span>.</p>
+      <p><span class="ans"><span class="m"><i>d</i> = 3</span>, a kód MDS</span></p>
+  </div></details>
+</article>  <div class="exam-bar score" id="scoreB">
+    <label for="pB1">B1 <input id="pB1" type="number" min="0" max="7" inputmode="numeric"></label>
+    <label for="pB2">B2 <input id="pB2" type="number" min="0" max="7" inputmode="numeric"></label>
+    <label for="pB3">B3 <input id="pB3" type="number" min="0" max="8" inputmode="numeric"></label>
+    <label for="pB4">B4 <input id="pB4" type="number" min="0" max="8" inputmode="numeric"></label>
+    <span>Összesen: <b id="sumB">0</b> / 30</span>
+    <span class="verdict" id="verdictB" hidden></span>
+  </div>
+</div>
+
+</section>
+
+<!-- HIBÁK -->
+<section id="hibak">
+  <div class="section-head">
+    <span class="label">Ahol a pontok elvesznek</span>
+    <h2>Gyakori hibák</h2>
+  </div>
+  <div class="mistakes">
+    <div class="mistake"><span class="x">✗</span><p><span class="m"><i>G</i></span>-t sorokba írni. A jegyzetben <span class="m"><i>G</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i>×<i>k</i></sup></span>, az oszlopai a bázisvektorok, a kódolás <span class="m"><i>u</i> ↦ <i>G</i><i>u</i></span>. Ha soros alakot írsz, jelezd, hogy az a transzponált.</p></div>
+    <div class="mistake"><span class="x">✗</span><p><span class="m"><i>H</i></span> méretét elrontani. <span class="m"><i>H</i></span> mindig <span class="m">(<i>n</i> − <i>k</i>) × <i>n</i></span>-es: annyi sora van, ahány ellenőrző egyenlet, és <span class="m">rank <i>H</i> = <i>n</i> − <i>k</i></span> kell. Egy plusz, összefüggő sor már nem jó.</p></div>
+    <div class="mistake"><span class="x">✗</span><p>„Két különböző <span class="m"><i>H</i></span>” helyett ugyanazt kétszer. A második <span class="m"><i>H</i></span> sorművelettel készül (sor szorzása, sorok összeadása), a második <span class="m"><i>G</i></span> oszlopművelettel. <span class="m">𝔽<sub>2</sub></span> fölött egysoros <span class="m"><i>H</i></span>-ból csak egy van: ezt mondd ki (10/2).</p></div>
+    <div class="mistake"><span class="x">✗</span><p>Nem lineáris kódnál <span class="m"><i>G</i></span>-t írni. Konstans tag (<span class="m">+1</span>, <span class="m">1 − …</span>), szorzat, <span class="m">max</span> esetén a kód nem lineáris; ellenpélda: <span class="m">0 ↦ ≠ 0</span>, vagy két kódszó összege nem kódszó.</p></div>
+    <div class="mistake"><span class="x">✗</span><p>Nem lineáris kódnál a súlyokból számolni a távolságot. <span class="m"><i>d</i> = <i>w</i></span> csak lineáris kódra igaz; egyébként a kódszópárokat kell nézni (9/2 a, c, e).</p></div>
+    <div class="mistake"><span class="x">✗</span><p>Hibajavítást <span class="m"><i>d</i> − 1</span>-nek mondani. Jelzés: <span class="m"><i>d</i> − 1</span>, javítás: <span class="m">⌊(<i>d</i> − 1)/2⌋</span>. <span class="m"><i>d</i> = 2</span> semmit sem javít.</p></div>
+    <div class="mistake"><span class="x">✗</span><p>Barkochbánál hazugságra <span class="m"><i>d</i> ≥ <i>e</i> + 1</span>-et kérni. Hazugság = hiba: <span class="m"><i>d</i> ≥ 2<i>e</i> + 1</span>. Kimaradó válasz = törlés: <span class="m"><i>d</i> ≥ <i>s</i> + 1</span>.</p></div>
+    <div class="mistake"><span class="x">✗</span><p>A Hamming-korlátot fordítva használni. Ha teljesül, az <b>nem</b> bizonyítja a létezést; csak ha nem teljesül, akkor biztos, hogy nincs ilyen kód. Létezéshez példa kell.</p></div>
+    <div class="mistake"><span class="x">✗</span><p>RS-kódot javasolni <span class="m"><i>n</i> &gt; <i>q</i></span> esetén. Az alappontoknak különbözőnek kell lenniük, ezért <span class="m"><i>n</i> ≤ <i>q</i></span> (11/3 e: <span class="m"><i>n</i> = 6</span>, <span class="m"><i>q</i> = 5</span>, itt más konstrukció kell).</p></div>
+    <div class="mistake"><span class="x">✗</span><p>RS-dekódolásnál nem ellenőrizni a maradék koordinátákat. Az első <span class="m"><i>k</i></span> pont mindig ad egy polinomot; csak a többi pont dönti el, hogy a szó kódszó-e (12/2 e).</p></div>
+    <div class="mistake"><span class="x">✗</span><p><span class="m">𝔽<sub><i>p</i></sub></span>-ben törttel osztani. <span class="m">4<i>u</i><sub>1</sub> + 2<i>u</i><sub>2</sub> = 4</span> mod 7: 2-vel osztani annyi, mint <span class="m">2<sup>−1</sup> = 4</span>-gyel szorozni. Minden eredményt redukálj mod <span class="m"><i>p</i></span>.</p></div>
+    <div class="mistake"><span class="x">✗</span><p><span class="m">𝔽<sub>4</sub></span>-ben <span class="m"><i>x</i><sup>2</sup></span>-et bent hagyni, vagy <span class="m">−1</span>-et írni. <span class="m"><i>x</i><sup>2</sup> = <i>x</i> + 1</span>, és <span class="m">−<i>a</i> = <i>a</i></span> (karakterisztika 2).</p></div>
+    <div class="mistake"><span class="x">✓</span><p><span class="m"><i>G</i></span> és <span class="m"><i>H</i></span> után mindig számold ki <span class="m"><i>H</i><i>G</i></span>-t: minden elemének 0-nak kell lennie. Fél perc, és a legtöbb hibát megfogja.</p></div>
+    <div class="mistake"><span class="x">✓</span><p>Az RS-kód távolságát nem kell számolni: <span class="m"><i>d</i> = <i>n</i> − <i>k</i> + 1</span> (4.66. tétel). Pontot ér, ha leírod, hogy az RS-kód MDS.</p></div>
+  </div>
+</section>
+
+<footer>
+  Forrás: dm2gy09–12 feladatsorok, zh3_minta (2025.12.15.), Mérai László: Diszkrét matematika 2 jegyzet (3–4. fejezet). Minden számszerű eredmény programmal ellenőrizve.
+</footer>
+</div>
+
+<script>
+(function () {
+  function setupExam(id, maxes) {
+    var clock = document.getElementById('clock' + id);
+    var start = document.getElementById('start' + id);
+    var reset = document.getElementById('reset' + id);
+    var total = 60 * 60, left = total, timer = null;
+    function render() {
+      var m = Math.floor(left / 60), s = left % 60;
+      clock.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      clock.classList.toggle('low', left <= 300);
+    }
+    function tick() {
+      left = Math.max(0, left - 1);
+      render();
+      if (left === 0) { clearInterval(timer); timer = null; start.textContent = 'Lejárt'; start.disabled = true; }
+    }
+    start.addEventListener('click', function () {
+      if (timer) { clearInterval(timer); timer = null; start.textContent = 'Folytatás'; }
+      else { timer = setInterval(tick, 1000); start.textContent = 'Szünet'; }
+    });
+    reset.addEventListener('click', function () {
+      if (timer) clearInterval(timer);
+      timer = null; left = total; start.textContent = 'Indítás'; start.disabled = false; render();
+    });
+    render();
+
+    var inputs = maxes.map(function (_, i) { return document.getElementById('p' + id + (i + 1)); });
+    var sum = document.getElementById('sum' + id);
+    var verdict = document.getElementById('verdict' + id);
+    function update() {
+      var s = 0, filled = 0;
+      inputs.forEach(function (inp, i) {
+        var v = parseFloat(inp.value);
+        if (!isNaN(v)) { filled++; s += Math.min(Math.max(v, 0), maxes[i]); }
+      });
+      sum.textContent = s;
+      if (filled === 0) { verdict.hidden = true; return; }
+      verdict.hidden = false;
+      var pass = s >= 12;
+      verdict.className = 'verdict ' + (pass ? 'pass' : 'fail');
+      verdict.textContent = pass ? 'Megvan a 12 pont' : 'Még ' + (12 - s) + ' pont hiányzik a 12-höz';
+    }
+    inputs.forEach(function (inp) { inp.addEventListener('input', update); });
+  }
+  setupExam('A', [7, 7, 8, 8]);
+  setupExam('B', [7, 7, 8, 8]);
+})();
+</script>
+<!-- Fejezetsáv: az éppen olvasott szakasz gombja kiemelve -->
+<style>
+nav.bar a.active, nav.bar a.active:hover, nav.bar a.active:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+</style>
+<script>
+(function () {
+  var nav = document.querySelector('nav.bar');
+  if (!nav) return;
+  var links = Array.prototype.filter.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    return a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1));
+  });
+  var current = null, ticking = false;
+  function sectionOf(a) { return document.getElementById(a.getAttribute('href').slice(1)); }
+  function update() {
+    ticking = false;
+    var line = nav.getBoundingClientRect().bottom + 12, active = null;
+    var visible = links.filter(function (a) { return sectionOf(a).offsetParent !== null; });
+    visible.forEach(function (a) { if (sectionOf(a).getBoundingClientRect().top <= line) active = a; });
+    // a lap alján az utolsó szakasz az aktuális akkor is, ha rövid
+    if (visible.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = visible[visible.length - 1];
+    if (active === current) return;
+    if (current) { current.classList.remove('active'); current.removeAttribute('aria-current'); }
+    current = active;
+    if (!active) return;
+    active.classList.add('active');
+    active.setAttribute('aria-current', 'location');
+    var ul = active.closest('ul'), ur = ul.getBoundingClientRect(), ar = active.getBoundingClientRect();
+    var left = ar.left - ur.left + ul.scrollLeft, right = left + ar.width;
+    if (left < ul.scrollLeft || right > ul.scrollLeft + ul.clientWidth) ul.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+  }
+  function schedule() { if (!ticking) { ticking = true; setTimeout(update, 40); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  document.addEventListener('input', schedule);   // a keresés elrejthet szakaszokat
+  document.addEventListener('toggle', schedule, true);
+  update();
+})();
+</script>
+

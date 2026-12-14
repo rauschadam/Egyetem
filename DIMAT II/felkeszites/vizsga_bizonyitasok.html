@@ -1,0 +1,940 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.setAttribute("data-theme", "dark");</script>
+<title>DIMAT II vizsga – bizonyítások</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+
+/* Layout: one reading column on squared exam paper; sticky section bar; solutions fold open like a turned page */
+:root {
+  --paper: #f5f7fa;
+  --grid: rgba(35, 70, 168, 0.06);
+  --card: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6574;
+  --rule: #d7dde6;
+  --accent: #2346a8;
+  --accent-soft: #e6ecfb;
+  --mark: #b8352a;
+  --mark-soft: #fbe9e6;
+  --ok: #2c7a4b;
+  --ok-soft: #e3f3e9;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-label: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f141b; --grid: rgba(143, 168, 255, 0.05); --card: #161c25; --ink: #e5e9f0; --muted: #9aa5b5;
+    --rule: #2a3442; --accent: #93abff; --accent-soft: #1d2846; --mark: #ff8b7b; --mark-soft: #3a1f1c;
+    --ok: #74d39c; --ok-soft: #173225; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f141b; --grid: rgba(143, 168, 255, 0.05); --card: #161c25; --ink: #e5e9f0; --muted: #9aa5b5;
+  --rule: #2a3442; --accent: #93abff; --accent-soft: #1d2846; --mark: #ff8b7b; --mark-soft: #3a1f1c;
+  --ok: #74d39c; --ok-soft: #173225; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: 18px; padding-block: 28px 80px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+.label { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+
+/* math */
+.m { font-family: var(--f-math); font-size: 1.04em; white-space: nowrap; }
+.m i { font-style: italic; }
+.mb { font-family: var(--f-math); font-size: 1.08em; display: block; padding: 6px 0 6px 14px; border-left: 2px solid var(--rule); margin: 8px 0; overflow-x: auto; }
+.mb i, .m i { font-style: italic; }
+sup, sub { line-height: 0; }
+
+/* header */
+header.hero { display: grid; gap: 14px; padding-block: 10px 26px; border-bottom: 2px solid var(--ink); }
+.hero .sub { color: var(--muted); max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.fact { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; min-width: 120px; }
+.fact b { font-family: var(--f-display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+
+nav.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin-inline: -18px; padding-inline: 18px; }
+nav.bar ul { list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+nav.bar a { display: block; white-space: nowrap; text-decoration: none; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink); padding: 6px 10px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); }
+nav.bar a:hover, nav.bar a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+section { padding-top: 44px; display: grid; gap: 18px; scroll-margin-top: 56px; }
+.section-head { display: grid; gap: 6px; }
+.section-head p { color: var(--muted); max-width: 64ch; }
+
+/* topic map table */
+.tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
+.pri { display: inline-block; font-family: var(--f-label); font-size: 0.7rem; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+.pri.hi { background: var(--mark-soft); color: var(--mark); }
+.pri.mid { background: var(--accent-soft); color: var(--accent); }
+.pri.lo { background: var(--ok-soft); color: var(--ok); }
+
+/* cheat sheet */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.rule-card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.rule-card h3 { font-size: 1rem; }
+.rule-card p, .rule-card li { font-size: 0.95rem; }
+.rule-card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* exercises */
+.task { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.task-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.task-head .no { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; }
+.task-head .src { font-family: var(--f-label); font-size: 0.72rem; color: var(--muted); }
+.task-head .pts { margin-left: auto; font-family: var(--f-label); font-size: 0.75rem; color: var(--accent); }
+.stmt { max-width: 70ch; }
+details { border-top: 1px dashed var(--rule); padding-top: 8px; }
+summary { cursor: pointer; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); list-style: none; display: inline-flex; gap: 8px; align-items: center; padding: 4px 0; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.8rem; }
+details[open] > summary::before { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sol { display: grid; gap: 8px; padding-top: 6px; max-width: 72ch; }
+.sol ol, .sol ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.ans { display: inline-block; background: var(--ok-soft); color: var(--ok); font-weight: 600; padding: 2px 9px; border-radius: 4px; }
+.warn { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
+.tip { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
+.sheetgroup { display: grid; gap: 12px; }
+.sheetgroup > h3 { padding-top: 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.sheetgroup > h3 .label { font-weight: 400; }
+
+/* euclid tables */
+.eu { overflow-x: auto; }
+.eu table { width: auto; font-family: var(--f-math); font-size: 1rem; background: transparent; }
+.eu td, .eu th { padding: 3px 12px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* cayley tables */
+.cay { display: flex; flex-wrap: wrap; gap: 14px; }
+.cay table { width: auto; font-family: var(--f-math); border: 1px solid var(--rule); }
+.cay td, .cay th { padding: 2px 9px; text-align: center; border: 1px solid var(--rule); }
+.cay th { font-family: var(--f-math); font-size: 0.95rem; text-transform: none; letter-spacing: 0; color: var(--ink); background: var(--accent-soft); }
+
+/* practice exam */
+.exam { display: grid; gap: 12px; }
+.exam-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; }
+.clock { font-family: var(--f-display); font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.clock.low { color: var(--mark); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font-family: var(--f-label); font-size: 0.8rem; padding: 7px 12px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--card); border-color: var(--accent); }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.score { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.95rem; }
+.score label { display: inline-flex; gap: 6px; align-items: center; font-family: var(--f-label); font-size: 0.75rem; color: var(--muted); }
+.score input { width: 3.4em; font-family: var(--f-math); font-size: 1rem; padding: 3px 5px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.verdict { font-family: var(--f-label); font-size: 0.8rem; padding: 4px 10px; border-radius: 4px; }
+.verdict.pass { background: var(--ok-soft); color: var(--ok); }
+.verdict.fail { background: var(--mark-soft); color: var(--mark); }
+
+.mistakes { display: grid; gap: 10px; counter-reset: none; }
+.mistake { display: grid; grid-template-columns: auto 1fr; gap: 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; }
+.mistake .x { font-family: var(--f-display); font-weight: 700; color: var(--mark); font-size: 1.2rem; line-height: 1.3; }
+
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.day { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.day ul { margin: 0; padding-left: 18px; font-size: 0.95rem; display: grid; gap: 3px; }
+
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
+
+
+/* back to subject page */
+.back { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--ink); text-decoration: none; font-family: var(--f-display); font-weight: 700; font-size: 1.02rem; line-height: 1; white-space: nowrap; transition: background .15s, color .15s; }
+.back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
+.back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
+.back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+@media (max-width: 520px) {
+  body { font-size: 1rem; }
+  .task { padding: 14px; }
+  .task-head .pts { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
+
+/* polynomial long division: one column per power of x */
+.pd { overflow-x: auto; }
+.pd table { width: auto; font-family: var(--f-math); font-size: 1rem; background: transparent; }
+.pd th, .pd td { padding: 2px 9px; text-align: right; font-variant-numeric: tabular-nums; border-bottom: 0; white-space: nowrap; }
+.pd th { font-family: var(--f-math); font-size: 0.88rem; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.pd td.lab { text-align: left; color: var(--muted); font-size: 0.9rem; padding-right: 18px; }
+.pd tr.prod td { color: var(--muted); }
+.pd tr.rem td { border-top: 1px solid var(--rule); }
+.pd tr.rem td.lab { border-top: 0; }
+.pd tr.fin td { color: var(--ok); font-weight: 600; }
+.sol { grid-template-columns: minmax(0, 1fr); }
+.sol .m { white-space: normal; }
+.caygroup { display: grid; gap: 4px; }
+.cays { display: flex; flex-wrap: wrap; gap: 18px; }
+.steps { display: grid; gap: 2px; }
+.note { background: var(--card); border: 1px dashed var(--mark); padding: 8px 12px; border-radius: 4px; font-size: 0.95rem; }
+.note b:first-child { color: var(--mark); font-family: var(--f-label); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-right: 6px; }
+
+/* matrices, binomials (3. Zh) */
+.mx { display: inline-table; vertical-align: middle; width: auto; border-collapse: separate; border-spacing: 0; margin: 3px 4px; font-family: var(--f-math); background: transparent; border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); border-radius: 8px; }
+.mx td { padding: 1px 7px; border: 0; text-align: center; font-size: 1rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.bn { display: inline-flex; flex-direction: column; vertical-align: middle; line-height: 1.05; font-size: 0.78em; text-align: center; margin: 0 1px; }
+div.mb .m, div.stmt .m { white-space: nowrap; }
+.sol .tbl td, .sol .tbl th { padding: 6px 10px; }
+.parts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.parts li { padding-left: 1.7em; text-indent: -1.7em; }
+.parts li > b:first-child { display: inline-block; width: 1.7em; text-indent: 0; color: var(--accent); font-family: var(--f-display); }
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <a class="back" href="../../index.html#/dimat2"><span class="arr" aria-hidden="true">←</span>Vissza: Diszkrét matematika II.</a>
+  <span class="label">Diszkrét matematika II. · vizsga</span>
+  <h1>Vizsgabizonyítások</h1>
+  <p class="sub">A vizsgán 3 bizonyítás lesz, egyenként 20 pontért, és legalább az egyikből 15 pontot kell elérni.</p>
+  <div class="facts">
+    <div class="fact"><span class="label">Tételek</span><b>26</b></div>
+    <div class="fact"><span class="label">A vizsgán</span><b>3</b></div>
+    <div class="fact"><span class="label">Pont</span><b>3 × 20</b></div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Fejezetek">
+  <ul>
+    <li><a class="nav-back" href="../../index.html#/dimat2" aria-label="Vissza: Diszkrét matematika II.">← DIMAT II</a></li>
+    <li><a href="#szam">Számelmélet</a></li>
+    <li><a href="#poli">Polinomok</a></li>
+    <li><a href="#kod">Kódelmélet</a></li>
+  </ul>
+</nav>
+
+<!-- SZÁMELMÉLET -->
+<section id="szam">
+  <div class="section-head">
+    <span class="label">1. fejezet · 12 tétel</span>
+    <h2>Számelmélet</h2>
+  </div>
+<article class="task" id="t-szam-1">
+  <div class="task-head"><span class="no">Sz1. A maradékos osztás tétele</span><span class="src">jegyzet 1.1. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Tetszőleges <span class="m"><i>a</i></span>, <span class="m"><i>b</i> ≠ 0</span> egész számokhoz egyértelműen léteznek <span class="m"><i>q</i></span>, <span class="m"><i>r</i></span> egészek úgy, hogy</p>
+      <div class="mb"><span class="m"><i>a</i> = <i>b</i><i>q</i> + <i>r</i></span> és <span class="m">0 ≤ <i>r</i> &lt; |<i>b</i>|</span>.</div>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>A bizonyítás két részből áll. Először megmutatjuk a <span class="m"><i>q</i></span>, <span class="m"><i>r</i></span> számok létezését, majd az egyértelműségüket.</p>
+      <p><b>Létezés.</b> Először tegyük fel, hogy <span class="m"><i>a</i> ≥ 0</span> és <span class="m"><i>b</i> &gt; 0</span>. Az állítást <span class="m"><i>a</i></span> szerinti teljes indukcióval bizonyítjuk.</p>
+      <p>Ha <span class="m"><i>a</i> &lt; <i>b</i></span>, akkor <span class="m"><i>q</i> = 0</span> és <span class="m"><i>r</i> = <i>a</i></span> megfelelő választás.</p>
+      <p>Tegyük fel most, hogy <span class="m"><i>a</i> ≥ <i>b</i></span>, és az állítás igaz minden <span class="m">0 ≤ <i>a</i>' &lt; <i>a</i></span> egész számra. Mivel</p>
+      <div class="mb"><span class="m">0 ≤ <i>a</i> − <i>b</i> &lt; <i>a</i></span>,</div>
+      <p>az indukciós feltevés szerint</p>
+      <div class="mb"><span class="m"><i>a</i> − <i>b</i> = <i>b</i><i>q</i>' + <i>r</i>'</span> és <span class="m">0 ≤ <i>r</i>' &lt; <i>b</i></span></div>
+      <p>valamilyen <span class="m"><i>q</i>', <i>r</i>' ∈ ℤ</span> egészekkel. Ekkor</p>
+      <div class="mb"><span class="m"><i>a</i> = <i>b</i>(<i>q</i>' + 1) + <i>r</i>'</span>,</div>
+      <p>így <span class="m"><i>q</i> = <i>q</i>' + 1</span> és <span class="m"><i>r</i> = <i>r</i>'</span> megfelelő választás.</p>
+      <p>Az általános <span class="m"><i>a</i> ∈ ℤ</span>, <span class="m"><i>b</i> ∈ ℤ ∖ {0}</span> eset az előjelek megfelelő kezelésével visszavezethető erre az esetre.</p>
+      <p><b>Egyértelműség.</b> Tegyük fel, hogy</p>
+      <div class="mb"><span class="m"><i>a</i> = <i>b</i><i>q</i> + <i>r</i> = <i>b</i><i>q</i>' + <i>r</i>'</span>, ahol <span class="m">0 ≤ <i>r</i>, <i>r</i>' &lt; |<i>b</i>|</span>.</div>
+      <p>Ekkor</p>
+      <div class="mb"><span class="m"><i>b</i>(<i>q</i> − <i>q</i>') = <i>r</i>' − <i>r</i></span>.</div>
+      <p>Ha <span class="m"><i>q</i> ≠ <i>q</i>'</span>, akkor</p>
+      <div class="mb"><span class="m">|<i>b</i>(<i>q</i> − <i>q</i>')| ≥ |<i>b</i>|</span>,</div>
+      <p>ugyanakkor</p>
+      <div class="mb"><span class="m">|<i>r</i>' − <i>r</i>| &lt; |<i>b</i>|</span>,</div>
+      <p>ami ellentmondás. Ezért <span class="m"><i>q</i> = <i>q</i>'</span>, és ebből <span class="m"><i>r</i> = <i>r</i>'</span> is következik.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-2">
+  <div class="task-head"><span class="no">Sz2. Számrendszerbeli felírás</span><span class="src">jegyzet 1.2. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m"><i>n</i> ≥ 0</span> egy nemnegatív egész szám és <span class="m"><i>g</i> ≥ 2</span> egy pozitív egész szám. Ekkor</p>
+      <div class="mb"><span class="m"><i>n</i> = Σ<sub><i>i</i>=0</sub><sup>ℓ</sup> <i>d</i><sub><i>i</i></sub><i>g</i><sup><i>i</i></sup></span>,&ensp; <span class="m"><i>d</i><sub>0</sub>, …, <i>d</i><sub>ℓ</sub> ∈ {0, 1, …, <i>g</i> − 1}</span>.</div>
+      <p>Továbbá, ha <span class="m"><i>d</i><sub>ℓ</sub> ≠ 0</span>, akkor a fenti felírás egyértelmű.</p>
+      <p>(A <span class="m"><i>d</i><sub><i>i</i></sub> = <i>d</i><sub><i>i</i></sub>(<i>n</i>)</span> számok az <span class="m"><i>n</i></span> szám számjegyei a <span class="m"><i>g</i></span> alapú számrendszerben.)</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>A bizonyítás két részből áll. Először megmutatjuk, hogy létezik a fenti felírás, majd második lépésben megmutatjuk, hogy ez a felírás egyértelmű.</p>
+      <p><b>Létezés.</b> Az állítást <span class="m"><i>n</i></span> szerinti teljes indukcióval bizonyítjuk.</p>
+      <p>Ha <span class="m">0 ≤ <i>n</i> &lt; <i>g</i></span>, akkor felírhatjuk <span class="m"><i>n</i></span>-et <span class="m"><i>n</i> = <i>d</i><sub>0</sub></span> alakban, ahol <span class="m"><i>d</i><sub>0</sub> = <i>n</i></span> (itt <span class="m">ℓ = 0</span>).</p>
+      <p>Tegyük fel most, hogy <span class="m"><i>n</i> ≥ <i>g</i></span>, és az állítás igaz minden <span class="m">0 ≤ <i>n</i>' &lt; <i>n</i></span> egész számra. A maradékos osztás tétele szerint</p>
+      <div class="mb"><span class="m"><i>n</i> = <i>q</i><i>g</i> + <i>r</i></span> és <span class="m">0 ≤ <i>r</i> &lt; <i>g</i></span></div>
+      <p>valamilyen <span class="m"><i>q</i>, <i>r</i> ∈ ℤ</span> egészekkel. Mivel</p>
+      <div class="mb"><span class="m">0 ≤ <i>q</i> = (<i>n</i> − <i>r</i>)/<i>g</i> &lt; <i>n</i></span>,</div>
+      <p>az indukciós feltevés szerint <span class="m"><i>q</i></span> felírható</p>
+      <div class="mb"><span class="m"><i>q</i> = Σ<sub><i>i</i>=0</sub><sup><i>m</i></sup> <i>d</i>'<sub><i>i</i></sub><i>g</i><sup><i>i</i></sup></span>, ahol <span class="m"><i>d</i>'<sub>0</sub>, …, <i>d</i>'<sub><i>m</i></sub> ∈ {0, 1, …, <i>g</i> − 1}</span>.</div>
+      <p>Ekkor</p>
+      <div class="mb"><span class="m"><i>n</i> = <i>r</i> + <i>g</i><i>q</i> = <i>r</i> + Σ<sub><i>i</i>=0</sub><sup><i>m</i></sup> <i>d</i>'<sub><i>i</i></sub><i>g</i><sup><i>i</i>+1</sup></span>.</div>
+      <p>Tehát a</p>
+      <div class="mb"><span class="m"><i>d</i><sub>0</sub> = <i>r</i></span>,&ensp; <span class="m"><i>d</i><sub><i>i</i>+1</sub> = <i>d</i>'<sub><i>i</i></sub></span> <span class="m">(<i>i</i> = 0, …, <i>m</i>)</span></div>
+      <p>választással megkapjuk a kívánt <span class="m"><i>n</i> = Σ<sub><i>i</i>=0</sub><sup><i>m</i>+1</sup> <i>d</i><sub><i>i</i></sub><i>g</i><sup><i>i</i></sup></span> felírást.</p>
+      <p><b>Egyértelműség.</b> Legyen</p>
+      <div class="mb"><span class="m">Σ<sub><i>i</i>=0</sub><sup>ℓ</sup> <i>d</i><sub><i>i</i></sub><i>g</i><sup><i>i</i></sup> = Σ<sub><i>i</i>=0</sub><sup><i>m</i></sup> <i>d</i>'<sub><i>i</i></sub><i>g</i><sup><i>i</i></sup></span>.</div>
+      <p>Feltehetjük, hogy <span class="m">ℓ ≥ <i>m</i></span>. Ha <span class="m">ℓ = <i>m</i></span>, akkor feltehetjük továbbá, hogy <span class="m"><i>d</i><sub>ℓ</sub> &gt; <i>d</i>'<sub>ℓ</sub></span> (az egyező legfelső jegyeket elhagyjuk, ha kell, a két oldalt megcseréljük). Ekkor mindkét oldalból kivonva <span class="m"><i>d</i>'<sub>ℓ</sub><i>g</i><sup>ℓ</sup></span>-et (ha <span class="m">ℓ &gt; <i>m</i></span>, akkor <span class="m"><i>d</i>'<sub>ℓ</sub> = 0</span>), feltehetjük, hogy</p>
+      <div class="mb"><span class="m">Σ<sub><i>i</i>=0</sub><sup>ℓ</sup> <i>d</i><sub><i>i</i></sub><i>g</i><sup><i>i</i></sup> = Σ<sub><i>i</i>=0</sub><sup>ℓ−1</sup> <i>d</i>'<sub><i>i</i></sub><i>g</i><sup><i>i</i></sup></span>,</div>
+      <p>ahol a bal oldalon a legfelső jegy továbbra is legalább 1. Ekkor</p>
+      <div class="mb"><span class="m">Σ<sub><i>i</i>=0</sub><sup>ℓ</sup> <i>d</i><sub><i>i</i></sub><i>g</i><sup><i>i</i></sup> ≥ <i>g</i><sup>ℓ</sup> &gt; <i>g</i><sup>ℓ</sup> − 1 = Σ<sub><i>i</i>=0</sub><sup>ℓ−1</sup> (<i>g</i> − 1)<i>g</i><sup><i>i</i></sup> ≥ Σ<sub><i>i</i>=0</sub><sup>ℓ−1</sup> <i>d</i>'<sub><i>i</i></sub><i>g</i><sup><i>i</i></sup></span>,</div>
+      <p>ami ellentmondás.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-3">
+  <div class="task-head"><span class="no">Sz3. Az euklideszi algoritmus és helyessége</span><span class="src">jegyzet 1.4. tétel (lnko létezése)</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p><b>Az algoritmus.</b> Legyenek <span class="m"><i>a</i>, <i>b</i> ∈ ℤ</span>. Mivel <span class="m">(±<i>a</i>, ±<i>b</i>) = (<i>a</i>, <i>b</i>)</span> és <span class="m">(<i>a</i>, <i>b</i>) = (<i>b</i>, <i>a</i>)</span>, feltehetjük, hogy <span class="m"><i>a</i> &gt; <i>b</i> &gt; 0</span>. Végezzük el a következő maradékos osztásokat:</p>
+      <div class="mb"><span class="m"><i>a</i> = <i>b</i><i>q</i><sub>1</sub> + <i>r</i><sub>1</sub></span>,&ensp; <span class="m">0 &lt; <i>r</i><sub>1</sub> &lt; <i>b</i></span>,<br><span class="m"><i>b</i> = <i>r</i><sub>1</sub><i>q</i><sub>2</sub> + <i>r</i><sub>2</sub></span>,&ensp; <span class="m">0 &lt; <i>r</i><sub>2</sub> &lt; <i>r</i><sub>1</sub></span>,<br><span class="m"><i>r</i><sub>1</sub> = <i>r</i><sub>2</sub><i>q</i><sub>3</sub> + <i>r</i><sub>3</sub></span>,&ensp; <span class="m">0 &lt; <i>r</i><sub>3</sub> &lt; <i>r</i><sub>2</sub></span>,<br>⋮<br><span class="m"><i>r</i><sub><i>n</i>−2</sub> = <i>r</i><sub><i>n</i>−1</sub><i>q</i><sub><i>n</i></sub> + <i>r</i><sub><i>n</i></sub></span>,&ensp; <span class="m">0 &lt; <i>r</i><sub><i>n</i></sub> &lt; <i>r</i><sub><i>n</i>−1</sub></span>,<br><span class="m"><i>r</i><sub><i>n</i>−1</sub> = <i>r</i><sub><i>n</i></sub><i>q</i><sub><i>n</i>+1</sub></span>,</div>
+      <p>ahol a következő maradék <span class="m"><i>r</i><sub><i>n</i>+1</sub> = 0</span>. Az algoritmus kimenete az utolsó nem nulla maradék, <span class="m"><i>r</i><sub><i>n</i></sub></span>.</p>
+      <p><b>Tétel (a legnagyobb közös osztó létezése).</b> Minden <span class="m"><i>a</i>, <i>b</i> ∈ ℤ</span> esetén létezik a <span class="m"><i>d</i> = (<i>a</i>, <i>b</i>)</span>. Az euklideszi algoritmus véges sok lépésben véget ér, és <span class="m"><i>r</i><sub><i>n</i></sub> = (<i>a</i>, <i>b</i>)</span>.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Ha <span class="m"><i>a</i> = 0</span> vagy <span class="m"><i>b</i> = 0</span>, akkor az állítás közvetlenül adódik, hiszen</p>
+      <div class="mb"><span class="m">(<i>a</i>, 0) = |<i>a</i>|</span>,&ensp; <span class="m">(0, <i>b</i>) = |<i>b</i>|</span>.</div>
+      <p>Ha <span class="m">|<i>a</i>| = |<i>b</i>| ≠ 0</span>, akkor <span class="m">(<i>a</i>, <i>b</i>) = |<i>a</i>|</span>. Ezért a továbbiakban feltehetjük, hogy <span class="m">|<i>a</i>| &gt; |<i>b</i>| &gt; 0</span>. Mivel <span class="m">(±<i>a</i>, ±<i>b</i>) = (<i>a</i>, <i>b</i>)</span>, feltehetjük, hogy <span class="m"><i>a</i> &gt; <i>b</i> &gt; 0</span>, és elvégezzük a fenti maradékos osztásokat.</p>
+      <p><b>Véges sok lépés.</b> Először megmutatjuk, hogy véges lépésben megkapjuk az <span class="m"><i>r</i><sub><i>n</i>+1</sub> = 0</span> maradékot. A maradékos osztás tétele szerint</p>
+      <div class="mb"><span class="m"><i>b</i> &gt; <i>r</i><sub>1</sub> &gt; ⋯ &gt; <i>r</i><sub><i>n</i></sub> &gt; 0</span>,</div>
+      <p>azaz legfeljebb <span class="m"><i>b</i> + 1</span> lépésben valóban véget ér az algoritmus.</p>
+      <p><b><span class="m"><i>r</i><sub><i>n</i></sub></span> közös osztó.</b> Megmutatjuk, hogy <span class="m"><i>r</i><sub><i>n</i></sub></span> az <span class="m">(<i>a</i>, <i>b</i>)</span> legnagyobb közös osztó. Ehhez először megmutatjuk, hogy <span class="m"><i>r</i><sub><i>n</i></sub></span> osztja mind <span class="m"><i>a</i></span>-t, mind <span class="m"><i>b</i></span>-t, azaz <i>egy</i> közös osztó. Az algoritmus utolsó sora szerint <span class="m"><i>r</i><sub><i>n</i></sub> | <i>r</i><sub><i>n</i>−1</sub></span>. Így, mivel <span class="m"><i>r</i><sub><i>n</i></sub></span> osztja az utolsó előtti sor jobb oldalát (<span class="m"><i>r</i><sub><i>n</i>−1</sub><i>q</i><sub><i>n</i></sub> + <i>r</i><sub><i>n</i></sub></span>), így osztja az <span class="m"><i>r</i><sub><i>n</i>−2</sub></span> bal oldalt is. Hasonlóan megmutatható, hogy így <span class="m"><i>r</i><sub><i>n</i></sub> | <i>r</i><sub>1</sub></span> és <span class="m"><i>r</i><sub><i>n</i></sub> | <i>r</i><sub>2</sub></span>. Ekkor a második sor szerint <span class="m"><i>r</i><sub><i>n</i></sub> | <i>b</i></span>, és így az első sor szerint <span class="m"><i>r</i><sub><i>n</i></sub> | <i>a</i></span>.</p>
+      <p><b><span class="m"><i>r</i><sub><i>n</i></sub></span> a legnagyobb közös osztó.</b> Legyen <span class="m"><i>c</i></span> egy tetszőleges közös osztója <span class="m"><i>a</i></span>-nak és <span class="m"><i>b</i></span>-nek. Megmutatjuk, hogy <span class="m"><i>c</i> | <i>r</i><sub><i>n</i></sub></span>. Hasonlóan az előző részhez, mivel <span class="m"><i>c</i> | <i>a</i></span> és <span class="m"><i>c</i> | <i>b</i></span>, így az első sor szerint <span class="m"><i>c</i> | <i>r</i><sub>1</sub> = <i>a</i> − <i>b</i><i>q</i><sub>1</sub></span>. Ekkor a második sor szerint <span class="m"><i>c</i> | <i>r</i><sub>2</sub> = <i>b</i> − <i>r</i><sub>1</sub><i>q</i><sub>2</sub></span>. Hasonlóan <span class="m"><i>c</i> | <i>r</i><sub><i>i</i></sub></span>, speciálisan <span class="m"><i>c</i> | <i>r</i><sub><i>n</i></sub></span>.</p>
+      <p>Tehát <span class="m"><i>r</i><sub><i>n</i></sub></span> közös osztó, és minden közös osztó osztja, azaz <span class="m"><i>r</i><sub><i>n</i></sub> = (<i>a</i>, <i>b</i>)</span>.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-4">
+  <div class="task-head"><span class="no">Sz4. Az euklideszi algoritmus futási ideje</span><span class="src">jegyzet 1.5. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Adott <span class="m"><i>a</i>, <i>b</i> ∈ ℤ</span> esetén, ha <span class="m">1 &lt; <i>b</i> &lt; <i>a</i></span>, akkor az euklideszi algoritmus legfeljebb <span class="m">2(1 + log <i>b</i>)</span> lépésben véget ér.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Legyenek <span class="m"><i>r</i><sub><i>i</i></sub></span> az algoritmus során megkapott maradékok (<span class="m"><i>a</i> = <i>b</i><i>q</i><sub>1</sub> + <i>r</i><sub>1</sub></span>, <span class="m"><i>b</i> = <i>r</i><sub>1</sub><i>q</i><sub>2</sub> + <i>r</i><sub>2</sub></span>, …, <span class="m"><i>r</i><sub><i>n</i>−2</sub> = <i>r</i><sub><i>n</i>−1</sub><i>q</i><sub><i>n</i></sub> + <i>r</i><sub><i>n</i></sub></span>, <span class="m"><i>r</i><sub><i>n</i>−1</sub> = <i>r</i><sub><i>n</i></sub><i>q</i><sub><i>n</i>+1</sub></span>). Megmutatjuk, hogy</p>
+      <div class="mb">(4) <span class="m"><i>r</i><sub><i>i</i></sub> &lt; <i>r</i><sub><i>i</i>−2</sub>/2</span>,&ensp; <span class="m"><i>i</i> = 2, …, <i>n</i></span>.</div>
+      <p>Az algoritmus <span class="m"><i>i</i></span>-edik sora szerint <span class="m"><i>r</i><sub><i>i</i>−2</sub> = <i>r</i><sub><i>i</i>−1</sub><i>q</i><sub><i>i</i></sub> + <i>r</i><sub><i>i</i></sub></span>. Mivel <span class="m"><i>r</i><sub><i>i</i></sub> &lt; <i>r</i><sub><i>i</i>−1</sub></span>, így</p>
+      <div class="mb"><span class="m"><i>r</i><sub><i>i</i>−2</sub> = <i>r</i><sub><i>i</i>−1</sub><i>q</i><sub><i>i</i></sub> + <i>r</i><sub><i>i</i></sub> &gt; <i>r</i><sub><i>i</i></sub><i>q</i><sub><i>i</i></sub> + <i>r</i><sub><i>i</i></sub> ≥ 2<i>r</i><sub><i>i</i></sub></span>,</div>
+      <p>mivel <span class="m"><i>q</i><sub><i>i</i></sub> ≥ 1</span>, így (4) teljesül.</p>
+      <p>Ha <span class="m"><i>n</i></span> páratlan, akkor (4)-et ismételten alkalmazva</p>
+      <div class="mb"><span class="m"><i>b</i> &gt; <i>r</i><sub>1</sub> &gt; 2<i>r</i><sub>3</sub> &gt; 2<sup>2</sup><i>r</i><sub>5</sub> &gt; ⋯ &gt; 2<sup>(<i>n</i>−1)/2</sup><i>r</i><sub><i>n</i></sub> ≥ 2<sup>(<i>n</i>−1)/2</sup></span>,</div>
+      <p>így</p>
+      <div class="mb"><span class="m"><i>n</i> &lt; 1 + 2 log <i>b</i></span>.</div>
+      <p>Ha <span class="m"><i>n</i></span> páros, akkor</p>
+      <div class="mb"><span class="m"><i>b</i> &gt; <i>r</i><sub>1</sub> &gt; 2<i>r</i><sub>3</sub> &gt; 2<sup>2</sup><i>r</i><sub>5</sub> &gt; ⋯ &gt; 2<sup>(<i>n</i>−2)/2</sup><i>r</i><sub><i>n</i>−1</sub> ≥ 2<sup>(<i>n</i>−2)/2</sup></span>,</div>
+      <p>így</p>
+      <div class="mb"><span class="m"><i>n</i> &lt; 2 + 2 log <i>b</i></span>.</div>
+      <p>Azaz mindkét esetben teljesül a korlát a futási időre.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-5">
+  <div class="task-head"><span class="no">Sz5. A kongruencia ekvivalenciareláció</span><span class="src">jegyzet 1.9. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Adott <span class="m"><i>m</i> ≥ 2</span> esetén a kongruencia (<span class="m"><i>a</i> ≡ <i>b</i> mod <i>m</i></span>, ha <span class="m"><i>m</i> | <i>a</i> − <i>b</i></span>) egy <b>ekvivalencia reláció</b> <span class="m">ℤ</span>-n, azaz reflexív, szimmetrikus és tranzitív.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Megmutatjuk, hogy az <span class="m">≡</span> reláció fix <span class="m"><i>m</i></span> esetén ekvivalencia reláció, azaz <i>reflexív</i>, <i>tranzitív</i> és <i>szimmetrikus</i>.</p>
+      <p><b>Reflexivitás.</b> Minden <span class="m"><i>a</i></span> egész esetén <span class="m"><i>m</i> | (<i>a</i> − <i>a</i>) = 0</span>, így definíció szerint <span class="m"><i>a</i> ≡ <i>a</i> mod <i>m</i></span>.</p>
+      <p><b>Tranzitivitás.</b> Legyen</p>
+      <div class="mb"><span class="m"><i>a</i> ≡ <i>b</i> mod <i>m</i></span> és <span class="m"><i>b</i> ≡ <i>c</i> mod <i>m</i></span>.</div>
+      <p>Definíció szerint ekkor</p>
+      <div class="mb"><span class="m"><i>m</i> | <i>a</i> − <i>b</i></span> és <span class="m"><i>m</i> | <i>b</i> − <i>c</i></span>.</div>
+      <p>Ekkor</p>
+      <div class="mb"><span class="m"><i>m</i> | (<i>a</i> − <i>b</i>) + (<i>b</i> − <i>c</i>) = <i>a</i> − <i>c</i></span>,</div>
+      <p>azaz <span class="m"><i>a</i> ≡ <i>c</i> mod <i>m</i></span>.</p>
+      <p><b>Szimmetria.</b> Legyen <span class="m"><i>a</i> ≡ <i>b</i> mod <i>m</i></span>. Ekkor <span class="m"><i>m</i> | <i>a</i> − <i>b</i> = (−1) · (<i>b</i> − <i>a</i>)</span>, így <span class="m"><i>m</i> | <i>b</i> − <i>a</i></span>, azaz <span class="m"><i>b</i> ≡ <i>a</i> mod <i>m</i></span>.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-6">
+  <div class="task-head"><span class="no">Sz6. A kongruencia kompatibilitása a műveletekkel</span><span class="src">jegyzet 1.10. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyenek <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i> ∈ ℤ</span> és <span class="m"><i>m</i> ≥ 2</span>. Ekkor</p>
+      <div class="mb"><span class="m"><i>a</i> ≡ <i>b</i> mod <i>m</i></span> és <span class="m"><i>c</i> ≡ <i>d</i> mod <i>m</i></span></div>
+      <p>esetén</p>
+      <ol>
+        <li><span class="m"><i>a</i> + <i>c</i> ≡ <i>b</i> + <i>d</i> mod <i>m</i></span>;</li>
+        <li><span class="m"><i>a</i> · <i>c</i> ≡ <i>b</i> · <i>d</i> mod <i>m</i></span>.</li>
+      </ol>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Az (1) összefüggés bizonyításához vegyük észre, hogy</p>
+      <div class="mb"><span class="m">(<i>a</i> + <i>c</i>) − (<i>b</i> + <i>d</i>) = (<i>a</i> − <i>b</i>) + (<i>c</i> − <i>d</i>)</span>.</div>
+      <p>Mivel itt mindkét tag osztható <span class="m"><i>m</i></span>-mel, így az összeg is.</p>
+      <p>A (2) összefüggés bizonyításához vegyük észre, hogy</p>
+      <div class="mb"><span class="m"><i>a</i> · <i>c</i> − <i>b</i> · <i>d</i> = (<i>a</i> − <i>b</i>)<i>c</i> + <i>b</i>(<i>c</i> − <i>d</i>)</span>.</div>
+      <p>Itt szintén osztható mindkét tag <span class="m"><i>m</i></span>-mel, így az összegük is.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-7">
+  <div class="task-head"><span class="no">Sz7. Lineáris diofantikus egyenletek megoldhatósága</span><span class="src">jegyzet 1.7. tétel (+ 1.6. tétel)</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Minden <span class="m"><i>a</i>, <i>b</i>, <i>c</i> ∈ ℤ</span> esetén, ahol <span class="m"><i>a</i></span> és <span class="m"><i>b</i></span> nem egyszerre nulla, pontosan akkor oldható meg az</p>
+      <div class="mb">(7) <span class="m"><i>a</i><i>x</i> + <i>b</i><i>y</i> = <i>c</i></span></div>
+      <p>egyenlet egész számok körében, ha <span class="m">(<i>a</i>, <i>b</i>) | <i>c</i></span>. Ekkor, ha <span class="m"><i>x</i><sub>0</sub></span>, <span class="m"><i>y</i><sub>0</sub></span> megoldásai az egyenletnek, az összes megoldás</p>
+      <div class="mb"><span class="m"><i>x</i><sub><i>k</i></sub> = <i>x</i><sub>0</sub> + <i>k</i> · <i>b</i>/(<i>a</i>, <i>b</i>)</span>,&ensp; <span class="m"><i>y</i><sub><i>k</i></sub> = <i>y</i><sub>0</sub> − <i>k</i> · <i>a</i>/(<i>a</i>, <i>b</i>)</span>,&ensp; <span class="m"><i>k</i> ∈ ℤ</span></div>
+      <p>alakban írható.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p><b>Szükségesség.</b> Először megmutatjuk, hogy az <span class="m">(<i>a</i>, <i>b</i>) | <i>c</i></span> feltétel egy <i>szükséges</i> feltétel. Ehhez tegyük fel, hogy léteznek <span class="m"><i>x</i>, <i>y</i> ∈ ℤ</span> számok, melyek kielégítik a (7) egyenletet. Ekkor <span class="m">(<i>a</i>, <i>b</i>)</span> osztja a bal oldalt, így a jobb oldalt is.</p>
+      <p><b>Elégségesség.</b> Tegyük fel, hogy <span class="m">(<i>a</i>, <i>b</i>) | <i>c</i></span> teljesül. Legyen továbbá <span class="m"><i>x</i>'</span>, <span class="m"><i>y</i>'</span> az</p>
+      <div class="mb"><span class="m"><i>a</i><i>x</i>' + <i>b</i><i>y</i>' = (<i>a</i>, <i>b</i>)</span></div>
+      <p>egyenlet megoldása (ilyen létezik az 1.6. tétel szerint, lásd lent). Ekkor az egyenletet <span class="m"><i>c</i>/(<i>a</i>, <i>b</i>) ∈ ℤ</span> egésszel szorozva kapjuk, hogy</p>
+      <div class="mb"><span class="m"><i>a</i><i>x</i>' · <i>c</i>/(<i>a</i>, <i>b</i>) + <i>b</i><i>y</i>' · <i>c</i>/(<i>a</i>, <i>b</i>) = <i>c</i></span>,</div>
+      <p>azaz <span class="m"><i>x</i> = <i>x</i>'<i>c</i>/(<i>a</i>, <i>b</i>)</span> és <span class="m"><i>y</i> = <i>y</i>'<i>c</i>/(<i>a</i>, <i>b</i>)</span> megoldásai a (7) egyenletnek.</p>
+      <p><b>Minden <span class="m"><i>x</i><sub><i>k</i></sub></span>, <span class="m"><i>y</i><sub><i>k</i></sub></span> megoldás.</b> Tegyük fel, hogy <span class="m"><i>x</i><sub>0</sub></span>, <span class="m"><i>y</i><sub>0</sub></span> tetszőleges megoldása a (7) egyenletnek. Ekkor megmutatjuk, hogy <span class="m"><i>x</i><sub><i>k</i></sub></span>, <span class="m"><i>y</i><sub><i>k</i></sub></span> is az. Valóban,</p>
+      <div class="mb"><span class="m"><i>a</i><i>x</i><sub><i>k</i></sub> + <i>b</i><i>y</i><sub><i>k</i></sub> = <i>a</i>(<i>x</i><sub>0</sub> + <i>k</i> · <i>b</i>/(<i>a</i>, <i>b</i>)) + <i>b</i>(<i>y</i><sub>0</sub> − <i>k</i> · <i>a</i>/(<i>a</i>, <i>b</i>)) = <i>a</i><i>x</i><sub>0</sub> + <i>b</i><i>y</i><sub>0</sub> = <i>c</i></span>.</div>
+      <p><b>Más megoldás nincs.</b> Legyen most <span class="m"><i>x</i></span>, <span class="m"><i>y</i></span> egy tetszőleges megoldása a (7) egyenletnek. Mivel</p>
+      <div class="mb"><span class="m"><i>a</i><i>x</i><sub>0</sub> + <i>b</i><i>y</i><sub>0</sub> = <i>c</i> = <i>a</i><i>x</i> + <i>b</i><i>y</i></span>,</div>
+      <p>ezért</p>
+      <div class="mb">(9) <span class="m"><i>a</i>(<i>x</i><sub>0</sub> − <i>x</i>) = <i>b</i>(<i>y</i> − <i>y</i><sub>0</sub>)</span>.</div>
+      <p>Jelölje <span class="m"><i>d</i> = (<i>a</i>, <i>b</i>)</span>. Ekkor</p>
+      <div class="mb"><span class="m">(<i>a</i>/<i>d</i>)(<i>x</i><sub>0</sub> − <i>x</i>) = (<i>b</i>/<i>d</i>)(<i>y</i> − <i>y</i><sub>0</sub>)</span>, és <span class="m">(<i>a</i>/<i>d</i>, <i>b</i>/<i>d</i>) = 1</span>.</div>
+      <p>Ezért</p>
+      <div class="mb"><span class="m"><i>a</i>/<i>d</i> | <i>y</i> − <i>y</i><sub>0</sub></span>,</div>
+      <p>tehát létezik <span class="m"><i>k</i> ∈ ℤ</span> úgy, hogy</p>
+      <div class="mb"><span class="m"><i>y</i> − <i>y</i><sub>0</sub> = <i>k</i> · <i>a</i>/<i>d</i></span>.</div>
+      <p>Ezt a (9) egyenletbe visszahelyettesítve kapjuk, hogy</p>
+      <div class="mb"><span class="m"><i>x</i><sub>0</sub> − <i>x</i> = <i>k</i> · <i>b</i>/<i>d</i></span>.</div>
+      <p>Így</p>
+      <div class="mb"><span class="m"><i>x</i> = <i>x</i><sub>0</sub> − <i>k</i> · <i>b</i>/<i>d</i></span>,&ensp; <span class="m"><i>y</i> = <i>y</i><sub>0</sub> + <i>k</i> · <i>a</i>/<i>d</i></span>.</div>
+      <p>Mivel <span class="m"><i>k</i></span> végigfut az egész számokon, <span class="m">−<i>k</i></span> is végigfut rajtuk, ezért ez ekvivalens az</p>
+      <div class="mb"><span class="m"><i>x</i><sub><i>k</i></sub> = <i>x</i><sub>0</sub> + <i>k</i> · <i>b</i>/<i>d</i></span>,&ensp; <span class="m"><i>y</i><sub><i>k</i></sub> = <i>y</i><sub>0</sub> − <i>k</i> · <i>a</i>/<i>d</i></span>,&ensp; <span class="m"><i>k</i> ∈ ℤ</span></div>
+      <p>alakban megadott megoldásokkal.</p>
+      <p><b>Az 1.6. tétel (<span class="m"><i>a</i><i>x</i> + <i>b</i><i>y</i> = (<i>a</i>, <i>b</i>)</span> megoldható) bizonyítása — bővített euklideszi algoritmus.</b> Legyenek <span class="m"><i>r</i><sub>1</sub>, <i>r</i><sub>2</sub>, …, <i>r</i><sub><i>n</i></sub></span> az euklideszi algoritmus során kapott maradékok (<span class="m"><i>r</i><sub><i>i</i>−2</sub> = <i>r</i><sub><i>i</i>−1</sub><i>q</i><sub><i>i</i></sub> + <i>r</i><sub><i>i</i></sub></span>, <span class="m"><i>r</i><sub><i>n</i></sub> = (<i>a</i>, <i>b</i>)</span>). Legyen továbbá <span class="m"><i>r</i><sub>−1</sub> = <i>a</i></span> és <span class="m"><i>r</i><sub>0</sub> = <i>b</i></span>. Indukcióval megmutatjuk, hogy minden <span class="m">−1 ≤ <i>i</i> ≤ <i>n</i></span> esetén vannak olyan <span class="m"><i>x</i><sub><i>i</i></sub>, <i>y</i><sub><i>i</i></sub> ∈ ℤ</span> számok, melyekre</p>
+      <div class="mb">(6) <span class="m"><i>a</i><i>x</i><sub><i>i</i></sub> + <i>b</i><i>y</i><sub><i>i</i></sub> = <i>r</i><sub><i>i</i></sub></span>,</div>
+      <p>speciálisan <span class="m"><i>a</i><i>x</i><sub><i>n</i></sub> + <i>b</i><i>y</i><sub><i>n</i></sub> = <i>r</i><sub><i>n</i></sub> = (<i>a</i>, <i>b</i>)</span>, azaz <span class="m"><i>x</i>' = <i>x</i><sub><i>n</i></sub></span>, <span class="m"><i>y</i>' = <i>y</i><sub><i>n</i></sub></span> megfelelő.</p>
+      <p>Az <span class="m"><i>i</i> = −1, 0</span> eset közvetlenül adódik (<span class="m"><i>a</i> · 1 + <i>b</i> · 0 = <i>a</i></span>, <span class="m"><i>a</i> · 0 + <i>b</i> · 1 = <i>b</i></span>). Általában, ha <span class="m"><i>j</i> &lt; <i>i</i></span> esetén igaz, akkor tekintsük az algoritmus <span class="m"><i>i</i></span>-edik egyenletét,</p>
+      <div class="mb"><span class="m"><i>r</i><sub><i>i</i></sub> = <i>r</i><sub><i>i</i>−2</sub> − <i>q</i><sub><i>i</i></sub><i>r</i><sub><i>i</i>−1</sub></span>.</div>
+      <p>Ekkor a (6) egyenletet <span class="m"><i>i</i> − 1</span>, illetve <span class="m"><i>i</i> − 2</span> indexre használva</p>
+      <div class="mb"><span class="m"><i>r</i><sub><i>i</i></sub> = <i>r</i><sub><i>i</i>−2</sub> − <i>q</i><sub><i>i</i></sub><i>r</i><sub><i>i</i>−1</sub> = (<i>a</i><i>x</i><sub><i>i</i>−2</sub> + <i>b</i><i>y</i><sub><i>i</i>−2</sub>) − <i>q</i><sub><i>i</i></sub>(<i>a</i><i>x</i><sub><i>i</i>−1</sub> + <i>b</i><i>y</i><sub><i>i</i>−1</sub>)</span><br><span class="m">= <i>a</i>(<i>x</i><sub><i>i</i>−2</sub> − <i>q</i><sub><i>i</i></sub><i>x</i><sub><i>i</i>−1</sub>) + <i>b</i>(<i>y</i><sub><i>i</i>−2</sub> − <i>q</i><sub><i>i</i></sub><i>y</i><sub><i>i</i>−1</sub>)</span>,</div>
+      <p>azaz</p>
+      <div class="mb"><span class="m"><i>x</i><sub><i>i</i></sub> = <i>x</i><sub><i>i</i>−2</sub> − <i>q</i><sub><i>i</i></sub><i>x</i><sub><i>i</i>−1</sub></span>,&ensp; <span class="m"><i>y</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i>−2</sub> − <i>q</i><sub><i>i</i></sub><i>y</i><sub><i>i</i>−1</sub></span></div>
+      <p>választással teljesül (6).</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-8">
+  <div class="task-head"><span class="no">Sz8. Lineáris kongruenciák megoldása</span><span class="src">jegyzet 1.12. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyenek <span class="m"><i>a</i>, <i>b</i> ∈ ℤ</span> és <span class="m"><i>m</i> ≥ 2</span>. Ekkor az</p>
+      <div class="mb">(10) <span class="m"><i>a</i><i>x</i> ≡ <i>b</i> mod <i>m</i></span></div>
+      <p>lineáris kongruencia pontosan akkor oldható meg, ha <span class="m">(<i>a</i>, <i>m</i>) | <i>b</i></span>. Ebben az esetben <span class="m">(<i>a</i>, <i>m</i>)</span> inkongruens megoldás van modulo <span class="m"><i>m</i></span>, és ezek</p>
+      <div class="mb"><span class="m"><i>x</i><sub><i>k</i></sub> = <i>x</i><sub>0</sub> + <i>k</i> · <i>m</i>/(<i>a</i>, <i>m</i>)</span>,&ensp; <span class="m"><i>k</i> = 0, …, (<i>a</i>, <i>m</i>) − 1</span></div>
+      <p>alakban írhatóak, ahol <span class="m"><i>x</i><sub>0</sub></span> egy tetszőleges megoldása a kongruenciának.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>A (10) kongruenciát átírhatjuk</p>
+      <div class="mb">(11) <span class="m"><i>a</i><i>x</i> + <i>m</i><i>y</i> = <i>b</i></span></div>
+      <p>alakban, ahol <span class="m"><i>y</i> ∈ ℤ</span>. Ennek az egyenletnek pontosan akkor van megoldása az 1.7. tétel (lineáris diofantikus egyenletek) szerint, ha <span class="m">(<i>a</i>, <i>m</i>) | <i>b</i></span>, és ekkor az összes <span class="m"><i>x</i></span> megoldás felírható</p>
+      <div class="mb"><span class="m"><i>x</i><sub><i>k</i></sub> = <i>x</i><sub>0</sub> + <i>k</i> · <i>m</i>/(<i>a</i>, <i>m</i>)</span>,&ensp; <span class="m"><i>k</i> ∈ ℤ</span></div>
+      <p>alakban.</p>
+      <p>Továbbá</p>
+      <div class="mb"><span class="m"><i>x</i><sub><i>k</i></sub> ≡ <i>x</i><sub>ℓ</sub> mod <i>m</i></span></div>
+      <p>pontosan akkor teljesül, ha</p>
+      <div class="mb"><span class="m">(<i>k</i> − ℓ) · <i>m</i>/(<i>a</i>, <i>m</i>) ≡ 0 mod <i>m</i></span>.</div>
+      <p>Ez pontosan akkor teljesül, ha</p>
+      <div class="mb"><span class="m">(<i>a</i>, <i>m</i>) | <i>k</i> − ℓ</span>,</div>
+      <p>azaz</p>
+      <div class="mb"><span class="m"><i>k</i> ≡ ℓ mod (<i>a</i>, <i>m</i>)</span>.</div>
+      <p>Így az</p>
+      <div class="mb"><span class="m"><i>x</i><sub><i>k</i></sub></span>,&ensp; <span class="m"><i>k</i> = 0, …, (<i>a</i>, <i>m</i>) − 1</span></div>
+      <p>megoldások páronként inkongruensek modulo <span class="m"><i>m</i></span>, és minden más megoldás kongruens ezek közül pontosan eggyel.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-9">
+  <div class="task-head"><span class="no">Sz9. Kongruenciák egyszerűsítése</span><span class="src">jegyzet 1.11. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyenek <span class="m"><i>a</i>, <i>b</i>, <i>c</i> ∈ ℤ</span> és <span class="m"><i>m</i> ≥ 2</span>. Ekkor</p>
+      <div class="mb"><span class="m"><i>a</i><i>b</i> ≡ <i>a</i><i>c</i> mod <i>m</i></span> ⟺ <span class="m"><i>b</i> ≡ <i>c</i> mod <i>m</i>/(<i>a</i>, <i>m</i>)</span>.</div>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p><b>⟹:</b> Tegyük fel, hogy</p>
+      <div class="mb"><span class="m"><i>a</i><i>b</i> ≡ <i>a</i><i>c</i> mod <i>m</i></span>.</div>
+      <p>Legyen <span class="m"><i>d</i> = (<i>a</i>, <i>m</i>)</span>, és írjuk fel</p>
+      <div class="mb"><span class="m"><i>m</i> = (<i>m</i>/<i>d</i>) · <i>d</i></span> és <span class="m"><i>a</i> = (<i>a</i>/<i>d</i>) · <i>d</i></span>.</div>
+      <p>Mivel <span class="m"><i>d</i></span> az <span class="m"><i>m</i></span> és <span class="m"><i>a</i></span> legnagyobb közös osztója, ezért <span class="m"><i>m</i>/<i>d</i></span> és <span class="m"><i>a</i>/<i>d</i></span> már relatív prímek lesznek. Ugyanis, ha lenne egy <span class="m"><i>d</i>' &gt; 1</span> közös osztójuk, akkor <span class="m">(<i>m</i>, <i>a</i>)</span> nem <span class="m"><i>d</i></span>, hanem <span class="m"><i>d</i> · <i>d</i>'</span> lenne.</p>
+      <p>A fenti kongruenciát (<span class="m"><i>m</i> | <i>a</i><i>b</i> − <i>a</i><i>c</i> = <i>a</i>(<i>b</i> − <i>c</i>)</span>) ekkor felírhatjuk a következő formában:</p>
+      <div class="mb"><span class="m">(<i>m</i>/<i>d</i>) · <i>d</i> | (<i>a</i>/<i>d</i>) · <i>d</i>(<i>b</i> − <i>c</i>)</span>.</div>
+      <p>Itt <span class="m"><i>d</i></span>-vel egyszerűsítve kapjuk, hogy</p>
+      <div class="mb"><span class="m"><i>m</i>/<i>d</i> | (<i>a</i>/<i>d</i>)(<i>b</i> − <i>c</i>)</span>.</div>
+      <p>Azonban, mivel <span class="m"><i>m</i>/<i>d</i></span> és <span class="m"><i>a</i>/<i>d</i></span> relatív prímek, <span class="m"><i>m</i>/<i>d</i></span>-nek osztania kell a <span class="m"><i>b</i> − <i>c</i></span> tagot, azaz <span class="m"><i>b</i> ≡ <i>c</i> mod <i>m</i>/<i>d</i></span>.</p>
+      <p><b>⟸:</b> Ha <span class="m"><i>m</i>/(<i>a</i>, <i>m</i>)</span> osztja <span class="m"><i>b</i> − <i>c</i></span>-t, akkor mindkét tagot beszorozva <span class="m">(<i>a</i>, <i>m</i>)</span>-mel kapjuk, hogy <span class="m"><i>m</i></span> osztja <span class="m">(<i>a</i>, <i>m</i>) · (<i>b</i> − <i>c</i>)</span> kifejezést is. Ezt az oszthatóságot <span class="m"><i>a</i>/(<i>a</i>, <i>m</i>)</span>-mel beszorozva kapjuk, hogy</p>
+      <div class="mb"><span class="m"><i>m</i> | <i>a</i>/(<i>a</i>, <i>m</i>) · (<i>a</i>, <i>m</i>)(<i>b</i> − <i>c</i>) = <i>a</i>(<i>b</i> − <i>c</i>) = <i>a</i><i>b</i> − <i>a</i><i>c</i></span>,</div>
+      <p>azaz <span class="m"><i>a</i><i>b</i> ≡ <i>a</i><i>c</i> mod <i>m</i></span>.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-10">
+  <div class="task-head"><span class="no">Sz10. A kínai maradéktétel</span><span class="src">jegyzet 1.13. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyenek <span class="m"><i>n</i><sub>1</sub>, …, <i>n</i><sub><i>k</i></sub> &gt; 1</span> páronként relatív prím egészek és <span class="m"><i>c</i><sub>1</sub>, …, <i>c</i><sub><i>k</i></sub></span> tetszőleges egészek. Tekintsük az</p>
+      <div class="mb">(12) <span class="m"><i>x</i> ≡ <i>c</i><sub>1</sub> mod <i>n</i><sub>1</sub></span><br><span class="m"><i>x</i> ≡ <i>c</i><sub>2</sub> mod <i>n</i><sub>2</sub></span><br>⋮<br><span class="m"><i>x</i> ≡ <i>c</i><sub><i>k</i></sub> mod <i>n</i><sub><i>k</i></sub></span></div>
+      <p>szimultán kongruencia-rendszert. Ekkor a (12) kongruencia-rendszernek egyértelmű megoldása van modulo <span class="m"><i>n</i><sub>1</sub> ⋯ <i>n</i><sub><i>k</i></sub></span>.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Az állítást <span class="m"><i>k</i></span> szerinti teljes indukcióval bizonyítjuk.</p>
+      <p><b>A <span class="m"><i>k</i> = 2</span> eset, létezés.</b> Mivel <span class="m">(<i>n</i><sub>1</sub>, <i>n</i><sub>2</sub>) = 1</span>, ezért az 1.6. tétel (bővített euklideszi algoritmus) szerint léteznek olyan <span class="m"><i>u</i>, <i>v</i> ∈ ℤ</span> egészek, amelyekre</p>
+      <div class="mb"><span class="m"><i>u</i><i>n</i><sub>1</sub> + <i>v</i><i>n</i><sub>2</sub> = 1</span>.</div>
+      <p>Legyen</p>
+      <div class="mb"><span class="m"><i>c</i><sub>1,2</sub> = <i>c</i><sub>2</sub><i>u</i><i>n</i><sub>1</sub> + <i>c</i><sub>1</sub><i>v</i><i>n</i><sub>2</sub></span>.</div>
+      <p>Ekkor</p>
+      <div class="mb"><span class="m"><i>c</i><sub>1,2</sub> ≡ <i>c</i><sub>1</sub><i>v</i><i>n</i><sub>2</sub> = <i>c</i><sub>1</sub>(<i>u</i><i>n</i><sub>1</sub> + <i>v</i><i>n</i><sub>2</sub>) ≡ <i>c</i><sub>1</sub> mod <i>n</i><sub>1</sub></span>.</div>
+      <p>Hasonlóan</p>
+      <div class="mb"><span class="m"><i>c</i><sub>1,2</sub> ≡ <i>c</i><sub>2</sub> mod <i>n</i><sub>2</sub></span>.</div>
+      <p>Tehát a kongruenciarendszernek van megoldása.</p>
+      <p><b>A <span class="m"><i>k</i> = 2</span> eset, egyértelműség.</b> Most tegyük fel, hogy <span class="m"><i>x</i></span> és <span class="m"><i>y</i></span> is megoldása a rendszernek. Ekkor</p>
+      <div class="mb"><span class="m"><i>x</i> ≡ <i>y</i> mod <i>n</i><sub>1</sub></span> és <span class="m"><i>x</i> ≡ <i>y</i> mod <i>n</i><sub>2</sub></span>,</div>
+      <p>tehát</p>
+      <div class="mb"><span class="m"><i>n</i><sub>1</sub> | <i>x</i> − <i>y</i></span> és <span class="m"><i>n</i><sub>2</sub> | <i>x</i> − <i>y</i></span>.</div>
+      <p>Mivel <span class="m">(<i>n</i><sub>1</sub>, <i>n</i><sub>2</sub>) = 1</span>, ezért</p>
+      <div class="mb"><span class="m"><i>n</i><sub>1</sub><i>n</i><sub>2</sub> | <i>x</i> − <i>y</i></span>,</div>
+      <p>azaz</p>
+      <div class="mb"><span class="m"><i>x</i> ≡ <i>y</i> mod <i>n</i><sub>1</sub><i>n</i><sub>2</sub></span>.</div>
+      <p>Így a megoldás modulo <span class="m"><i>n</i><sub>1</sub><i>n</i><sub>2</sub></span> egyértelmű.</p>
+      <p><b>Indukciós lépés.</b> Tegyük fel most, hogy az állítás igaz <span class="m"><i>k</i> − 1</span> kongruenciára. Az indukciós feltevés szerint létezik egyértelmű</p>
+      <div class="mb"><span class="m"><i>c</i><sub>1,…,<i>k</i>−1</sub> mod <i>n</i><sub>1</sub> ⋯ <i>n</i><sub><i>k</i>−1</sub></span></div>
+      <p>megoldás, amelyre</p>
+      <div class="mb"><span class="m"><i>c</i><sub>1,…,<i>k</i>−1</sub> ≡ <i>c</i><sub><i>i</i></sub> mod <i>n</i><sub><i>i</i></sub></span>,&ensp; <span class="m"><i>i</i> = 1, …, <i>k</i> − 1</span>.</div>
+      <p>Mivel az <span class="m"><i>n</i><sub><i>i</i></sub></span> számok páronként relatív prímek,</p>
+      <div class="mb"><span class="m">(<i>n</i><sub>1</sub> ⋯ <i>n</i><sub><i>k</i>−1</sub>, <i>n</i><sub><i>k</i></sub>) = 1</span>.</div>
+      <p>Ezért a <span class="m"><i>k</i> = 2</span> esetet alkalmazhatjuk az</p>
+      <div class="mb"><span class="m"><i>x</i> ≡ <i>c</i><sub>1,…,<i>k</i>−1</sub> mod <i>n</i><sub>1</sub> ⋯ <i>n</i><sub><i>k</i>−1</sub></span>,<br><span class="m"><i>x</i> ≡ <i>c</i><sub><i>k</i></sub> mod <i>n</i><sub><i>k</i></sub></span></div>
+      <p>rendszerre. Így ennek a rendszernek egyértelmű megoldása van modulo <span class="m"><i>n</i><sub>1</sub> ⋯ <i>n</i><sub><i>k</i></sub></span>. Ez éppen az eredeti kongruenciarendszer egyértelmű megoldása.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-11">
+  <div class="task-head"><span class="no">Sz11. Az Euler–Fermat-tétel</span><span class="src">jegyzet 1.16. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m"><i>a</i> ∈ ℤ</span> és <span class="m"><i>n</i> ≥ 2</span>. Ha <span class="m">(<i>a</i>, <i>n</i>) = 1</span>, akkor</p>
+      <div class="mb"><span class="m"><i>a</i><sup>φ(<i>n</i>)</sup> ≡ 1 mod <i>n</i></span>,</div>
+      <p>ahol <span class="m">φ(<i>n</i>) = |{<i>i</i> : 1 ≤ <i>i</i> ≤ <i>n</i>, (<i>n</i>, <i>i</i>) = 1}|</span> az Euler-féle függvény.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Adott <span class="m"><i>b</i> ∈ ℤ</span> esetén tekintsük az</p>
+      <div class="mb"><span class="m"><i>a</i><i>x</i> ≡ <i>b</i> mod <i>n</i></span></div>
+      <p>lineáris kongruenciát. Mivel <span class="m">(<i>a</i>, <i>n</i>) = 1</span>, így az 1.12. tétel szerint minden <span class="m"><i>b</i></span>-hez pontosan egy <span class="m"><i>x</i></span> megoldás létezik modulo <span class="m"><i>n</i></span>. Azaz a <span class="m">{0, 1, …, <i>n</i> − 1}</span> halmazon az <span class="m"><i>x</i> ↦ <i>a</i><i>x</i> mod <i>n</i></span> egy <i>injektív</i> hozzárendelés.</p>
+      <p>Ha ezt a leképezést az <span class="m">{<i>x</i> : 1 ≤ <i>x</i> &lt; <i>n</i>, (<i>x</i>, <i>n</i>) = 1}</span> halmazon tekintjük, akkor már nem csak injektív, hanem szürjektív is lesz, azaz ezen a halmazon ez egy egyértelmű hozzárendelés (ha <span class="m">(<i>x</i>, <i>n</i>) = 1</span>, akkor <span class="m">(<i>a</i><i>x</i>, <i>n</i>) = 1</span> is, tehát a halmazt önmagába képezi, és egy véges halmaz injektív önmagába képezése szürjektív). Másként megfogalmazva, az</p>
+      <div class="mb"><span class="m">{<i>x</i> : 1 ≤ <i>x</i> &lt; <i>n</i>, (<i>x</i>, <i>n</i>) = 1}</span> és <span class="m">{<i>a</i><i>x</i> mod <i>n</i> : 1 ≤ <i>x</i> &lt; <i>n</i>, (<i>x</i>, <i>n</i>) = 1}</span></div>
+      <p>halmazok elemei ugyanazok (ha halmazokat elemenként definiálunk, a felsorolás sorrendje nem számít). Speciálisan, ha a fenti halmazok elemeit összeszorozzuk, ugyanazt a mennyiséget kapjuk:</p>
+      <div class="mb">(13) <span class="m">Π<sub>1≤<i>x</i>&lt;<i>n</i>, (<i>x</i>,<i>n</i>)=1</sub> <i>x</i> ≡ Π<sub>1≤<i>x</i>&lt;<i>n</i>, (<i>x</i>,<i>n</i>)=1</sub> <i>a</i><i>x</i> = <i>a</i><sup>φ(<i>n</i>)</sup> Π<sub>1≤<i>x</i>&lt;<i>n</i>, (<i>x</i>,<i>n</i>)=1</sub> <i>x</i> mod <i>n</i></span>,</div>
+      <p>felhasználva a <span class="m">φ</span> függvény definícióját (a szorzatban <span class="m">φ(<i>n</i>)</span> tényező van). Mivel az <span class="m">{<i>x</i> : 1 ≤ <i>x</i> &lt; <i>n</i>, (<i>x</i>, <i>n</i>) = 1}</span> halmaz elemei mind relatív prímek <span class="m"><i>n</i></span>-hez, így</p>
+      <div class="mb"><span class="m">(Π<sub>1≤<i>x</i>&lt;<i>n</i>, (<i>x</i>,<i>n</i>)=1</sub> <i>x</i>, <i>n</i>) = 1</span>.</div>
+      <p>Így az 1.11. tétel (egyszerűsítés) szerint a</p>
+      <div class="mb"><span class="m">Π<sub>1≤<i>x</i>&lt;<i>n</i>, (<i>x</i>,<i>n</i>)=1</sub> <i>x</i></span></div>
+      <p>mennyiséggel egyszerűsíthetjük a (13) kongruencia mindkét oldalát (a modulus <span class="m"><i>n</i>/1 = <i>n</i></span> marad), megkapva a kívánt</p>
+      <div class="mb"><span class="m"><i>a</i><sup>φ(<i>n</i>)</sup> ≡ 1 mod <i>n</i></span></div>
+      <p>összefüggést.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-szam-12">
+  <div class="task-head"><span class="no">Sz12. Az RSA titkosítás és helyessége</span><span class="src">a jegyzetben nem szerepel, saját kidolgozás</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p><b>Kulcsgenerálás.</b> Válasszunk két különböző (nagy) <span class="m"><i>p</i></span>, <span class="m"><i>q</i></span> prímszámot, és legyen</p>
+      <div class="mb"><span class="m"><i>n</i> = <i>p</i><i>q</i></span>,&ensp; <span class="m">φ(<i>n</i>) = (<i>p</i> − 1)(<i>q</i> − 1)</span>.</div>
+      <p>Válasszunk egy <span class="m">1 &lt; <i>e</i> &lt; φ(<i>n</i>)</span> egészet, amelyre <span class="m">(<i>e</i>, φ(<i>n</i>)) = 1</span>, és határozzuk meg azt az <span class="m">1 ≤ <i>d</i> &lt; φ(<i>n</i>)</span> egészet, amelyre</p>
+      <div class="mb"><span class="m"><i>e</i><i>d</i> ≡ 1 mod φ(<i>n</i>)</span></div>
+      <p>(ez a lineáris kongruencia az 1.12. tétel szerint megoldható, mert <span class="m">(<i>e</i>, φ(<i>n</i>)) = 1</span>; a megoldást a bővített euklideszi algoritmus adja). A <b>nyilvános kulcs</b> az <span class="m">(<i>n</i>, <i>e</i>)</span> pár, a <b>titkos kulcs</b> <span class="m"><i>d</i></span> (a <span class="m"><i>p</i></span>, <span class="m"><i>q</i></span>, <span class="m">φ(<i>n</i>)</span> számokat is titokban tartjuk).</p>
+      <p><b>Titkosítás.</b> Az üzenet egy <span class="m">0 ≤ <i>m</i> &lt; <i>n</i></span> egész; a titkosított üzenet</p>
+      <div class="mb"><span class="m"><i>c</i> = <i>m</i><sup><i>e</i></sup> mod <i>n</i></span>.</div>
+      <p><b>Visszafejtés.</b> A <span class="m"><i>c</i></span> titkosított üzenetből</p>
+      <div class="mb"><span class="m"><i>m</i> = <i>c</i><sup><i>d</i></sup> mod <i>n</i></span>.</div>
+      <p><b>Tétel (az RSA helyessége).</b> Minden <span class="m">0 ≤ <i>m</i> &lt; <i>n</i></span> üzenetre <span class="m"><i>c</i><sup><i>d</i></sup> mod <i>n</i> = <i>m</i></span>, azaz <span class="m"><i>m</i><sup><i>e</i><i>d</i></sup> ≡ <i>m</i> mod <i>n</i></span>.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Mivel <span class="m"><i>e</i><i>d</i> ≡ 1 mod φ(<i>n</i>)</span> és <span class="m"><i>e</i>, <i>d</i> ≥ 1</span>, létezik <span class="m"><i>k</i> ≥ 0</span> egész, amelyre</p>
+      <div class="mb"><span class="m"><i>e</i><i>d</i> = 1 + <i>k</i> · φ(<i>n</i>) = 1 + <i>k</i>(<i>p</i> − 1)(<i>q</i> − 1)</span>.</div>
+      <p>A kompatibilitás (1.10. tétel) miatt <span class="m"><i>c</i> ≡ <i>m</i><sup><i>e</i></sup> mod <i>n</i></span>-ből <span class="m"><i>c</i><sup><i>d</i></sup> ≡ <i>m</i><sup><i>e</i><i>d</i></sup> mod <i>n</i></span>, ezért elég megmutatni, hogy <span class="m"><i>m</i><sup><i>e</i><i>d</i></sup> ≡ <i>m</i> mod <i>n</i></span>.</p>
+      <p><b>1. eset: <span class="m">(<i>m</i>, <i>n</i>) = 1</span>.</b> Ekkor az Euler–Fermat-tétel szerint <span class="m"><i>m</i><sup>φ(<i>n</i>)</sup> ≡ 1 mod <i>n</i></span>, így</p>
+      <div class="mb"><span class="m"><i>m</i><sup><i>e</i><i>d</i></sup> = <i>m</i> · (<i>m</i><sup>φ(<i>n</i>)</sup>)<sup><i>k</i></sup> ≡ <i>m</i> · 1<sup><i>k</i></sup> = <i>m</i> mod <i>n</i></span>.</div>
+      <p><b>2. eset: tetszőleges <span class="m"><i>m</i></span></b> (ez az <span class="m">(<i>m</i>, <i>n</i>) ≠ 1</span> esetet is lefedi). Megmutatjuk, hogy <span class="m"><i>m</i><sup><i>e</i><i>d</i></sup> ≡ <i>m</i> mod <i>p</i></span>.</p>
+      <ul>
+        <li>Ha <span class="m"><i>p</i> | <i>m</i></span>, akkor <span class="m"><i>m</i> ≡ 0 mod <i>p</i></span>, így <span class="m"><i>m</i><sup><i>e</i><i>d</i></sup> ≡ 0 ≡ <i>m</i> mod <i>p</i></span>.</li>
+        <li>Ha <span class="m"><i>p</i> ∤ <i>m</i></span>, akkor <span class="m">(<i>m</i>, <i>p</i>) = 1</span>, és az Euler–Fermat-tétel <span class="m"><i>p</i></span> modulusra (<span class="m">φ(<i>p</i>) = <i>p</i> − 1</span>) azt adja, hogy <span class="m"><i>m</i><sup><i>p</i>−1</sup> ≡ 1 mod <i>p</i></span>. Így</li>
+      </ul>
+      <div class="mb"><span class="m"><i>m</i><sup><i>e</i><i>d</i></sup> = <i>m</i> · (<i>m</i><sup><i>p</i>−1</sup>)<sup><i>k</i>(<i>q</i>−1)</sup> ≡ <i>m</i> · 1 = <i>m</i> mod <i>p</i></span>.</div>
+      <p>Ugyanígy <span class="m"><i>m</i><sup><i>e</i><i>d</i></sup> ≡ <i>m</i> mod <i>q</i></span>. Tehát <span class="m"><i>p</i> | <i>m</i><sup><i>e</i><i>d</i></sup> − <i>m</i></span> és <span class="m"><i>q</i> | <i>m</i><sup><i>e</i><i>d</i></sup> − <i>m</i></span>, és mivel <span class="m"><i>p</i> ≠ <i>q</i></span> prímek, <span class="m">(<i>p</i>, <i>q</i>) = 1</span>, ezért</p>
+      <div class="mb"><span class="m"><i>n</i> = <i>p</i><i>q</i> | <i>m</i><sup><i>e</i><i>d</i></sup> − <i>m</i></span>, azaz <span class="m"><i>m</i><sup><i>e</i><i>d</i></sup> ≡ <i>m</i> mod <i>n</i></span>.</div>
+      <p>Végül <span class="m"><i>c</i><sup><i>d</i></sup> ≡ <i>m</i><sup><i>e</i><i>d</i></sup> ≡ <i>m</i> mod <i>n</i></span>, és mivel <span class="m">0 ≤ <i>m</i> &lt; <i>n</i></span>, a <span class="m"><i>c</i><sup><i>d</i></sup></span> szám <span class="m"><i>n</i></span>-nel vett osztási maradéka éppen <span class="m"><i>m</i></span>, azaz a visszafejtés az eredeti üzenetet adja.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+</section>
+
+<!-- POLINOMOK -->
+<section id="poli">
+  <div class="section-head">
+    <span class="label">2. fejezet · 6 tétel</span>
+    <h2>Polinomok</h2>
+  </div>
+<article class="task" id="t-poli-1">
+  <div class="task-head"><span class="no">P1. Polinomok maradékos osztása</span><span class="src">jegyzet 2.21. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen 𝕂 egy test. Legyen <span class="m"><i>f</i>, <i>g</i> ∈ 𝕂[<i>x</i>]</span>, <span class="m"><i>g</i> ≠ 0</span>. Ekkor egyértelműen léteznek olyan <span class="m"><i>q</i>, <i>r</i> ∈ 𝕂[<i>x</i>]</span> polinomok, hogy</p>
+      <div class="mb">(14) <span class="m"><i>f</i> = <i>q</i> · <i>g</i> + <i>r</i></span>,&ensp; <span class="m">deg <i>r</i> &lt; deg <i>g</i></span>.</div>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p><b>Létezés.</b> A létezés bizonyítása algoritmikus. Ezt <span class="m">deg <i>f</i></span> szerinti teljes indukcióval bizonyítjuk.</p>
+      <p>Ha <span class="m">deg <i>f</i> &lt; deg <i>g</i></span>, akkor az <span class="m"><i>f</i> = 0 · <i>g</i> + <i>f</i></span>, azaz <span class="m"><i>q</i> = 0</span>, <span class="m"><i>r</i> = <i>f</i></span> választás eleget tesz a feltételnek.</p>
+      <p>Tegyük fel, hogy ha <span class="m">deg <i>f</i> &lt; <i>n</i></span>, akkor azt fel tudjuk írni (14) alakban. Legyen most <span class="m">deg <i>f</i> = <i>n</i></span>, és legyen</p>
+      <div class="mb"><span class="m"><i>f</i> = <i>c</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup> + ⋯ + <i>c</i><sub>0</sub></span>,&ensp; <span class="m"><i>g</i> = <i>d</i><sub><i>k</i></sub><i>x</i><sup><i>k</i></sup> + ⋯ + <i>d</i><sub>0</sub></span></div>
+      <p>(ahol <span class="m"><i>n</i> ≥ <i>k</i></span> az indukciós lépés szerint). Legyen</p>
+      <div class="mb">(15) <span class="m"><i>f̃</i> = <i>f</i> − (<i>c</i><sub><i>n</i></sub>/<i>d</i><sub><i>k</i></sub>) <i>x</i><sup><i>n</i>−<i>k</i></sup><i>g</i></span>.</div>
+      <p>Ekkor <span class="m">deg <i>f̃</i> &lt; <i>n</i></span> (az <span class="m"><i>x</i><sup><i>n</i></sup></span>-es tag kiesik), így az indukciós feltevés szerint fel tudjuk azt írni (14) alakban:</p>
+      <div class="mb"><span class="m"><i>f̃</i> = <i>q̃</i> · <i>g</i> + <i>r̃</i></span>,&ensp; <span class="m">deg <i>r̃</i> &lt; deg <i>g</i></span>.</div>
+      <p>Ekkor az</p>
+      <div class="mb"><span class="m"><i>f</i> = (<i>q̃</i> + (<i>c</i><sub><i>n</i></sub>/<i>d</i><sub><i>k</i></sub>) <i>x</i><sup><i>n</i>−<i>k</i></sup>) · <i>g</i> + <i>r̃</i></span>,&ensp; <span class="m">deg <i>r̃</i> &lt; deg <i>g</i></span></div>
+      <p>felírás eleget tesz a feltételnek, azaz választhatjuk <span class="m"><i>q</i> = <i>q̃</i> + (<i>c</i><sub><i>n</i></sub>/<i>d</i><sub><i>k</i></sub>) <i>x</i><sup><i>n</i>−<i>k</i></sup></span> és <span class="m"><i>r</i> = <i>r̃</i></span>.</p>
+      <p><b>Egyértelműség.</b> A felírás egyértelműségét indirekt bizonyítjuk. Legyen</p>
+      <div class="mb"><span class="m"><i>f</i> = <i>q</i> · <i>g</i> + <i>r</i> = <i>q̃</i> · <i>g</i> + <i>r̃</i></span>,&ensp; <span class="m">deg <i>r</i>, deg <i>r̃</i> &lt; deg <i>g</i></span>.</div>
+      <p>Ekkor</p>
+      <div class="mb">(16) <span class="m"><i>g</i>(<i>q</i> − <i>q̃</i>) = <i>r̃</i> − <i>r</i></span>.</div>
+      <p>Az indirekt feltevés miatt <span class="m"><i>q</i> ≠ <i>q̃</i></span>, így (16) bal oldalán szereplő polinom foka</p>
+      <div class="mb"><span class="m">deg(<i>g</i>(<i>q</i> − <i>q̃</i>)) = deg <i>g</i> + deg(<i>q</i> − <i>q̃</i>) ≥ deg <i>g</i></span>.</div>
+      <p>Másrészt</p>
+      <div class="mb"><span class="m">deg(<i>r̃</i> − <i>r</i>) ≤ max{deg <i>r̃</i>, deg <i>r</i>} &lt; deg <i>g</i></span>,</div>
+      <p>ami ellentmondás. Ezért <span class="m"><i>q</i> = <i>q̃</i></span>, és ekkor (16) alapján <span class="m"><i>r</i> = <i>r̃</i></span>.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-poli-2">
+  <div class="task-head"><span class="no">P2. Polinom foka és gyökszáma</span><span class="src">jegyzet 2.22. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen 𝕂 egy test. Legyen <span class="m"><i>f</i> ∈ 𝕂[<i>x</i>]</span> egy nem-nulla polinom. Ekkor <span class="m"><i>f</i></span>-nek legfeljebb <span class="m">deg <i>f</i></span> gyöke lehet.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>A tételt <span class="m">deg <i>f</i></span> szerinti teljes indukcióval bizonyítjuk.</p>
+      <p>Legyen <span class="m">deg <i>f</i> = 0</span>, azaz <span class="m"><i>f</i> = <i>c</i><sub>0</sub> ≠ 0</span> egy nem-nulla konstans polinom. Ekkor <span class="m"><i>f</i></span>-nek nincs gyöke, így az állítás igaz.</p>
+      <p>Tegyük most fel, hogy <span class="m"><i>n</i></span>-nél kisebb fokú polinomokra igaz az állítás, és legyen <span class="m"><i>f</i></span> egy <span class="m">deg <i>f</i> = <i>n</i></span> fokú polinom.</p>
+      <p>Ha <span class="m"><i>f</i></span>-nek nincs gyöke, akkor az állítás nyilvánvalóan igaz. Ellenkező esetben legyen <span class="m"><i>x</i><sub>1</sub> ∈ 𝕂</span> az <span class="m"><i>f</i></span> egy gyöke: <span class="m"><i>f</i>(<i>x</i><sub>1</sub>) = 0</span>. Osszuk el maradékosan <span class="m"><i>f</i></span>-et az <span class="m"><i>x</i> − <i>x</i><sub>1</sub></span> elsőfokú polinommal:</p>
+      <div class="mb">(17) <span class="m"><i>f</i> = (<i>x</i> − <i>x</i><sub>1</sub>)<i>q</i> + <i>r</i></span>,&ensp; <span class="m">deg <i>r</i> &lt; deg(<i>x</i> − <i>x</i><sub>1</sub>) = 1</span>,</div>
+      <p>azaz <span class="m"><i>r</i></span> vagy 0, vagy egy nem-nulla konstans polinom. Speciálisan <span class="m"><i>r</i> ∈ 𝕂</span>. Helyettesítsük be a (17) alakba az <span class="m"><i>x</i><sub>1</sub></span> értéket:</p>
+      <div class="mb"><span class="m">0 = <i>f</i>(<i>x</i><sub>1</sub>) = (<i>x</i><sub>1</sub> − <i>x</i><sub>1</sub>) · <i>q</i>(<i>x</i><sub>1</sub>) + <i>r</i></span>.</div>
+      <p>Azaz <span class="m"><i>r</i> = 0</span>, így <span class="m"><i>f</i> = (<i>x</i> − <i>x</i><sub>1</sub>) · <i>q</i></span>. Továbbá, ha <span class="m"><i>x</i><sub>2</sub> ≠ <i>x</i><sub>1</sub></span> az <span class="m"><i>f</i></span>-nek egy másik gyöke,</p>
+      <div class="mb"><span class="m">0 = <i>f</i>(<i>x</i><sub>2</sub>) = (<i>x</i><sub>2</sub> − <i>x</i><sub>1</sub>) · <i>q</i>(<i>x</i><sub>2</sub>)</span>,</div>
+      <p>azaz <span class="m"><i>x</i><sub>2</sub></span> <span class="m"><i>q</i></span>-nak szintén gyöke (mivel <span class="m"><i>x</i><sub>2</sub> − <i>x</i><sub>1</sub> ≠ 0</span> és 𝕂 test). Azaz <span class="m"><i>f</i></span>-nek az <span class="m"><i>x</i><sub>1</sub></span>-től különböző összes gyöke gyöke lesz <span class="m"><i>q</i></span>-nak. Azonban az indukció alapján tudjuk, hogy <span class="m"><i>q</i></span>-nak legfeljebb <span class="m">deg <i>q</i> = <i>n</i> − 1</span> gyöke lehet, így <span class="m"><i>f</i></span>-nek legfeljebb <span class="m">1 + deg <i>q</i> = <i>n</i> = deg <i>f</i></span> gyöke lehet.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-poli-3">
+  <div class="task-head"><span class="no">P3. Az euklideszi algoritmus polinomokra és helyessége</span><span class="src">jegyzet 2.27. tétel, 1. algoritmus</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p><b>Az algoritmus (euklideszi algoritmus).</b> Legyen 𝕂 test, <span class="m"><i>f</i>, <i>g</i> ∈ 𝕂[<i>x</i>]</span>, <span class="m"><i>g</i> ≠ 0</span>. Tekintsük a polinomok maradékos osztásának a következő sorozatát:</p>
+      <div class="mb"><span class="m"><i>f</i> = <i>q</i><sub>1</sub><i>g</i> + <i>r</i><sub>1</sub></span>,&ensp; <span class="m">deg <i>r</i><sub>1</sub> &lt; deg <i>g</i></span><br><span class="m"><i>g</i> = <i>q</i><sub>2</sub><i>r</i><sub>1</sub> + <i>r</i><sub>2</sub></span>,&ensp; <span class="m">deg <i>r</i><sub>2</sub> &lt; deg <i>r</i><sub>1</sub></span><br><span class="m"><i>r</i><sub>1</sub> = <i>q</i><sub>3</sub><i>r</i><sub>2</sub> + <i>r</i><sub>3</sub></span>,&ensp; <span class="m">deg <i>r</i><sub>3</sub> &lt; deg <i>r</i><sub>2</sub></span><br>⋮<br><span class="m"><i>r</i><sub>ℓ−2</sub> = <i>q</i><sub>ℓ</sub><i>r</i><sub>ℓ−1</sub> + <i>r</i><sub>ℓ</sub></span>,&ensp; <span class="m">deg <i>r</i><sub>ℓ</sub> &lt; deg <i>r</i><sub>ℓ−1</sub></span><br><span class="m"><i>r</i><sub>ℓ−1</sub> = <i>q</i><sub>ℓ+1</sub><i>r</i><sub>ℓ</sub></span></div>
+      <p>Legyen <span class="m"><i>c</i> ≠ 0</span> az <span class="m"><i>r</i><sub>ℓ</sub></span> (utolsó nem nulla maradék) főegyütthatója. Ekkor <span class="m">(<i>f</i>, <i>g</i>) = (1/<i>c</i>) <i>r</i><sub>ℓ</sub></span>.</p>
+      <p><b>Tétel.</b> Legyen 𝕂 test és <span class="m"><i>f</i>, <i>g</i> ∈ 𝕂[<i>x</i>]</span>. Ekkor létezik <span class="m"><i>f</i></span>-nek és <span class="m"><i>g</i></span>-nek az <span class="m">(<i>f</i>, <i>g</i>)</span> legnagyobb közös osztója; az algoritmus véges sok lépésben véget ér, és a kiszámolt <span class="m">(1/<i>c</i>) <i>r</i><sub>ℓ</sub></span> polinom a legnagyobb közös osztó.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Ha <span class="m"><i>g</i> = 0</span>, akkor az állítás a definícióból közvetlenül következik (<span class="m">(<i>f</i>, 0) = (1/<i>c</i>) <i>f</i></span>, ahol <span class="m"><i>c</i></span> az <span class="m"><i>f</i></span> főegyütthatója). Tegyük fel ezért a továbbiakban, hogy <span class="m"><i>g</i> ≠ 0</span>, és alkalmazzuk az euklideszi algoritmust. Megmutatjuk, hogy</p>
+      <ol>
+        <li>az algoritmus véges lépésben véget ér;</li>
+        <li>a kiszámolt <span class="m">(1/<i>c</i>) <i>r</i><sub>ℓ</sub></span> polinom valóban a legnagyobb közös osztó.</li>
+      </ol>
+      <p>Az 1. állítás igazolásához vegyük észre, hogy az <span class="m"><i>r</i><sub><i>i</i></sub></span> maradékok fokai szigorúan csökkenő sorozatot alkotnak (<span class="m">deg <i>g</i> &gt; deg <i>r</i><sub>1</sub> &gt; deg <i>r</i><sub>2</sub> &gt; ⋯ ≥ 0</span>), így legfeljebb <span class="m">deg <i>g</i> + 1</span> lépésben véget ér az algoritmus.</p>
+      <p>A 2. állítás igazolásához a legnagyobb közös osztó definíciójának három tulajdonságát kell ellenőrizni: (1) 1 főegyütthatós; (2) közös osztó; (3) minden közös osztó osztja.</p>
+      <p><b>(1)</b> Vegyük észre, hogy <span class="m">(1/<i>c</i>) <i>r</i><sub>ℓ</sub></span> főegyütthatója 1, így teljesíti az 1. tulajdonságot.</p>
+      <p><b>(2)</b> A 2. tulajdonság teljesüléséhez elég megmutatni, hogy <span class="m"><i>r</i><sub>ℓ</sub></span> egy közös osztó (konstans szorzó nem változtat az oszthatóságon). Tekintsük az algoritmus maradékos osztásait, és legyen <span class="m"><i>r</i><sub>−1</sub> = <i>f</i></span> és <span class="m"><i>r</i><sub>0</sub> = <i>g</i></span>. Az utolsó sor szerint <span class="m"><i>r</i><sub>ℓ</sub> | <i>r</i><sub>ℓ−1</sub></span>. Ekkor az utolsó előtti sor szerint <span class="m"><i>r</i><sub>ℓ</sub> | <i>q</i><sub>ℓ</sub><i>r</i><sub>ℓ−1</sub> + <i>r</i><sub>ℓ</sub> = <i>r</i><sub>ℓ−2</sub></span>. Általában, ha <span class="m"><i>r</i><sub>ℓ</sub> | <i>r</i><sub><i>i</i></sub>, <i>r</i><sub><i>i</i>−1</sub></span>, akkor <span class="m"><i>r</i><sub>ℓ</sub> | <i>q</i><sub><i>i</i></sub><i>r</i><sub><i>i</i>−1</sub> + <i>r</i><sub><i>i</i></sub> = <i>r</i><sub><i>i</i>−2</sub></span>. Speciálisan <span class="m"><i>r</i><sub>ℓ</sub> | <i>r</i><sub>0</sub> = <i>g</i></span> és <span class="m"><i>r</i><sub>ℓ</sub> | <i>r</i><sub>−1</sub> = <i>f</i></span>.</p>
+      <p><b>(3)</b> A 3. tulajdonság teljesüléséhez legyen <span class="m"><i>h</i> | <i>f</i>, <i>g</i></span>. Ekkor megmutatjuk, hogy <span class="m"><i>h</i> | <i>r</i><sub>ℓ</sub></span>. Az algoritmus első maradékos osztása szerint <span class="m"><i>h</i> | <i>f</i> − <i>q</i><sub>1</sub><i>g</i> = <i>r</i><sub>1</sub></span>. Hasonlóan, a második maradékos osztás szerint <span class="m"><i>h</i> | <i>g</i> − <i>q</i><sub>2</sub><i>r</i><sub>1</sub> = <i>r</i><sub>2</sub></span>. Általában, ha <span class="m"><i>h</i> | <i>r</i><sub><i>i</i>−2</sub>, <i>r</i><sub><i>i</i>−1</sub></span>, akkor <span class="m"><i>h</i> | <i>r</i><sub><i>i</i>−2</sub> − <i>q</i><sub><i>i</i></sub><i>r</i><sub><i>i</i>−1</sub> = <i>r</i><sub><i>i</i></sub></span>. Speciálisan <span class="m"><i>h</i> | <i>r</i><sub>ℓ</sub></span>, így <span class="m"><i>h</i> | (1/<i>c</i>) <i>r</i><sub>ℓ</sub></span> is.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-poli-4">
+  <div class="task-head"><span class="no">P4. A formális derivált szorzatszabálya</span><span class="src">jegyzet 2.33. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m"><i>f</i>, <i>g</i> ∈ 𝕂[<i>x</i>]</span>. Ekkor</p>
+      <div class="mb"><span class="m">(<i>f</i> · <i>g</i>)' = <i>f</i>' · <i>g</i> + <i>f</i> · <i>g</i>'</span>.</div>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Legyen <span class="m"><i>f</i> = <i>c</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup> + ⋯ + <i>c</i><sub>0</sub></span> és <span class="m"><i>g</i> = <i>d</i><sub><i>m</i></sub><i>x</i><sup><i>m</i></sup> + ⋯ + <i>d</i><sub>0</sub></span>. Ekkor</p>
+      <div class="mb"><span class="m">(<i>f</i><i>g</i>)' = ((<i>c</i><sub><i>n</i></sub><i>x</i><sup><i>n</i></sup> + ⋯ + <i>c</i><sub>0</sub>)(<i>d</i><sub><i>m</i></sub><i>x</i><sup><i>m</i></sup> + ⋯ + <i>d</i><sub>0</sub>))' = (Σ<sub><i>i</i>,<i>j</i></sub> <i>c</i><sub><i>i</i></sub><i>d</i><sub><i>j</i></sub><i>x</i><sup><i>i</i>+<i>j</i></sup>)' = Σ<sub><i>i</i>,<i>j</i></sub> (<i>c</i><sub><i>i</i></sub><i>d</i><sub><i>j</i></sub><i>x</i><sup><i>i</i>+<i>j</i></sup>)'</span></div>
+      <p>(az utolsó lépésben a definíció 3. szabálya, <span class="m">(<i>f</i> + <i>g</i>)' = <i>f</i>' + <i>g</i>'</span>). Itt</p>
+      <div class="mb"><span class="m">(<i>c</i><sub><i>i</i></sub><i>d</i><sub><i>j</i></sub><i>x</i><sup><i>i</i>+<i>j</i></sup>)' = (<i>i</i> + <i>j</i>)<i>c</i><sub><i>i</i></sub><i>d</i><sub><i>j</i></sub><i>x</i><sup><i>i</i>+<i>j</i>−1</sup> = <i>i</i><i>c</i><sub><i>i</i></sub><i>x</i><sup><i>i</i>−1</sup> · <i>d</i><sub><i>j</i></sub><i>x</i><sup><i>j</i></sup> + <i>c</i><sub><i>i</i></sub><i>x</i><sup><i>i</i></sup> · <i>j</i><i>d</i><sub><i>j</i></sub><i>x</i><sup><i>j</i>−1</sup> = (<i>c</i><sub><i>i</i></sub><i>x</i><sup><i>i</i></sup>)'<i>d</i><sub><i>j</i></sub><i>x</i><sup><i>j</i></sup> + <i>c</i><sub><i>i</i></sub><i>x</i><sup><i>i</i></sup>(<i>d</i><sub><i>j</i></sub><i>x</i><sup><i>j</i></sup>)'</span>.</div>
+      <p>A tagokat összeadva és kihasználva a 2. és 3. tulajdonságokat (<span class="m">(<i>c</i> · <i>f</i>)' = <i>c</i> · <i>f</i>'</span>, <span class="m">(<i>f</i> + <i>g</i>)' = <i>f</i>' + <i>g</i>'</span>), kapjuk, hogy</p>
+      <div class="mb"><span class="m">Σ<sub><i>i</i>,<i>j</i></sub> ((<i>c</i><sub><i>i</i></sub><i>x</i><sup><i>i</i></sup>)'<i>d</i><sub><i>j</i></sub><i>x</i><sup><i>j</i></sup> + <i>c</i><sub><i>i</i></sub><i>x</i><sup><i>i</i></sup>(<i>d</i><sub><i>j</i></sub><i>x</i><sup><i>j</i></sup>)') = Σ<sub><i>i</i></sub> (<i>c</i><sub><i>i</i></sub><i>x</i><sup><i>i</i></sup>)' Σ<sub><i>j</i></sub> <i>d</i><sub><i>j</i></sub><i>x</i><sup><i>j</i></sup> + Σ<sub><i>i</i></sub> <i>c</i><sub><i>i</i></sub><i>x</i><sup><i>i</i></sup> Σ<sub><i>j</i></sub> (<i>d</i><sub><i>j</i></sub><i>x</i><sup><i>j</i></sup>)' = <i>f</i>' · <i>g</i> + <i>f</i> · <i>g</i>'</span>.</div>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-poli-5">
+  <div class="task-head"><span class="no">P5. Formális derivált és többszörös gyökök</span><span class="src">jegyzet 2.34. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m"><i>f</i> ∈ 𝕂[<i>x</i>]</span>, <span class="m"><i>f</i> ≠ 0</span>, és legyen <span class="m"><i>x</i><sub>1</sub> ∈ 𝕂</span> az <span class="m"><i>f</i></span> egy gyöke. Ekkor <span class="m"><i>x</i><sub>1</sub></span> pontosan akkor többszörös gyöke az <span class="m"><i>f</i></span>-nek, ha gyöke <span class="m"><i>f</i>'</span>-nek. Speciálisan, az <span class="m"><i>f</i></span> többszörös gyökei pontosan az <span class="m">(<i>f</i>, <i>f</i>')</span> gyökei.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p><b>⟹:</b> Legyen <span class="m"><i>x</i><sub>1</sub> ∈ 𝕂</span> egy többszörös gyöke <span class="m"><i>f</i></span>-nek, azaz <span class="m"><i>f</i></span> felírható <span class="m"><i>f</i> = (<i>x</i> − <i>x</i><sub>1</sub>)<sup>2</sup> · <i>g</i></span> alakban, ahol <span class="m"><i>g</i> ∈ 𝕂[<i>x</i>]</span>. Ekkor az <span class="m"><i>f</i></span> algebrai deriváltja (a szorzatszabállyal):</p>
+      <div class="mb"><span class="m"><i>f</i>' = ((<i>x</i> − <i>x</i><sub>1</sub>)<sup>2</sup> · <i>g</i>)' = ((<i>x</i> − <i>x</i><sub>1</sub>)<sup>2</sup>)' · <i>g</i> + (<i>x</i> − <i>x</i><sub>1</sub>)<sup>2</sup> · <i>g</i>' = 2(<i>x</i> − <i>x</i><sub>1</sub>) · <i>g</i> + (<i>x</i> − <i>x</i><sub>1</sub>)<sup>2</sup> · <i>g</i>'</span><br><span class="m">= (<i>x</i> − <i>x</i><sub>1</sub>) · (2<i>g</i> + (<i>x</i> − <i>x</i><sub>1</sub>) · <i>g</i>')</span>.</div>
+      <p>Azaz <span class="m"><i>x</i><sub>1</sub></span> gyöke <span class="m"><i>f</i>'</span>-nek.</p>
+      <p><b>⟸:</b> Megfordítva, tegyük fel, hogy <span class="m"><i>x</i><sub>1</sub></span> közös gyöke <span class="m"><i>f</i></span>-nek és <span class="m"><i>f</i>'</span>-nek. Mivel <span class="m"><i>x</i><sub>1</sub></span> gyöke <span class="m"><i>f</i></span>-nek, ezért</p>
+      <div class="mb"><span class="m"><i>f</i> = (<i>x</i> − <i>x</i><sub>1</sub>)<i>g</i></span></div>
+      <p>valamely <span class="m"><i>g</i> ∈ 𝕂[<i>x</i>]</span> polinomra. Deriválva</p>
+      <div class="mb"><span class="m"><i>f</i>' = <i>g</i> + (<i>x</i> − <i>x</i><sub>1</sub>)<i>g</i>'</span>.</div>
+      <p>Az <span class="m"><i>x</i> = <i>x</i><sub>1</sub></span> helyettesítéssel, felhasználva, hogy <span class="m"><i>f</i>'(<i>x</i><sub>1</sub>) = 0</span>, kapjuk, hogy</p>
+      <div class="mb"><span class="m">0 = <i>f</i>'(<i>x</i><sub>1</sub>) = <i>g</i>(<i>x</i><sub>1</sub>)</span>.</div>
+      <p>Tehát <span class="m"><i>x</i><sub>1</sub></span> gyöke <span class="m"><i>g</i></span>-nek is, ezért</p>
+      <div class="mb"><span class="m"><i>g</i> = (<i>x</i> − <i>x</i><sub>1</sub>)<i>h</i></span></div>
+      <p>valamely <span class="m"><i>h</i> ∈ 𝕂[<i>x</i>]</span> polinomra. Így</p>
+      <div class="mb"><span class="m"><i>f</i> = (<i>x</i> − <i>x</i><sub>1</sub>)<sup>2</sup><i>h</i></span>,</div>
+      <p>vagyis <span class="m"><i>x</i><sub>1</sub></span> többszörös gyöke <span class="m"><i>f</i></span>-nek.</p>
+      <p><b>A második állítás</b> a 2.30. állításból következik: egy <span class="m"><i>x</i><sub>1</sub> ∈ 𝕂</span> érték pontosan akkor közös gyöke <span class="m"><i>f</i></span>-nek és <span class="m"><i>f</i>'</span>-nek, ha gyöke az <span class="m">(<i>f</i>, <i>f</i>')</span> legnagyobb közös osztónak (ugyanis <span class="m"><i>x</i><sub>1</sub></span> pontosan akkor gyöke egy polinomnak, ha <span class="m"><i>x</i> − <i>x</i><sub>1</sub></span> osztja, és <span class="m"><i>x</i> − <i>x</i><sub>1</sub></span> pontosan akkor osztja <span class="m"><i>f</i></span>-et és <span class="m"><i>f</i>'</span>-t, ha osztja <span class="m">(<i>f</i>, <i>f</i>')</span>-t).</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-poli-6">
+  <div class="task-head"><span class="no">P6. Lagrange-interpoláció</span><span class="src">jegyzet 2.46. definíció, 2.47. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p><b>Lagrange-alappolinomok.</b> Adott 𝕂 test és páronként különböző <span class="m"><i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>n</i></sub> ∈ 𝕂</span> alappontokhoz tartozó <span class="m"><i>i</i></span>-edik Lagrange-alappolinom</p>
+      <div class="mb"><span class="m"><i>L</i><sub><i>i</i></sub> = Π<sub><i>j</i>=0, <i>j</i>≠<i>i</i></sub><sup><i>n</i></sup> (<i>x</i> − <i>x</i><sub><i>j</i></sub>)/(<i>x</i><sub><i>i</i></sub> − <i>x</i><sub><i>j</i></sub>)</span>,&ensp; <span class="m"><i>i</i> = 0, 1, …, <i>n</i></span>.</div>
+      <p>Ekkor <span class="m"><i>L</i><sub><i>i</i></sub>(<i>x</i><sub><i>i</i></sub>) = 1</span> és <span class="m"><i>L</i><sub><i>i</i></sub>(<i>x</i><sub><i>j</i></sub>) = 0</span>, ha <span class="m"><i>j</i> ≠ <i>i</i></span>. Az interpolációs polinom az alappolinomok lineáris kombinációja: <span class="m"><i>f</i> = Σ<sub><i>i</i>=0</sub><sup><i>n</i></sup> <i>y</i><sub><i>i</i></sub><i>L</i><sub><i>i</i></sub></span>.</p>
+      <p><b>Tétel (Lagrange-interpoláció).</b> Adott 𝕂 test és páronként különböző <span class="m"><i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>n</i></sub> ∈ 𝕂</span> és tetszőleges <span class="m"><i>y</i><sub>0</sub>, <i>y</i><sub>1</sub>, …, <i>y</i><sub><i>n</i></sub> ∈ 𝕂</span> értékek esetén egyértelműen létezik olyan <span class="m"><i>f</i> ∈ 𝕂[<i>x</i>]</span> polinom, melyre <span class="m">deg <i>f</i> ≤ <i>n</i></span> és</p>
+      <div class="mb"><span class="m"><i>f</i>(<i>x</i><sub>0</sub>) = <i>y</i><sub>0</sub></span>,&ensp; <span class="m"><i>f</i>(<i>x</i><sub>1</sub>) = <i>y</i><sub>1</sub></span>, …, <span class="m"><i>f</i>(<i>x</i><sub><i>n</i></sub>) = <i>y</i><sub><i>n</i></sub></span>.</div>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p><b>Létezés.</b> Először a létezést igazoljuk. Legyenek <span class="m"><i>L</i><sub><i>i</i></sub> ∈ 𝕂[<i>x</i>]</span> <span class="m">(<i>i</i> = 0, 1, …, <i>n</i>)</span> az <span class="m"><i>x</i><sub>0</sub>, …, <i>x</i><sub><i>n</i></sub></span> alappontokhoz tartozó alappolinomok. Ekkor legyen</p>
+      <div class="mb"><span class="m"><i>f</i> = Σ<sub><i>i</i>=0</sub><sup><i>n</i></sup> <i>y</i><sub><i>i</i></sub><i>L</i><sub><i>i</i></sub> ∈ 𝕂[<i>x</i>]</span>.</div>
+      <p>Az alappolinomok definíciójából adódik, hogy <span class="m">deg <i>L</i><sub><i>i</i></sub> = <i>n</i></span> <span class="m">(<i>i</i> = 0, 1, …, <i>n</i>)</span>. Ekkor</p>
+      <div class="mb"><span class="m">deg <i>f</i> = deg(Σ<sub><i>i</i>=0</sub><sup><i>n</i></sup> <i>y</i><sub><i>i</i></sub><i>L</i><sub><i>i</i></sub>) ≤ max<sub>0≤<i>i</i>≤<i>n</i></sub> deg <i>L</i><sub><i>i</i></sub> = <i>n</i></span>.</div>
+      <p>Továbbá tetszőleges <span class="m">ℓ</span> esetén (mivel <span class="m"><i>L</i><sub><i>i</i></sub>(<i>x</i><sub>ℓ</sub>) = 0</span>, ha <span class="m"><i>i</i> ≠ ℓ</span>, és <span class="m"><i>L</i><sub>ℓ</sub>(<i>x</i><sub>ℓ</sub>) = 1</span>)</p>
+      <div class="mb"><span class="m"><i>f</i>(<i>x</i><sub>ℓ</sub>) = Σ<sub><i>i</i>=0</sub><sup><i>n</i></sup> <i>y</i><sub><i>i</i></sub><i>L</i><sub><i>i</i></sub>(<i>x</i><sub>ℓ</sub>) = <i>y</i><sub>ℓ</sub><i>L</i><sub>ℓ</sub>(<i>x</i><sub>ℓ</sub>) = <i>y</i><sub>ℓ</sub></span>.</div>
+      <p><b>Egyértelműség.</b> Legyen <span class="m"><i>f</i></span> és <span class="m"><i>g</i></span> két olyan legfeljebb <span class="m"><i>n</i></span>-ed fokú polinom, melyekre <span class="m"><i>f</i>(<i>x</i><sub><i>i</i></sub>) = <i>g</i>(<i>x</i><sub><i>i</i></sub>) = <i>y</i><sub><i>i</i></sub></span> <span class="m">(<i>i</i> = 0, 1, …, <i>n</i>)</span>. Legyen <span class="m"><i>F</i> = <i>f</i> − <i>g</i> ∈ 𝕂[<i>x</i>]</span>. Mivel mind <span class="m"><i>f</i></span>, mind <span class="m"><i>g</i></span> legfeljebb <span class="m"><i>n</i></span>-ed fokú, ezért <span class="m">deg <i>F</i> ≤ <i>n</i></span>. Továbbá</p>
+      <div class="mb"><span class="m"><i>F</i>(<i>x</i><sub><i>i</i></sub>) = <i>f</i>(<i>x</i><sub><i>i</i></sub>) − <i>g</i>(<i>x</i><sub><i>i</i></sub>) = 0</span>,&ensp; <span class="m"><i>i</i> = 0, 1, …, <i>n</i></span>,</div>
+      <p>azaz az <span class="m"><i>F</i></span> polinomnak van legalább <span class="m"><i>n</i> + 1</span> gyöke. Azonban a gyökök és fokszám közötti összefüggés szerint (2.22. tétel) ez csak akkor lehet, ha <span class="m"><i>F</i> = 0</span>, azaz <span class="m"><i>f</i> = <i>g</i></span>.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+</section>
+
+<!-- KÓDELMÉLET -->
+<section id="kod">
+  <div class="section-head">
+    <span class="label">3. fejezet · 8 tétel</span>
+    <h2>Kódelmélet</h2>
+  </div>
+<article class="task" id="t-kod-1">
+  <div class="task-head"><span class="no">K1. A Hamming-távolság tulajdonságai</span><span class="src">jegyzet 3.49. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Adott Σ ábécé és <span class="m"><i>u</i>, <i>v</i>, <i>c</i> ∈ Σ<sup><i>n</i></sup></span> szavak esetén</p>
+      <ol>
+        <li><span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = 0</span> pontosan akkor, ha <span class="m"><i>u</i> = <i>v</i></span>;</li>
+        <li><span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = <i>d</i>(<i>v</i>, <i>u</i>)</span>;</li>
+        <li><span class="m"><i>d</i>(<i>u</i>, <i>v</i>) ≤ <i>d</i>(<i>u</i>, <i>c</i>) + <i>d</i>(<i>c</i>, <i>v</i>)</span> (háromszög-egyenlőtlenség).</li>
+      </ol>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Az első két tulajdonság közvetlenül következik a definícióból (nincs eltérő pozíció pontosan akkor, ha <span class="m"><i>u</i> = <i>v</i></span>; és <span class="m"><i>u</i><sub><i>i</i></sub> ≠ <i>v</i><sub><i>i</i></sub></span> pontosan akkor, ha <span class="m"><i>v</i><sub><i>i</i></sub> ≠ <i>u</i><sub><i>i</i></sub></span>).</p>
+      <p>A harmadik tulajdonságot úgy bizonyítjuk, hogy először definiáljuk a karakterek közötti távolságot: legyen <span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = 0</span>, ha <span class="m"><i>u</i> = <i>v</i></span>, és <span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = 1</span>, ha <span class="m"><i>u</i> ≠ <i>v</i></span> (<span class="m"><i>u</i>, <i>v</i> ∈ Σ</span>). Ekkor</p>
+      <div class="mb">(23) <span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = Σ<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>d</i>(<i>u</i><sub><i>i</i></sub>, <i>v</i><sub><i>i</i></sub>)</span>.</div>
+      <p>Megmutatjuk, hogy itt minden <span class="m"><i>i</i></span> esetén teljesül a háromszög-egyenlőtlenség. Ehhez adott <span class="m"><i>i</i></span> esetén különböztessük meg az <span class="m"><i>u</i><sub><i>i</i></sub> = <i>v</i><sub><i>i</i></sub></span> és <span class="m"><i>u</i><sub><i>i</i></sub> ≠ <i>v</i><sub><i>i</i></sub></span> eseteket.</p>
+      <p>Ha <span class="m"><i>u</i><sub><i>i</i></sub> = <i>v</i><sub><i>i</i></sub></span>, akkor</p>
+      <div class="mb">(24) <span class="m"><i>d</i>(<i>u</i><sub><i>i</i></sub>, <i>v</i><sub><i>i</i></sub>) = 0 ≤ <i>d</i>(<i>u</i><sub><i>i</i></sub>, <i>c</i><sub><i>i</i></sub>) + <i>d</i>(<i>c</i><sub><i>i</i></sub>, <i>v</i><sub><i>i</i></sub>)</span>.</div>
+      <p>Ha <span class="m"><i>u</i><sub><i>i</i></sub> ≠ <i>v</i><sub><i>i</i></sub></span>, akkor vagy <span class="m"><i>u</i><sub><i>i</i></sub> ≠ <i>c</i><sub><i>i</i></sub></span>, vagy <span class="m"><i>c</i><sub><i>i</i></sub> ≠ <i>v</i><sub><i>i</i></sub></span>, így <span class="m"><i>d</i>(<i>u</i><sub><i>i</i></sub>, <i>c</i><sub><i>i</i></sub>)</span> és <span class="m"><i>d</i>(<i>c</i><sub><i>i</i></sub>, <i>v</i><sub><i>i</i></sub>)</span> közül legalább az egyik értéke 1. Így</p>
+      <div class="mb">(25) <span class="m"><i>d</i>(<i>u</i><sub><i>i</i></sub>, <i>v</i><sub><i>i</i></sub>) = 1 ≤ <i>d</i>(<i>u</i><sub><i>i</i></sub>, <i>c</i><sub><i>i</i></sub>) + <i>d</i>(<i>c</i><sub><i>i</i></sub>, <i>v</i><sub><i>i</i></sub>)</span>.</div>
+      <p>Összeadva <span class="m"><i>i</i> = 1, …, <i>n</i></span> esetén a (24) és (25) egyenlőtlenségeket, (23) szerint kapjuk a kívánt összefüggést:</p>
+      <div class="mb"><span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = Σ<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>d</i>(<i>u</i><sub><i>i</i></sub>, <i>v</i><sub><i>i</i></sub>) ≤ Σ<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>d</i>(<i>u</i><sub><i>i</i></sub>, <i>c</i><sub><i>i</i></sub>) + Σ<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>d</i>(<i>c</i><sub><i>i</i></sub>, <i>v</i><sub><i>i</i></sub>) = <i>d</i>(<i>u</i>, <i>c</i>) + <i>d</i>(<i>c</i>, <i>v</i>)</span>.</div>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-kod-2">
+  <div class="task-head"><span class="no">K2. A Singleton-korlát</span><span class="src">jegyzet 4.52. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Adott <span class="m">𝒞 ⊂ Σ<sup><i>n</i></sup></span> kód <span class="m"><i>d</i> = <i>d</i>(𝒞)</span> kódtávolsággal. Ekkor</p>
+      <div class="mb"><span class="m">|𝒞| ≤ |Σ|<sup><i>n</i>−<i>d</i>+1</sup></span>.</div>
+      <p>(Lineáris kódokra, <span class="m">|𝒞| = <i>q</i><sup><i>k</i></sup></span> miatt: <span class="m"><i>k</i> ≤ <i>n</i> − <i>d</i> + 1</span>.)</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Legyen <span class="m"><i>u</i>, <i>v</i> ∈ 𝒞</span> két különböző kódszó. Legyen <span class="m"><i>u</i>'</span> és <span class="m"><i>v</i>'</span> az <span class="m"><i>u</i></span>, illetve <span class="m"><i>v</i></span> kódszavak utolsó <span class="m"><i>d</i> − 1</span> koordinátájának elhagyásával kapott szavak. Mivel <span class="m"><i>d</i>(<i>u</i>, <i>v</i>) ≥ <i>d</i></span>, így <span class="m"><i>u</i>' ≠ <i>v</i>'</span> (az első <span class="m"><i>n</i> − <i>d</i> + 1</span> koordinátán legalább egy helyen eltérnek).</p>
+      <p>Legyen <span class="m">𝒞' ⊂ Σ<sup><i>n</i>−<i>d</i>+1</sup></span> azon szavak halmaza, melyeket a fenti módon kapunk. Ekkor (mivel különböző kódszavakból különböző szavak lesznek)</p>
+      <div class="mb">(29) <span class="m">|𝒞| = |𝒞'|</span>.</div>
+      <p>Mivel <span class="m">𝒞' ⊂ Σ<sup><i>n</i>−<i>d</i>+1</sup></span>, így</p>
+      <div class="mb">(30) <span class="m">|𝒞'| ≤ |Σ|<sup><i>n</i>−<i>d</i>+1</sup></span>.</div>
+      <p>Ekkor a kívánt egyenlőtlenség következik a (29) és (30) összefüggésekből.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-kod-3">
+  <div class="task-head"><span class="no">K3. A Hamming-korlát</span><span class="src">jegyzet 4.57. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m">𝒞 ⊂ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span> egy <span class="m"><i>k</i></span> dimenziós lineáris kód, mely <span class="m"><i>t</i></span> hibát tud javítani. Ekkor</p>
+      <div class="mb"><span class="m">Σ<sub><i>i</i>=0</sub><sup><i>t</i></sup> (<span class="bn"><span><i>n</i></span><span><i>i</i></span></span>)(<i>q</i> − 1)<sup><i>i</i></sup> ≤ <i>q</i><sup><i>n</i>−<i>k</i></sup></span>.</div>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Ha a <span class="m">𝒞</span> kód <span class="m"><i>t</i></span> hibát tud javítani, akkor tetszőleges <span class="m"><i>u</i> ≠ <i>v</i> ∈ 𝒞</span> kódszavak esetén nincs olyan <span class="m"><i>w</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span> szó (nem feltétlen kódszó), melyre <span class="m"><i>d</i>(<i>u</i>, <i>w</i>) ≤ <i>t</i></span> és <span class="m"><i>d</i>(<i>v</i>, <i>w</i>) ≤ <i>t</i></span> egyszerre teljesülne, ugyanis az ellentmondana a hibajavításnak. Másképpen megfogalmazva, a <span class="m"><i>c</i> ∈ 𝒞</span> kódszavak középpontú, <span class="m"><i>t</i></span> sugarú</p>
+      <div class="mb"><span class="m">{<i>w</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup> : <i>d</i>(<i>c</i>, <i>w</i>) ≤ <i>t</i>}</span></div>
+      <p>gömbök diszjunktak. Egy ilyen gömbben azok a <span class="m"><i>w</i></span> szerepelnek, melyek legfeljebb <span class="m"><i>t</i></span> helyen térnek el <span class="m"><i>c</i></span>-től. Ezek száma, az eltérő pozíciók <span class="m"><i>i</i></span> száma szerint csoportosítva (az <span class="m"><i>i</i></span> pozíciót <span class="m">(<span class="bn"><span><i>n</i></span><span><i>i</i></span></span>)</span>-féleképpen választhatjuk, és mindegyiken <span class="m"><i>q</i> − 1</span> másik érték állhat):</p>
+      <div class="mb"><span class="m">|{<i>w</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup> : <i>d</i>(<i>c</i>, <i>w</i>) ≤ <i>t</i>}| = Σ<sub><i>i</i>=0</sub><sup><i>t</i></sup> (<span class="bn"><span><i>n</i></span><span><i>i</i></span></span>)(<i>q</i> − 1)<sup><i>i</i></sup></span>.</div>
+      <p>Másrészt</p>
+      <div class="mb"><span class="m">⋃<sub><i>c</i>∈𝒞</sub> {<i>w</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup> : <i>d</i>(<i>c</i>, <i>w</i>) ≤ <i>t</i>} ⊂ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span>.</div>
+      <p>A két oldal elemszámát összehasonlítva, a gömbök diszjunktsága miatt egyrészről</p>
+      <div class="mb"><span class="m">|⋃<sub><i>c</i>∈𝒞</sub> {<i>w</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup> : <i>d</i>(<i>c</i>, <i>w</i>) ≤ <i>t</i>}| = Σ<sub><i>c</i>∈𝒞</sub> |{<i>w</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup> : <i>d</i>(<i>c</i>, <i>w</i>) ≤ <i>t</i>}| = <i>q</i><sup><i>k</i></sup> Σ<sub><i>i</i>=0</sub><sup><i>t</i></sup> (<span class="bn"><span><i>n</i></span><span><i>i</i></span></span>)(<i>q</i> − 1)<sup><i>i</i></sup></span></div>
+      <p>(hiszen <span class="m">|𝒞| = <i>q</i><sup><i>k</i></sup></span>), másrészről</p>
+      <div class="mb"><span class="m">|𝔽<sub><i>q</i></sub><sup><i>n</i></sup>| = <i>q</i><sup><i>n</i></sup></span>,</div>
+      <p>így <span class="m"><i>q</i><sup><i>k</i></sup> Σ<sub><i>i</i>=0</sub><sup><i>t</i></sup> (<span class="bn"><span><i>n</i></span><span><i>i</i></span></span>)(<i>q</i> − 1)<sup><i>i</i></sup> ≤ <i>q</i><sup><i>n</i></sup></span>, és <span class="m"><i>q</i><sup><i>k</i></sup></span>-val osztva a tétel adódik.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-kod-4">
+  <div class="task-head"><span class="no">K4. Kódsúly és kódtávolság lineáris kódoknál</span><span class="src">jegyzet 4.56. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m">𝒞 ⊂ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span>, <span class="m">𝒞 ≠ {0}</span> egy lineáris kód. Ekkor</p>
+      <div class="mb"><span class="m"><i>d</i>(𝒞) = <i>w</i>(𝒞)</span>.</div>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Mivel <span class="m">𝒞</span> egy lineáris kód, <span class="m">0 ∈ 𝒞</span>, így</p>
+      <div class="mb"><span class="m"><i>d</i>(𝒞) = min<sub><i>u</i>,<i>v</i>∈𝒞, <i>u</i>≠<i>v</i></sub> <i>d</i>(<i>u</i>, <i>v</i>) ≤ min<sub><i>u</i>∈𝒞, <i>u</i>≠0</sub> <i>d</i>(<i>u</i>, 0) = <i>w</i>(𝒞)</span>.</div>
+      <p>A másik irányú egyenlőtlenséghez legyen <span class="m"><i>u</i>, <i>v</i> ∈ 𝒞</span> két olyan kódszó, ami a lehető legközelebb van egymástól, <span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = <i>d</i>(𝒞)</span>. Mivel a kód lineáris, ezért <span class="m"><i>u</i> − <i>v</i></span> szintén kódszó, <span class="m"><i>u</i> − <i>v</i> ∈ 𝒞</span>. Továbbá, mivel ezek különbözőek, a különbség egy nem-nulla kódszó: <span class="m"><i>u</i> − <i>v</i> ≠ 0</span>. Ekkor (<span class="m"><i>d</i>(<i>u</i>, <i>v</i>) = <i>w</i>(<i>u</i> − <i>v</i>)</span> miatt)</p>
+      <div class="mb"><span class="m"><i>d</i>(𝒞) = <i>d</i>(<i>u</i>, <i>v</i>) = <i>w</i>(<i>u</i> − <i>v</i>) ≥ min<sub><i>c</i>∈𝒞, <i>c</i>≠0</sub> <i>w</i>(<i>c</i>) = <i>w</i>(𝒞)</span>.</div>
+      <p>A két egyenlőtlenségből <span class="m"><i>d</i>(𝒞) = <i>w</i>(𝒞)</span>.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-kod-5">
+  <div class="task-head"><span class="no">K5. Az ellenőrző mátrix karakterizációja</span><span class="src">jegyzet 4.61. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m">𝒞</span> egy <span class="m">(<i>n</i>, <i>k</i>)</span> lineáris kód, és legyen <span class="m"><i>G</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i>×<i>k</i></sup></span> a <span class="m">𝒞</span> generátormátrixa. Ekkor <span class="m"><i>H</i> ∈ 𝔽<sub><i>q</i></sub><sup>(<i>n</i>−<i>k</i>)×<i>n</i></sup></span> pontosan akkor a kód ellenőrző mátrixa (<span class="m"><i>w</i> ∈ 𝒞 ⟺ <i>H</i><i>w</i> = 0</span>), ha</p>
+      <ol>
+        <li><span class="m"><i>H</i><i>G</i> = 0 ∈ 𝔽<sub><i>q</i></sub><sup>(<i>n</i>−<i>k</i>)×<i>k</i></sup></span>;</li>
+        <li><span class="m">rank <i>H</i> = <i>n</i> − <i>k</i></span>.</li>
+      </ol>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p><b>⟹:</b> Először tegyük fel, hogy <span class="m"><i>H</i></span> a <span class="m">𝒞</span> kód ellenőrző mátrixa. Ekkor definíció szerint</p>
+      <div class="mb"><span class="m"><i>c</i> ∈ 𝒞 ⟺ <i>H</i><i>c</i> = 0</span>,</div>
+      <p>azaz</p>
+      <div class="mb"><span class="m">Ker <i>H</i> = 𝒞</span>.</div>
+      <p>Mivel <span class="m"><i>G</i></span> oszlopai a <span class="m">𝒞</span> egy bázisát alkotják, ezért minden <span class="m"><i>g</i><sub><i>i</i></sub></span> oszlopára teljesül <span class="m"><i>H</i><i>g</i><sub><i>i</i></sub> = 0</span>, vagyis</p>
+      <div class="mb"><span class="m"><i>H</i><i>G</i> = 0</span>.</div>
+      <p>Továbbá <span class="m">dim Ker <i>H</i> = dim 𝒞 = <i>k</i></span>, ezért a dimenziótétel (<span class="m">dim Im <i>H</i> + dim Ker <i>H</i> = <i>n</i></span>) szerint</p>
+      <div class="mb"><span class="m">rank <i>H</i> = <i>n</i> − dim Ker <i>H</i> = <i>n</i> − <i>k</i></span>.</div>
+      <p><b>⟸:</b> Fordítva, tegyük fel, hogy</p>
+      <div class="mb"><span class="m"><i>H</i><i>G</i> = 0</span> és <span class="m">rank <i>H</i> = <i>n</i> − <i>k</i></span>.</div>
+      <p>Mivel <span class="m"><i>G</i></span> oszlopai generálják a <span class="m">𝒞</span> kódot, a <span class="m"><i>H</i><i>G</i> = 0</span> összefüggésből következik, hogy minden <span class="m"><i>c</i> ∈ 𝒞</span> esetén</p>
+      <div class="mb"><span class="m"><i>H</i><i>c</i> = 0</span>.</div>
+      <p>Tehát</p>
+      <div class="mb"><span class="m">𝒞 ⊆ Ker <i>H</i></span>.</div>
+      <p>Másrészt a rang–nullitás tétel szerint</p>
+      <div class="mb"><span class="m">dim Ker <i>H</i> = <i>n</i> − rank <i>H</i> = <i>n</i> − (<i>n</i> − <i>k</i>) = <i>k</i></span>.</div>
+      <p>Mivel <span class="m">dim 𝒞 = <i>k</i></span> és <span class="m">𝒞 ⊆ Ker <i>H</i></span>, ezért</p>
+      <div class="mb"><span class="m">𝒞 = Ker <i>H</i></span>.</div>
+      <p>Így minden <span class="m"><i>w</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span> esetén</p>
+      <div class="mb"><span class="m"><i>w</i> ∈ 𝒞 ⟺ <i>H</i><i>w</i> = 0</span>,</div>
+      <p>tehát <span class="m"><i>H</i></span> valóban a <span class="m">𝒞</span> kód ellenőrző mátrixa.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-kod-6">
+  <div class="task-head"><span class="no">K6. Ellenőrző mátrix és kódtávolság</span><span class="src">jegyzet 4.60. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m">𝒞</span> egy <span class="m">(<i>n</i>, <i>k</i>)</span> paraméterekkel rendelkező <span class="m">𝔽<sub><i>q</i></sub></span> feletti lineáris kód, és legyen <span class="m"><i>H</i> ∈ 𝔽<sub><i>q</i></sub><sup>(<i>n</i>−<i>k</i>)×<i>n</i></sup></span> a kód ellenőrző mátrixa. Ekkor a kód minimális távolsága pontosan akkor <span class="m"><i>d</i></span>, ha</p>
+      <ol>
+        <li><span class="m"><i>H</i></span> minden <span class="m"><i>d</i></span>-nél kevesebb oszlopa lineárisan független;</li>
+        <li>van <span class="m"><i>H</i></span>-nak <span class="m"><i>d</i></span> darab lineárisan összefüggő oszlopa.</li>
+      </ol>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>Mivel a kód lineáris, a kód távolsága és súlya megegyezik, <span class="m"><i>d</i>(𝒞) = <i>w</i>(𝒞)</span> (4.56. tétel), ezért elég az állítást a kód súlyára vonatkozóan megmutatni.</p>
+      <p>Legyenek <span class="m"><i>h</i><sub>1</sub>, …, <i>h</i><sub><i>n</i></sub> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i>−<i>k</i></sup></span> a <span class="m"><i>H</i></span> mátrix oszlopai: <span class="m"><i>H</i> = (<i>h</i><sub>1</sub>, …, <i>h</i><sub><i>n</i></sub>)</span>.</p>
+      <p>Legyen <span class="m"><i>c</i> ∈ 𝒞 ∖ {0}</span> egy minimális, <span class="m"><i>d</i></span> súlyú kódszó, <span class="m"><i>w</i>(<i>c</i>) = <i>d</i></span>. Egyszerűség kedvéért feltehetjük, hogy <span class="m"><i>c</i><sub>1</sub>, …, <i>c</i><sub><i>d</i></sub> ≠ 0</span>, <span class="m"><i>c</i><sub><i>d</i>+1</sub>, …, <i>c</i><sub><i>n</i></sub> = 0</span> (az általános eset az oszlopok és koordináták átindexelésével adódik).</p>
+      <p>Mivel <span class="m"><i>c</i> ∈ 𝒞</span>, ezért <span class="m"><i>H</i><i>c</i> = 0</span>. Továbbá ekkor</p>
+      <div class="mb"><span class="m"><i>H</i><i>c</i> = <i>c</i><sub>1</sub><i>h</i><sub>1</sub> + ⋯ + <i>c</i><sub><i>d</i></sub><i>h</i><sub><i>d</i></sub></span>,</div>
+      <p>azaz <span class="m"><i>h</i><sub>1</sub>, …, <i>h</i><sub><i>d</i></sub></span> lineárisan összefüggő (nem csupa nulla együtthatóval adják a nullvektort). Ez a 2. feltétel.</p>
+      <p>Indirekt tegyük fel, hogy van ennél kevesebb lineárisan összefüggő oszlop, például</p>
+      <div class="mb"><span class="m"><i>a</i><sub>1</sub><i>h</i><sub>1</sub> + ⋯ + <i>a</i><sub><i>d</i>−1</sub><i>h</i><sub><i>d</i>−1</sub> = 0</span>,</div>
+      <p>ahol nem minden <span class="m"><i>a</i><sub><i>i</i></sub></span> együttható nulla. Ekkor, ha <span class="m"><i>w</i> = (<i>a</i><sub>1</sub>, …, <i>a</i><sub><i>d</i>−1</sub>, 0, …, 0)<sup>T</sup></span>, akkor</p>
+      <div class="mb"><span class="m"><i>H</i><i>w</i> = 0</span>,</div>
+      <p>azaz <span class="m"><i>w</i> ∈ 𝒞</span>, és <span class="m"><i>w</i> ≠ 0</span>. Továbbá <span class="m"><i>w</i>(<i>w</i>) &lt; <i>d</i></span>, ami ellentmondás. Tehát az 1. feltétel is teljesül.</p>
+      <p>Így a <span class="m"><i>d</i> = <i>d</i>(𝒞)</span> szám teljesíti az 1. és 2. feltételt; mivel a két feltétel együtt egyértelműen meghatározza <span class="m"><i>d</i></span>-t (a lineárisan összefüggő oszlopok minimális száma), a „pontosan akkor” is adódik.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-kod-7">
+  <div class="task-head"><span class="no">K7. Szisztematikus kódolás ellenőrző mátrixa</span><span class="src">jegyzet 4.62. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m">𝒞</span> egy <span class="m">(<i>n</i>, <i>k</i>)</span> lineáris kód, legyen <span class="m"><i>G</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i>×<i>k</i></sup></span> a kód generátormátrixa, és tegyük fel, hogy az <span class="m"><i>u</i> ↦ <i>G</i><i>u</i></span> kódolás szisztematikus, azaz</p>
+      <div class="mb"><span class="m"><i>G</i> =</span> <table class="mx"><tr><td><i>I</i><sub><i>k</i></sub></td></tr><tr><td><i>B</i></td></tr></table> <span class="m">∈ 𝔽<sub><i>q</i></sub><sup><i>n</i>×<i>k</i></sup></span>,&ensp; <span class="m"><i>B</i> ∈ 𝔽<sub><i>q</i></sub><sup>(<i>n</i>−<i>k</i>)×<i>k</i></sup></span>.</div>
+      <p>Ekkor <span class="m"><i>H</i> = (−<i>B</i>, <i>I</i><sub><i>n</i>−<i>k</i></sub>) ∈ 𝔽<sub><i>q</i></sub><sup>(<i>n</i>−<i>k</i>)×<i>n</i></sup></span> a kód ellenőrző mátrixa.</p>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>A <span class="m"><i>H</i></span> mátrix utolsó <span class="m"><i>n</i> − <i>k</i></span> oszlopa (az <span class="m"><i>I</i><sub><i>n</i>−<i>k</i></sub></span> oszlopai) lineárisan független, így a rangja legalább <span class="m"><i>n</i> − <i>k</i></span>. Mivel <span class="m"><i>H</i></span>-nak <span class="m"><i>n</i> − <i>k</i></span> sora van, így a rangja nem is lehet több, tehát <span class="m">rank <i>H</i> = <i>n</i> − <i>k</i></span>.</p>
+      <p>Továbbá, blokkmátrixok szorzása szerint</p>
+      <div class="mb"><span class="m"><i>H</i> · <i>G</i> = (−<i>B</i>, <i>I</i><sub><i>n</i>−<i>k</i></sub>) ·</span> <table class="mx"><tr><td><i>I</i><sub><i>k</i></sub></td></tr><tr><td><i>B</i></td></tr></table> <span class="m">= −<i>B</i> · <i>I</i><sub><i>k</i></sub> + <i>I</i><sub><i>n</i>−<i>k</i></sub><i>B</i> = −<i>B</i> + <i>B</i> = 0</span>.</div>
+      <p>Így a 4.61. tétel szerint (<span class="m"><i>H</i><i>G</i> = 0</span> és <span class="m">rank <i>H</i> = <i>n</i> − <i>k</i></span>) a <span class="m"><i>H</i></span> mátrix valóban a kód egy ellenőrző mátrixa.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+<article class="task" id="t-kod-8">
+  <div class="task-head"><span class="no">K8. A Reed–Solomon-kódok minimális távolsága</span><span class="src">jegyzet 4.66. tétel</span></div>
+  <details><summary>Tétel</summary><div class="sol">
+      <p>Legyen <span class="m">𝔽<sub><i>q</i></sub></span> véges test, <span class="m">1 ≤ <i>k</i> ≤ <i>n</i> ≤ <i>q</i></span>, és legyenek <span class="m">α<sub>0</sub>, …, α<sub><i>n</i>−1</sub> ∈ 𝔽<sub><i>q</i></sub></span> különböző alappontok. Az <span class="m">(<i>n</i>, <i>k</i>)</span> paraméterű Reed–Solomon-kód az <span class="m"><i>u</i> = (<i>u</i><sub>0</sub>, …, <i>u</i><sub><i>k</i>−1</sub>)<sup>T</sup> ∈ 𝔽<sub><i>q</i></sub><sup><i>k</i></sup></span> üzenethez az <span class="m"><i>u</i> = <i>u</i><sub>0</sub> + <i>u</i><sub>1</sub><i>x</i> + ⋯ + <i>u</i><sub><i>k</i>−1</sub><i>x</i><sup><i>k</i>−1</sup> ∈ 𝔽<sub><i>q</i></sub>[<i>x</i>]</span> üzenetpolinomot (<span class="m">deg <i>u</i> &lt; <i>k</i></span>), majd a</p>
+      <div class="mb"><span class="m"><i>c</i> = (<i>u</i>(α<sub>0</sub>), …, <i>u</i>(α<sub><i>n</i>−1</sub>))<sup>T</sup> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span></div>
+      <p>kódszót rendeli. Ekkor az <span class="m">(<i>n</i>, <i>k</i>)</span> paraméterű <span class="m">𝔽<sub><i>q</i></sub></span> fölötti <span class="m">𝒞</span> Reed–Solomon-kódok MDS kódok, azaz a kód minimális távolsága</p>
+      <div class="mb"><span class="m"><i>d</i> = <i>n</i> − <i>k</i> + 1</span>.</div>
+  </div></details>
+  <details><summary>Bizonyítás</summary><div class="sol">
+      <p>A Singleton-korlát értelmében</p>
+      <div class="mb">(37) <span class="m"><i>d</i> ≤ <i>n</i> − <i>k</i> + 1</span>.</div>
+      <p>A másik irányhoz észrevesszük, hogy lineáris kód esetén <span class="m"><i>d</i>(𝒞) = <i>w</i>(𝒞)</span> (a kód lineáris: generátormátrixa a <span class="m"><i>G</i> = (α<sub><i>i</i></sub><sup><i>j</i></sup>)</span> mátrix, <span class="m"><i>G</i><i>u</i></span> <span class="m"><i>i</i></span>-edik koordinátája <span class="m"><i>u</i>(α<sub><i>i</i></sub>)</span>), ezért elég a kódszavak súlyára alsó becslést adnunk.</p>
+      <p>Legyen <span class="m"><i>c</i></span> egy tetszőleges nem-nulla kódszó, és <span class="m"><i>u</i></span> a hozzá tartozó üzenetpolinom. Mivel <span class="m"><i>c</i> ≠ 0</span>, ezért az <span class="m"><i>u</i></span> polinom sem lehet a nulla polinom. Ekkor a polinom gyökei és fokszáma közötti összefüggés (2.22. tétel) szerint</p>
+      <div class="mb"><span class="m"><i>w</i>(<i>c</i>) = |{<i>i</i> : <i>c</i><sub><i>i</i></sub> ≠ 0}|</span><br><span class="m">= <i>n</i> − |{<i>i</i> : <i>c</i><sub><i>i</i></sub> = 0}|</span><br>≥ <span class="m"><i>n</i> −</span> (az <span class="m"><i>u</i></span> gyökeinek száma)<br>≥ <span class="m"><i>n</i> − deg <i>u</i></span><br>≥ <span class="m"><i>n</i> − <i>k</i> + 1</span></div>
+      <p>(a <span class="m"><i>c</i><sub><i>i</i></sub> = <i>u</i>(α<sub><i>i</i></sub>) = 0</span> koordináták különböző <span class="m">α<sub><i>i</i></sub></span> gyököket adnak, és <span class="m">deg <i>u</i> ≤ <i>k</i> − 1</span>). Azaz minden <span class="m"><i>c</i> ≠ 0</span> kódszó esetén <span class="m"><i>w</i>(<i>c</i>) ≥ <i>n</i> − <i>k</i> + 1</span>, így</p>
+      <div class="mb">(38) <span class="m"><i>w</i>(𝒞) ≥ <i>n</i> − <i>k</i> + 1</span>.</div>
+      <p>Ekkor az eredmény következik a (37) és (38) korlátokból.</p>
+      <p style="text-align: right">□</p>
+  </div></details>
+</article>
+</section>
+</div>
+
+<!-- Fejezetsáv: az éppen olvasott szakasz gombja kiemelve -->
+<style>
+nav.bar a.active, nav.bar a.active:hover, nav.bar a.active:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+</style>
+<script>
+(function () {
+  var nav = document.querySelector('nav.bar');
+  if (!nav) return;
+  var links = Array.prototype.filter.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    return a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1));
+  });
+  var current = null, ticking = false;
+  function sectionOf(a) { return document.getElementById(a.getAttribute('href').slice(1)); }
+  function update() {
+    ticking = false;
+    var line = nav.getBoundingClientRect().bottom + 12, active = null;
+    var visible = links.filter(function (a) { return sectionOf(a).offsetParent !== null; });
+    visible.forEach(function (a) { if (sectionOf(a).getBoundingClientRect().top <= line) active = a; });
+    // a lap alján az utolsó szakasz az aktuális akkor is, ha rövid
+    if (visible.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = visible[visible.length - 1];
+    if (active === current) return;
+    if (current) { current.classList.remove('active'); current.removeAttribute('aria-current'); }
+    current = active;
+    if (!active) return;
+    active.classList.add('active');
+    active.setAttribute('aria-current', 'location');
+    var ul = active.closest('ul'), ur = ul.getBoundingClientRect(), ar = active.getBoundingClientRect();
+    var left = ar.left - ur.left + ul.scrollLeft, right = left + ar.width;
+    if (left < ul.scrollLeft || right > ul.scrollLeft + ul.clientWidth) ul.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+  }
+  function schedule() { if (!ticking) { ticking = true; setTimeout(update, 40); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  document.addEventListener('input', schedule);   // a keresés elrejthet szakaszokat
+  document.addEventListener('toggle', schedule, true);
+  update();
+})();
+</script>
+
