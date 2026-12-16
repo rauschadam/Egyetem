@@ -90,11 +90,12 @@ a { color: var(--accent); }
 /* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
 @media (min-width: 1360px) {
   .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 900px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+  .wrap:not(:has(.rows)) nav li:has(> .nav-back) { display: none; }  /* the pinned button is enough */
 }
 @media (min-width: 1360px) and (max-width: 1479px) {
   .wrap:has(.rows) .back { position: static; max-width: none; white-space: nowrap; font-size: 1.02rem; line-height: 1; }
 }
-@media (min-width: 1480px) { .wrap:has(.rows) .back { max-width: calc((100vw - 1080px) / 2 - 32px); } }
+@media (min-width: 1480px) { .wrap:has(.rows) .back { max-width: calc((100vw - 1080px) / 2 - 32px); } .wrap:has(.rows) nav li:has(> .nav-back) { display: none; } }
 /* end back */
 
 /* sticky section bar: jump between the groups of a subject, way home always one click away */

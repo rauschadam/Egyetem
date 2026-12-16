@@ -169,6 +169,7 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
 /* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
 @media (min-width: 1320px) {
   .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+  nav li:has(> .nav-back) { display: none; }  /* the pinned button is enough */
 }
 /* end back */
 nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
