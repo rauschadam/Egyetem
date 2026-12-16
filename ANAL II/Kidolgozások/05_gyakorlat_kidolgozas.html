@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -200,7 +205,7 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
   </div>
   <span class="label">Analízis II. · 5. gyakorlat · Differenciálszámítás 4.</span>
   <h1>Az 5. gyakorlat kidolgozva</h1>
-  <p class="sub">Inverz trigonometrikus függvények és teljes függvényvizsgálat. Előbb próbáld meg magad megoldani a feladatot, és csak utána nyisd le a megoldást. A „Részletes magyarázat” a számolási lépéseket és a buktatókat is végigveszi.</p>
+  <p class="sub">Inverz trigonometrikus függvények és teljes függvényvizsgálat. Előbb próbáld meg magad megoldani a feladatot, és csak utána nyisd le a megoldást.</p>
   <div class="facts">
     <div class="fact"><span class="label">Órai feladat</span><b>4</b></div>
     <div class="fact"><span class="label">Házi feladat</span><b>4</b></div>
@@ -250,18 +255,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\frac\pi6,\ -\frac\pi3,\ \frac{3\pi}4,\ \frac\pi4,\ -\frac\pi6,\ \frac\pi6\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>1. Miért kell az értékkészlet?</b> A \(\sin\) nem kölcsönösen egyértelmű: \(\sin\frac{\pi}{6} = \sin\frac{5\pi}{6} = \frac12\). Inverzet csak a \(\left[-\frac\pi2, \frac\pi2\right]\)-re leszűkített \(\sin\)-nak lehet venni, ezért az \(\arcsin\frac12\) az az egyetlen szög ebből az intervallumból, amelynek a szinusza \(\frac12\). Ez \(\frac\pi6\), mert \(\frac{5\pi}{6}\) kívül esik.</p>
-        <p><b>2. Negatív argumentum \(\arcsin\)-nál és \(\arctg\)-nél.</b> Mindkettő páratlan, ezért elég a pozitív értéket kiszámolni és negálni: \(\arcsin\left(-\frac{\sqrt3}{2}\right) = -\arcsin\frac{\sqrt3}{2} = -\frac\pi3\), és \(\arctg\left(-\frac{1}{\sqrt3}\right) = -\frac\pi6\), mert \(\tg\frac\pi6 = \frac{\sin(\pi/6)}{\cos(\pi/6)} = \frac{1/2}{\sqrt3/2} = \frac{1}{\sqrt3}\).</p>
-        <p><b>3. Negatív argumentum \(\arccos\)-nál.</b> Az \(\arccos\) értékei \([0,\pi]\)-ben vannak, így negatív szög nem jöhet ki. Az \(\arccos(-x) = \pi - \arccos x\) azonosság miatt</p>
-        \[\arccos\left(-\frac{\sqrt2}{2}\right) = \pi - \arccos\frac{\sqrt2}{2} = \pi - \frac\pi4 = \frac{3\pi}{4}.\]
-        <p>Ellenőrzés: \(\cos\frac{3\pi}{4} = -\frac{\sqrt2}{2}\) (a második síknegyedben a koszinusz negatív).</p>
-        <p><b>4. \(\arcctg\) visszavezetése \(\tg\)-re.</b> \(\ctg y = \sqrt3 \iff \tg y = \frac{1}{\sqrt3}\), és \((0,\pi)\)-ben ennek a megoldása \(y = \frac\pi6\).</p>
-        <div class="warn"><b>Tipikus hiba:</b> \(\arccos\left(-\frac{\sqrt2}{2}\right) = -\frac\pi4\). Ez rossz, mert \(-\frac\pi4 \notin [0,\pi]\). A koszinusz páros, ezért a negálás itt nem működik.</div>
-      </div>
-    </details>
   </article>
 
   <!-- Órai 2 -->
@@ -308,16 +301,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Összefoglalva: <span class="ans">abszolút minimum \(f(3) = -17\); inflexió \(0\)-ban és \(2\)-ben; \(R_f = [-17, +\infty)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>1. A derivált szorzattá alakítása.</b> \(4x^3 - 12x^2\)-ből kiemeljük \(4x^2\)-et: \(4x^2(x-3)\). A \(4x^2\) tényező sosem negatív, ezért \(f'\) előjele (az \(x=0\) pontot kivéve) megegyezik \(x-3\) előjelével: \(x \lt 3\)-ra negatív, \(x > 3\)-ra pozitív. Ezért kerül a táblázatba \(0\) előtt és után is „−”.</p>
-        <p><b>2. Miért nem szélsőérték a 0?</b> Az \(f'(0)=0\) csak azt jelenti, hogy ott vízszintes az érintő. Szélsőértékhez az kell, hogy a függvény irányt váltson, vagyis \(f'\) előjelet váltson. Itt a függvény \(0\) előtt is, után is csökken, csak egy pillanatra „ellaposodik”. Az ilyen pontot vízszintes érintőjű inflexiós pontnak nevezik. A konvexitási táblázat meg is erősíti: \(f''\) a \(0\)-ban előjelet vált.</p>
-        <p><b>3. A függvényértékek kiszámítása.</b> \(f(0) = 10\), \(f(2) = 16 - 32 + 10 = -6\), \(f(3) = 81 - 108 + 10 = -17\). Ezek kellenek a grafikon vázolásához.</p>
-        <p><b>4. Határérték kiemeléssel.</b> Polinomnál mindig a legmagasabb fokú tagot emeljük ki: a zárójelben maradó \(1 - \frac4x + \frac{10}{x^4}\) tart \(1\)-hez, így a viselkedést \(x^4\) dönti el, ami mindkét irányban \(+\infty\)-hez tart.</p>
-        <div class="tip"><b>Ellenőrzés a grafikonon:</b> a polinom „W”-alakú vége (\(x^4\) mindkét oldalon \(+\infty\)), egyetlen völgy \(x=3\)-nál, és a \(0\)-nál egy lapos „lépcső”.</div>
-      </div>
-    </details>
   </article>
 
   <!-- Órai 3 -->
@@ -362,20 +345,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
             <figcaption><span class="lg">f</span><span class="lg asy">aszimptota</span><span class="lg ext">szélsőérték</span><span class="lg inf">inflexió</span></figcaption></figure>
         </div>
         <p>Összefoglalva: <span class="ans">lok. (és abszolút) min. \(f(1) = \frac12\); inflexió \(2\)-ben; aszimptota \(y = 1\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>1. A derivált egyszerűsítése.</b> A hányadosszabály után a számlálóban mindkét tagban van \((x+1)\)-es tényező: \(2x(x+1)^2\) és \((x^2+1)\cdot 2(x+1)\). Kiemeljük, és egyszerűsítünk vele:</p>
-        \[\frac{2(x+1)\big[x(x+1) - (x^2+1)\big]}{(x+1)^4} = \frac{2\big[x^2 + x - x^2 - 1\big]}{(x+1)^3} = \frac{2(x-1)}{(x+1)^3}.\]
-        <p>Mindig érdemes egyszerűsíteni, mielőtt az előjelet vizsgáljuk, mert így csak egy lineáris tényező és egy hatvány marad.</p>
-        <p><b>2. Előjel leolvasása.</b> A \((x+1)^3\) előjele megegyezik \(x+1\) előjelével (páratlan kitevő), a \((x+1)^4\) pedig mindig pozitív (páros kitevő). Így \(f'\) előjele \((x-1)\) és \((x+1)\) előjelének szorzata, \(f''\) előjele pedig egyszerűen \(2-x\) előjele.</p>
-        <p><b>3. A második derivált.</b> Most \(\frac{2(x-1)}{(x+1)^3}\)-t deriváljuk. A számlálóban \((x+1)^2\)-t emelünk ki:</p>
-        \[\frac{2(x+1)^2\big[(x+1) - 3(x-1)\big]}{(x+1)^6} = \frac{2(4 - 2x)}{(x+1)^4} = \frac{4(2-x)}{(x+1)^4}.\]
-        <p><b>4. A kiemelt értékek.</b> \(f(1) = \frac{1+1}{4} = \frac12\), \(f(2) = \frac{4+1}{9} = \frac59\).</p>
-        <div class="warn"><b>A \(-1\) nem szélsőértékhely,</b> pedig \(f'\) ott előjelet vált (+ → −). A \(-1\) nincs benne \(D_f\)-ben, így ott semmilyen függvényérték nincs. Ugyanígy a konvexitásnál: \(f\) konvex a \((-\infty,-1)\) és a \((-1, 2)\) intervallumon, de ezt <em>két külön</em> intervallumként kell megadni.</div>
-        <div class="tip"><b>Metszi-e a grafikon az aszimptotát?</b> \(f(x) = 1 \iff x^2+1 = (x+1)^2\) \(\iff 2x = 0 \iff x = 0\). Tehát a \((0;\,1)\) pontban igen, aszimptotát ugyanis szabad metszeni.</div>
       </div>
     </details>
   </article>
@@ -428,17 +397,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Összefoglalva: <span class="ans">lok. max. \(f(e^{-2}) = \frac{4}{e^2}\); lok. (abszolút) min. \(f(1) = 0\); inflexió \(\frac1e\)-ben</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>1. Hogyan deriváljuk \(\ln^2 x\)-et?</b> A \(\ln^2 x\) jelentése \((\ln x)^2\). Láncszabállyal a külső függvény a négyzetre emelés, a belső a \(\ln\): \(\big((\ln x)^2\big)' = 2\ln x \cdot \frac1x\). Ezt a szorzatszabályba beírva az \(x\) és az \(\frac1x\) kiesik.</p>
-        <p><b>2. Előjel egy szorzatnál.</b> \(f' = \ln x\,(\ln x + 2)\) két tényező szorzata. Mindkettőnek külön megnézzük az előjelét (ezért van a táblázatban két plusz sor), és a szorzat ott pozitív, ahol a két előjel megegyezik.</p>
-        <p><b>3. A második derivált.</b> \(f' = \ln^2 x + 2\ln x\), ennek deriváltja \(2\ln x \cdot \frac1x + \frac2x\). Közös nevezőre hozva \(\frac{2(\ln x + 1)}{x}\). Mivel \(x > 0\), az előjelet csak \(\ln x + 1\) dönti el.</p>
-        <p><b>4. Miért így írtuk törtté?</b> Az \(x \cdot \ln^2 x\) szorzatot kétféleképpen lehet törtté írni: \(\frac{\ln^2 x}{1/x}\) vagy \(\frac{x}{1/\ln^2 x}\). Az elsőt érdemes választani, mert az \(\frac1x\) deriváltja egyszerű, és minden L'Hospital-lépés után eggyel csökken a logaritmus kitevője. A második változatban a nevező deriválása egyre bonyolultabb lenne.</p>
-        <div class="tip"><b>Hasznos tény:</b> \(\lim\limits_{x\to0+0} x^\alpha \ln^k x = 0\) minden \(\alpha > 0\) és \(k\) esetén, mert a hatvány „erősebben” tart 0-hoz, mint ahogy a logaritmus \(-\infty\)-hez. Ezt a L'Hospital-szabály ismételt alkalmazásával lehet belátni, pont úgy, ahogy fent.</div>
-        <div class="tip"><b>A grafikon a 0 közelében:</b> \(f'(x) = \ln x(\ln x + 2) \to +\infty\), ha \(x \to 0+0\), ezért a görbe meredeken indul a \((0;\,0)\) pontból. Ez a pont nem része a grafikonnak, mert \(0 \notin D_f\).</div>
-      </div>
-    </details>
   </article>
 
   </div>
@@ -469,20 +427,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
           <li>\(\log_4 9 = \log_4 3^2 = 2\log_4 3 = 2\cdot\frac{\log_2 3}{\log_2 4} = \log_2 3\), ezért \(8^{\log_4 9} = \left(2^3\right)^{\log_2 3}\) \(= \left(2^{\log_2 3}\right)^3 = 3^3 = 27.\)</li>
         </ul>
         <p>Eredmény: <span class="ans">\(\frac\pi6,\ 5,\ \frac19,\ 27\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az összes szükséges azonosság</b> (\(a, c > 0\), \(a, c \ne 1\), \(b > 0\)):</p>
-        \[a^{\log_a b} = b, \qquad \log_a b^k = k\log_a b, \qquad \log_a b = \frac{\log_c b}{\log_c a}, \qquad e^{k\ln a} = \left(e^{\ln a}\right)^k = a^k.\]
-        <p><b>1.</b> A \(\cos\frac\pi6 = \frac{\sqrt3}{2}\), és \(\frac\pi6 \in [0,\pi]\), tehát kész. (Pozitív argumentumnál az \(\arccos\) mindig \(\left[0,\frac\pi2\right]\)-be esik.)</p>
-        <p><b>2.</b> A \(\log_{1/4}\frac{1}{1024}\) az a kitevő, amelyre \(\frac14\)-et emelve \(\frac{1}{1024}\)-et kapunk. Mivel \(4^5 = 1024\), ez pontosan \(5\). Más úton: \(\log_{1/4}\frac{1}{1024} = \frac{\ln(1/1024)}{\ln(1/4)} = \frac{-\ln 1024}{-\ln 4} = \log_4 1024 = 5\).</p>
-        <p><b>3.</b> A kitevőben a \(-2\)-t „felvisszük”: \(-2\ln 3 = \ln 3^{-2} = \ln\frac19\), és \(e^{\ln(1/9)} = \frac19\).</p>
-        <p><b>4.</b> Itt az a trükk, hogy mindent ugyanarra az alapra írunk. Egy másik út: \(8 = 4^{3/2}\), ezért</p>
-        \[8^{\log_4 9} = \left(4^{3/2}\right)^{\log_4 9} = \left(4^{\log_4 9}\right)^{3/2} = 9^{3/2} = \left(\sqrt9\right)^3 = 27.\]
-        <div class="tip"><b>Harmadik út:</b> az \(a^{\log_c b} = b^{\log_c a}\) azonossággal \(8^{\log_4 9} = 9^{\log_4 8}\), és \(\log_4 8 = \frac32\) (mert \(4^{3/2} = 8\)), így ismét \(9^{3/2} = 27\).</div>
-        <div class="warn"><b>Tipikus hiba:</b> \(e^{-2\ln 3} = -2\cdot 3 = -6\) vagy \(= -9\). Az \(e^{\ln a} = a\) csak akkor használható, ha a kitevőben pontosan \(\ln a\) áll, ezért előbb a \(-2\)-t kell bevinni a logaritmusba.</div>
       </div>
     </details>
   </article>
@@ -531,19 +475,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Összefoglalva: <span class="ans">abszolút min. \(f(3) = 0\); inflexió \(5\)-ben; aszimptota \(y = 1\); \(R_f = [0, +\infty)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>1. Láncszabály.</b> A külső függvény a négyzetre emelés (\(u^2\), deriváltja \(2u\)), a belső \(u(x) = \frac{x-3}{x+1}\). A belső deriváltja hányadosszabállyal:</p>
-        \[u'(x) = \frac{1\cdot(x+1) - (x-3)\cdot 1}{(x+1)^2} = \frac{4}{(x+1)^2}.\]
-        <p>Így \(f' = 2u\cdot u' = 2\cdot\frac{x-3}{x+1}\cdot\frac{4}{(x+1)^2} = \frac{8(x-3)}{(x+1)^3}\).</p>
-        <p><b>2. Előjel.</b> A nevező \((x+1)^3\) előjele \(x+1\) előjele. \(x \lt -1\)-re: számláló −, nevező − → \(f' > 0\). \(-1 \lt x \lt 3\)-ra: számláló −, nevező + → \(f' \lt 0\). \(x > 3\)-ra mindkettő + → \(f' > 0\).</p>
-        <p><b>3. A második derivált.</b> \(\frac{8(x-3)}{(x+1)^3}\) hányadosszabállyal, majd \((x+1)^2\)-nel egyszerűsítve: \(\frac{8\,(x+1-3x+9)}{(x+1)^4} = \frac{8(10-2x)}{(x+1)^4} = \frac{16(5-x)}{(x+1)^4}\). A nevező páros kitevő miatt pozitív, így az előjelet \(5-x\) dönti el.</p>
-        <div class="tip"><b>Hasonlítsd össze az órai 3. feladattal!</b> Ugyanaz a szerkezet: \(f' = \frac{c(x-a)}{(x+1)^3}\), \(f'' = \frac{c'(b-x)}{(x+1)^4}\), aszimptota \(y = 1\), \(x=-1\)-ben \(+\infty\). Ha az egyiket érted, a másik már rutin.</div>
-        <div class="tip"><b>Honnan közelít a grafikon az \(y=1\)-hez?</b> \(f(x) = 1 \iff |x-3| = |x+1| \iff x = 1\). Ha \(x \lt 1\), akkor \(f(x) > 1\) (pl. \(f(-10) \approx 2{,}09\)), tehát \(-\infty\)-ben felülről. Ha \(x > 1\), akkor \(f(x) \lt 1\), tehát \(+\infty\)-ben alulról.</div>
-        <div class="warn"><b>Ne felejtsd el:</b> a \(-1\) körül \(f'\) előjelet vált, de ez nem szélsőérték, mert \(-1 \notin D_f\).</div>
-      </div>
-    </details>
   </article>
 
   <!-- HF 3 -->
@@ -590,17 +521,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         </div>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>1. Az \(\arctg(2x)\) deriváltja.</b> \((\arctg u)' = \frac{1}{1+u^2}\), a belső függvény \(u = 2x\), deriváltja \(2\). Láncszabállyal: \(\big(\arctg(2x)\big)' = \frac{1}{1 + (2x)^2}\cdot 2 = \frac{2}{1+4x^2}\).</p>
-        <p><b>2. Közös nevező.</b> \(1 - \frac{2}{1+4x^2} = \frac{1 + 4x^2 - 2}{1+4x^2} = \frac{4x^2-1}{1+4x^2}\). A nevező mindig pozitív, így az előjelet \(4x^2 - 1 = (2x-1)(2x+1)\) adja: \(|x| > \frac12\) esetén pozitív, \(|x| \lt \frac12\) esetén negatív.</p>
-        <p><b>3. A második derivált.</b> Az \(1\) deriváltja \(0\), a \(-2(1+4x^2)^{-1}\) deriváltja láncszabállyal \(-2\cdot(-1)(1+4x^2)^{-2}\cdot 8x = \frac{16x}{(1+4x^2)^2}\).</p>
-        <p><b>4. A páratlanság kihasználása.</b> Elég lenne \(x \ge 0\)-ra vizsgálni, és a grafikont az origóra tükrözni. A lokális minimum \(\frac12\)-ben a tükörképe a lokális maximumnak \(-\frac12\)-ben, és a \(0\) inflexiós pont (páratlan, \(D^2\)-beli függvénynél ez mindig így van, ha \(f''\) előjelet vált).</p>
-        <p><b>5. Ferde aszimptota.</b> Az \(f(x) = x - \arctg(2x)\) alakból már látszik: nagy \(x\)-re az \(\arctg(2x)\) közel \(\frac\pi2\), így \(f(x) \approx x - \frac\pi2\). A képletes számolás ezt igazolja. Mivel \(f(x) - \left(x - \frac\pi2\right) = \frac\pi2 - \arctg(2x) > 0\), a grafikon \(+\infty\)-ben az aszimptota fölött halad.</p>
-        <div class="warn"><b>Tipikus hiba:</b> csak \(+\infty\)-ben kiszámolni az aszimptotát, és azt mondani, hogy \(-\infty\)-ben is ugyanaz. Itt a kettő különbözik, mert \(\lim\limits_{x\to\pm\infty}\arctg(2x) = \pm\frac\pi2\).</div>
-      </div>
-    </details>
   </article>
 
   <!-- HF 4 -->
@@ -640,17 +560,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
             <figcaption><span class="lg">f</span><span class="lg asy">aszimptoták</span><span class="lg inf">inflexió</span></figcaption></figure>
         </div>
         <p>Összefoglalva: <span class="ans">szigorúan nő; nincs szélsőérték; inflexió \(\left(0;\,\frac12\right)\)-ben; \(R_f = (0, 1)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>1. Első derivált.</b> Hányadosszabály: \(\frac{(e^x)'(1+e^x) - e^x(1+e^x)'}{(1+e^x)^2}\). Mindkét derivált \(e^x\), így a számláló \(e^x + e^{2x} - e^{2x} = e^x\). Mivel \(e^x > 0\) mindig, a derivált mindig pozitív.</p>
-        <p><b>2. Második derivált.</b> A számlálóban kiemelünk \(e^x(1+e^x)\)-et, és egyszer egyszerűsítünk \((1+e^x)\)-szel:</p>
-        \[\frac{e^x(1+e^x)\big[(1+e^x) - 2e^x\big]}{(1+e^x)^4} = \frac{e^x(1 - e^x)}{(1+e^x)^3}.\]
-        <p>Az \(e^x\) és a nevező pozitív, így az előjelet \(1 - e^x\) dönti el: \(x \lt 0\)-ra \(e^x \lt 1\), tehát pozitív; \(x > 0\)-ra negatív.</p>
-        <p><b>3. A \(+\infty\)-beli határérték trükkje.</b> \(\frac{\infty}{\infty}\) típus, de L'Hospital helyett egyszerűbb a számlálót és a nevezőt \(e^x\)-szel osztani: \(\frac{1}{e^{-x} + 1}\), és \(e^{-x} \to 0\).</p>
-        <div class="tip"><b>Ez a logisztikus (szigmoid) függvény.</b> Az „S” alakot a szimmetria és a konvexitásváltás adja: \(-\infty\)-ből indul 0-hoz simulva, az inflexiós pontban a legmeredekebb (\(f'(0) = \frac14\)), és felülről 1-hez simul.</div>
       </div>
     </details>
   </article>

@@ -73,6 +73,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1360px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 900px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
 .hero .sub { color: var(--muted); max-width: 64ch; }
@@ -646,20 +651,6 @@ loop i := 2 to |In|
         <figure class="fig"><div data-avl="{[(9) 12+ ({14} 15-)] 21= [(25+ {28}) 32= ({35} 40= {43})]}"></div><figcaption><b>végeredmény</b></figcaption></figure>
       </div>
     </div></details>
-    <details><summary>Részletes magyarázat: mind a 11 lépés</summary><div class="sol">
-      <div class="figs">
-        <figure class="fig"><div data-avl="{32*}"></div><figcaption>32</figcaption></figure>
-        <figure class="fig"><div data-avl="{32+ [40*]}"></div><figcaption>40</figcaption></figure>
-        <figure class="fig"><div data-avl="{[21*] 32= [40]}"></div><figcaption>21: 32 kiegyenlítődik, megállunk</figcaption></figure>
-        <figure class="fig"><div data-avl="{[(15*) 21-] 32- [40]}"></div><figcaption>15: 21 és 32 is balra dől</figcaption></figure>
-        <figure class="fig"><div data-avl="{[(15) 21-] 32= [40+ (43*)]}"></div><figcaption>43</figcaption></figure>
-        <figure class="fig"><div data-avl="{[(15) 21= (25*)] 32= [40+ (43)]}"></div><figcaption>25: 21 = lesz, megállunk</figcaption></figure>
-        <figure class="fig"><div data-avl="{[({9*} 15-) 21- (25)] 32- [40+ (43)]}"></div><figcaption>9</figcaption></figure>
-        <figure class="fig"><div data-avl="{[({9} 15-) 21= (25+ {28*})] 32- [40+ (43)]}"></div><figcaption>28: 21 = lesz, megállunk</figcaption></figure>
-        <figure class="fig"><div data-avl="{[({9} 15-) 21= (25+ {28})] 32- [(35*) 40= (43)]}"></div><figcaption>35: 40 = lesz</figcaption></figure>
-      </div>
-      <p>A 12 és a 14 beszúrását lásd fent. Figyeld meg: amint egy jelző <code>=</code> lesz, az a részfa nem lett magasabb, ezért feljebb már semmi sem változik.</p>
-    </div></details>
   </article>
 
   <article class="task">
@@ -675,18 +666,6 @@ loop i := 2 to |In|
         <figure class="fig"><div data-avl="{[({52} 74= {81}) 100- (122)] 136= [({144} 150-) 170= (185+ {190})]}"></div><figcaption><b>végeredmény</b></figcaption></figure>
       </div>
       <p>Mivel z (136) régi jelzője <code>+</code> volt (az új elem a γ részfájába került), x (100) új jelzője <code>-</code>, y (170) új jelzője <code>=</code>, ahogy a táblázat mondja.</p>
-    </div></details>
-    <details><summary>Részletes magyarázat: a lépések</summary><div class="sol">
-      <div class="figs">
-        <figure class="fig"><div data-avl="{[74] 100= [170]}"></div><figcaption>100, 170, 74</figcaption></figure>
-        <figure class="fig"><div data-avl="{[74+ (81*)] 100- [170]}"></div><figcaption>81</figcaption></figure>
-        <figure class="fig"><div data-avl="{[74+ (81)] 100= [(136*) 170-]}"></div><figcaption>136</figcaption></figure>
-        <figure class="fig"><div data-avl="{[74+ (81)] 100= [(136) 170= (185*)]}"></div><figcaption>185: 170 = lesz</figcaption></figure>
-        <figure class="fig"><div data-avl="{[74+ (81)] 100+ [(136+ {150*}) 170- (185)]}"></div><figcaption>150</figcaption></figure>
-        <figure class="fig"><div data-avl="{[74+ (81)] 100+ [({122*} 136= {150}) 170- (185)]}"></div><figcaption>122: 136 = lesz</figcaption></figure>
-        <figure class="fig"><div data-avl="{[(52*) 74= (81)] 100+ [({122} 136= {150}) 170- (185)]}"></div><figcaption>52: 74 = lesz</figcaption></figure>
-        <figure class="fig"><div data-avl="{[(52) 74= (81)] 100+ [({122} 136= {150}) 170= (185+ {190*})]}"></div><figcaption>190: 170 = lesz</figcaption></figure>
-      </div>
     </div></details>
   </article>
 
@@ -1299,7 +1278,7 @@ t := l
         <figure class="fig"><div data-lcrs="(1 (2 (5)) (3) (4 (6) (7)))"></div><figcaption>ugyanez két pointerrel: ↓ child1, → sibling</figcaption></figure>
       </div>
       <p><b>Zárójeles alak:</b> nem üres fa általános alakja <code>(G t1 … tn)</code>, ahol G a gyökér tartalma, t1 … tn a részfák. A fenti fa: <code>{ 1 [ 2 (5) ] (3) [ 4 (6) (7) ] }</code>.</p>
-      <details><summary>Részletes magyarázat: hogyan épül fel a zárójeles alak?</summary><div class="sol">
+      <details><summary>Hogyan épül fel a zárójeles alak?</summary><div class="sol">
         <p><b>Az alapszabály:</b> minden csúcs egy zárójelpár, és a zárójelen belül <b>először a csúcs kulcsa</b> áll, utána sorban a <b>gyerekeinek részfái</b>: <code>( gyökér részfa1 részfa2 … részfan )</code>. Minden részfa ugyanilyen alakú (rekurzív jelölés). Egy levélnek nincs gyereke, ezért csak <code>(x)</code>.</p>
         <p><b>Felépítés lentről felfelé</b> a fenti fán:</p>
         <ol>
@@ -1987,7 +1966,7 @@ return −1   // nem érhető el
   <div class="section-head">
     <span class="label">7. rész · MintaZH_1_2024.pdf · 6 feladat, 60 pont</span>
     <h2>Minta 1. ZH (2024) kidolgozva</h2>
-    <p>Előbb próbáld meg magad, utána nyisd le a megoldást; a <i>Részletes magyarázat</i> a gondolatmenetet és a tipikus hibákat írja le. A minta ZH-hoz nincs hivatalos megoldás, ez <b>saját kidolgozás</b>; a fák és a Huffman-kód lépéseit programmal ellenőriztem. (Az idei 1. ZH max. 50 pontos.)</p>
+    <p>Előbb próbáld meg magad, utána nyisd le a megoldást. A minta ZH-hoz nincs hivatalos megoldás, ez <b>saját kidolgozás</b>; a fák és a Huffman-kód lépéseit programmal ellenőriztem. (Az idei 1. ZH max. 50 pontos.)</p>
   </div>
   <div class="taskgroup">
 
@@ -2030,14 +2009,6 @@ return −1   // nem érhető el
       <p><b>c)</b> A bitsorozatot balról olvasva, a fában a gyökértől lépkedve, levélnél betűt írunk és újrakezdjük:</p>
       <p><code>10 | 010 | 011 | 10 | 010 | 1110 | 10 | 110</code> = A L K A L M A S → <span class="ans">ALKALMAS</span></p>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <ul>
-        <li><b>A 0/1 címkézés.</b> A Huffman-kód nem egyértelmű: a 0 és az 1 szerepe minden csúcsnál felcserélhető. Itt a gyakorlati anyag szokását követtem (a kisebb gyakoriságú ág a 0); a dekódolandó szöveg pont ezzel a választással ad értelmes szót (ALKALMAS), tehát a feladatíró is így címkézett. Ellentétes címkézéssel a kódhosszak és a b) eredménye ugyanaz, csak a kódszavak mások.</li>
-        <li><b>Gyakori hiba:</b> az összevont csúcsot elfelejteni visszatenni a sorba, és a „következő két betűt” összevonni. A 3. lépésben a 13 és a 17 (két összevont csúcs) a két legkisebb, nem az M!</li>
-        <li><b>Ellenőrzés:</b> a gyakoriságok összege 300 (= a szöveg hossza ezerben), és a fa gyökerében is 300 áll. A kódszavak prefixmentesek (mind levél), ezért a c) dekódolása egyértelmű, és a végén nem maradhat ki bit.</li>
-        <li>A b) kérdésre a kódfát és a kódtáblát nem számoljuk bele (csak a kódolt szöveg hossza a kérdés).</li>
-      </ul>
-    </div></details>
   </article>
 
   <div class="sub-head" id="minta-f2">2. feladat · AVL-fa építése · 10 pont</div>
@@ -2077,15 +2048,6 @@ return −1   // nem érhető el
         <figure class="fig"><div data-avl="{[(37+ {52}) 66- (70)] 81= [({83} 85-) 93= ({110} 115= {122})]}"></div><figcaption><b>végeredmény</b></figcaption></figure>
       </div>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <ul>
-        <li><b>Hol állunk meg?</b> A beszúrt csúcs szülőjétől felfelé javítjuk a jelzőket. Ha egy jelző <code>=</code> lett, a részfa nem nőtt, feljebb semmi sem változik (pl. a 37 beszúrásánál a 66). Ha <code>++</code> / <code>--</code> lett, forgatunk, és beszúrásnál utána is kész vagyunk, mert a részfa visszakapja a régi magasságát.</li>
-        <li><b>Melyik forgatás?</b> A <code>++</code> csúcs <i>jobb</i> gyerekének (a <code>--</code> csúcs <i>bal</i> gyerekének) jelzője dönt: ugyanaz az előjel → szimpla forgatás, ellentétes → dupla.</li>
-        <li><b>A dupla forgatás jelzői:</b> z (81) régi jelzője <code>+</code> volt (az új elem a z jobb oldalára került), ezért x (66) új jelzője <code>-</code>, y (93) új jelzője <code>=</code>, z mindig <code>=</code>. Ellenőrzés a végeredményen: a 66 bal részfája (37–52) 2 magas, a jobb (70) 1 → <code>-</code>. ✓</li>
-        <li>A ZH-n minden forgatás előtti fát érdemes felrajzolni a címkékkel (a <code>++</code> csúccsal együtt), mert a feladat ezt kéri; a köztes, forgatás nélküli lépéseket elég összevonni.</li>
-        <li>Zárójeles alakban a végeredmény: <code>{ [ ( 37+ {52} ) 66- (70) ] 81= [ ( {83} 85- ) 93= ( {110} 115= {122} ) ] }</code>.</li>
-      </ul>
-    </div></details>
   </article>
 
   <div class="sub-head" id="minta-f3">3. feladat · AVL-fa rajzolása és törlés · 6 pont</div>
@@ -2108,14 +2070,6 @@ return −1   // nem érhető el
         <figure class="fig"><div data-avl="{[(70) 82+ ({83} 85-)] 95- [(110) 115= (120)]}"></div><figcaption><b>végeredmény</b></figcaption></figure>
       </div>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <ul>
-        <li><b>Zárójelek olvasása:</b> egy csúcs egy zárójelpár; benne balra a bal részfa, középen a kulcs, jobbra a jobb részfa. Ha a kulcs előtt nincs zárójel (<code>[ 66 ( 70 ) ]</code>), nincs bal részfa; ha utána nincs (<code>( {83} 85 )</code>), nincs jobb részfa.</li>
-        <li><b>A (++,=) séma csak törlésnél fordul elő</b> (beszúrásnál a <code>++</code> csúcs jobb gyereke sosem <code>=</code>). Az új egyensúlyok: a régi gyökér (82) <code>+</code>, az új gyökér (95) <code>-</code>. Ellenőrzés: a 82 bal részfája (70) 0, jobb részfája (85–83) 1 magas → <code>+</code>; a 95 bal részfája 2, jobb részfája 1 magas → <code>-</code>. ✓</li>
-        <li><b>Megállás:</b> a (++,=) forgatás nem csökkenti a részfa magasságát (előtte és utána is 3), ezért feljebb nem kellene folytatni; itt amúgy is a gyökérnél vagyunk.</li>
-        <li>Zárójeles alakban: <code>{ [ (70) 82+ ( {83} 85- ) ] 95- [ (110) 115= (120) ] }</code>.</li>
-      </ul>
-    </div></details>
   </article>
 
   <div class="sub-head" id="minta-f4">4. feladat · B+ fa: beszúrás és törlés · 12 pont</div>
@@ -2134,15 +2088,6 @@ return −1   // nem érhető el
       <div class="figs"><figure class="fig"><div data-bp="{ [ (10, 12, 20) 24 (24, 27) ] 30 [ (30, 33, 35) 40 (44, 46, 48) 50 (50*, 51)* ]* 52* [ (52, 53)* 55 (55, 62) ]* }*"></div><figcaption><b>a) eredménye</b></figcaption></figure></div>
       <p><b>b) 27 törlése (az eredeti fából).</b> A (24, 27) levélben a 24 egyedül maradna (minimum ⌊4/2⌋ = 2 kulcs). Ennek a levélnek csak bal testvére van, a (10, 12, 20), és annak egy kulccsal több van a minimumnál: <b>egyenlően elosztjuk</b> a 4 kulcsot, (10, 12) és (20, 24), a szülőben a hasító kulcs a második levél minimuma, <b>20</b> lesz.</p>
       <div class="figs"><figure class="fig"><div data-bp="{ [ (10, 12)* 20* (20, 24)* ]* 30 [ (30, 33, 35) 40 (44, 46, 48) 50 (51, 52, 53) 55 (55, 62) ] }"></div><figcaption><b>b) eredménye</b></figcaption></figure></div>
-    </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <ul>
-        <li><b>Melyik levélbe kerül az 50?</b> A belső csúcs i-edik gyerekében \(kulcs[i-1] \le r &lt; kulcs[i]\). Az 50 egyenlő a hasító kulccsal, ezért a hasító kulcstól <i>jobbra</i> lévő levélbe kerül, nem a (44, 46, 48)-ba. Ugyanez az oka, hogy egy hasító kulcs (itt az 50) nem okvetlenül van benne a levelekben.</li>
-        <li><b>Levél vs. belső csúcs vágása:</b> levélnél a felvitt kulcs <i>másolat</i> (az 52 a levélben is marad), belső csúcsnál a középső kulcs <i>felmegy</i>, és onnan eltűnik (az 52 nincs már a [40 50] és [55] csúcsokban). d = 4-nél a 4 hasító kulcsból 2 marad balra, 1 felmegy, 1 jobbra kerül; a gyerekek 3 + 2 arányban oszlanak meg.</li>
-        <li>Ha a gyökér is betelt volna, azt is kettévágnánk, és új gyökér jönne létre (a fa magassága nőne). Itt a gyökérben volt hely, a magasság nem változik.</li>
-        <li><b>Törlésnél először kölcsönzünk:</b> összevonni csak akkor kell, ha a szomszédos testvér (közös szülővel!) is a minimumon van. A (24, 27) levélnek nincs jobb testvére ugyanabban a szülőben (a (30, 33, 35) már a másik részfában van), ezért a bal testvérétől kér. Az elosztás után a szülőbeli hasító kulcsot mindig a jobb oldali levél minimumára írjuk át.</li>
-        <li>A b) feladat az <b>eredeti</b> fára vonatkozik, nem az a) eredményére (a jobb részfa változatlan).</li>
-      </ul>
     </div></details>
   </article>
 
@@ -2182,14 +2127,6 @@ return db
         <figure class="fig"><div data-lcrs="(5 (−3!) (2 (−7!) (4)) (−1 (−2!)))"></div><figcaption>ugyanez láncolt bináris fával</figcaption></figure>
       </div>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <ul>
-        <li><b>Mi a levél ebben az ábrázolásban?</b> Az általános fa levele az a csúcs, amelynek nincs gyereke, vagyis <code>child1 = ⊘</code>. A <code>sibling</code> pointere ettől még lehet nem üres! A leggyakoribb hiba a bináris fáknál megszokott <code>left = ⊘ ∧ right = ⊘</code> feltétel: az a példában csak a −2-t és a 4-et találná meg levélnek, a −3-at és a −7-et nem (azoknak van testvérük).</li>
-        <li>A −1 nem levél (van gyereke, a −2), ezért nem számít, pedig negatív.</li>
-        <li>A teljesen rekurzív változatban a <code>child1</code> és a <code>sibling</code> irányt is rekurzióval járjuk be, mint egy bináris fát; ez rövid, de a testvérek száma szerinti mélységű rekurziót is okozhat. A ciklusos változat a gyakorlaton tanult szokás: testvéreken ciklus, gyerekek felé rekurzió.</li>
-        <li>Pontozásnál a típus- és változóleírás is kell: írd le, mit jelent a két pointer, mi a paraméter és mit ad vissza a függvény.</li>
-      </ul>
-    </div></details>
   </article>
 
   <div class="sub-head" id="minta-f6">6. feladat · Gráf: közös ismerősök mátrixa · 12 pont</div>
@@ -2216,14 +2153,6 @@ loop i := 1 to n
         <figure class="fig"><div class="tbl"><table class="num"><tr><th>A</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>1</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th>2</th><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th>3</th><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th>4</th><td>0</td><td>0</td><td>1</td><td>0</td></tr></table></div><figcaption>csúcsmátrix</figcaption></figure>
         <figure class="fig"><div class="tbl"><table class="num"><tr><th>K</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>1</th><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><th>2</th><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><th>3</th><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th>4</th><td>1</td><td>1</td><td>0</td><td>0</td></tr></table></div><figcaption>eredmény: pl. 1 és 4 közös ismerőse a 3</figcaption></figure>
       </div>
-    </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <ul>
-        <li><b>A főátló:</b> \(\sum_k A[i,k] \cdot A[k,i]\) i ismerőseinek száma (fokszáma) lenne. A feladat két emberről szól, ezért 0-t írtam; ha a teljes \(A^2\)-et kérnék, a ciklus j := 1-től menne, és az átlóban a fokszám állna. Érdemes a megoldásban megindokolni, melyiket választod.</li>
-        <li><b>Miért elég j &gt; i?</b> A gráf irányítatlan, \(A\) szimmetrikus, így \(K[i,j] = K[j,i]\): egyszer számoljuk ki, és mindkét helyre beírjuk.</li>
-        <li><b>Hurokél nincs</b>, ezért k = i vagy k = j esetén \(A[i,i] = 0\), illetve \(A[j,j] = 0\) miatt a feltétel magától hamis; nem kell külön kizárni.</li>
-        <li>Ez a kettő hosszú utak keresése: nem azt kérdezzük, <i>van-e</i> ilyen út, hanem <i>hány</i> van, ezért nem állhatunk meg az első közös ismerősnél.</li>
-      </ul>
     </div></details>
   </article>
 

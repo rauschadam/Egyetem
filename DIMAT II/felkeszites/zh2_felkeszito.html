@@ -166,6 +166,11 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
 
 @media (max-width: 520px) {
@@ -376,11 +381,6 @@ html { scroll-behavior: smooth; }
       <p>A többszörös gyökök éppen <span class="m">(<i>f</i>, <i>f</i>')</span> gyökei: <span class="m">0</span> és <span class="m">1</span>. A multiplicitás: <span class="m"><i>f</i> = <i>x</i><sup>2</sup>  ·  (<i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1)</span>, a második tényező <span class="m">0</span>-ban 1, tehát a <span class="m">0</span> kétszeres. Az <span class="m">1</span>-et Horner-elrendezéssel háromszor lehet leosztani, negyedszer nem (lásd <a href="#f8-1">8/1 c)</a>).</p>
       <p><span class="ans"><span class="m">0</span> (kétszeres) és <span class="m">1</span> (háromszoros)</span> &nbsp;Teljes felbontás: <span class="m"><i>f</i> = <i>x</i><sup>2</sup> (<i>x</i> − 1)<sup>3</sup> (<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + <i>x</i> + 2)</span>.</p>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Két út van, a gyakorlaton mindkettő elhangzott.</b> 1. út: megkeresed a gyököket (<span class="m">0, 1, 2</span> behelyettesítése), és Horner-elrendezéssel nézed meg, hányszor oszthatók le. 2. út: <span class="m">(<i>f</i>, <i>f</i>')</span> kiszámítása euklideszi algoritmussal. Ennél a polinomnál a 2. út két osztás, az 1. út is gyors, mert <span class="m"><i>x</i><sup>2</sup></span> kiemelhető.</p>
-      <div class="warn"><b>Csapda ℤ<sub>p</sub>-ben.</b> Test feletti, 0 karakterisztikájú esetben (ℚ, ℂ) egy <span class="m"><i>k</i></span>-szoros gyök <span class="m">(<i>f</i>, <i>f</i>')</span>-ben <span class="m">(<i>k</i> − 1)</span>-szeres. ℤ<sub>3</sub>-ban ez nem igaz: <span class="m">(<i>x</i> − 1)<sup>3</sup></span> deriváltja <span class="m">3(<i>x</i> − 1)<sup>2</sup> = 0</span>, ezért <span class="m">(<i>f</i>, <i>f</i>')</span>-ben is a teljes <span class="m">(<i>x</i> − 1)<sup>3</sup></span> benne van. A multiplicitást tehát ne <span class="m">(<i>f</i>, <i>f</i>')</span> kitevőiből olvasd le, hanem Hornerrel számold ki.</div>
-      <p><b>Pontozásra tipp.</b> A derivált helyes felírása, az lnko és a gyökök külön is érnek pontot. Ha az idő szorít, a gyökök és a multiplicitás Hornerrel önmagában is teljes megoldás.</p>
-    </div></details>
   </article>
 
   <article class="task" id="m-2">
@@ -412,11 +412,6 @@ html { scroll-behavior: smooth; }
       <p>Behelyettesítve: <span class="m"><i>f</i>(3<i>b</i>) = 81<i>b</i><sup>4</sup> + <i>b</i>  ·  27<i>b</i><sup>3</sup> + 1 = 108<i>b</i><sup>4</sup> + 1 ≡ 3<i>b</i><sup>4</sup> + 1</span>. Ha <span class="m"><i>b</i> = 0</span>, ez <span class="m">1</span>; ha <span class="m"><i>b</i> ≠ 0</span>, akkor <span class="m"><i>b</i><sup>4</sup> = 1</span> (kis Fermat), és <span class="m">3 + 1 = 4</span>. Egyik sem 0.</p>
       <p><span class="ans">Nincs ilyen <span class="m"><i>b</i></span></span> – egyik <span class="m"><i>b</i> ∈ ℤ<sub>5</sub></span>-re sincs többszörös gyök.</p>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Miért elég a <span class="m"><i>c</i> = 3<i>b</i></span> jelöltet nézni?</b> Egy többszörös gyöknek <span class="m"><i>f</i>'</span>-nek is gyökének kell lennie. <span class="m"><i>f</i>'</span> gyökei (<span class="m">0</span> és <span class="m">3<i>b</i></span>) mind ℤ<sub>5</sub>-ben vannak, tehát a „bővebb testben” sem lehet más közös gyök. Vagyis <span class="m">(<i>f</i>, <i>f</i>') = 1</span> minden <span class="m"><i>b</i></span>-re, ezt programmal is ellenőriztem.</p>
-      <p><b>Ellenőrzés kipróbálással</b>: 5 eset van, mindegyikre megnézhető. Pl. <span class="m"><i>b</i> = 1</span>: <span class="m"><i>f</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + 1</span>, <span class="m"><i>c</i> = 3</span>: <span class="m">81 + 27 + 1 = 109 ≡ 4 ≠ 0</span>.</p>
-      <div class="tip">A „nincs ilyen <span class="m"><i>b</i></span>” is teljes értékű válasz, ha meg van indokolva. Ha gyanús, próbáld ki mind az 5 értéket, ez ℤ<sub>5</sub>-ben belefér az időbe.</div>
-    </div></details>
   </article>
 
   <article class="task" id="m-4">
@@ -429,10 +424,6 @@ html { scroll-behavior: smooth; }
         <li>b) <span class="m">2<i>a</i> + <i>b</i> = 2<i>x</i> + <i>x</i> + 1 = 3<i>x</i> + 1 = 1</span>, így <span class="m">(2<i>a</i> + <i>b</i>)<sup>3</sup> = 1<sup>3</sup> =</span> <span class="ans"><span class="m">1</span></span></li>
         <li>c) <span class="m"><i>x</i>  ·  2<i>x</i> = 2<i>x</i><sup>2</sup> ≡ 2  ·  2 = 4 ≡ 1</span>, tehát <span class="m"><i>a</i><sup>−1</sup> =</span> <span class="ans"><span class="m">2<i>x</i></span></span></li>
       </ul>
-    </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>c) általános módszerrel.</b> Keressük <span class="m"><i>a</i><sup>−1</sup> = <i>c</i><i>x</i> + <i>d</i></span> alakban: <span class="m"><i>x</i>(<i>c</i><i>x</i> + <i>d</i>) = <i>c</i><i>x</i><sup>2</sup> + <i>d</i><i>x</i> ≡ 2<i>c</i> + <i>d</i><i>x</i></span>. Ez akkor 1, ha <span class="m"><i>d</i> = 0</span> és <span class="m">2<i>c</i> = 1</span>, azaz <span class="m"><i>c</i> = 2</span>. Bővített euklideszi algoritmussal: <span class="m"><i>x</i><sup>2</sup> + 1 = <i>x</i>  ·  <i>x</i> + 1</span>, így <span class="m">1 = <i>f</i> − <i>x</i>  ·  <i>x</i></span>, és mod <span class="m"><i>f</i></span>: <span class="m"><i>x</i>  ·  (−<i>x</i>) ≡ 1</span>, <span class="m"><i>a</i><sup>−1</sup> = −<i>x</i> = 2<i>x</i></span>.</p>
-      <p><b>b) csapda:</b> ne bontsd ki a köbre emelést! Előbb egyszerűsíts: <span class="m">3<i>x</i> = 0</span> ℤ<sub>3</sub>-ban.</p>
     </div></details>
   </article>
 </section>
@@ -456,12 +447,6 @@ html { scroll-behavior: smooth; }
         <li>c) <span class="m">4 · 4 = 16 ≡ 1 mod 5</span> → <span class="ans"><span class="m">4<sup>−1</sup> = 4</span> ℤ<sub>5</sub>-ben</span></li>
         <li>d) <span class="m">4 · 2 = 8 ≡ 1 mod 7</span> → <span class="ans"><span class="m">4<sup>−1</sup> = 2</span> ℤ<sub>7</sub>-ben</span></li>
       </ul>
-    </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Tábla olvasása.</b> Az inverz a szorzótáblából leolvasható: az <span class="m"><i>a</i></span> sorában keresd meg az 1-est, annak oszlopa <span class="m"><i>a</i><sup>−1</sup></span>. <span class="m">ℤ<sub>5</sub></span>-ben: <span class="m">1<sup>−1</sup> = 1</span>, <span class="m">2<sup>−1</sup> = 3</span>, <span class="m">3<sup>−1</sup> = 2</span>, <span class="m">4<sup>−1</sup> = 4</span>. Ezt a négy párt érdemes fejből tudni, mert az osztásoknál folyamatosan kell.</p>
-      <p><b><span class="m">−1</span> trükk.</b> <span class="m"><i>p</i> − 1 ≡ −1</span>, és <span class="m">(−1)(−1) = 1</span>, ezért <span class="m"><i>p</i> − 1</span> mindig a saját inverze (c: <span class="m">4 = −1</span> ℤ<sub>5</sub>-ben).</p>
-      <p><b>Fermat.</b> <span class="m"><i>a</i><sup><i>p</i>−1</sup> ≡ 1</span>, így <span class="m"><i>a</i> · <i>a</i><sup><i>p</i>−2</sup> ≡ 1</span>. Pl. d): <span class="m">4<sup>5</sup> = 1024 = 146 · 7 + 2</span>, tehát <span class="m">4<sup>−1</sup> = 2</span> ✓.</p>
-      <p><b>Miért prím?</b> <span class="m">ℤ<sub>4</sub></span>-ben a 2 sorában <span class="m">0, 2, 0, 2</span> áll, nincs 1-es: a 2-nek nincs inverze, mert <span class="m">(2, 4) ≠ 1</span>. Ezért csak <span class="m">ℤ<sub><i>p</i></sub></span> felett osztunk maradékosan.</p>
     </div></details>
   </article>
 
@@ -497,11 +482,6 @@ html { scroll-behavior: smooth; }
       </ul>
       <p>Teljes szorzat: <span class="m"><i>x</i><sup>7</sup> + <i>x</i><sup>5</sup> + <i>x</i><sup>4</sup> + <i>x</i><sup>2</sup> + 1</span>. <span class="ans">fok 7; 1, 1, 0, 1</span></p>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Hogyan szedd össze a párokat?</b> A <span class="m"><i>c</i><sub><i>k</i></sub></span>-hoz azok az <span class="m">(<i>i</i>, <i>j</i>)</span> párok kellenek, ahol <span class="m"><i>i</i> + <i>j</i> = <i>k</i></span>, <span class="m"><i>i</i> ≤ deg <i>f</i></span>, <span class="m"><i>j</i> ≤ deg <i>g</i></span>. A <span class="m"><i>c</i><sub>6</sub></span>-nál a): <span class="m"><i>i</i></span> legfeljebb 3, ezért <span class="m"><i>j</i> ≥ 3</span>, és <span class="m"><i>j</i> ≤ 4</span>: csak <span class="m">(3, 3)</span> és <span class="m">(2, 4)</span> jöhet szóba.</p>
-      <p><b>Miért elég a főegyütthatók szorzata a fokhoz?</b> A <span class="m"><i>x</i><sup>deg <i>f</i> + deg <i>g</i></sup></span> tag csak egyféleképpen jön létre: főtag szor főtag. Ha ez a szorzat nem 0, ez a fok. Test felett ez mindig így van, <span class="m">ℤ<sub>6</sub></span>-ban például <span class="m">2 · 3 = 0</span> miatt nem.</p>
-      <p><b>Ellenőrzés.</b> <span class="m"><i>x</i> = 1</span>-et behelyettesítve <span class="m"><i>f</i>(1) · <i>g</i>(1) = (<i>f</i><i>g</i>)(1)</span>. a): <span class="m">9 · (−5) = −45</span>, és a szorzat együtthatóinak összege <span class="m">−3 + 10 + 25 − 1 − 22 − 45 − 9 = −45</span> ✓.</p>
-    </div></details>
   </article>
 
   <article class="task" id="f5-3">
@@ -524,16 +504,6 @@ html { scroll-behavior: smooth; }
       <div class="pd"><table><tr><th></th><th><i>x</i><sup>8</sup></th><th><i>x</i><sup>7</sup></th><th><i>x</i><sup>6</sup></th><th><i>x</i><sup>5</sup></th><th><i>x</i><sup>4</sup></th><th><i>x</i><sup>3</sup></th><th><i>x</i><sup>2</sup></th><th><i>x</i></th><th>1</th></tr><tr class="top"><td class="lab"><i>f</i></td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr class="prod"><td class="lab">− (<i>x</i><sup>3</sup>)·<i>g</i></td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td></td><td></td><td></td></tr><tr class="rem"><td class="lab">=</td><td></td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr class="prod"><td class="lab">− (1)·<i>g</i></td><td></td><td></td><td></td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr class="rem fin"><td class="lab">=</td><td></td><td></td><td></td><td></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
       <p><span class="ans"><span class="m"><i>q</i> = <i>x</i><sup>3</sup> + 1</span>, <span class="m"><i>r</i> = 0</span></span>, tehát <span class="m"><i>g</i> | <i>f</i></span>. Valóban <span class="m"><i>f</i> = (<i>x</i><sup>3</sup> + 1)(<i>x</i><sup>5</sup> + <i>x</i><sup>3</sup> + <i>x</i>)</span>.</p>
     </div></details>
-    <details><summary>Részletes magyarázat: egy <span class="m">ℤ<sub>5</sub></span>-ös lépés (d)</summary><div class="sol">
-      <ol>
-        <li><b>Hányadostag.</b> A maradék főtagja <span class="m">3<i>x</i><sup>6</sup></span>, <span class="m"><i>g</i></span> főtagja <span class="m">2<i>x</i><sup>4</sup></span>. Kitevők: <span class="m">6 − 4 = 2</span>. Együttható: <span class="m">3 / 2 = 3 · 2<sup>−1</sup> = 3 · 3 = 9 ≡ 4</span>. A tag <span class="m">4<i>x</i><sup>2</sup></span>.</li>
-        <li><b>Szorzás.</b> <span class="m">4<i>x</i><sup>2</sup> · <i>g</i> = 8<i>x</i><sup>6</sup> + 4<i>x</i><sup>5</sup> + 4<i>x</i><sup>3</sup> + 12<i>x</i><sup>2</sup> ≡ 3<i>x</i><sup>6</sup> + 4<i>x</i><sup>5</sup> + 4<i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup></span>.</li>
-        <li><b>Kivonás.</b> <span class="m"><i>f</i> − 4<i>x</i><sup>2</sup> <i>g</i></span>: az <span class="m"><i>x</i><sup>6</sup></span> kiesik, <span class="m"><i>x</i><sup>5</sup></span>: <span class="m">1 − 4 = −3 ≡ 2</span>; <span class="m"><i>x</i><sup>3</sup></span>: <span class="m">3 − 4 = −1 ≡ 4</span>; <span class="m"><i>x</i><sup>2</sup></span>: <span class="m">1 − 2 = −1 ≡ 4</span>; a többi marad. Eredmény: <span class="m">2<i>x</i><sup>5</sup> + 4<i>x</i><sup>3</sup> + 4<i>x</i><sup>2</sup> + 4<i>x</i> + 1</span>.</li>
-        <li><b>Ismétlés,</b> amíg a maradék foka legalább <span class="m">deg <i>g</i> = 4</span>.</li>
-      </ol>
-      <div class="tip">Ellenőrzés: <span class="m"><i>q</i> · <i>g</i> + <i>r</i></span>-nek vissza kell adnia <span class="m"><i>f</i></span>-et. d)-ben <span class="m">(4<i>x</i><sup>2</sup> + <i>x</i> + 2)(2<i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i> + 3) = 3<i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + <i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> + 0<i>x</i> + 1</span>, ehhez hozzáadva <span class="m">2<i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> + 4<i>x</i></span>-et <span class="m">3<i>x</i><sup>6</sup> + <i>x</i><sup>5</sup> + 3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 4<i>x</i> + 1</span> jön ki ✓.</div>
-      <div class="warn">Gyakori hiba, hogy a kivonásnál csak a vezető tagot vonják ki. A tag <span class="m"><i>g</i></span>-szeresének minden tagját ki kell vonni, és a kimaradó tagokat (amelyek <span class="m"><i>g</i></span>-szeresében nem szerepelnek) le kell hozni.</div>
-    </div></details>
   </article>
 
   <article class="task" id="f5-4">
@@ -546,10 +516,6 @@ html { scroll-behavior: smooth; }
       <p><b>2. út: együttható-összehasonlítás.</b> A hányados elsőfokú és főegyütthatója 1: <span class="m"><i>x</i><sup>3</sup> + <i>a</i><i>x</i> + <i>b</i> = (<i>x</i> + <i>c</i>)(<i>x</i><sup>2</sup> + <i>m</i><i>x</i> − 1) = <i>x</i><sup>3</sup> + (<i>m</i> + <i>c</i>)<i>x</i><sup>2</sup> + (<i>c</i><i>m</i> − 1)<i>x</i> − <i>c</i></span>. Összevetve: <span class="m"><i>m</i> + <i>c</i> = 0</span>, <span class="m"><i>a</i> = <i>c</i><i>m</i> − 1</span>, <span class="m"><i>b</i> = −<i>c</i></span>, ebből ugyanaz jön ki.</p>
       <p><span class="ans"><span class="m"><i>m</i> ∈ ℂ</span> tetszőleges, <span class="m"><i>a</i> = −(<i>m</i><sup>2</sup> + 1)</span>, <span class="m"><i>b</i> = <i>m</i></span></span></p>
       <p>Ellenőrzés <span class="m"><i>m</i> = 0</span>-ra: <span class="m"><i>x</i><sup>3</sup> − <i>x</i> = <i>x</i>(<i>x</i><sup>2</sup> − 1)</span> ✓. <span class="m"><i>m</i> = 2</span>-re: <span class="m"><i>x</i><sup>3</sup> − 5<i>x</i> + 2 = (<i>x</i> − 2)(<i>x</i><sup>2</sup> + 2<i>x</i> − 1)</span> ✓.</p>
-    </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Három ismeretlen van, de az oszthatóság csak két feltételt ad (a maradék két együtthatóját). Ezért az egyik paraméter szabadon választható, a válasz egy paraméteres család. Ezt így kell leírni: „bármely <span class="m"><i>m</i></span>-re, <span class="m"><i>a</i> = …</span>, <span class="m"><i>b</i> = …</span>”.</p>
-      <p>Az együttható-összehasonlítás akkor gyorsabb, ha a hányados alakja rögtön látszik: a fok <span class="m">3 − 2 = 1</span>, a főegyüttható <span class="m">1/1 = 1</span>, tehát <span class="m"><i>x</i> + <i>c</i></span>. Paraméteres osztásnál könnyű elrontani az előjeleket, ezt a módszert érdemes ellenőrzésre használni.</p>
     </div></details>
   </article>
 
@@ -569,12 +535,6 @@ html { scroll-behavior: smooth; }
       <p><span class="m">ℤ<sub>5</sub></span> test, így <span class="m"><i>a</i> = 0</span> vagy <span class="m">3<i>a</i><sup>2</sup> = 1</span>, azaz <span class="m"><i>a</i><sup>2</sup> = 3<sup>−1</sup> = 2</span>. A négyzetek ℤ<sub>5</sub>-ben <span class="m">0, 1, 4, 4, 1</span>, a 2 nincs köztük, tehát csak <span class="m"><i>a</i> = 0</span> jó.</p>
       <p>Ekkor <span class="m"><i>c</i> = 0</span>, <span class="m"><i>d</i> = 1</span>, <span class="m"><i>b</i> = 2</span>. Ellenőrzés: <span class="m">(<i>x</i><sup>2</sup> + 1)(<i>x</i><sup>2</sup> + 2) = <i>x</i><sup>4</sup> + 3<i>x</i><sup>2</sup> + 2</span> ✓.</p>
       <p><span class="ans"><span class="m"><i>a</i> = 0</span>, <span class="m"><i>b</i> = 2</span></span></p>
-    </div></details>
-    <details><summary>Részletes magyarázat: maradékos osztással</summary><div class="sol">
-      <p>Jelölje <span class="m"><i>c</i> = 3<i>a</i></span>. Az osztás három lépése után a maradék:</p>
-      <p class="mb"><i>r</i> = (<i>a</i> + 2<i>c</i> − <i>c</i>(1 + <i>c</i><sup>2</sup>)) <i>x</i> + (<i>b</i> − 2(1 + <i>c</i><sup>2</sup>))</p>
-      <p><span class="m"><i>c</i> = 3<i>a</i></span> beírásával az <span class="m"><i>x</i></span> együtthatója <span class="m"><i>a</i> + 6<i>a</i> − 3<i>a</i> − 27<i>a</i><sup>3</sup> = 4<i>a</i> − 27<i>a</i><sup>3</sup> ≡ 4<i>a</i> − 2<i>a</i><sup>3</sup> = 2<i>a</i>(2 − <i>a</i><sup>2</sup>)</span>. Ez ugyanaz a feltétel: <span class="m"><i>a</i> = 0</span> vagy <span class="m"><i>a</i><sup>2</sup> = 2</span> (nincs). A konstans: <span class="m"><i>b</i> = 2(1 + 0) = 2</span>.</p>
-      <p>Mivel <span class="m">ℤ<sub>5</sub></span>-nek csak 5 eleme van, végső ellenőrzésként az <span class="m"><i>a</i></span> mind az 5 értéke kipróbálható. Ezt programmal meg is tettem, és csak <span class="m">(<i>a</i>, <i>b</i>) = (0, 2)</span> jó.</p>
     </div></details>
   </article>
 
@@ -630,12 +590,6 @@ html { scroll-behavior: smooth; }
         <li>d) <span class="m">(<i>f</i> − <i>g</i>)<sup>3</sup> ≡ <i>x</i><sup>3</sup> ≡</span> <span class="ans"><span class="m">2<i>x</i> + 1</span></span></li>
       </ul>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Miért szabad előbb redukálni?</b> Ha <span class="m"><i>f</i> ≡ <i>f</i>'</span> és <span class="m"><i>g</i> ≡ <i>g</i>' mod <i>m</i></span>, akkor <span class="m"><i>f</i> + <i>g</i> ≡ <i>f</i>' + <i>g</i>'</span> és <span class="m"><i>f</i><i>g</i> ≡ <i>f</i>'<i>g</i>'</span>. Ugyanaz a szabály, mint az egész számoknál: a végeredmény ugyanaz, csak sokkal kisebb polinomokkal kell számolni.</p>
-      <p><b>Kerülőút összehasonlításul (a).</b> <span class="m"><i>f</i> + <i>g</i> = 3<i>x</i><sup>2</sup> + <i>x</i> + 3 = <i>x</i></span> ℤ<sub>3</sub>-ban, <span class="m"><i>x</i><sup>2</sup></span>-et elosztva <span class="m"><i>x</i><sup>2</sup> + 2<i>x</i> + 2</span>-vel a maradék <span class="m">−2<i>x</i> − 2 = <i>x</i> + 1</span>. Ugyanaz.</p>
-      <p><b>c) részletesen.</b> <span class="m">−2 ≡ 1 mod 3</span>, és <span class="m"><i>x</i> − 2 = <i>x</i> + 1</span>. A szorzat <span class="m"><i>x</i>(<i>x</i> + 1) = <i>x</i><sup>2</sup> + <i>x</i></span>, aminek a foka még 2, tehát még egyszer redukálni kell: <span class="m"><i>x</i><sup>2</sup> + <i>x</i> ≡ (<i>x</i> + 1) + <i>x</i> = 2<i>x</i> + 1</span>.</p>
-      <div class="warn">A végeredmény foka mindig kisebb a modulus fokánál (itt: legfeljebb 1). Ha <span class="m"><i>x</i><sup>2</sup></span> marad a válaszban, még nem vagy kész.</div>
-    </div></details>
   </article>
 
   <article class="task" id="f6-3">
@@ -689,12 +643,6 @@ html { scroll-behavior: smooth; }
       </div>
       <p><span class="ans"><span class="m">(<i>f</i>, <i>g</i>) = <i>x</i><sup>2</sup> + 4</span></span> Ellenőrzés: <span class="m"><i>f</i> = <i>x</i><sup>2</sup>(<i>x</i> + 1)(<i>x</i><sup>2</sup> + 4)</span>, <span class="m"><i>g</i> = (<i>x</i> + 1)(<i>x</i><sup>3</sup> + 4) = (<i>x</i> + 1)(<i>x</i> − 1)(<i>x</i><sup>2</sup> + <i>x</i> + 1)</span>, közös <span class="m">(<i>x</i> + 1)(<i>x</i> − 1) = <i>x</i><sup>2</sup> − 1 = <i>x</i><sup>2</sup> + 4</span> ✓.</p>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Miért szabad konstanssal szorozni?</b> Test felett a nem nulla konstans egység (van inverze), ezért <span class="m">(<i>f</i>, <i>g</i>) = (<i>f</i>, <i>c</i> · <i>g</i>)</span>. Az lnko csak konstansszoros erejéig egyértelmű, a megállapodás szerint a <b>normált</b> (főegyütthatója 1) alakot adjuk meg. Ezért a végén is normálni kell: ha <span class="m">2<i>x</i><sup>2</sup> + 3</span> jönne ki ℤ<sub>5</sub>-ben, a válasz <span class="m">3 · (2<i>x</i><sup>2</sup> + 3) = <i>x</i><sup>2</sup> + 4</span>.</p>
-      <p><b>b) második lépése részletesen.</b> <span class="m"><i>g</i> = <i>x</i><sup>4</sup> + 4</span> osztva <span class="m"><i>x</i><sup>3</sup> + 4<i>x</i></span>-szel: hányadostag <span class="m"><i>x</i></span>, <span class="m"><i>x</i>(<i>x</i><sup>3</sup> + 4<i>x</i>) = <i>x</i><sup>4</sup> + 4<i>x</i><sup>2</sup></span>, kivonva <span class="m">−4<i>x</i><sup>2</sup> + 4 ≡ <i>x</i><sup>2</sup> + 4</span> (mod 5: <span class="m">−4 = 1</span>).</p>
-      <p><b>Ha a maradékot nem normálod,</b> akkor is jó az eredmény, csak törtekkel vagy inverzekkel kell dolgozni. A program a normálás nélküli úton is <span class="m"><i>x</i><sup>2</sup> + 4</span>-et adott (a: <span class="m"><i>x</i><sup>2</sup> − 1</span>).</p>
-      <div class="tip">Ha a Zh csak az lnko-t kéri, szorzattá bontással is ellenőrizhetsz: ℤ<sub>p</sub>-ben a gyököket a <span class="m">0, 1, …, <i>p</i> − 1</span> behelyettesítésével találod meg.</div>
-    </div></details>
   </article>
 
   <article class="task" id="f6-5">
@@ -717,17 +665,6 @@ html { scroll-behavior: smooth; }
       </ul>
       <p><span class="m"><i>x</i><sup>8</sup> ≡ 1</span>, és <span class="m">1012 = 126 · 8 + 4</span>, így <span class="m"><i>x</i><sup>1012</sup> ≡ <i>x</i><sup>4</sup> ≡ 2<i>x</i><sup>2</sup> + <i>x</i></span>.</p>
       <p><span class="ans"><span class="m">2<i>x</i><sup>2</sup> + <i>x</i></span></span></p>
-    </div></details>
-    <details><summary>Részletes magyarázat: honnan tudod, hogy meddig hatványozz?</summary><div class="sol">
-      <p>Nem tudod előre. A recept: számold sorban <span class="m"><i>x</i><sup>3</sup>, <i>x</i><sup>4</sup>, …</span> maradékát (mindig redukálva), és figyeld, mikor jön ki 1 vagy egy konstans. c)-ben a teljes sor:</p>
-      <div class="tbl"><table>
-        <thead><tr><th><span class="m"><i>k</i></span></th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
-        <tbody><tr><td><span class="m"><i>x</i><sup><i>k</i></sup> mod <i>m</i></span></td><td><span class="m">2<i>x</i> + 1</span></td><td><span class="m">2<i>x</i><sup>2</sup> + <i>x</i></span></td><td><span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 2</span></td><td><span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1</span></td><td><span class="m"><i>x</i><sup>2</sup> + 1</span></td><td><b>1</b></td></tr></tbody>
-      </table></div>
-      <p>Négyzetre emeléssel gyorsabb: <span class="m"><i>x</i><sup>4</sup></span>-ből egy lépésben megvan <span class="m"><i>x</i><sup>8</sup></span>.</p>
-      <p><b>Ha konstans jön ki, például <span class="m"><i>x</i><sup><i>k</i></sup> ≡ −1</span>,</b> az is elég: <span class="m"><i>x</i><sup>2<i>k</i></sup> ≡ 1</span>. A D gyakorló Zh 4. feladata ilyen.</p>
-      <p><b>Ha semmi nem jön ki gyorsan:</b> ismételt négyzetre emelés. <span class="m">1012 = 512 + 256 + 128 + 64 + 32 + 16 + 4</span>, kiszámolod <span class="m"><i>x</i><sup>2</sup>, <i>x</i><sup>4</sup>, <i>x</i><sup>8</sup>, …, <i>x</i><sup>512</sup></span> maradékát, és összeszorzod a szükségeseket. Ez hosszabb, de mindig működik.</p>
-      <div class="tip">b)-ben a „tankönyvi” út: <span class="m">ℤ<sub>2</sub></span>-ben <span class="m"><i>x</i><sup>4</sup> + <i>x</i> + 1</span> irreducibilis, a maradékok nem nulla elemei 15-ös ciklikus csoportot alkotnak. Zh-n nem kell, elég, ha kiszámolod, hogy <span class="m"><i>u</i><sup>3</sup> ≡ 1</span>.</div>
     </div></details>
   </article>
 </section>
@@ -759,11 +696,6 @@ html { scroll-behavior: smooth; }
         <p class="mb">2<i>x</i><sup>2</sup> + 5<i>x</i> + 3 = (2<i>x</i> + 3)(<i>x</i> + 1) + 0</p>
       </div>
       <p><span class="ans"><span class="m">(<i>f</i>, <i>g</i>) = <i>x</i> + 1</span></span> &nbsp;Ellenőrzés szorzattá bontással: <span class="m"><i>f</i> = (<i>x</i> + 1)(<i>x</i><sup>2</sup> + <i>x</i> + 1)</span>, <span class="m"><i>g</i> = (<i>x</i> + 1)<sup>2</sup> (<i>x</i> − 2)</span>.</p>
-    </div></details>
-    <details><summary>Részletes magyarázat: törtek nélkül</summary><div class="sol">
-      <p>b) második lépésében törtek jönnek. Elkerülhető, ha az osztandót előre megszorzod egy konstanssal (az lnko-t ez nem változtatja): <span class="m">4<i>g</i> = (2<i>x</i> − 5)(2<i>x</i><sup>2</sup> + 5<i>x</i> + 3) + (7<i>x</i> + 7)</span>. A maradék <span class="m">7(<i>x</i> + 1)</span>, normálva <span class="m"><i>x</i> + 1</span>.</p>
-      <p>Kiszámolva: <span class="m">(2<i>x</i> − 5)(2<i>x</i><sup>2</sup> + 5<i>x</i> + 3) = 4<i>x</i><sup>3</sup> − 19<i>x</i> − 15</span>, és <span class="m">4<i>g</i> = 4<i>x</i><sup>3</sup> − 12<i>x</i> − 8</span>, a különbség <span class="m">7<i>x</i> + 7</span> ✓.</p>
-      <div class="tip">Ha <span class="m"><i>u</i></span>, <span class="m"><i>v</i></span> is kell (7/2), a szorzót is könyvelni kell. Ilyenkor egyszerűbb a törtekkel számolni, vagy a végén visszaszorozni.</div>
     </div></details>
   </article>
 
@@ -801,11 +733,6 @@ html { scroll-behavior: smooth; }
       <p>A 4. sort <span class="m">4/7</span>-del szorozva: <span class="ans"><span class="m"><i>u</i> = (5 − 2<i>x</i>)/7</span>, <span class="m"><i>v</i> = (2<i>x</i> − 1)/7</span></span></p>
       <p>Ellenőrzés: <span class="m">(5 − 2<i>x</i>)(<i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> + 2<i>x</i> + 1) + (2<i>x</i> − 1)(<i>x</i><sup>3</sup> − 3<i>x</i> − 2) = 7<i>x</i> + 7</span>, ennek hetede <span class="m"><i>x</i> + 1</span> ✓ (programmal is).</p>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Mikor van megoldás?</b> <span class="m"><i>u</i> <i>f</i> + <i>v</i> <i>g</i> = <i>h</i></span> pontosan akkor oldható meg, ha <span class="m">(<i>f</i>, <i>g</i>) | <i>h</i></span>. Ekkor az algoritmusból kapott <span class="m"><i>u</i><sub>0</sub> <i>f</i> + <i>v</i><sub>0</sub> <i>g</i> = (<i>f</i>, <i>g</i>)</span> egyenletet beszorzod <span class="m"><i>h</i>/(<i>f</i>, <i>g</i>)</span>-vel.</p>
-      <p><b>A megoldás nem egyértelmű.</b> Ha <span class="m">(<i>f</i>, <i>g</i>) = 1</span>, akkor <span class="m"><i>u</i> = <i>u</i><sub>0</sub> + <i>k</i>  ·  <i>g</i></span>, <span class="m"><i>v</i> = <i>v</i><sub>0</sub> − <i>k</i>  ·  <i>f</i></span> is megoldás bármely <span class="m"><i>k</i> ∈ ℚ[<i>x</i>]</span>-re, mert <span class="m"><i>k</i> <i>g</i> <i>f</i> − <i>k</i> <i>f</i> <i>g</i> = 0</span>. A Zh-n egy megoldás elég, de érdemes a legkisebb fokút megadni.</p>
-      <p><b>Táblázat helyett visszahelyettesítéssel</b> (a): a második egyenletből <span class="m">3 = <i>f</i> − (<i>x</i> − 1)(<i>x</i> + 2)</span>, az elsőből <span class="m"><i>x</i> + 2 = <i>g</i> − (<i>x</i> − 1) <i>f</i></span>. Beírva: <span class="m">3 = <i>f</i> − (<i>x</i> − 1)(<i>g</i> − (<i>x</i> − 1) <i>f</i>) = (1 + (<i>x</i> − 1)<sup>2</sup>) <i>f</i> − (<i>x</i> − 1) <i>g</i></span>. Ugyanaz jön ki.</p>
-    </div></details>
   </article>
 
   <article class="task" id="f7-3">
@@ -841,16 +768,6 @@ html { scroll-behavior: smooth; }
       <p><span class="m">(<i>f</i>, <i>g</i>) = 1</span>, tehát bármely <span class="m"><i>h</i></span>-ra van megoldás. <span class="m"><i>h</i></span>-val szorozva <span class="m"><i>u</i> = 3<i>x</i><sup>4</sup> + 4<i>x</i><sup>3</sup> + 2<i>x</i> + 1</span>, <span class="m"><i>v</i> = 2<i>x</i><sup>5</sup> + 3<i>x</i><sup>4</sup> + 4<i>x</i> + 2</span>. Ez is jó, de egyszerűsíthető: <span class="m"><i>u</i></span> helyett <span class="m"><i>u</i> mod <i>g</i></span>, és <span class="m"><i>v</i> = (<i>h</i> − <i>u</i> <i>f</i>)/<i>g</i></span>:</p>
       <p><span class="ans"><span class="m"><i>u</i> = 2<i>x</i><sup>2</sup> + 2</span>, <span class="m"><i>v</i> = 3<i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> + 4<i>x</i> + 3</span></span> (mindkét alak programmal ellenőrizve)</p>
     </div></details>
-    <details><summary>Részletes magyarázat: b) lépései</summary><div class="sol">
-      <ul>
-        <li><span class="m">(<i>x</i> + 1) <i>g</i> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 2<i>x</i> + 1</span>, így <span class="m"><i>f</i> − (<i>x</i> + 1) <i>g</i> = 2<i>x</i><sup>2</sup> + 3</span>.</li>
-        <li><span class="m"><i>g</i></span> osztva <span class="m">2<i>x</i><sup>2</sup> + 3</span>-mal: <span class="m">2<sup>−1</sup> = 3</span>, a hányadostag <span class="m">3<i>x</i></span>. <span class="m">3<i>x</i>(2<i>x</i><sup>2</sup> + 3) = 6<i>x</i><sup>3</sup> + 9<i>x</i> ≡ <i>x</i><sup>3</sup> + 4<i>x</i></span>, így <span class="m"><i>g</i> − 3<i>x</i>(2<i>x</i><sup>2</sup> + 3) = −3<i>x</i> + 1 ≡ 2<i>x</i> + 1</span>.</li>
-        <li><span class="m">2<i>x</i><sup>2</sup> + 3</span> osztva <span class="m">2<i>x</i> + 1</span>-gyel: <span class="m">(<i>x</i> + 2)(2<i>x</i> + 1) = 2<i>x</i><sup>2</sup> + 5<i>x</i> + 2 ≡ 2<i>x</i><sup>2</sup> + 2</span>, a maradék <span class="m">1</span>.</li>
-        <li><span class="m"><i>u</i></span>, <span class="m"><i>v</i></span> oszlop: <span class="m"><i>u</i><sub>5</sub> = <i>u</i><sub>3</sub> − (<i>x</i> + 2) <i>u</i><sub>4</sub> = 1 − (<i>x</i> + 2)  ·  2<i>x</i> = 1 − 2<i>x</i><sup>2</sup> − 4<i>x</i> ≡ 3<i>x</i><sup>2</sup> + <i>x</i> + 1</span>. Hasonlóan <span class="m"><i>v</i><sub>5</sub> = (4<i>x</i> + 4) − (<i>x</i> + 2)(3<i>x</i><sup>2</sup> + 3<i>x</i> + 1) ≡ 2<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 2<i>x</i> + 2</span>.</li>
-      </ul>
-      <p><b>Próba</b> a kész eredményre (ezt a Zh-n is érdemes): <span class="m">(2<i>x</i><sup>2</sup> + 2) <i>f</i> + (3<i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> + 4<i>x</i> + 3) <i>g</i></span> kibontva és mod 5 redukálva <span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1</span>.</p>
-      <div class="tip">Ha a végén a maradék nem 1, hanem egy <span class="m"><i>c</i></span> konstans, minden <span class="m"><i>u</i></span>, <span class="m"><i>v</i></span>-t szorozz <span class="m"><i>c</i><sup>−1</sup></span>-gyel. ℤ<sub>p</sub>-ben ez az inverz, nem tört.</div>
-    </div></details>
   </article>
 
   <article class="task" id="f7-4">
@@ -865,16 +782,12 @@ html { scroll-behavior: smooth; }
       </ul>
       <p><span class="ans"><span class="m"><i>a</i> ∈ ℚ ∖ {1, 4}</span></span> esetén van megoldás.</p>
     </div></details>
-    <details><summary>Részletes magyarázat (táblakép, 11.09.)</summary><div class="sol">
-      <p>A táblán két út szerepelt. <b>I. út:</b> <span class="m"><i>u</i> <i>f</i> ≡ 1 mod <i>g</i></span>, vagyis <span class="m"><i>f</i></span> invertálható mod <span class="m"><i>g</i></span> – ehhez ugyanúgy <span class="m">(<i>f</i>, <i>g</i>) = 1</span> kell, de paraméterrel nehézkes. <b>II. út:</b> gyökökkel, ahogy fent. <span class="m"><i>g</i></span> gyökei <span class="m">±√<i>a</i></span>, és ezeknek <span class="m"><i>f</i></span> gyökeitől különbözőknek kell lenniük.</p>
-      <p><b>Miért elég a gyökökkel érvelni?</b> Ha <span class="m"><i>d</i> = (<i>f</i>, <i>g</i>)</span> nem konstans, akkor <span class="m"><i>d</i></span>-nek van gyöke ℂ-ben, és az közös gyöke <span class="m"><i>f</i></span>-nek és <span class="m"><i>g</i></span>-nek. Fordítva: egy közös <span class="m"><i>c</i></span> gyök esetén <span class="m">(<i>x</i> − <i>c</i>)</span> közös osztó ℂ felett, és az lnko nem függ attól, hogy ℚ vagy ℂ felett számolunk.</p>
-    </div></details>
   </article>
 
   <article class="task" id="f7-5">
     <div class="task-head"><span class="no">7/5</span><span class="src">érdekes</span></div>
     <div class="stmt">Milyen <span class="m"><i>a</i> ∈ ℚ</span> értékek esetén lesz az <span class="m"><i>f</i> = <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> − 2 ∈ ℚ[<i>x</i>]</span> és <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + <i>a</i><i>x</i> − 3 ∈ ℚ[<i>x</i>]</span> polinomoknak közös gyöke? Adjon példát legalább 2 különböző ilyen <span class="m"><i>a</i></span> értékre!</div>
-    <div class="note"><b>Megjegyzés</b>Racionális <span class="m"><i>a</i></span>-ra csak egy ilyen érték van (<span class="m"><i>a</i> = 2</span>), a táblán is ez jött ki. Két további érték csak akkor van, ha <span class="m"><i>a</i> ∈ ℂ</span> is megengedett, lásd lent.</div>
+    <div class="note"><b>Megjegyzés</b>Racionális <span class="m"><i>a</i></span>-ra csak egy ilyen érték van (<span class="m"><i>a</i> = 2</span>), a táblán is ez jött ki. Két további érték csak akkor van, ha <span class="m"><i>a</i> ∈ ℂ</span> is megengedett: <span class="m">(−3 ± <i>i</i>)/2</span>.</div>
     <details><summary>Megoldás</summary><div class="sol">
       <p><span class="m"><i>f</i>(1) = 1 + 1 − 2 = 0</span>, így <span class="m"><i>f</i> = (<i>x</i> − 1)(<i>x</i><sup>2</sup> + 2<i>x</i> + 2)</span>. A második tényező gyökei <span class="m">−1 ± <i>i</i></span> (nem valósak).</p>
       <ul>
@@ -882,11 +795,6 @@ html { scroll-behavior: smooth; }
         <li>Közös gyök a <span class="m"><i>z</i> = −1 + <i>i</i></span>: <span class="m"><i>z</i><sup>2</sup> = −2<i>i</i></span>, <span class="m"><i>z</i><sup>3</sup> = 2 + 2<i>i</i></span>, így <span class="m"><i>g</i>(<i>z</i>) = (2 + 2<i>i</i>) + <i>a</i>(−1 + <i>i</i>) − 3 = (−1 − <i>a</i>) + (2 + <i>a</i>) <i>i</i></span>. Ehhez <span class="m"><i>a</i> = −1</span> és <span class="m"><i>a</i> = −2</span> is kellene egyszerre: racionális <span class="m"><i>a</i></span>-ra lehetetlen. (A <span class="m">−1 − <i>i</i></span> gyök a konjugált, ugyanígy.)</li>
       </ul>
       <p><span class="ans"><span class="m"><i>a</i> = 2</span></span> &nbsp;Ekkor <span class="m"><i>g</i> = <i>x</i><sup>3</sup> + 2<i>x</i> − 3 = (<i>x</i> − 1)(<i>x</i><sup>2</sup> + <i>x</i> + 3)</span>, a közös gyök <span class="m">1</span>.</p>
-    </div></details>
-    <details><summary>Részletes magyarázat: ha a ∈ ℂ is lehet</summary><div class="sol">
-      <p>Ha <span class="m"><i>g</i>(<i>z</i>) = 0</span> egy <span class="m"><i>z</i></span> gyökére <span class="m"><i>f</i></span>-nek, akkor <span class="m"><i>a</i> = (3 − <i>z</i><sup>3</sup>)/<i>z</i></span>. <span class="m"><i>z</i> = −1 + <i>i</i></span>-re: <span class="m"><i>a</i> = (1 − 2<i>i</i>)/(−1 + <i>i</i>) = (−3 + <i>i</i>)/2</span>, a konjugáltra <span class="m">(−3 − <i>i</i>)/2</span>. Ellenőrzés: <span class="m">((−3 + <i>i</i>)/2)  ·  (−1 + <i>i</i>) = 1 − 2<i>i</i></span>, és <span class="m">(2 + 2<i>i</i>) + (1 − 2<i>i</i>) − 3 = 0</span> ✓.</p>
-      <p>Így ℂ-ben három érték van: <span class="m">2</span>, <span class="m">(−3 + <i>i</i>)/2</span>, <span class="m">(−3 − <i>i</i>)/2</span>. A rezultánssal (programmal) is ez jön ki: <span class="m">(<i>a</i> − 2)(2<i>a</i><sup>2</sup> + 6<i>a</i> + 5) = 0</span>.</p>
-      <p><b>A táblán az I. út</b> az euklideszi algoritmus volt paraméterrel: <span class="m"><i>f</i> = 1  ·  <i>g</i> + (<i>x</i><sup>2</sup> − <i>a</i><i>x</i> + 1)</span>, majd <span class="m"><i>g</i> = <i>x</i>(<i>x</i><sup>2</sup> − <i>a</i><i>x</i> + 1) + (<i>a</i><i>x</i><sup>2</sup> + (<i>a</i> − 1)<i>x</i> − 3)</span>. Ez gyorsan elbonyolódik, ezért a II. út (gyökök) a jó választás: ha az egyik polinom gyöke látszik, helyettesítsd be a másikba.</p>
     </div></details>
   </article>
 </section>
@@ -934,12 +842,6 @@ html { scroll-behavior: smooth; }
       </table></div>
       <p><span class="m"><i>f</i> = <i>x</i><sup>2</sup> (<i>x</i> − 1)<sup>3</sup> (<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + <i>x</i> + 2)</span>. <span class="ans"><span class="m">0</span> (kétszeres), <span class="m">1</span> (háromszoros)</span> Az lnko-s megoldás a <a href="#m-1">minta 1. feladatánál</a>.</p>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>A tétel:</b> <span class="m"><i>c</i></span> legalább kétszeres gyöke <span class="m"><i>f</i></span>-nek ⇔ <span class="m"><i>f</i>(<i>c</i>) = 0</span> és <span class="m"><i>f</i>'(<i>c</i>) = 0</span>. Ezért <span class="m"><i>f</i></span> többszörös gyökei pontosan <span class="m">(<i>f</i>, <i>f</i>')</span> gyökei.</p>
-      <p><b>Melyik utat válaszd?</b> ℤ<sub>p</sub>-ben kevés a jelölt (<span class="m">0, …, <i>p</i> − 1</span>), így a gyökkeresés + Horner szinte mindig gyorsabb. ℚ felett a racionális gyökteszt adja a jelölteket (a konstans tag osztói / a főegyüttható osztói). Ha nincs racionális gyök, de lehet többszörös komplex gyök, akkor kell <span class="m">(<i>f</i>, <i>f</i>')</span>.</p>
-      <p><b>Horner ℤ<sub>p</sub>-ben:</b> „lehozod az első együtthatót, szorzod <span class="m"><i>c</i></span>-vel, hozzáadod a következőhöz”, és minden lépésben mod <span class="m"><i>p</i></span> redukálsz. b) első sora: <span class="m">1</span>; <span class="m">1 + 1 = 2</span>; <span class="m">0 + 2 = 2</span>; <span class="m">0 + 2 = 2</span>; <span class="m">0 + 2 = 2</span>; <span class="m">1 + 2 = 3 ≡ 0</span>.</p>
-      <div class="warn">A deriváltban az együtthatókat is redukálni kell: ℤ<sub>3</sub>-ban <span class="m">(<i>x</i><sup>3</sup>)' = 3<i>x</i><sup>2</sup> = 0</span> és <span class="m">(<i>x</i><sup>6</sup>)' = 0</span>. Emiatt <span class="m"><i>f</i>′</span> foka sokat eshet.</div>
-    </div></details>
   </article>
 
   <article class="task" id="f8-2">
@@ -962,11 +864,6 @@ html { scroll-behavior: smooth; }
       </table></div>
       <p><span class="ans">a) csak <span class="m"><i>x</i><sup>2</sup> + 1</span>; b) egyik sem</span></p>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Miért elég a gyököt nézni?</b> Ha egy 2- vagy 3-adfokú polinom szorzat, akkor az egyik tényező elsőfokú (fokszámok: <span class="m">2 = 1 + 1</span>, <span class="m">3 = 1 + 2 = 1 + 1 + 1</span>), és az elsőfokú tényező gyököt ad. Fordítva: ha van <span class="m"><i>c</i></span> gyök, akkor <span class="m">(<i>x</i> − <i>c</i>)</span> leválik.</p>
-      <div class="warn">4-edfokútól ez <b>nem</b> elég: <span class="m"><i>x</i><sup>4</sup> + <i>x</i><sup>2</sup> + 1 = (<i>x</i><sup>2</sup> + <i>x</i> + 1)<sup>2</sup></span> ℤ<sub>2</sub>-ben nem irreducibilis, pedig nincs gyöke (8/3).</div>
-      <p>b)-ben egyik sem irreducibilis, ez nem hiba. Irreducibilis harmadfokú ℤ<sub>3</sub> felett pl. <span class="m"><i>x</i><sup>3</sup> + 2<i>x</i> + 1</span> (értékei 1, 1, 1).</p>
-    </div></details>
   </article>
 
   <article class="task" id="f8-3">
@@ -981,10 +878,6 @@ html { scroll-behavior: smooth; }
         <li><span class="m"><i>x</i><sup>4</sup> + <i>x</i><sup>2</sup> + 1 = (<i>x</i><sup>2</sup> + <i>x</i> + 1)<sup>2</sup></span>, reducibilis (gyöke nincs!).</li>
       </ul>
       <p><span class="ans">Csak <span class="m"><i>x</i><sup>4</sup> + <i>x</i> + 1</span></span></p>
-    </div></details>
-    <details><summary>Részletes magyarázat (táblakép, 11.09.)</summary><div class="sol">
-      <p>A táblán általánosan: ha <span class="m"><i>x</i><sup>4</sup> + <i>x</i> + 1</span> két másodfokú szorzata lenne, mindkettőnek irreducibilisnek kellene lennie (különben lenne gyök). Másodfokú ℤ<sub>2</sub> felett: <span class="m"><i>x</i><sup>2</sup></span>, <span class="m"><i>x</i><sup>2</sup> + 1</span>, <span class="m"><i>x</i><sup>2</sup> + <i>x</i></span>, <span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1</span>; az első három gyököt ad (0 ill. 1), csak <span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1</span> marad. Szorzata önmagával <span class="m"><i>x</i><sup>4</sup> + <i>x</i><sup>2</sup> + 1 ≠ <i>x</i><sup>4</sup> + <i>x</i> + 1</span>.</p>
-      <p>Ugyanez együtthatókkal: <span class="m">(<i>x</i><sup>2</sup> + <i>a</i><i>x</i> + 1)(<i>x</i><sup>2</sup> + <i>b</i><i>x</i> + 1)</span> (a konstansoknak 1-nek kell lenniük, hogy ne legyen gyök). <span class="m"><i>x</i><sup>3</sup></span>: <span class="m"><i>a</i> + <i>b</i> = 0</span>, <span class="m"><i>x</i></span>: <span class="m"><i>a</i> + <i>b</i> = 1</span> – ellentmondás.</p>
     </div></details>
   </article>
 
@@ -1002,10 +895,6 @@ html { scroll-behavior: smooth; }
       </ul>
       <p>Ellenőrzés e): <span class="m">(<i>x</i> + 1)(<i>x</i> + 2) = <i>x</i><sup>2</sup> + 3<i>x</i> + 2 ≡ 2 + 0 + 2 = 4 ≡ 1</span> ✓</p>
     </div></details>
-    <details><summary>Részletes magyarázat: inverz euklideszi algoritmussal</summary><div class="sol">
-      <p><span class="m"><i>b</i><sup>−1</sup></span> az a <span class="m"><i>u</i></span>, amire <span class="m"><i>u</i>  ·  <i>b</i> + <i>v</i>  ·  <i>f</i> = 1</span>. Bővített euklidesz <span class="m"><i>f</i></span>-re és <span class="m"><i>b</i></span>-re: <span class="m"><i>x</i><sup>2</sup> + 1 = (<i>x</i> + 2)(<i>x</i> + 1) + 2</span> (mert <span class="m">(<i>x</i> + 2)(<i>x</i> + 1) = <i>x</i><sup>2</sup> + 3<i>x</i> + 2 ≡ <i>x</i><sup>2</sup> + 2</span>). Tehát <span class="m">2 = <i>f</i> − (<i>x</i> + 2) <i>b</i></span>, <span class="m">2<sup>−1</sup> = 2</span>-vel szorozva <span class="m">1 = 2<i>f</i> − 2(<i>x</i> + 2) <i>b</i></span>, így <span class="m"><i>b</i><sup>−1</sup> = −2(<i>x</i> + 2) = <i>x</i> + 2</span> ✓.</p>
-      <p>Másodfokú <span class="m"><i>f</i></span>-nél az ismeretlen együtthatós módszer (két egyenlet) általában gyorsabb, harmadfokúnál (8/5) az euklideszi.</p>
-    </div></details>
   </article>
 
   <article class="task" id="f8-5">
@@ -1021,11 +910,6 @@ html { scroll-behavior: smooth; }
         <li>e) Ugyanebből: <span class="m">(<i>x</i><sup>2</sup> + 1)  ·  (−<i>x</i>) ≡ 1</span>. <span class="ans"><span class="m"><i>b</i><sup>−1</sup> = 4<i>x</i></span></span></li>
       </ul>
     </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>Miért 125 elemű?</b> A maradékok foka legfeljebb 2: <span class="m">α<i>x</i><sup>2</sup> + β<i>x</i> + γ</span>, <span class="m">α, β, γ ∈ ℤ<sub>5</sub></span>, ez <span class="m">5<sup>3</sup> = 125</span> lehetőség. Mivel <span class="m"><i>f</i></span> irreducibilis, minden nem nulla elemnek van inverze, tehát test.</p>
-      <p><b>d), e) szerencsés eset:</b> <span class="m"><i>a</i>  ·  <i>b</i> = <i>x</i><sup>3</sup> + <i>x</i> ≡ −1</span>, ezért <span class="m"><i>a</i><sup>−1</sup> = −<i>b</i></span> és <span class="m"><i>b</i><sup>−1</sup> = −<i>a</i></span>. Általában ez nincs így, akkor bővített euklidesz kell <span class="m"><i>f</i></span> és <span class="m"><i>a</i></span> (ill. <span class="m"><i>b</i></span>) között, pont úgy, mint 7/3-ban.</p>
-      <p>A táblán (11.09.) az a) és b) elhangzott, a d) házi feladat volt („<span class="m"><i>u</i>  ·  <i>a</i> ≡ 1 (<i>f</i>)</span>, ennek az <span class="m"><i>u</i></span> a megoldása”).</p>
-    </div></details>
   </article>
 
   <article class="task" id="f8-6">
@@ -1038,11 +922,6 @@ html { scroll-behavior: smooth; }
         <li><span class="m"><i>c</i> = −3/4</span>: <span class="m"><i>f</i>(−3/4) = 81/256 − 27/64 + <i>b</i> = −27/256 + <i>b</i> = 0</span> ⇔ <span class="m"><i>b</i> = 27/256</span>. Ekkor <span class="m">−3/4</span> kétszeres gyök.</li>
       </ul>
       <p><span class="ans"><span class="m"><i>b</i> = 0</span> vagy <span class="m"><i>b</i> = 27/256</span></span></p>
-    </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><b>A recept paraméteres feladatra:</b> (1) deriválj, (2) <span class="m"><i>f</i>'</span> gyökei a jelöltek (ezekben nincs paraméter, vagy egyszerűen függnek tőle), (3) helyettesítsd be a jelölteket <span class="m"><i>f</i></span>-be, és oldd meg <span class="m"><i>f</i>(<i>c</i>) = 0</span>-t a paraméterre.</p>
-      <p><span class="m"><i>f</i>(−3/4)</span> számolása: <span class="m">(−3/4)<sup>4</sup> = 81/256</span>, <span class="m">(−3/4)<sup>3</sup> = −27/64 = −108/256</span>, összegük <span class="m">−27/256</span>.</p>
-      <p>Hogy <span class="m">−3/4</span> pontosan kétszeres: <span class="m"><i>f</i>'' = 12<i>x</i><sup>2</sup> + 6<i>x</i></span>, <span class="m"><i>f</i>''(−3/4) = 27/4 − 9/2 = 9/4 ≠ 0</span>.</p>
     </div></details>
   </article>
 
@@ -1068,10 +947,6 @@ html { scroll-behavior: smooth; }
       <p class="mb"><i>z</i> = (−1 ± <i>x</i>) · 2<sup>−1</sup> = 2(−1 ± <i>x</i>) = −2 ± 2<i>x</i> = 1 ± 2<i>x</i></p>
       <p><span class="ans"><span class="m"><i>z</i><sub>1</sub> = 2<i>x</i> + 1</span>, <span class="m"><i>z</i><sub>2</sub> = <i>x</i> + 1</span></span> (mert <span class="m">1 − 2<i>x</i> = 1 + <i>x</i></span>)</p>
       <p>Ellenőrzés: <span class="m">(<i>x</i> + 1)<sup>2</sup> + (<i>x</i> + 1) + 2 = 2<i>x</i> + <i>x</i> + 1 + 2 = 3<i>x</i> + 3 = 0</span> ✓ (a 8/4 b) szerint <span class="m">(<i>x</i> + 1)<sup>2</sup> = 2<i>x</i></span>). Viète: <span class="m"><i>z</i><sub>1</sub> + <i>z</i><sub>2</sub> = 3<i>x</i> + 2 = 2 = −1</span> ✓, <span class="m"><i>z</i><sub>1</sub> <i>z</i><sub>2</sub> = 2<i>x</i><sup>2</sup> + 3<i>x</i> + 1 ≡ 4 + 1 = 5 ≡ 2</span> ✓.</p>
-    </div></details>
-    <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>ℤ<sub>3</sub>-ban <span class="m"><i>D</i> = 2</span>-nek nincs négyzetgyöke (<span class="m">0<sup>2</sup> = 0</span>, <span class="m">1<sup>2</sup> = 2<sup>2</sup> = 1</span>), ezért az egyenletnek ℤ<sub>3</sub>-ban nincs megoldása. 𝔽<sub>9</sub> éppen azért jó, mert ott <span class="m"><i>x</i></span> szerepe „<span class="m">√−1</span>”: <span class="m"><i>x</i><sup>2</sup> = −1 = 2</span>.</p>
-      <p>Kipróbálással is megy: 9 elem van, mindegyiket behelyettesítve csak <span class="m"><i>x</i> + 1</span> és <span class="m">2<i>x</i> + 1</span> ad 0-t (programmal ellenőrizve).</p>
     </div></details>
   </article>
 </section>

@@ -17,6 +17,7 @@
         D: '\\mathcal{D}', fail: '\\mathit{fail}', lf: '\\mathit{lf}',
         sgn: '\\operatorname{sgn}', prim: '\\operatorname{prim}', perm: '\\operatorname{perm}', sorted: '\\operatorname{sorted}',
         igaz: '\\mathit{igaz}', hamis: '\\mathit{hamis}', SKIP: '\\mathit{SKIP}', ABORT: '\\mathit{ABORT}',
+        lnko: '\\operatorname{lnko}', kw: ['\\textbf{#1}', 1],
         sq: ['\\langle #1 \\rangle', 1]
       }
     },
@@ -84,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
 .hero .sub { color: var(--muted); max-width: 62ch; }
@@ -94,6 +100,7 @@ header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2p
 nav.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin-inline: -16px; padding-inline: 16px; }
 nav.bar ul { list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
 nav.bar a { display: block; white-space: nowrap; text-decoration: none; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink); padding: 6px 10px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); }
+nav.bar .lbl { align-self: center; margin-left: 8px; font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 nav.bar a:hover, nav.bar a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
 nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
 
@@ -126,6 +133,12 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 6px; max-width: 76ch; min-width: 0; }
 .sol ol, .sol ul, .stmt ol, .stmt ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
 .sol p, .sol li, .stmt p, .stmt li, .tip, .warn, .own { overflow-x: auto; overflow-y: hidden; }
+/* numbered lists: own counters, because the scrollable list items would clip the built-in markers */
+.stmt ol, .sol ol, .concept ol { list-style: none; counter-reset: n; margin: 0; padding-left: 2px; display: grid; gap: 4px; }
+.stmt ol > li, .sol ol > li, .concept ol > li { counter-increment: n; position: relative; padding-left: 1.9em; }
+ol > li::before { content: counter(n) "."; position: absolute; left: 0; color: var(--accent); }
+ol[type="a"] > li::before { content: counter(n, lower-alpha) ")"; }
+ol[type="i"] > li::before { content: counter(n, lower-roman) ")"; }
 .ans { display: inline-block; background: var(--ok-soft); color: var(--ok); font-weight: 600; padding: 1px 9px; border-radius: 4px; }
 .warn { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
 .tip { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
@@ -141,10 +154,10 @@ tr:last-child td { border-bottom: 0; }
 
 /* struktogram (Nassi–Shneiderman) */
 .sgrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
-.sgwrap { display: grid; gap: 4px; justify-items: start; }
+.sgwrap { max-width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, auto); gap: 4px; justify-items: start; }
 .sgwrap > .label { color: var(--accent); }
-.stmt > .sg { justify-self: start; }
-.sg { display: inline-grid; min-width: 210px; border: 1.5px solid var(--ink); background: var(--card); font-size: 0.98rem; }
+.stmt > .sg, .sol > .sg { justify-self: start; }
+.sg { display: inline-grid; min-width: 210px; max-width: 100%; overflow-x: auto; scrollbar-width: thin; border: 1.5px solid var(--ink); background: var(--card); font-size: 0.98rem; }
 .sg > * + * { border-top: 1.5px solid var(--ink); }
 .st { padding: 6px 14px; text-align: center; }
 /* ciklus: the condition and the left strip form one L-shaped area, only the body is framed (top + left) */
@@ -160,6 +173,23 @@ tr:last-child td { border-bottom: 0; }
 .ifb { display: grid; grid-template-columns: 1fr 1fr; }
 .ifb > * + * { border-left: 1.5px solid var(--ink); }
 
+/* többágú elágazás: every branch carries its own condition, slash in the corner as on the board */
+.mif { display: grid; grid-auto-flow: column; }
+.mif > .br { display: grid; align-content: start; }
+.mif > .br + .br { border-left: 1.5px solid var(--ink); }
+.mif .g { padding: 6px 14px 6px 24px; text-align: center; border-bottom: 1.5px solid var(--ink); background: linear-gradient(to top right, transparent calc(50% - 0.75px), var(--ink) 50%, transparent calc(50% + 0.75px)) left / 20px 100% no-repeat; }
+.mif .st + .st { border-top: 1.5px solid var(--ink); }
+/* párhuzamos blokk: double line above, below and between the branches */
+.par { display: grid; grid-auto-flow: column; border-block: 5px double var(--ink); }
+.sg > .par:first-child { border-top-width: 5px; }
+.par > .col { display: grid; align-content: start; }
+.par > .col + .col { border-left: 5px double var(--ink); }
+.par > .col > * + * { border-top: 1.5px solid var(--ink); }
+/* await: the guard sits under an arc */
+.aw > .arc { margin-top: 4px; padding: 9px 28px 4px; text-align: center; border-top: 1.5px solid var(--ink); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.aw > .st { border-top: 1.5px solid var(--ink); }
+.own .sol { padding-top: 0; }
+
 footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
 @media (max-width: 520px) { body { font-size: 1rem; } .task { padding: 14px; } }
 </style>
@@ -169,11 +199,11 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
 
 <header class="hero">
   <a class="back" href="../../index.html#/progelm"><span class="arr" aria-hidden="true">←</span>Vissza: Programozáselmélet</a>
-  <span class="label">Programozáselmélet · gyakorlatok 1–6.</span>
+  <span class="label">Programozáselmélet · gyakorlatok 1–12.</span>
   <h1>Gyakorlati feladatok kidolgozva</h1>
   <p class="sub">Az órán megoldott feladatok, úgy ahogy a gyakorlaton megoldottuk (a gyakorlati lapok és az órai jegyzetek alapján). Előbb gondold végig, utána nyisd le a megoldást. Ahol a lapon nem volt megoldás (főleg a kvízeknél), ott a megoldás <b>saját kidolgozás</b>, és ezt jelöltem.</p>
   <div class="facts">
-    <div class="fact"><span class="label">Gyakorlat</span><b>6</b></div>
+    <div class="fact"><span class="label">Gyakorlat</span><b>12</b></div>
     <div class="fact"><span class="label">Feladat + kvíz</span><b id="cnt">–</b></div>
     <div class="fact"><span class="label">Fogalom</span><b id="cntfog">–</b></div>
   </div>
@@ -182,12 +212,19 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
 <nav class="bar" aria-label="Fejezetek">
   <ul>
     <li><a class="nav-back" href="../../index.html#/progelm" aria-label="Vissza: Programozáselmélet">← PROG ELM</a></li>
-    <li><a href="#gy1">1. gyak</a></li>
-    <li><a href="#gy2">2. gyak</a></li>
-    <li><a href="#gy3">3. gyak</a></li>
-    <li><a href="#gy4">4. gyak</a></li>
-    <li><a href="#gy5">5. gyak</a></li>
-    <li><a href="#gy6">6. gyak</a></li>
+    <li class="lbl" aria-hidden="true">Gyakorlat</li>
+    <li><a href="#gy1" aria-label="1. gyakorlat">1.</a></li>
+    <li><a href="#gy2" aria-label="2. gyakorlat">2.</a></li>
+    <li><a href="#gy3" aria-label="3. gyakorlat">3.</a></li>
+    <li><a href="#gy4" aria-label="4. gyakorlat">4.</a></li>
+    <li><a href="#gy5" aria-label="5. gyakorlat">5.</a></li>
+    <li><a href="#gy6" aria-label="6. gyakorlat">6.</a></li>
+    <li><a href="#gy7" aria-label="7. gyakorlat">7.</a></li>
+    <li><a href="#gy8" aria-label="8. gyakorlat">8.</a></li>
+    <li><a href="#gy9" aria-label="9. gyakorlat">9.</a></li>
+    <li><a href="#gy10" aria-label="10. gyakorlat">10.</a></li>
+    <li><a href="#gy11" aria-label="11. gyakorlat">11.</a></li>
+    <li><a href="#gy12" aria-label="12. gyakorlat">12.</a></li>
   </ul>
 </nav>
 
@@ -1121,7 +1158,976 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
   </div>
 </section>
 
-<footer>Források: <a href="../Gyakorlat/1.gyakorlat.pdf" target="_blank" rel="noopener">1.</a>, <a href="../Gyakorlat/2.gyakorlat.pdf" target="_blank" rel="noopener">2.</a>, <a href="../Gyakorlat/3.gyakorlat.pdf" target="_blank" rel="noopener">3.</a>, <a href="../Gyakorlat/4.gyakorlat.pdf" target="_blank" rel="noopener">4.</a>, <a href="../Gyakorlat/5.gyakorlat.pdf" target="_blank" rel="noopener">5.</a>, <a href="../Gyakorlat/6.gyakorlat.pdf" target="_blank" rel="noopener">6.</a> gyakorlati lap és az órai jegyzetek (2–4. és 6. gyakorlat) (Gyakorlat mappa). A „saját” jelölésű megoldások nem az óráról származnak.</footer>
+<!-- ======================= 7. GYAKORLAT ======================= -->
+<section id="gy7">
+  <div class="section-head">
+    <span class="label">7. gyakorlat</span>
+    <h2>Programkonstrukciók</h2>
+    <p>A három programkonstrukció (szekvencia, elágazás, ciklus) végrehajtási sorozatai.</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="task">
+    <div class="task-head"><span class="no">Plusz-mínusz</span><span class="kind">specifikáció</span></div>
+    <div class="stmt"><p>Specifikáljuk!</p>
+<p>a) „Adott egy egész szám típusú változó. Növeljük meg eggyel az értékét.”</p>
+<p>b) „Adott két egész szám típusú változó. Cseréljük ki egymás között ezek értékeit.”</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p><b>a)</b> \(A = (x:\Z)\), \(B = (x':\Z)\), \(Q = (x = x')\), \(R = (x = x' + 1)\)</p>
+<p><b>b)</b> \(A = (x:\Z,\ y:\Z)\), \(B = (x':\Z,\ y':\Z)\), \(Q = (x = x' \wedge y = y')\), \(R = (x = y' \wedge y = x')\)</p>
+    </div></details>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">Szekvencia</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>\((S_1;S_2)\): előbb \(S_1\), majd onnan, ahol \(S_1\) megállt, \(S_2\). Az \(a\) állapothoz rendelt sorozatok:</p>
+<ul>
+<li>\(S_1(a)\) <b>végtelen</b> és <b>\(\fail\)-re végződő</b> sorozatai változatlanul;</li>
+<li>\(\alpha \otimes \beta\), ahol \(\alpha \in S_1(a)\) véges és nem \(\fail\) végű, \(\beta\) pedig \(S_2\) egy sorozata \(\alpha\) utolsó eleméből. Az \(\otimes\) összefűzés, a közös csatlakozási pontot csak egyszer írjuk le.</li>
+</ul>
+<p>Programfüggvénye \(p(S_1;S_2) = p(S_2) \odot p(S_1)\) (szigorú kompozíció).</p>
+    </div>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">1. feladat</span><span class="kind">szekvencia</span></div>
+    <div class="stmt"><p>\(A = [1..6]\), \(S_1\) és \(S_2\) az alábbi programok. Határozzuk meg az \((S_1;S_2)\) szekvenciát!</p><div class="tbl"><table><thead><tr><th>\(a\)</th><th>\(S_1(a)\)</th><th>\(S_2(a)\)</th></tr></thead><tbody>
+<tr><td>\(1\)</td><td>\(\sq{1,4,3},\ \sq{1,2,4}\)</td><td>\(\sq{1,3,2},\ \sq{1,2,4}\)</td></tr>
+<tr><td>\(2\)</td><td>\(\sq{2,2,\dots},\ \sq{2,1,4,6}\)</td><td>\(\sq{2,6}\)</td></tr>
+<tr><td>\(3\)</td><td>\(\sq{3,5,1}\)</td><td>\(\sq{3,4}\)</td></tr>
+<tr><td>\(4\)</td><td>\(\sq{4,5,3}\)</td><td>\(\sq{4,\fail},\ \sq{4,5,1}\)</td></tr>
+<tr><td>\(5\)</td><td>\(\sq{5,1,\fail}\)</td><td>\(\sq{5}\)</td></tr>
+<tr><td>\(6\)</td><td>\(\sq{6,3,1,5}\)</td><td>\(\sq{6,4,3,2}\)</td></tr>
+</tbody></table></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="tbl"><table><thead><tr><th>\(a\)</th><th>\((S_1;S_2)(a)\)</th></tr></thead><tbody>
+<tr><td>\(1\)</td><td>\(\sq{1,4,3,4},\ \sq{1,2,4,\fail},\ \sq{1,2,4,5,1}\)</td></tr>
+<tr><td>\(2\)</td><td>\(\sq{2,2,\dots},\ \sq{2,1,4,6,4,3,2}\)</td></tr>
+<tr><td>\(3\)</td><td>\(\sq{3,5,1,3,2},\ \sq{3,5,1,2,4}\)</td></tr>
+<tr><td>\(4\)</td><td>\(\sq{4,5,3,4}\)</td></tr>
+<tr><td>\(5\)</td><td>\(\sq{5,1,\fail}\)</td></tr>
+<tr><td>\(6\)</td><td>\(\sq{6,3,1,5}\)</td></tr>
+</tbody></table></div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">1. kvíz</span><span class="kind quiz">kvíz</span></div>
+    <div class="stmt"><p>Milyen végrehajtási sorozatokat rendel az \((S;\SKIP)\) szekvencia az állapottér elemeihez?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a lapon nincs)</b><div class="sol"><p>Pontosan ugyanazokat, mint \(S\), tehát \((S;\SKIP) = S\). A végtelen és a \(\fail\)-re végződő sorozatok változatlanok. Ha pedig \(\alpha\) véges és a végpontja \(b\), akkor \(\SKIP(b) = \{\sq{b}\}\), és \(\alpha \otimes \sq{b} = \alpha\).</p></div></div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. feladat</span><span class="kind">szekvencia</span></div>
+    <div class="stmt"><p>Milyen végrehajtásai vannak a \(z := x\), \(x := y\) és \(y := z\) programok szekvenciájának?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>Attól függ, mit választunk alap-állapottérnek és segédváltozónak.</p>
+<ul>
+<li>\(A = (x:\Z,\ y:\Z,\ z:\Z)\):<br>\((i,j,k) \to \sq{(i,j,k),\ (i,j,i),\ (j,j,i),\ (j,i,i)}\)</li>
+<li>\(A = (x:\Z,\ y:\Z)\), \(z:\Z\) segédváltozó:<br>\((i,j) \to \sq{(i,j),\ (i,j,i),\ (j,j,i),\ (j,i)}\)</li>
+<li>\(A = (x:\Z,\ y:\Z)\), de \(z\)-t az első értékadásban \(y\)-ra, az utolsóban \(x\)-re nevezzük át, azaz \((y:=x;\ x:=y;\ y:=x)\):<br>\((i,j) \to \sq{(i,j),\ (i,i),\ (i,i),\ (i,i)}\)</li>
+<li>A változókat az értékadás sorszámával indexelve \(A = (x_1, x_2, y_2, y_3, z_1, z_3 : \Z)\), és a szekvencia \((z_1 := x_1;\ x_2 := y_2;\ y_3 := z_3)\).</li>
+</ul>
+    </div></details>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">Elágazás</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>\(IF = IF(\pi_1:S_1;\ \dots;\ \pi_n:S_n)\), és \(IF(a) = \omega_0(a) \cup \omega_1(a) \cup \dots \cup \omega_n(a)\), ahol</p>
+<ul>
+<li>\(\omega_i(a) = S_i(a)\), ha \(\pi_i(a)\) igaz; \(\emptyset\), ha hamis; \(\{\sq{a,\fail}\}\), ha \(\pi_i\) az \(a\)-ban nem értelmezett;</li>
+<li>\(\omega_0(a) = \{\sq{a,\fail}\}\), ha minden feltétel hamis, különben \(\emptyset\).</li>
+</ul>
+<p>Ha több feltétel is igaz, bármelyik ág végrehajtódhat; ha egyik sem igaz, a működés hibás (nem \(\SKIP\)).</p>
+    </div>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">3. feladat</span><span class="kind">elágazás</span></div>
+    <div class="stmt"><p>\(A = [1..6]\), \(S_1\) és \(S_2\) az 1. feladat programjai. Határozzuk meg az \(IF(\pi_1:S_1;\ \pi_2:S_2)\) elágazást!</p>
+<p>a) (órán) \(\pi_1 = \{(1,i),(2,i),(4,i),(5,h),(6,h)\}\), \(\pi_2 = \{(1,i),(2,h),(3,i),(4,i),(5,h)\}\)</p>
+<p>b) (a lapon) \([\pi_1] = \{1,2,4\}\), \([\pi_2] = \{1,3,4\}\), máshol hamisak</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p><b>a)</b> \(\pi_1\) a 3-ban, \(\pi_2\) a 6-ban nincs értelmezve (a táblázatban „–”).</p>
+<div class="tbl"><table><thead><tr><th>\(a\)</th><th>\(\pi_1\)</th><th>\(\pi_2\)</th><th>\(IF(a)\)</th></tr></thead><tbody>
+<tr><td>\(1\)</td><td>i</td><td>i</td><td>\(\sq{1,4,3},\ \sq{1,2,4},\ \sq{1,3,2}\)</td></tr>
+<tr><td>\(2\)</td><td>i</td><td>h</td><td>\(\sq{2,2,\dots},\ \sq{2,1,4,6}\)</td></tr>
+<tr><td>\(3\)</td><td>–</td><td>i</td><td>\(\sq{3,\fail},\ \sq{3,4}\)</td></tr>
+<tr><td>\(4\)</td><td>i</td><td>i</td><td>\(\sq{4,5,3},\ \sq{4,\fail},\ \sq{4,5,1}\)</td></tr>
+<tr><td>\(5\)</td><td>h</td><td>h</td><td>\(\sq{5,\fail}\)</td></tr>
+<tr><td>\(6\)</td><td>h</td><td>–</td><td>\(\sq{6,\fail}\)</td></tr>
+</tbody></table></div>
+
+<p><b>b)</b> Minden ugyanaz, csak a 3-hoz egyedül \(\sq{3,4}\) tartozik, mert ott \(\pi_1\) most hamis, nem értelmezetlen. A 6-nál mindkét feltétel hamis, ezért marad \(\sq{6,\fail}\).</p>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. kvíz</span><span class="kind quiz">kvíz</span></div>
+    <div class="stmt"><p>Egyenlők-e az alábbi elágazáspárok?</p>
+<ol type="a">
+<li>\((\pi_1:S_1;\ \pi_2:S_2)\) és<br>\((\pi_1:S_1;\ \pi_1 \wedge \pi_2 : S_1 \cup S_2;\ \pi_2:S_2)\)</li>
+<li>\((\pi_1:S_1;\ \pi_2:S_2)\) és<br>\((\pi_1:S_1;\ \neg\pi_1 \wedge \pi_2 : S_2;\ \neg\pi_1 \wedge \neg\pi_2 : \SKIP)\)</li>
+<li>\((\pi_1:S_1;\ \pi_2:S_2)\) és<br>\((\pi_1 \wedge \neg\pi_2 : S_1;\ \neg\pi_1 \wedge \pi_2 : S_2;\ \pi_1 \wedge \pi_2 : S_1 \cup S_2;\ \neg\pi_1 \wedge \neg\pi_2 : \ABORT)\)</li>
+</ol></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a lapon nincs)</b><div class="sol"><p>Feltesszük, hogy \(\pi_1\) és \(\pi_2\) mindenhol értelmezett.</p>
+<ul>
+<li><b>a) Igen.</b> A középső ág csak akkor él, amikor mindkét szélső is, és pont azok sorozatait adja újra.</li>
+<li><b>b) Nem.</b> Ha \(\pi_1\) és \(\pi_2\) is igaz, a másodikból hiányoznak \(S_2\) sorozatai. Ha mindkettő hamis, az első \(\sq{a,\fail}\)-t ad, a második \(\sq{a}\)-t.</li>
+<li><b>c) Igen.</b> A négy feltétel közül mindig pontosan egy igaz, és az az ág ugyanazt adja, mint az első elágazás. Ha mindkettő hamis: \(\ABORT(a) = \{\sq{a,\fail}\} = \omega_0(a)\).</li>
+</ul></div></div>
+    </div></details>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">Ciklus</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>\(DO = DO(\pi : S_0)\), ahol \(S_0\) a ciklusmag, \(\pi\) a ciklusfeltétel:</p>
+<ul>
+<li>\(DO(a) = (S_0; DO)(a)\), ha \(\pi(a)\) igaz;</li>
+<li>\(DO(a) = \{\sq{a}\}\), ha \(\pi(a)\) hamis;</li>
+<li>\(DO(a) = \{\sq{a,\fail}\}\), ha \(\pi\) az \(a\)-ban nem értelmezett.</li>
+</ul>
+    </div>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">4. feladat</span><span class="kind">ciklus</span></div>
+    <div class="stmt"><p>\(A = [1..5]\), \([\pi_0] = \{1,2,3,4\}\), máshol hamis. Határozzuk meg a \(DO(\pi_0:S_0)\) ciklust!</p><div class="tbl"><table><thead><tr><th>\(a\)</th><th>\(S_0(a)\)</th></tr></thead><tbody>
+<tr><td>\(1\)</td><td>\(\sq{1,2,4}\)</td></tr>
+<tr><td>\(2\)</td><td>\(\sq{2}\)</td></tr>
+<tr><td>\(3\)</td><td>\(\sq{3,4,2},\ \sq{3,5},\ \sq{3,3,\dots}\)</td></tr>
+<tr><td>\(4\)</td><td>\(\sq{4,5,3,4},\ \sq{4,1,3}\)</td></tr>
+<tr><td>\(5\)</td><td>\(\sq{5,5,\dots}\)</td></tr>
+</tbody></table></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="tbl"><table><thead><tr><th>\(a\)</th><th>\(DO(a)\)</th></tr></thead><tbody>
+<tr><td>\(1\)</td><td>\(\sq{1,2,4,\dots}\), a folytatás a 4-nél</td></tr>
+<tr><td>\(2\)</td><td>\(\sq{2,2,2,\dots}\)</td></tr>
+<tr><td>\(3\)</td><td>\(\sq{3,4,2,2,2,\dots},\ \sq{3,5},\ \sq{3,3,3,\dots}\)</td></tr>
+<tr><td>\(4\)</td><td>\(\sq{4,(5,3,4)^\infty}\)<br>\(\sq{4,(5,3,4)^*,1,3,4,2,2,2,\dots}\)<br>\(\sq{4,(5,3,4)^*,1,3,5}\)<br>\(\sq{4,(5,3,4)^*,1,3,3,3,\dots}\)</td></tr>
+<tr><td>\(5\)</td><td>\(\sq{5}\), mert \(5 \notin [\pi_0]\)</td></tr>
+</tbody></table></div>
+<p>\((5,3,4)^*\): véges sok (akár nulla) ismétlés, \((5,3,4)^\infty\): végtelen sok. A 2-ben \(S_0\) helyben marad, a feltétel viszont igaz, ezért végtelen a ciklus.</p>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">5. feladat</span><span class="kind">konstrukciók</span></div>
+    <div class="stmt"><p>a) Van-e olyan program, ami megadható szekvencia, ciklus, illetve elágazás formájában is?</p>
+<p>b) Megadható-e minden program szekvencia, ciklus, illetve elágazás formájában?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p><b>a) Igen</b>, például a \(\SKIP\) és az \(\ABORT\):</p>
+\[\SKIP = (\SKIP;\SKIP) = IF(\igaz:\SKIP) = DO(\hamis:S)\]
+\[\ABORT = (\SKIP;\ABORT) = IF(\igaz:\ABORT) = DO(\igaz:\ABORT)\]
+<p><b>b)</b> Szekvenciaként és elágazásként igen: \(S = (S;\SKIP)\) és \(S = IF(\igaz:S)\).</p>
+<div class="own"><b>Saját megoldás (órán nyitva maradt)</b><div class="sol"><p>Ciklusként <b>nem</b> mindegyik. Ellenpélda: \(A = \{1,2\}\), \(S = \{1 \to \sq{1,2},\ 2 \to \sq{2,1}\}\). Ha \(S = DO(\pi:S_0)\) lenne, akkor az 1-ből indulva a 2-ben áll meg, tehát \(\pi(2)\) hamis. De akkor \(DO(2) = \{\sq{2}\} \neq \{\sq{2,1}\}\), ellentmondás.</p></div></div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">3. kvíz</span><span class="kind quiz">kvíz</span></div>
+    <div class="stmt"><p>a) Igaz-e, hogy \(\D_{p(DO)} \subseteq \D_{p(S_0)}\)? b) Igaz-e, hogy \(\D_{p(S_0)} \subseteq \D_{p(DO)}\)?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a lapon nincs)</b><div class="sol"><p>Egyik sem igaz. Ellenpéldák \(A = \{1\}\)-en:</p><ul>
+<li><b>a)</b> \(\pi = \hamis\), \(S_0 = \{1 \to \sq{1,1,\dots}\}\): \(\D_{p(S_0)} = \emptyset\), de \(DO(1) = \{\sq{1}\}\), tehát \(\D_{p(DO)} = \{1\}\).</li>
+<li><b>b)</b> \(\pi = \igaz\), \(S_0 = \{1 \to \sq{1}\}\): \(\D_{p(S_0)} = \{1\}\), de \(DO(1) = \{\sq{1,1,\dots}\}\), tehát \(\D_{p(DO)} = \emptyset\).</li>
+</ul></div></div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">6. feladat (jegyzet)</span><span class="kind">végrehajtások</span></div>
+    <div class="stmt"><p>\(A = (i:\N,\ n:\N)\). Rajzoljuk fel az \((i := 1;\ DO(i \neq n : IF(\dots)))\) program struktogramját, és adjuk meg a végrehajtásait!</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>Ez a 2. minta ZH 3. feladata, ott van kidolgozva: <a href="minta_zh2.html#zh3">2. minta ZH, 3. feladat</a>.</p>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">7. feladat (jegyzet)</span><span class="kind">ciklus</span></div>
+    <div class="stmt"><p>Igaz-e, hogy \(p(DO) \subseteq p(S_0)\)?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p><b>Nem.</b> \(A = \{1,2,3\}\), \([\pi] = \{1,2\}\):</p>
+\[\begin{aligned} S_0 &= \{1 \to \sq{1,2},\ 2 \to \sq{2,3},\ 3 \to \sq{3,1}\} & p(S_0) &= \{(1,2),(2,3),(3,1)\} \\ DO &= \{1 \to \sq{1,2,3},\ 2 \to \sq{2,3},\ 3 \to \sq{3}\} & p(DO) &= \{(1,3),(2,3),(3,3)\} \end{aligned}\]
+<p>\((1,3) \in p(DO)\), de \((1,3) \notin p(S_0)\).</p>
+    </div></details>
+  </article>
+
+  <div class="sub-head">A lap további feladatai (órán nem jutott rájuk idő)</div>
+
+  <article class="task">
+    <div class="task-head"><span class="no">6. feladat (lap)</span><span class="kind">szekvencia</span></div>
+    <div class="stmt"><p>\(S = (S_1;S_2)\), \(S_1\) megoldja \(F_1\)-et, \(S_2\) megoldja \(F_2\)-t. Megoldja-e \(S\) az \(F = F_2 \circ F_1\) feladatot?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p><b>Nem.</b> \(A = \{1,2\}\):</p>
+\[\begin{aligned} F_1 &= \{1 \to 1,\ 1 \to 2\} & S_1 &= \{1 \to \sq{1},\ 1 \to \sq{1,2},\ 2 \to \sq{2,2,\dots}\} \\ F_2 &= \{1 \to 1\} & S_2 &= \{1 \to \sq{1},\ 2 \to \sq{2,2,\dots}\} \end{aligned}\]
+<p>\(F_2 \circ F_1 = \{1 \to 1\}\), tehát \(\D_F = \{1\}\). Viszont \((S_1;S_2)(1) = \{\sq{1},\ \sq{1,2,2,\dots}\}\), van benne végtelen sorozat, ezért \(\D_{p(S)} = \emptyset\), és így \(\D_F \not\subseteq \D_{p(S)}\).</p>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">7. feladat (lap)</span><span class="kind">bizonyítás</span></div>
+    <div class="stmt"><p>\(S = (S_1;S_2)\), \(S_1\) megoldja \(F_1\)-et, \(S_2\) megoldja \(F_2\)-t. Megoldja-e \(S\) az \(F = F_2 \odot F_1\) feladatot?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p><b>Igen.</b> Felhasználjuk:</p>
+<ol type="i">
+<li>\(\D_{F_1} \subseteq \D_{p(S_1)}\) és \(\forall a \in \D_{F_1}: p(S_1)(a) \subseteq F_1(a)\)</li>
+<li>\(\D_{F_2} \subseteq \D_{p(S_2)}\) és \(\forall a \in \D_{F_2}: p(S_2)(a) \subseteq F_2(a)\)</li>
+<li>\(a \in \D_F \iff a \in \D_{F_1}\) és \(F_1(a) \subseteq \D_{F_2}\); ekkor \(F(a) = F_2(F_1(a))\)</li>
+<li>\(a \in \D_{p(S)} \iff a \in \D_{p(S_1)}\) és \(p(S_1)(a) \subseteq \D_{p(S_2)}\); ekkor \(p(S)(a) = p(S_2)(p(S_1)(a))\)</li>
+</ol>
+<p><b>1.</b> \(\D_F \subseteq \D_{p(S)}\): legyen \(a \in \D_F\). Ekkor (iii) \(a \in \D_{F_1}\), tehát (i) \(a \in \D_{p(S_1)}\), és</p>
+\[p(S_1)(a) \overset{i}{\subseteq} F_1(a) \overset{iii}{\subseteq} \D_{F_2} \overset{ii}{\subseteq} \D_{p(S_2)}\]
+<p>Innen (iv) \(a \in \D_{p(S)}\).</p>
+<p><b>2.</b> \(\forall a \in \D_F : p(S)(a) \subseteq F(a)\):</p>
+\[p(S)(a) = p(S_2)(p(S_1)(a)) \subseteq p(S_2)(F_1(a)) \subseteq F_2(F_1(a)) = F(a)\]
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">8. feladat (lap)</span><span class="kind">elágazás</span></div>
+    <div class="stmt"><p>Adjunk meg olyan \(S_1, \dots, S_n\) programokat és \(\pi_1, \dots, \pi_n\) feltételeket, hogy \(\D_{p(IF)} = A\) és \(\D_{p(S_1 \cup \dots \cup S_n)} = \emptyset\) is teljesüljön!</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>\(A = \{1,2\}\), \([\pi_1] = \{1\}\), \([\pi_2] = \{2\}\),</p>
+\[S_1 = \{1 \to \sq{1},\ 2 \to \sq{2,2,\dots}\}, \qquad S_2 = \{1 \to \sq{1,1,\dots},\ 2 \to \sq{2}\}\]
+<p>Az elágazás mindig a jó ágat választja: \(IF = \{1 \to \sq{1},\ 2 \to \sq{2}\}\). Az unióban viszont mindkét állapotból indul végtelen sorozat.</p>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">9. feladat (lap)</span><span class="kind">bizonyítás</span></div>
+    <div class="stmt"><p>Megoldja-e \(IF(\pi_1:S_1;\ \dots;\ \pi_n:S_n)\) az \(F = F_1 \cup \dots \cup F_n\) feladatot, ha minden \(k\)-ra</p>
+<p>a) \(S_k\) megoldja \(F_k\)-t; &nbsp; b) \(S_k\) megoldja \(F_k\)-t, és \(\D_{F_k} \subseteq [\pi_k]\)?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p><b>a) Nem.</b> \(A = \{1,2\}\), \(F_1 = \{1 \to 1\}\), \(F_2 = \{2 \to 2\}\), \([\pi_1] = \{2\}\), \([\pi_2] = \{1\}\),</p>
+\[S_1 = \{1 \to \sq{1},\ 2 \to \sq{2,2,\dots}\}, \qquad S_2 = \{1 \to \sq{1,1,\dots},\ 2 \to \sq{2}\}\]
+<p>Ekkor \(IF = \{1 \to \sq{1,1,\dots},\ 2 \to \sq{2,2,\dots}\}\), vagyis sehonnan sem áll meg.</p>
+<p><b>b)</b> A lap szerint <b>igen</b>:</p>
+<ul>
+<li>\(\D_F \subseteq \D_{p(IF)}\): ha \(a \in \D_F\), akkor valamelyik \(k\)-ra \(a \in \D_{F_k} \subseteq [\pi_k]\), tehát van igaz feltétel. Ha pedig \(a \in [\pi_k]\), akkor \(a \in \D_{F_k} \subseteq \D_{p(S_k)}\), tehát egyik élő ág sem hibás vagy végtelen.</li>
+<li>\(p(IF)(a) = \bigcup_{k:\, a \in [\pi_k]} p(S_k)(a) \subseteq \bigcup_{k:\, a \in [\pi_k]} F_k(a) \subseteq F(a)\).</li>
+</ul>
+<div class="warn"><b>Megjegyzés</b>A bizonyítás az \(a \in [\pi_k] \Rightarrow a \in \D_{F_k}\) lépést használja, ez pedig \(\D_{F_k} \subseteq [\pi_k]\)-ból nem következik. Ellenpélda a lap feltételével: \(A = \{1\}\), \(\pi_1 = \pi_2 = \igaz\), \(F_1 = \{1 \to 1\}\), \(F_2 = \emptyset\), \(S_1 = \{1 \to \sq{1}\}\), \(S_2 = \{1 \to \sq{1,1,\dots}\}\). Itt \(\D_{F_2} = \emptyset \subseteq [\pi_2]\), mégis lehet végtelen az \(IF\). Az állítás akkor igaz, ha \(\D_{F_k} = [\pi_k]\) (elég: \(\D_{F_k} = \D_F \cap [\pi_k]\)).</div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">10. feladat (lap)</span><span class="kind">ciklus</span></div>
+    <div class="stmt"><p>a) Igaz-e, hogy \(p(DO) \subseteq p(S_0)\)? b) Igaz-e, hogy \(p(S_0) \subseteq p(DO)\)?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>Egyik sem igaz. Ellenpéldák \(A = \{1\}\)-en:</p>
+<ul>
+<li><b>a)</b> \([\pi_0] = \emptyset\), \(S_0 = \{1 \to \sq{1,1,\dots}\}\): \(p(S_0) = \emptyset\), de \(p(DO) = \{(1,1)\}\).</li>
+<li><b>b)</b> \([\pi_0] = \{1\}\), \(S_0 = \{1 \to \sq{1}\}\): \(p(S_0) = \{(1,1)\}\), de \(p(DO) = \emptyset\), mert a ciklus végtelen.</li>
+</ul>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<!-- ======================= 8. GYAKORLAT ======================= -->
+<section id="gy8">
+  <div class="section-head">
+    <span class="label">8. gyakorlat</span>
+    <h2>A specifikáció tétele, értékadás és elágazás helyessége</h2>
+    <p>Innentől nem sorozatokat írunk fel, hanem a leggyengébb előfeltétellel bizonyítjuk, hogy a program megoldja a feladatot. (Ehhez a gyakorlathoz csak órai jegyzet van.)</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="task">
+    <div class="task-head"><span class="no">0. feladat</span><span class="kind">ciklus</span></div>
+    <div class="stmt"><p>\(A = [1..4]\), \([\pi_0] = \{1,3\}\), máshol hamis. Határozzuk meg a \(DO(\pi_0:S_0)\) ciklust!</p><div class="tbl"><table><thead><tr><th>\(a\)</th><th>\(S_0(a)\)</th></tr></thead><tbody>
+<tr><td>\(1\)</td><td>\(\sq{1,2,3},\ \sq{1,2,3,3,3,\dots}\)</td></tr>
+<tr><td>\(2\)</td><td>\(\sq{2},\ \sq{2,4}\)</td></tr>
+<tr><td>\(3\)</td><td>\(\sq{3,4,1}\)</td></tr>
+<tr><td>\(4\)</td><td>\(\sq{4,3,2}\)</td></tr>
+</tbody></table></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="tbl"><table><thead><tr><th>\(a\)</th><th>\(DO(a)\)</th></tr></thead><tbody>
+<tr><td>\(1\)</td><td>\(\sq{1,(2,3,4,1)^\infty}\)<br>\(\sq{1,(2,3,4,1)^*,2,3,3,3,\dots}\)</td></tr>
+<tr><td>\(2\)</td><td>\(\sq{2}\)</td></tr>
+<tr><td>\(3\)</td><td>\(\sq{3,4,1,\dots}\), a folytatás az 1-nél</td></tr>
+<tr><td>\(4\)</td><td>\(\sq{4}\)</td></tr>
+</tbody></table></div>
+<div class="warn"><b>Megjegyzés</b>A jegyzetben a 2-höz \(\sq{2,4}\), a 4-hez \(\sq{4,3,2}\) szerepel. Ezek \(S_0\) sorozatai; mivel \(2, 4 \notin [\pi_0]\), a ciklus ott azonnal megáll, tehát \(\sq{2}\) és \(\sq{4}\) a helyes.</div>
+    </div></details>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">A specifikáció tétele (ST)</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>Ha az \(F\) feladat specifikációja \((A, B, Q, R)\), és</p>
+\[\forall b \in B : Q_b \Rightarrow \lf(S, R_b),\]
+<p>akkor \(S\) megoldja \(F\)-et. Röviden: elég belátni, hogy \(Q \Rightarrow \lf(S,R)\).</p>
+    </div>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">Az értékadás leggyengébb előfeltétele</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+\[\lf(x := e,\ R) = \big(e \text{ értelmes, értéke } x \text{ típusába esik} \ \wedge\ R^{x \leftarrow e}\big)\]
+<p>\(R^{x \leftarrow e}\): \(R\)-ben az \(x\) helyére \(e\)-t írunk. Szimultán értékadásnál egyszerre helyettesítünk. \(\lf(\SKIP, R) = R\).</p>
+    </div>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">1. feladat</span><span class="kind">értékadás</span></div>
+    <div class="stmt"><p>Megoldja-e az \(x, y := y, x\) program a csere feladatát?</p>
+<p>\(A = (x:\Z,\ y:\Z)\), \(Q = (x = x' \wedge y = y')\), \(R = (x = y' \wedge y = x')\)</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>ST miatt elég: \(Q \Rightarrow \lf(x,y := y,x,\ R)\).</p>
+\[\lf(x,y := y,x,\ R) = (\igaz \wedge R^{x,y \leftarrow y,x}) = (y = y' \wedge x = x') = Q\]
+<p>Tehát megoldja. ✓</p>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">1. kvíz</span><span class="kind quiz">kvíz</span></div>
+    <div class="stmt"><p>Megoldja-e a \(z := \max(x,y)\) program a maximum feladatát?</p>
+<p>\(A = (x:\Z,\ y:\Z,\ z:\Z)\), \(Q = (x = x' \wedge y = y')\), \(R = (z = \max(x',y'))\)</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a jegyzetben nincs)</b><div class="sol">\[\lf(z := \max(x,y),\ R) = (\max(x,y) = \max(x',y'))\]
+<p>Ez \(Q\)-ból következik, mert \(x = x'\) és \(y = y'\). ✓</p></div></div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. feladat</span><span class="kind">értékadás</span></div>
+    <div class="stmt"><p>Ugyanez a feladat a \(z := (x + y + |x - y|)/2\) programmal.</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+\[\lf\Big(z := \tfrac{x+y+|x-y|}{2},\ R\Big) = \Big(\tfrac{x+y+|x-y|}{2} = \max(x',y')\Big)\]
+<p>\(Q\) miatt \(x = x'\), \(y = y'\), és két eset van:</p>
+<ul>
+<li>\(x \geq y\): \(\tfrac{x+y+x-y}{2} = x = \max(x,y)\) ✓</li>
+<li>\(x \lt  y\): \(\tfrac{x+y-x+y}{2} = y = \max(x,y)\) ✓</li>
+</ul>
+<p>A számláló mindig páros, tehát az érték egész.</p>
+    </div></details>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">Az elágazás levezetési szabálya (ELSZ)</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>\(Q \Rightarrow \lf(IF, R)\), ha</p>
+<ol>
+<li>\(Q \Rightarrow \bigwedge_i (\pi_i \vee \neg\pi_i)\) (minden feltétel értelmezett),</li>
+<li>\(Q \Rightarrow \bigvee_i \pi_i\) (legalább az egyik igaz),</li>
+<li>\(\forall i : Q \wedge \pi_i \Rightarrow \lf(S_i, R)\) (minden ág helyes).</li>
+</ol>
+    </div>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">3. feladat</span><span class="kind">elágazás</span></div>
+    <div class="stmt"><p>Ugyanez a feladat elágazással. (\(Q = (x = x' \wedge y = y')\), \(R = (z = \max(x',y'))\))</p><div class="sg"><div class="mif"><div class="br"><div class="g">\(x \geq y\)</div><div class="st">\(z := x\)</div></div><div class="br"><div class="g">\(x \leq y\)</div><div class="st">\(z := y\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>ST miatt elég \(Q \Rightarrow \lf(IF,R)\), ehhez ELSZ miatt elég:</p>
+<ul>
+<li>a) \(Q \Rightarrow (x \geq y \vee x \lt  y) \wedge (x \leq y \vee x > y)\) ✓</li>
+<li>b) \(Q \Rightarrow x \geq y \vee x \leq y\) ✓</li>
+<li>c) \(Q \wedge x \geq y \Rightarrow \lf(z := x,\ R) = (x = \max(x',y'))\) ✓</li>
+<li>d) \(Q \wedge x \leq y \Rightarrow \lf(z := y,\ R) = (y = \max(x',y'))\) ✓</li>
+</ul>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. kvíz</span><span class="kind quiz">kvíz</span></div>
+    <div class="stmt"><p>\(A = (x:\Z,\ s:\Z)\), \(Q = (x = x')\), \(R = (s = \sgn(x'))\). Megoldja-e az alábbi program?</p><div class="sg"><div class="mif"><div class="br"><div class="g">\(x > 0\)</div><div class="st">\(s := 1\)</div></div><div class="br"><div class="g">\(x = 0\)</div><div class="st">\(s := 0\)</div></div><div class="br"><div class="g">\(x \lt  0\)</div><div class="st">\(s := -1\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a jegyzetben nincs)</b><div class="sol"><p>Igen, ELSZ-szel:</p><ul>
+<li>a), b) A három feltétel mindig értelmezett, és pontosan egyikük igaz. ✓</li>
+<li>c) \(Q \wedge x > 0 \Rightarrow \lf(s := 1,\ R) = (1 = \sgn(x'))\) ✓</li>
+<li>d) \(Q \wedge x = 0 \Rightarrow \lf(s := 0,\ R) = (0 = \sgn(x'))\) ✓</li>
+<li>e) \(Q \wedge x \lt  0 \Rightarrow \lf(s := -1,\ R) = (-1 = \sgn(x'))\) ✓</li>
+</ul></div></div>
+    </div></details>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">A szekvencia levezetési szabálya (SZLSZ)</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>\(Q \Rightarrow \lf((S_1;S_2), R)\), ha van olyan \(Q'\) közbülső állítás, hogy</p>
+<ol><li>\(Q \Rightarrow \lf(S_1, Q')\),</li><li>\(Q' \Rightarrow \lf(S_2, R)\).</li></ol>
+    </div>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">4. feladat</span><span class="kind">szekvencia</span></div>
+    <div class="stmt"><p>Megoldja-e a \((z := x;\ x := y;\ y := z)\) program a csere feladatát?</p>
+<p>\(A = (x:\Z,\ y:\Z)\), \(z:\Z\) segédváltozó, \(Q = (x = x' \wedge y = y')\), \(R = (x = y' \wedge y = x')\)</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>Közbülső állítások a \(z\)-vel kiegészített állapottéren:</p>
+\[Q_1 = (x = x' \wedge y = y' \wedge z = x'), \qquad Q_2 = (x = y' \wedge y = y' \wedge z = x')\]
+<p>ST és SZLSZ (kétszer) miatt elég:</p>
+<ul>
+<li>\(Q \Rightarrow \lf(z := x,\ Q_1) = (x = x' \wedge y = y' \wedge x = x')\) ✓</li>
+<li>\(Q_1 \Rightarrow \lf(x := y,\ Q_2) = (y = y' \wedge y = y' \wedge z = x')\) ✓</li>
+<li>\(Q_2 \Rightarrow \lf(y := z,\ R) = (x = y' \wedge z = x')\) ✓</li>
+</ul>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">5. feladat</span><span class="kind">ciklus</span></div>
+    <div class="stmt"><p>Megoldja-e az \(x \neq 0\) feltételű, \(x := x - \sgn(x)\) magú ciklus az \(R = (x = 0)\) feladatot?</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>Ez a 9. gyakorlat 1. feladata, ott van kidolgozva: <a href="#gy9-1">9. gyakorlat, 1. feladat</a>.</p>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<!-- ======================= 9. GYAKORLAT ======================= -->
+<section id="gy9">
+  <div class="section-head">
+    <span class="label">9. gyakorlat</span>
+    <h2>Ciklus levezetése</h2>
+    <p>Ciklust tartalmazó programok helyességének bizonyítása invariánssal és terminálófüggvénnyel.</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="task">
+    <div class="task-head"><span class="no">Plusz-mínusz 1.</span><span class="kind">szekvencia</span></div>
+    <div class="stmt"><p>Megoldja-e az \((f := f \cdot n;\ n := n - 1)\) program?</p>
+<p>\(A = (f:\N,\ n:\N)\), \(B = (f':\N,\ n':\N)\), \(Q = (f = f' \wedge n = n')\), \(R = (f = f' \cdot n' \wedge n = n' - 1)\)</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>Közbülső állítás: \(Q_1 = (f = f' \cdot n' \wedge n = n')\). SZLSZ miatt elég:</p>
+<ul>
+<li>1. \(Q \Rightarrow \lf(f := f \cdot n,\ Q_1) = (f \cdot n = f' \cdot n' \wedge n = n')\) ✓</li>
+<li>2. \(Q_1 \Rightarrow \lf(n := n-1,\ R) = (n \geq 1 \wedge f = f' \cdot n' \wedge n - 1 = n' - 1)\): az \(n \geq 1\) <b>nem következik</b> \(Q_1\)-ből ✗</li>
+</ul>
+<p>Javítás: \(Q = (f = f' \wedge n = n' \wedge n > 0)\), és \(Q_1\)-be is bevesszük az \(n > 0\)-t. Így mindkét lépés teljesül. ✓</p>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">Plusz-mínusz 2.</span><span class="kind">szekvencia tömbbel</span></div>
+    <div class="stmt"><p>Megoldja-e az \((s := s + x[i];\ i := i+1)\) program?</p>
+<p>\(A = (x:\Z^n,\ i:\N,\ s:\Z)\), \(Q = (x = x' \wedge i = i' \wedge s = s')\), \(R = (x = x' \wedge i = i'+1 \wedge s = s' + x[i'])\)</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>Közbülső állítás: \(Q_1 = (x = x' \wedge i = i' \wedge s = s' + x[i'])\). SZLSZ miatt elég:</p>
+<ul>
+<li>1. \(Q \Rightarrow \lf(s := s + x[i],\ Q_1) = (x = x' \wedge i = i' \wedge s + x[i] = s' + x[i'])\) ✓</li>
+<li>2. \(Q_1 \Rightarrow \lf(i := i+1,\ R) = (x = x' \wedge i+1 = i'+1 \wedge s = s' + x[i'])\) ✓</li>
+</ul>
+<div class="warn"><b>Megjegyzés</b>Pontosan véve az \(x[i]\) csak \(i \in [1..n]\)-re értelmes, ezért ezt \(Q\)-ba is be kell venni.</div>
+    </div></details>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">A ciklus levezetési szabálya (CLSZ)</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>\(Q \Rightarrow \lf(DO(\pi:S_0), R)\), ha van olyan \(P\) <b>invariáns</b> állítás és \(t\) egész értékű <b>terminálófüggvény</b>, hogy</p>
+<ol type="i">
+<li>\(Q \Rightarrow P\) (belépéskor igaz az invariáns),</li>
+<li>\(P \Rightarrow \pi \vee \neg\pi\) (a ciklusfeltétel értelmezett),</li>
+<li>\(P \wedge \neg\pi \Rightarrow R\) (kilépéskor készen vagyunk),</li>
+<li>\(P \wedge \pi \Rightarrow t > 0\),</li>
+<li>\(P \wedge \pi \wedge t = t_0 \Rightarrow \lf(S_0,\ P \wedge t \lt  t_0)\) (a mag megőrzi \(P\)-t és csökkenti \(t\)-t).</li>
+</ol>
+    </div>
+  </article>
+
+  <article class="task" id="gy9-1">
+    <div class="task-head"><span class="no">1. feladat</span><span class="kind">ciklus</span></div>
+    <div class="stmt"><p>\(A = (x:\Z)\), \(B = \{\sigma\}\), \(Q = \igaz\), \(R = (x = 0)\). Megoldja-e az alábbi program?</p><div class="sg"><div class="loop"><div class="cond">\(x \neq 0\)</div><div class="body"><div class="st">\(x := x - \sgn(x)\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>\(P = \igaz\), \(t = |x|\). ST és CLSZ miatt elég:</p>
+<ul>
+<li>i) \(Q \Rightarrow P\) ✓</li>
+<li>ii) \(P \Rightarrow x \neq 0 \vee x = 0\) ✓</li>
+<li>iii) \(P \wedge x = 0 \Rightarrow R\) ✓</li>
+<li>iv) \(P \wedge x \neq 0 \Rightarrow |x| > 0\) ✓</li>
+<li>v) \(P \wedge x \neq 0 \wedge |x| = t_0 \Rightarrow \lf(x := x - \sgn(x),\ P \wedge |x| \lt  t_0) = (|x - \sgn(x)| \lt  t_0)\):<br>
+ha \(x > 0\), akkor \(|x - 1| = x - 1 \lt  x = t_0\) ✓; ha \(x \lt  0\), akkor \(|x+1| = -x-1 \lt  -x = t_0\) ✓</li>
+</ul>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. feladat</span><span class="kind">gyors hatványozás</span></div>
+    <div class="stmt"><p>Számítsuk ki egy valós szám természetes kitevős hatványát! Megoldja-e az alábbi program?</p>
+<p>\(A = (x:\R,\ n:\N,\ y:\R)\), \(Q = (x = x' \wedge n = n')\), \(R = (Q \wedge y = x^n)\); \(b:\R\), \(i:\N\) segédváltozók</p><div class="sg"><div class="st">\(y, b, i := 1, x, n\)</div><div class="loop"><div class="cond">\(i > 0\)</div><div class="body"><div class="mif"><div class="br"><div class="g">\(2 \mid i\)</div><div class="st">\(i, b := i/2,\ b^2\)</div></div><div class="br"><div class="g">\(2 \nmid i\)</div><div class="st">\(i, y := i-1,\ y \cdot b\)</div></div></div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+\[Q_1 = (Q \wedge y = 1 \wedge b = x \wedge i = n), \qquad P = (Q \wedge y \cdot b^i = x^n), \qquad t = i\]
+<p><b>SZLSZ:</b></p>
+<ul>
+<li>1. \(Q \Rightarrow \lf(y,b,i := 1,x,n,\ Q_1) = (Q \wedge 1 = 1 \wedge x = x \wedge n = n)\) ✓</li>
+<li>2. \(Q_1 \Rightarrow \lf(DO, R)\), ehhez <b>CLSZ:</b></li>
+</ul>
+<ul>
+<li>i) \(Q_1 \Rightarrow P\): \(1 \cdot x^n = x^n\) ✓</li>
+<li>ii) \(P \Rightarrow i > 0 \vee i \leq 0\) ✓</li>
+<li>iii) \(P \wedge i \leq 0 \Rightarrow R\): \(i = 0\), tehát \(y = y \cdot b^0 = x^n\) ✓</li>
+<li>iv) \(P \wedge i > 0 \Rightarrow i > 0\) ✓</li>
+<li>v) \(P \wedge i > 0 \wedge i = t_0 \Rightarrow \lf(IF,\ P \wedge i \lt  t_0)\), ehhez <b>ELSZ:</b></li>
+</ul>
+<ul>
+<li>a) \(2 \mid i\) és \(2 \nmid i\) is értelmezett ✓ &nbsp; b) az egyik mindig igaz ✓</li>
+<li>c) ha \(2 \mid i\): \(\lf(i,b := i/2, b^2,\ P \wedge i \lt  t_0) = (Q \wedge y \cdot (b^2)^{i/2} = x^n \wedge i/2 \lt  t_0)\);<br>
+\((b^2)^{i/2} = b^i\), és \(i > 0\) miatt \(i/2 \lt  i = t_0\) ✓</li>
+<li>d) ha \(2 \nmid i\): \(\lf(i,y := i-1, y \cdot b,\ P \wedge i \lt  t_0) = (i \geq 1 \wedge Q \wedge y \cdot b \cdot b^{i-1} = x^n \wedge i-1 \lt  t_0)\);<br>
+\(b \cdot b^{i-1} = b^i\), és \(i - 1 \lt  i = t_0\) ✓</li>
+</ul>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<!-- ======================= 10. GYAKORLAT ======================= -->
+<section id="gy10">
+  <div class="section-head">
+    <span class="label">10. gyakorlat</span>
+    <h2>Levezetések: tömb, prímszám, lnko</h2>
+    <p>Teljes levezetések a szabályok egymásba ágyazásával: szekvencia → ciklus → elágazás. (Ehhez a gyakorlathoz csak órai jegyzet van.)</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="task">
+    <div class="task-head"><span class="no">1. feladat</span><span class="kind">tömb</span></div>
+    <div class="stmt"><p>Növeljük meg egy egész számokat tartalmazó tömb minden elemét 1-gyel!</p>
+<p>\(A = (x:\Z^n)\), \(Q = (x = x')\), \(R = (\forall k \in [1..n] : x[k] = x'[k] + 1)\), \(i:\N\) segédváltozó</p><div class="sg"><div class="st">\(i := 1\)</div><div class="loop"><div class="cond">\(i \neq n+1\)</div><div class="body"><div class="st">\(x[i] := x[i] + 1\)</div><div class="st">\(i := i + 1\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+\[Q_1 = (Q \wedge i = 1), \qquad t = n + 1 - i\]
+\[P = \big(i \in [1..n+1] \wedge \forall k \in [1..i-1] : x[k] = x'[k]+1 \wedge \forall k \in [i..n] : x[k] = x'[k]\big)\]
+<p>(Az \(i\) előtti elemeket már megnöveltük, a többi még eredeti.)</p>
+<p><b>SZLSZ:</b></p>
+<ul>
+<li>1. \(Q \Rightarrow \lf(i := 1,\ Q_1) = (Q \wedge 1 = 1)\) ✓</li>
+<li>2. \(Q_1 \Rightarrow \lf(DO, R)\), ehhez <b>CLSZ:</b></li>
+</ul>
+<ul>
+<li>i) \(Q_1 \Rightarrow P\): \(1 \in [1..n+1]\), az \([1..0]\) üres, és \(x = x'\) ✓</li>
+<li>ii) \(i \neq n+1\) mindig értelmezett ✓</li>
+<li>iii) \(P \wedge i = n+1 \Rightarrow R\), mert \([1..i-1] = [1..n]\) ✓</li>
+<li>iv) \(P \wedge i \neq n+1 \Rightarrow n+1-i > 0\), mert \(i \in [1..n]\) ✓</li>
+<li>v) \(P \wedge i \neq n+1 \wedge t = t_0 \Rightarrow \lf((x[i] := x[i]+1;\ i := i+1),\ P \wedge t \lt  t_0)\), ehhez <b>SZLSZ</b> a</li>
+</ul>
+
+\[\begin{aligned} P_1 = \big(i+1 \in [1..n+1] &\wedge \forall k \in [1..i] : x[k] = x'[k]+1 \\ &\wedge \forall k \in [i+1..n] : x[k] = x'[k] \wedge n+1-i = t_0\big) \end{aligned}\]
+<p>közbülső állítással (\(P_1 = P^{i \leftarrow i+1} \wedge t = t_0\)):</p>
+<ul>
+<li>\(P \wedge i \neq n+1 \wedge t = t_0 \Rightarrow \lf(x[i] := x[i]+1,\ P_1)\), ami\[\begin{aligned} \big(i \in [1..n] &\wedge \forall k \in [1..i-1] : x[k] = x'[k]+1 \wedge x[i]+1 = x'[i]+1 \\ &\wedge \forall k \in [i+1..n] : x[k] = x'[k] \wedge n+1-i = t_0\big) \end{aligned}\]\(P\)-ből mind következik; \(x[i] = x'[i]\) azért, mert \(i \in [i..n]\) ✓</li>
+<li>\(P_1 \Rightarrow \lf(i := i+1,\ P \wedge t \lt  t_0) = (P^{i \leftarrow i+1} \wedge n-i \lt  t_0)\), és \(n - i \lt  n+1-i = t_0\) ✓</li>
+</ul>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. feladat</span><span class="kind">prímszám</span></div>
+    <div class="stmt"><p>Döntsük el egy 1-nél nagyobb számról, hogy prím-e! (Plusz pontért feladott feladat.)</p>
+<p>\(A = (x:\N^+,\ l:\LL)\), \(Q = (x = x' \wedge x > 1)\), \(R = \big(Q \wedge l = (\forall j \in [2..x-1] : j \nmid x)\big)\), \(k:\N\) segédváltozó</p><div class="sg"><div class="st">\(k, l := 2,\ \igaz\)</div><div class="loop"><div class="cond">\(k \neq x\)</div><div class="body"><div class="st">\(l := l \wedge k \nmid x\)</div><div class="st">\(k := k + 1\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a jegyzetben csak az annotáció van)</b><div class="sol">\[Q_1 = (Q \wedge k = 2 \wedge l = \igaz), \qquad t = x - k\]
+\[P = \big(Q \wedge k \in [2..x] \wedge l = (\forall j \in [2..k-1] : j \nmid x)\big)\]
+<p><b>SZLSZ:</b></p>
+<ul>
+<li>1. \(Q \Rightarrow \lf(k,l := 2,\igaz,\ Q_1) = (Q \wedge 2 = 2 \wedge \igaz = \igaz)\) ✓</li>
+<li>2. \(Q_1 \Rightarrow \lf(DO,R)\), ehhez <b>CLSZ:</b></li>
+</ul>
+<ul>
+<li>i) \(Q_1 \Rightarrow P\): \(x > 1\) miatt \(2 \in [2..x]\); a \([2..1]\) üres, ezért a \(\forall\) igaz, és \(l\) is az ✓</li>
+<li>ii) \(k \neq x\) mindig értelmezett ✓</li>
+<li>iii) \(P \wedge k = x \Rightarrow R\): \(k\) helyére \(x\)-et írva pont \(R\) ✓</li>
+<li>iv) \(P \wedge k \neq x \Rightarrow x - k > 0\) ✓</li>
+<li>v) a ciklusmagra <b>SZLSZ</b>, közbülső állítás \(P_1 = \big(Q \wedge k+1 \in [2..x] \wedge l = (\forall j \in [2..k] : j \nmid x) \wedge x-k = t_0\big)\):</li>
+</ul>
+<ul>
+<li>\(P \wedge k \neq x \wedge t = t_0 \Rightarrow \lf(l := l \wedge k \nmid x,\ P_1)\), mert<br>
+\((l \wedge k \nmid x) = (\forall j \in [2..k-1] : j \nmid x) \wedge k \nmid x = (\forall j \in [2..k] : j \nmid x)\) ✓</li>
+<li>\(P_1 \Rightarrow \lf(k := k+1,\ P \wedge t \lt  t_0)\): \(P^{k \leftarrow k+1}\) benne van \(P_1\)-ben, és \(x - k - 1 \lt  t_0\) ✓</li>
+</ul></div></div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">3. feladat</span><span class="kind">prímszám gyorsabban</span></div>
+    <div class="stmt"><p>Ugyanez a feladat, de a ciklus az első osztónál megáll.</p><div class="sg"><div class="st">\(k, l := 2,\ \igaz\)</div><div class="loop"><div class="cond">\(l \wedge k \neq x\)</div><div class="body"><div class="st">\(l := k \nmid x\)</div><div class="st">\(k := k + 1\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a jegyzetben csak a program van)</b><div class="sol"><p>\(Q_1\), \(P\), \(t\) és \(P_1\) ugyanaz, mint az előző feladatban, és a levezetés is, kivéve ezt a két pontot:</p>
+<ul>
+<li>iii) \(P \wedge \neg(l \wedge k \neq x) \Rightarrow R\): ha \(k = x\), akkor ugyanaz, mint előbb. Ha \(l\) hamis, akkor \(P\) miatt van osztó \([2..k-1]\)-ben. Mivel \([2..k-1] \subseteq [2..x-1]\), \(R\)-ben is hamis a \(\forall\), tehát egyenlő \(l\)-lel ✓</li>
+<li>v) \(P \wedge l \wedge k \neq x \wedge t = t_0 \Rightarrow \lf(l := k \nmid x,\ P_1)\): a ciklusfeltétel miatt \(l\) igaz, azaz \(\forall j \in [2..k-1] : j \nmid x\). Ezért \((k \nmid x) = (\forall j \in [2..k] : j \nmid x)\) ✓</li>
+</ul></div></div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">4. feladat</span><span class="kind">legnagyobb közös osztó</span></div>
+    <div class="stmt"><p>Számítsuk ki két pozitív egész legnagyobb közös osztóját!</p>
+<p>\(A = (x:\N^+,\ y:\N^+,\ d:\N^+)\), \(Q = (x = x' \wedge y = y')\), \(R = (Q \wedge d = \lnko(x,y))\), \(c:\N^+\) segédváltozó</p><div class="sg"><div class="st">\(c, d := x, y\)</div><div class="loop"><div class="cond">\(c \neq d\)</div><div class="body"><div class="mif"><div class="br"><div class="g">\(c > d\)</div><div class="st">\(c := c - d\)</div></div><div class="br"><div class="g">\(c \lt  d\)</div><div class="st">\(d := d - c\)</div></div></div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+\[Q_1 = (Q \wedge c = x \wedge d = y), \qquad P = \big(Q \wedge \lnko(x,y) = \lnko(c,d)\big), \qquad t = c + d\]
+<p><b>SZLSZ:</b></p>
+<ul>
+<li>1. \(Q \Rightarrow \lf(c,d := x,y,\ Q_1) = (Q \wedge x = x \wedge y = y)\) ✓</li>
+<li>2. \(Q_1 \Rightarrow \lf(DO,R)\), ehhez <b>CLSZ:</b></li>
+</ul>
+<ul>
+<li>i) \(Q_1 \Rightarrow P\), mert \(c = x\) és \(d = y\) ✓</li>
+<li>ii) \(c \neq d\) mindig értelmezett ✓</li>
+<li>iii) \(P \wedge c = d \Rightarrow R\): \(\lnko(x,y) = \lnko(d,d) = d\) ✓</li>
+<li>iv) \(P \wedge c \neq d \Rightarrow c + d > 0\), mert \(c, d \in \N^+\) ✓</li>
+<li>v) \(P \wedge c \neq d \wedge c+d = t_0 \Rightarrow \lf(IF,\ P \wedge c+d \lt  t_0)\), ehhez <b>ELSZ:</b></li>
+</ul>
+<ul>
+<li>a) a feltételek értelmezettek ✓ &nbsp; b) \(c \neq d \Rightarrow c > d \vee c \lt  d\) ✓</li>
+<li>c) ha \(c > d\): \(\lf(c := c-d,\ P \wedge t \lt  t_0) = (c-d > 0 \wedge Q \wedge \lnko(x,y) = \lnko(c-d,d) \wedge c \lt  t_0)\);<br>
+\(\lnko(c-d,d) = \lnko(c,d)\), és \(c \lt  c+d = t_0\) ✓</li>
+<li>d) ha \(c \lt  d\): \(\lf(d := d-c,\ P \wedge t \lt  t_0) = (d-c > 0 \wedge Q \wedge \lnko(x,y) = \lnko(c,d-c) \wedge d \lt  t_0)\), ugyanúgy ✓</li>
+</ul>
+<div class="warn"><b>Megjegyzés</b>A jegyzetben \(c - d \geq 0\) szerepel; mivel \(c\) típusa \(\N^+\), \(c - d > 0\) kell (ez a \(c > d\) ágfeltételből megvan). A d) pont a jegyzetben nincs kifejtve, a c) mintájára megy.</div>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<!-- ======================= 11. GYAKORLAT ======================= -->
+<section id="gy11">
+  <div class="section-head">
+    <span class="label">11. gyakorlat</span>
+    <h2>Párhuzamos programok, interferencia</h2>
+    <p>Két egyszerre futó ág helyességének bizonyítása. Az új rész az interferencia-mentesség: az egyik ág értékadásai nem ronthatják el a másik ág állításait.</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="concept">
+    <div class="task-head"><span class="no">A párhuzamos blokk levezetési szabálya (PLSZ)</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>\(Q \Rightarrow \lf(\kw{parbegin}\ S_1 \parallel S_2\ \kw{parend},\ R)\), ha vannak olyan \(Q_1, Q_2, R_1, R_2\) állítások, hogy</p>
+<ul>
+<li><b>belépés:</b> \(Q \Rightarrow Q_1 \wedge Q_2\);</li>
+<li><b>kilépés:</b> \(R_1 \wedge R_2 \Rightarrow R\);</li>
+<li><b>ágak helyessége:</b> \(Q_i \Rightarrow \lf(S_i, R_i)\);</li>
+<li>az ágak <b>interferencia-mentesek</b>;</li>
+<li>a blokk <b>holtpontmentes</b> (ha nincs benne várakoztató utasítás, ez magától teljesül).</li>
+</ul>
+    </div>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">Interferencia-mentesség</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p><b>Kritikus utasítás</b> \(u\): értékadás, vagy értékadást tartalmazó atomi művelet. Előfeltétele \(pre(u)\).</p>
+<p>Az egyik ág minden \(u\) kritikus utasítására és a másik ág minden állítására (elő- és utófeltétel, közbülső állítások, invariáns), illetve terminálófüggvényére:</p>
+<ul>
+<li>\(\text{állítás} \wedge pre(u) \Rightarrow \lf(u,\ \text{állítás})\)</li>
+<li>\(t = t_0 \wedge pre(u) \Rightarrow \lf(u,\ t \leq t_0)\)</li>
+</ul>
+<p>Jelölés: \(\{pre(u)\}\, u \leadsto\) a védendő állítások.</p>
+    </div>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">1. feladat</span><span class="kind">interferencia</span></div>
+    <div class="stmt"><p>Mutassuk meg, hogy a program megoldja a feladatot!</p>
+<p>\(A = (x:\Z)\), \(B = (x':\Z)\), \(Q = (x = x')\), \(R = (x = 0 \vee x = 2)\)</p><div class="sg"><div class="par"><div class="col"><div class="st">\(x := x+2\)</div></div><div class="col"><div class="st">\(x := 0\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p>Például \(0 \to \sq{0,2,0},\ \sq{0,0,2}\) és \(-4 \to \sq{-4,-2,0},\ \sq{-4,0,2}\).</p>
+<p><b>a) A kézenfekvő annotáció megbukik.</b></p>
+\[Q_1 = (x = 0 \vee x = x'), \quad Q_2 = \igaz, \quad R_1 = (x = 2 \vee x = x'+2), \quad R_2 = (x = 0)\]
+<p>ST és PLSZ miatt elég:</p>
+<ul>
+<li>be: \(x = x' \Rightarrow (x = 0 \vee x = x') \wedge \igaz\) ✓</li>
+<li>ki: \(R_1 \wedge R_2 \Rightarrow x = 0 \Rightarrow R\) ✓</li>
+<li>1. ág: \(Q_1 \Rightarrow \lf(x := x+2,\ R_1) = (x+2 = 2 \vee x+2 = x'+2)\) ✓</li>
+<li>2. ág: \(Q_2 \Rightarrow \lf(x := 0,\ R_2) = (0 = 0)\) ✓</li>
+<li>1. ág ↝ 2. ág: \(R_2 \wedge Q_1 \Rightarrow \lf(x := x+2,\ R_2) = (x+2 = 0)\) ✗ (\(x = 0\)-ból nem következik)</li>
+<li>2. ág ↝ 1. ág: \(R_1 \wedge Q_2 \Rightarrow \lf(x := 0,\ R_1) = (0 = 2 \vee 0 = x'+2)\) ✗ (ha \(x' \neq -2\))</li>
+</ul>
+
+<p>Baj az, hogy az állításokból nem látszik, a másik ág lefutott-e már.</p>
+
+<p><b>b) Két segédváltozóval.</b> \(a, b : \LL\) jelzi, hogy az 1., illetve a 2. ág végrehajtódott-e:</p>
+<div class="sg"><div class="st">\(a, b := \hamis,\ \hamis\)</div><div class="par"><div class="col"><div class="st">\(x, a := x+2,\ \igaz\)</div></div><div class="col"><div class="st">\(x, b := 0,\ \igaz\)</div></div></div></div>
+\[\begin{aligned}
+Q' &= (\neg a \wedge \neg b \wedge x = x') \\
+Q_1 &= (\neg a \wedge (\neg b \to x = x') \wedge (b \to x = 0)) \\ R_1 &= (a \wedge (\neg b \to x = x'+2) \wedge (b \to (x = 0 \vee x = 2))) \\
+Q_2 &= (\neg b \wedge (\neg a \to x = x') \wedge (a \to x = x'+2)) \\ R_2 &= (b \wedge (\neg a \to x = 0) \wedge (a \to (x = 0 \vee x = 2)))
+\end{aligned}\]
+
+<p><b>c) Egyszerűsítve.</b> Az \(a\)-ra nincs is szükség:</p>
+<div class="sg"><div class="st">\(b := \hamis\)</div><div class="par"><div class="col"><div class="st">\(x := x+2\)</div></div><div class="col"><div class="st">\(x, b := 0,\ \igaz\)</div></div></div></div>
+\[\begin{aligned}
+Q' &= (\neg b \wedge x = x') \\
+Q_1 &= ((\neg b \to x = x') \wedge (b \to x = 0)) \\ R_1 &= ((\neg b \to x = x'+2) \wedge (b \to (x = 0 \vee x = 2))) \\
+Q_2 &= (\neg b) \\ R_2 &= (b \wedge (x = 0 \vee x = 2))
+\end{aligned}\]
+<p><b>SZLSZ:</b> 1. \(Q \Rightarrow \lf(b := \hamis,\ Q') = (\neg\hamis \wedge x = x')\) ✓ &nbsp; 2. \(Q' \Rightarrow \lf(PAR, R)\), ehhez <b>PLSZ:</b></p>
+<ul>
+<li>be: \(Q' \Rightarrow Q_1 \wedge Q_2\): \(\neg b\) és \(x = x'\) ✓</li>
+<li>ki: \(R_1 \wedge R_2 \Rightarrow R\): \(R_2\)-ben benne van ✓</li>
+<li>1. ág: \(Q_1 \Rightarrow \lf(x := x+2,\ R_1)\)<br>\( = ((\neg b \to x+2 = x'+2) \wedge (b \to (x+2 = 0 \vee x+2 = 2)))\) ✓</li>
+<li>2. ág: \(Q_2 \Rightarrow \lf(x,b := 0,\igaz,\ R_2) = (\igaz \wedge (0 = 0 \vee 0 = 2))\) ✓</li>
+</ul>
+
+<p><b>1. ág ↝ 2. ág:</b> \(\{Q_1\}\ x := x+2 \leadsto Q_2, R_2\)</p>
+<ul>
+<li>\(Q_2 \wedge Q_1 \Rightarrow \lf(x := x+2,\ Q_2) = (\neg b)\) ✓</li>
+<li>\(R_2 \wedge Q_1 \Rightarrow \lf(x := x+2,\ R_2) = (b \wedge (x+2 = 0 \vee x+2 = 2))\): \(b\) igaz, ezért \(Q_1\) miatt \(x = 0\), és így \(x + 2 = 2\) ✓</li>
+</ul>
+
+<p><b>2. ág ↝ 1. ág:</b> \(\{Q_2\}\ x,b := 0,\igaz \leadsto Q_1, R_1\)</p>
+<ul>
+<li>\(Q_1 \wedge Q_2 \Rightarrow \lf(x,b := 0,\igaz,\ Q_1) = (\igaz \to 0 = 0)\) ✓</li>
+<li>\(R_1 \wedge Q_2 \Rightarrow \lf(x,b := 0,\igaz,\ R_1) = (\igaz \to (0 = 0 \vee 0 = 2))\) ✓</li>
+</ul>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. feladat</span><span class="kind">összeg párhuzamosan</span></div>
+    <div class="stmt"><p>\(A = (x:\Z,\ y:\Z,\ z:\Z)\), \(Q = (x = x' \wedge y = y')\), \(R = (z = x' + y')\)</p><div class="sgrow"><div class="sgwrap"><span class="label">a) segédváltozó nélkül</span><div class="sg"><div class="st">\(z := 0\)</div><div class="par"><div class="col"><div class="st">\(z := z+x\)</div></div><div class="col"><div class="st">\(z := z+y\)</div></div></div></div></div><div class="sgwrap"><span class="label">b) segédváltozókkal</span><div class="sg"><div class="st">\(z, a, b := 0,\ \hamis,\ \hamis\)</div><div class="par"><div class="col"><div class="st">\(z, a := z+x,\ \igaz\)</div></div><div class="col"><div class="st">\(z, b := z+y,\ \igaz\)</div></div></div></div></div></div><p>a) Jó-e a kézenfekvő annotáció? b) Bizonyítsuk a helyességet segédváltozókkal! (Plusz pontért feladott feladat.)</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a jegyzetben csak az annotációk vannak)</b><div class="sol"><p><b>a) Nem jó.</b> A kézenfekvő annotáció:</p>
+\[\begin{aligned} Q_1 &= (Q \wedge (z = 0 \vee z = y')) \\ R_1 &= (z = x' \vee z = x'+y') \\ Q_2 &= (Q \wedge (z = 0 \vee z = x')) \\ R_2 &= (z = y' \vee z = x'+y') \end{aligned}\]
+<p>Már a kilépésnél megbukik: ha \(x' = y' \neq 0\), akkor \(z = x' = y'\) kielégíti \(R_1\)-et és \(R_2\)-t is, de \(z \neq x' + y'\). ✗</p>
+<p><b>b)</b></p>
+\[\begin{aligned}
+Q' &= (Q \wedge z = 0 \wedge \neg a \wedge \neg b) \\
+Q_1 &= (Q \wedge \neg a \wedge (\neg b \to z = 0) \wedge (b \to z = y')) \\ R_1 &= (a \wedge (\neg b \to z = x') \wedge (b \to z = x'+y')) \\
+Q_2 &= (Q \wedge \neg b \wedge (\neg a \to z = 0) \wedge (a \to z = x')) \\ R_2 &= (b \wedge (\neg a \to z = y') \wedge (a \to z = x'+y'))
+\end{aligned}\]
+<ul>
+<li>SZLSZ 1.: \(Q \Rightarrow \lf(z,a,b := 0,\hamis,\hamis,\ Q') = (Q \wedge 0 = 0 \wedge \igaz \wedge \igaz)\) ✓</li>
+<li>be: \(Q' \Rightarrow Q_1 \wedge Q_2\): \(\neg a\), \(\neg b\), \(z = 0\) ✓</li>
+<li>ki: \(R_1 \wedge R_2 \Rightarrow R\): \(a\) és \(b\) is igaz, ezért \(z = x'+y'\) ✓</li>
+<li>1. ág: \(Q_1 \Rightarrow \lf(z,a := z+x,\igaz,\ R_1) = ((\neg b \to z+x = x') \wedge (b \to z+x = x'+y'))\): \(x = x'\), és \(z = 0\), illetve \(z = y'\) ✓</li>
+<li>2. ág: ugyanígy, \(x\) és \(y\), \(a\) és \(b\) szerepét felcserélve ✓</li>
+</ul>
+
+<p><b>1. ág ↝ 2. ág:</b> \(\{Q_1\}\ z,a := z+x,\igaz \leadsto Q_2, R_2\)</p>
+<ul>
+<li>\(Q_2 \wedge Q_1 \Rightarrow \lf(\dots,\ Q_2) = (Q \wedge \neg b \wedge z+x = x')\): \(\neg a\) miatt \(z = 0\) ✓</li>
+<li>\(R_2 \wedge Q_1 \Rightarrow \lf(\dots,\ R_2) = (b \wedge z+x = x'+y')\): \(\neg a\) miatt \(z = y'\) ✓</li>
+</ul>
+
+<p><b>2. ág ↝ 1. ág:</b> a szimmetria miatt ugyanígy ✓. Nincs várakoztató utasítás, tehát holtpont sincs.</p></div></div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">3. feladat</span><span class="kind">ciklus és értékadás</span></div>
+    <div class="stmt"><p>Mutassuk meg, hogy a program megoldja a feladatot!</p>
+<p>\(A = (x:\N)\), \(B = (x':\N)\), \(Q = (x = x' \wedge x \neq 0 \wedge 2 \mid x)\), \(R = (x = 1)\)</p><div class="sg"><div class="par"><div class="col"><div class="loop"><div class="cond">\(x > 2\)</div><div class="body"><div class="st">\(x := x-2\)</div></div></div></div><div class="col"><div class="st">\(x := x-1\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+\[\begin{gathered} Q_1 = (x > 0), \quad Q_2 = (x \neq 0 \wedge 2 \mid x), \quad R_1 = (x \leq 2), \quad R_2 = (2 \nmid x) \\ P = \igaz, \quad t = x \end{gathered}\]
+<p>ST és PLSZ miatt elég:</p>
+<ul>
+<li>be: \((x = x' \wedge x \neq 0 \wedge 2 \mid x) \Rightarrow (x > 0 \wedge x \neq 0 \wedge 2 \mid x)\) ✓</li>
+<li>ki: \((x \leq 2 \wedge 2 \nmid x) \Rightarrow x = 1\) ✓</li>
+<li>2. ág: \(Q_2 \Rightarrow \lf(x := x-1,\ R_2) = (x \geq 1 \wedge 2 \nmid (x-1))\) ✓</li>
+<li>1. ág: \(Q_1 \Rightarrow \lf(DO, R_1)\), ehhez <b>CLSZ:</b></li>
+</ul>
+<ul>
+<li>i) \(Q_1 \Rightarrow \igaz\) ✓ &nbsp; ii) \(P \Rightarrow x > 2 \vee x \leq 2\) ✓ &nbsp; iii) \(P \wedge x \leq 2 \Rightarrow R_1\) ✓ &nbsp; iv) \(P \wedge x > 2 \Rightarrow x > 0\) ✓</li>
+<li>v) \(P \wedge x > 2 \wedge x = t_0 \Rightarrow \lf(x := x-2,\ P \wedge x \lt  t_0) = (x \geq 2 \wedge x-2 \lt  t_0)\) ✓</li>
+</ul>
+
+<p><b>1. ág ↝ 2. ág:</b> \(\{P \wedge x > 2\}\ x := x-2 \leadsto Q_2, R_2\)</p>
+<ul>
+<li>\(Q_2 \wedge P \wedge x > 2 \Rightarrow \lf(x := x-2,\ Q_2) = (x \geq 2 \wedge x-2 \neq 0 \wedge 2 \mid (x-2))\) ✓</li>
+<li>\(R_2 \wedge P \wedge x > 2 \Rightarrow \lf(x := x-2,\ R_2) = (x \geq 2 \wedge 2 \nmid (x-2))\) ✓</li>
+</ul>
+
+<p><b>2. ág ↝ 1. ág:</b> \(\{Q_2\}\ x := x-1 \leadsto Q_1, R_1, P, t\)</p>
+<ul>
+<li>\(Q_1 \wedge Q_2 \Rightarrow \lf(x := x-1,\ Q_1) = (x \geq 1 \wedge x-1 > 0)\): \(x\) páros és nem 0, tehát \(x \geq 2\) ✓</li>
+<li>\(R_1 \wedge Q_2 \Rightarrow \lf(x := x-1,\ R_1) = (x \geq 1 \wedge x-1 \leq 2)\) ✓</li>
+<li>\(P \wedge Q_2 \Rightarrow \lf(x := x-1,\ P) = (x \geq 1)\) ✓</li>
+<li>\(t = t_0 \wedge Q_2 \Rightarrow \lf(x := x-1,\ t \leq t_0) = (x \geq 1 \wedge x-1 \leq t_0)\) ✓</li>
+</ul>
+<p>Nincs várakoztató utasítás, tehát holtpont sem lehet.</p><div class="warn"><b>Megjegyzés</b>A lapon az utolsó sor elején \(P \wedge x > 2\) áll \(Q_2\) helyett; az \(x := x-1\) előfeltétele \(Q_2\). A lap nem írja ki, de a ciklusmag \(P \wedge x > 2\) előfeltételét is védeni kell: ha \(x > 2\) és páros, akkor \(x \geq 4\), tehát \(x - 1 > 2\) ✓.</div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">4. feladat</span><span class="kind">kétszer duplázás</span></div>
+    <div class="stmt"><p>Mutassuk meg segédváltozókkal, hogy a program megoldja a feladatot!</p>
+<p>\(A = (x:\Z)\), \(Q = (x = x')\), \(R = (x = 4x')\)</p><div class="sgrow"><div class="sgwrap"><span class="label">eredeti</span><div class="sg"><div class="par"><div class="col"><div class="st">\(x := 2x\)</div></div><div class="col"><div class="st">\(x := 2x\)</div></div></div></div></div><div class="sgwrap"><span class="label">segédváltozókkal</span><div class="sg"><div class="st">\(a, b := \hamis,\ \hamis\)</div><div class="par"><div class="col"><div class="st">\(x, a := 2x,\ \igaz\)</div></div><div class="col"><div class="st">\(x, b := 2x,\ \igaz\)</div></div></div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a jegyzetben csak az annotáció van)</b><div class="sol">\[\begin{aligned}
+Q' &= (x = x' \wedge \neg a \wedge \neg b) \\
+Q_1 &= (\neg a \wedge (\neg b \to x = x') \wedge (b \to x = 2x')) \\ R_1 &= (a \wedge (\neg b \to x = 2x') \wedge (b \to x = 4x')) \\
+Q_2 &= (\neg b \wedge (\neg a \to x = x') \wedge (a \to x = 2x')) \\ R_2 &= (b \wedge (\neg a \to x = 2x') \wedge (a \to x = 4x'))
+\end{aligned}\]
+<ul>
+<li>SZLSZ 1.: \(Q \Rightarrow \lf(a,b := \hamis,\hamis,\ Q') = (x = x')\) ✓</li>
+<li>be: \(Q' \Rightarrow Q_1 \wedge Q_2\) ✓ &nbsp; ki: \(R_1 \wedge R_2 \Rightarrow x = 4x'\), mert \(a\) és \(b\) is igaz ✓</li>
+<li>1. ág: \(Q_1 \Rightarrow \lf(x,a := 2x,\igaz,\ R_1) = ((\neg b \to 2x = 2x') \wedge (b \to 2x = 4x'))\) ✓, a 2. ág ugyanígy ✓</li>
+</ul>
+
+<p><b>1. ág ↝ 2. ág:</b> \(\{Q_1\}\ x,a := 2x,\igaz \leadsto Q_2, R_2\)</p>
+<ul>
+<li>\(Q_2 \wedge Q_1 \Rightarrow \lf(\dots,\ Q_2) = (\neg b \wedge 2x = 2x')\): \(\neg a \wedge \neg b\), ezért \(x = x'\) ✓</li>
+<li>\(R_2 \wedge Q_1 \Rightarrow \lf(\dots,\ R_2) = (b \wedge 2x = 4x')\): \(\neg a \wedge b\), ezért \(x = 2x'\) ✓</li>
+</ul>
+
+<p><b>2. ág ↝ 1. ág:</b> szimmetrikusan ugyanígy ✓. Nincs várakoztató utasítás, tehát holtpont sincs.</p></div></div>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<!-- ======================= 12. GYAKORLAT ======================= -->
+<section id="gy12">
+  <div class="section-head">
+    <span class="label">12. gyakorlat</span>
+    <h2>Várakoztató utasítás, holtpont</h2>
+    <p>Párhuzamos programok szinkronizálása az await utasítással. Az interferencia mellett a holtpontmentességet is bizonyítani kell.</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="concept">
+    <div class="task-head"><span class="no">Atomi és várakoztató utasítás (VLSZ)</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p>Az <b>atomi</b> \([S]\) végrehajtását a másik ág nem szakíthatja meg: ha \(Q \Rightarrow \lf(S,R)\), akkor \(Q \Rightarrow \lf([S],R)\).</p>
+<p>A <b>várakoztató</b> \(\kw{await}\ \beta\ \kw{then}\ S\ \kw{ta}\) megvárja, amíg a \(\beta\) őrfeltétel igaz lesz, és akkor \(\beta\) kiértékelését és \(S\)-et egyben, megszakítás nélkül hajtja végre. Levezetési szabálya: \(Q \Rightarrow \lf(\kw{await}\ \beta\ \kw{then}\ S\ \kw{ta},\ R)\), ha</p>
+<ol><li>\(Q \Rightarrow \beta \vee \neg\beta\),</li><li>\(Q \wedge \beta \Rightarrow \lf(S,R)\).</li></ol>
+    </div>
+  </article>
+
+  <article class="concept">
+    <div class="task-head"><span class="no">Holtpont</span><span class="kind fog">fogalom</span></div>
+    <div class="body">
+<p><b>Holtpont:</b> a párhuzamos blokk még nem fejeződött be, de minden be nem fejezett ága blokkolt, azaz egy \(\kw{await}\) hamis őrfeltételénél vár.</p>
+<ul>
+<li>Az \(i\). ág blokkolt: \(pre(A_i) \wedge \neg\beta_i\), ahol \(A_i\) az ág egyik várakoztató utasítása.</li>
+<li>Az \(i\). ág befejeződött: \(R_i\).</li>
+</ul>
+<p><b>Holtpontmentes</b> a blokk, ha minden olyan eset, amelyben legalább egy ág blokkolt, a többi pedig blokkolt vagy befejeződött, ellentmondás.</p>
+    </div>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">1. feladat</span><span class="kind">await</span></div>
+    <div class="stmt"><p>Mutassuk meg, hogy a program megoldja a feladatot!</p>
+<p>\(A = (x:\Z)\), \(B = (x':\Z)\), \(Q = (x = x')\), \(R = (x = 1)\)</p><div class="sg"><div class="par"><div class="col"><div class="aw"><div class="arc">\(x = 1\)</div><div class="st">\(\SKIP\)</div></div></div><div class="col"><div class="st">\(x := 1\)</div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+\[Q_1 = (x = x' \vee x = 1), \qquad Q_2 = (x = x'), \qquad R_1 = R_2 = (x = 1)\]
+<p>ST és PLSZ miatt elég:</p>
+<ul>
+<li>be: \(x = x' \Rightarrow (x = x' \vee x = 1) \wedge x = x'\) ✓</li>
+<li>ki: \(x = 1 \wedge x = 1 \Rightarrow x = 1\) ✓</li>
+<li>1. ág (VLSZ): \(Q_1 \Rightarrow x = 1 \vee x \neq 1\) ✓; &nbsp; \(Q_1 \wedge x = 1 \Rightarrow \lf(\SKIP, R_1) = R_1\) ✓</li>
+<li>2. ág: \(Q_2 \Rightarrow \lf(x := 1,\ R_2) = (1 = 1)\) ✓</li>
+</ul>
+
+<p><b>1. ág ↝ 2. ág:</b> az 1. ágnak nincs kritikus utasítása (nincs benne értékadás) ✓</p>
+<p><b>2. ág ↝ 1. ág:</b> \(\{Q_2\}\ x := 1 \leadsto Q_1, R_1\)</p>
+<ul>
+<li>\(Q_1 \wedge Q_2 \Rightarrow \lf(x := 1,\ Q_1) = (1 = x' \vee 1 = 1)\) ✓ (ezért kellett \(Q_1\)-be az \(x = 1\))</li>
+<li>\(R_1 \wedge Q_2 \Rightarrow \lf(x := 1,\ R_1) = (1 = 1)\) ✓</li>
+</ul>
+
+<p><b>Holtpontmentesség:</b> csak úgy lehetne holtpont, hogy az 1. ág blokkolt, a 2. pedig befejeződött:</p>
+\[Q_1 \wedge x \neq 1 \wedge R_2 = (x = x' \vee x = 1) \wedge x \neq 1 \wedge x = 1 = \hamis \ \ ✓\]
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. feladat</span><span class="kind">hatványozás párhuzamosan</span></div>
+    <div class="stmt"><p>Kiszámolja-e a párhuzamos program egy valós szám természetes kitevős hatványát?</p>
+<p>\(A = (x:\R,\ n:\N,\ z:\R)\), \(B = (x':\R,\ n':\N)\), \(Q = (x = x' \wedge n = n')\), \(R = (z = x'^{\,n'})\)</p><div class="sg"><div class="st">\(z := 1\)</div><div class="par"><div class="col"><div class="loop"><div class="cond">\(n \neq 0\)</div><div class="body"><div class="aw"><div class="arc">\(2 \nmid n\)</div><div class="st">\(n, z := n-1,\ z \cdot x\)</div></div></div></div></div><div class="col"><div class="loop"><div class="cond">\(n \neq 0\)</div><div class="body"><div class="aw"><div class="arc">\(2 \mid n\)</div><div class="st">\(x, n := x \cdot x,\ n/2\)</div></div></div></div></div></div></div><p>A bal oldali várakoztató utasítás \(A_1\), a jobb oldali \(A_2\).</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+\[\begin{aligned} Q' &= (Q \wedge z = 1) & Q_1 = Q_2 &= P & R_1 = R_2 &= (R \wedge n = 0) \\ P &= (z \cdot x^n = x'^{\,n'}) & t &= n & pre(A_1) &= (P \wedge n \neq 0), \quad pre(A_2) = P \end{aligned}\]
+<p><b>SZLSZ:</b> 1. \(Q \Rightarrow \lf(z := 1,\ Q') = (Q \wedge 1 = 1)\) ✓ &nbsp; 2. \(Q' \Rightarrow \lf(PAR, R)\), ehhez <b>PLSZ:</b></p>
+<ul>
+<li>be: \(Q' \Rightarrow P\): \(1 \cdot x^n = x'^{\,n'}\) ✓</li>
+<li>ki: \(R_1 \wedge R_2 \Rightarrow R\) ✓</li>
+</ul>
+
+<p><b>1. ág:</b> \(Q_1 \Rightarrow \lf(S_1, R_1)\), ehhez <b>CLSZ:</b></p>
+<ul>
+<li>i) \(Q_1 \Rightarrow P\) ✓ &nbsp; ii) \(n \neq 0\) értelmezett ✓</li>
+<li>iii) \(P \wedge n = 0 \Rightarrow R_1\): \(z = z \cdot x^0 = x'^{\,n'}\) ✓ &nbsp; iv) \(P \wedge n \neq 0 \Rightarrow n > 0\) ✓</li>
+<li>v) \(P \wedge n \neq 0 \wedge n = t_0 \Rightarrow \lf(A_1,\ P \wedge n \lt  t_0)\), ehhez <b>VLSZ:</b> \(2 \nmid n\) értelmezett ✓, és ha \(2 \nmid n\):<br>
+\(\lf(n, z := n-1,\ z \cdot x,\ P \wedge n \lt  t_0) = (n \geq 1 \wedge z \cdot x \cdot x^{n-1} = x'^{\,n'} \wedge n-1 \lt  t_0)\) ✓</li>
+</ul>
+<div class="own"><b>Saját kiegészítés (a jegyzetben csak az 1. ág van kifejtve)</b><div class="sol"><p><b>2. ág:</b> i)–iv) ugyanaz, mint az 1. ágban. v) <b>VLSZ:</b> \(2 \mid n\) értelmezett ✓, és ha \(2 \mid n\):</p>
+\[\lf(x, n := x \cdot x,\ n/2,\ P \wedge n \lt  t_0) = (2 \mid n \wedge z \cdot (x \cdot x)^{n/2} = x'^{\,n'} \wedge n/2 \lt  t_0)\]
+<p>\((x \cdot x)^{n/2} = x^n\), és \(n \neq 0\) miatt \(n/2 \lt  n = t_0\) ✓</p>
+<p><b>1. ág ↝ 2. ág:</b> \(\{P \wedge n \neq 0\}\ A_1 \leadsto P\ (= Q_2 = pre(A_2)),\ R_2,\ t\). Az őrfeltétel miatt \(2 \nmid n\) is feltehető.</p>
+<ul>
+<li>\(P\): ugyanaz, mint fent v)-ben ✓</li>
+<li>\(R_2 \wedge n \neq 0\): ellentmondás (\(R_2\)-ben \(n = 0\)), hamisból bármi következik ✓</li>
+<li>\(t = t_0 \Rightarrow n - 1 \leq t_0\) ✓</li>
+</ul>
+
+<p><b>2. ág ↝ 1. ág:</b> \(\{P\}\ A_2 \leadsto P\ (= Q_1),\ pre(A_1),\ R_1,\ t\). Feltehető, hogy \(2 \mid n\).</p>
+<ul>
+<li>\(P\): \(z \cdot (x \cdot x)^{n/2} = z \cdot x^n = x'^{\,n'}\) ✓</li>
+<li>\(pre(A_1) = (P \wedge n \neq 0)\): ha \(n \neq 0\), akkor \(n/2 \neq 0\) ✓</li>
+<li>\(R_1 = (R \wedge n = 0)\): \(z\) nem változik, és \(0/2 = 0\) ✓</li>
+<li>\(t = t_0 \Rightarrow n/2 \leq t_0\) ✓</li>
+</ul></div></div>
+<p><b>Holtpontmentesség:</b> három eset, mindegyik ellentmondás:</p>
+<ul>
+<li>mindkét ág blokkolt: \(P \wedge n \neq 0 \wedge 2 \mid n \wedge P \wedge 2 \nmid n\) – páros is, páratlan is ✗</li>
+<li>az 1. blokkolt, a 2. befejeződött: \(P \wedge n \neq 0 \wedge 2 \mid n \wedge R \wedge n = 0\) ✗</li>
+<li>az 1. befejeződött, a 2. blokkolt: \(R \wedge n = 0 \wedge P \wedge 2 \nmid n\) – a 0 páros ✗</li>
+</ul>
+
+<p>Holtpont tehát nem alakulhat ki ✓</p>
+<div class="warn"><b>Megjegyzés</b>Blokkolt ág = az őrfeltétel <b>tagadása</b> igaz: \(A_1\) (őrfeltétele \(2 \nmid n\)) akkor vár, ha \(2 \mid n\). A jegyzet holtpont-sorában ez fordítva szerepel.</div>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">Kérdések a 2. feladathoz</span><span class="kind">elmélet</span></div>
+    <div class="stmt"><ol>
+<li>Nem lehetne-e a várakoztató utasítást elágazással helyettesíteni?</li>
+<li>Miért csak \(P\) a \(pre(A_2)\), és miért nincs benne az \(n \neq 0\)?</li>
+<li>Nem kellene egy \(\kw{if}\ n \neq 0\ \kw{then}\ x,n := x \cdot x, n/2\ \kw{fi}\) elágazás az \(A_2\) törzsébe?</li>
+</ol></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<ol>
+<li><b>Nem.</b> Az elágazás a feltétel kiértékelése után megszakítható, és a másik ág közben elronthatja a feltételt. A 2. ágban viszont \(n\)-nek a felezéskor is párosnak kell lennie, különben \(P\) nem marad igaz.</li>
+<li>A ciklusmagba lépéskor még igaz \(n \neq 0\), de itt az ág megszakítható, és az 1. ág \(n := n-1\) értékadása nullára csökkentheti \(n\)-et. \(P\)-t viszont nem rontja el.</li>
+<li><b>Nem.</b> \(n = 0\) mellett az \(x,n := x \cdot x, n/2\) fölösleges, de nem változtat \(z\)-n, tehát az eredményen sem. Időt sem nyernénk: egy értékadás helyett folyton egy feltételt kellene vizsgálni.</li>
+</ol>
+    </div></details>
+  </article>
+
+  <article class="task">
+    <div class="task-head"><span class="no">3. feladat</span><span class="kind">szorzás párhuzamosan</span></div>
+    <div class="stmt"><p>Mutassuk meg, hogy a program két természetes szám szorzatát állítja elő!</p>
+<p>\(A = (x:\N,\ y:\N,\ z:\N)\), \(B = (x':\N,\ y':\N)\), \(Q = (x = x' \wedge y = y')\), \(R = (z = x' \cdot y')\)</p><div class="sg"><div class="st">\(z := 0\)</div><div class="par"><div class="col"><div class="loop"><div class="cond">\(y \neq 0\)</div><div class="body"><div class="aw"><div class="arc">\(2 \nmid y\)</div><div class="st">\(y, z := y-1,\ z+x\)</div></div></div></div></div><div class="col"><div class="loop"><div class="cond">\(y \neq 0\)</div><div class="body"><div class="aw"><div class="arc">\(2 \mid y\)</div><div class="st">\(x, y := x+x,\ y/2\)</div></div></div></div></div></div></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="warn"><b>Megjegyzés</b>A lap megjegyzése szerint \(Q_1 = Q_2 = (x = x' \wedge y = y' \wedge z = 0)\). Ezeket azonban a másik ág értékadása elrontja (megváltoztatja \(x\), \(y\), illetve \(z\) értékét), tehát az interferencia-vizsgálaton megbuknának. A 2. feladat mintájára \(Q_1 = Q_2 = P\) kell.</div><div class="own"><b>Saját megoldás (a lapon csak az annotáció van)</b><div class="sol">\[\begin{aligned} Q' &= (Q \wedge z = 0) & Q_1 = Q_2 &= P & R_1 = R_2 &= (R \wedge y = 0) \\ P &= (z + x \cdot y = x' \cdot y') & t &= y & pre(A_1) &= (P \wedge y \neq 0), \quad pre(A_2) = P \end{aligned}\]
+<ul>
+<li>SZLSZ 1.: \(Q \Rightarrow \lf(z := 0,\ Q') = (Q \wedge 0 = 0)\) ✓</li>
+<li>be: \(Q' \Rightarrow P\): \(0 + x \cdot y = x' \cdot y'\) ✓ &nbsp; ki: \(R_1 \wedge R_2 \Rightarrow R\) ✓</li>
+</ul>
+
+<p><b>Ágak (CLSZ):</b> i) \(Q_i \Rightarrow P\) ✓ &nbsp; ii) ✓ &nbsp; iii) \(P \wedge y = 0 \Rightarrow z = x' \cdot y'\) ✓ &nbsp; iv) \(y \neq 0 \Rightarrow y > 0\) ✓ &nbsp; v) VLSZ-szel:</p>
+<ul>
+<li>1. ág, \(2 \nmid y\): \(\lf(y,z := y-1,z+x,\ P \wedge y \lt  t_0) = (y \geq 1 \wedge z + x + x(y-1) = x'y' \wedge y-1 \lt  t_0)\) ✓</li>
+<li>2. ág, \(2 \mid y\), \(y \neq 0\): \(\lf(x,y := x+x,y/2,\ P \wedge y \lt  t_0) = (z + 2x \cdot \tfrac{y}{2} = x'y' \wedge \tfrac{y}{2} \lt  t_0)\) ✓</li>
+</ul>
+
+<p><b>1. ág ↝ 2. ág:</b> \(\{P \wedge y \neq 0\}\ A_1 \leadsto P, R_2, t\): \(P\) megmarad (mint v)-ben) ✓; \(R_2\)-ben \(y = 0\), ellentmond \(y \neq 0\)-nak ✓; \(y - 1 \leq t_0\) ✓</p>
+<p><b>2. ág ↝ 1. ág:</b> \(\{P\}\ A_2 \leadsto P, pre(A_1), R_1, t\): \(P\) megmarad ✓; ha \(y \neq 0\) páros, akkor \(y/2 \neq 0\) ✓; \(R_1\): \(z\) nem változik, \(0/2 = 0\) ✓; \(y/2 \leq t_0\) ✓</p>
+<p><b>Holtpontmentesség:</b> mindkettő blokkolt: \(2 \mid y \wedge 2 \nmid y\) ✗; az 1. blokkolt, a 2. kész: \(y \neq 0 \wedge y = 0\) ✗; az 1. kész, a 2. blokkolt: \(y = 0 \wedge 2 \nmid y\) ✗. Mindhárom ellentmondás, tehát nincs holtpont ✓</p></div></div>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<footer>Források: <a href="../Gyakorlat/1.gyakorlat.pdf" target="_blank" rel="noopener">1.</a>, <a href="../Gyakorlat/2.gyakorlat.pdf" target="_blank" rel="noopener">2.</a>, <a href="../Gyakorlat/3.gyakorlat.pdf" target="_blank" rel="noopener">3.</a>, <a href="../Gyakorlat/4.gyakorlat.pdf" target="_blank" rel="noopener">4.</a>, <a href="../Gyakorlat/5.gyakorlat.pdf" target="_blank" rel="noopener">5.</a>, <a href="../Gyakorlat/6.gyakorlat.pdf" target="_blank" rel="noopener">6.</a>, <a href="../Gyakorlat/7.gyakorlat.pdf" target="_blank" rel="noopener">7.</a>, <a href="../Gyakorlat/9. gyakorlat.pdf" target="_blank" rel="noopener">9.</a>, <a href="../Gyakorlat/11.gyakorlat.pdf" target="_blank" rel="noopener">11.</a>, <a href="../Gyakorlat/12.gyakorlat.pdf" target="_blank" rel="noopener">12.</a> gyakorlati lap és az órai jegyzetek (2–4. és 6–12. gyakorlat; a 8. és a 10. csak jegyzetből) (Gyakorlat mappa). A „saját” jelölésű megoldások nem az óráról származnak.</footer>
 </div>
 
 <script>

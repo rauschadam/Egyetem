@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -248,14 +253,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(2x^3 - 4x^2 + 3x + c\quad (x, c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Mit használunk?</b> A linearitás miatt tagonként integrálhatunk, a konstans szorzókat kiemelhetjük. Minden tag \(x^\alpha\) alakú alapintegrál (\(1 = x^0\)).</p>
-        <p><b>Ellenőrzés:</b> \((2x^3 - 4x^2 + 3x)' = 6x^2 - 8x + 3\). ✓</p>
-        <p class="tip">Elég egyetlen \(+c\)-t írni a végén: a tagonkénti konstansok összege is csak egy tetszőleges konstans.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1b">
@@ -268,14 +265,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\int \frac{x^2}{x^2+1}\,dx = \int \frac{x^2 + 1 - 1}{x^2+1}\,dx = \int \Big(1 - \frac{1}{1+x^2}\Big)\,dx = x - \arctg x + c.\]
         <p>Eredmény: <span class="ans">\(x - \arctg x + c\quad (x, c \in \R)\)</span></p>
         <figure class="graph"><div id="g-o1b"></div><figcaption><span class="lg tay">integrandus: \(f(x) = \frac{x^2}{x^2+1}\)</span><span class="lg">\(F(x) = x - \arctg x\)</span><span class="lg fam">\(F(x) + c\), \(c = \pm 1, \pm 2\)</span></figcaption></figure>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az ötlet:</b> „hozzáadunk és elveszünk” 1-et a számlálóban. Így a tört egy polinom (itt: 1) és egy alapintegrál különbsége lesz. Ez a racionális törtek maradékos osztásának gyors változata (lásd 8. gyakorlat).</p>
-        <p><b>Ellenőrzés:</b> \(\big(x - \arctg x\big)' = 1 - \frac{1}{1+x^2} = \frac{x^2}{1+x^2}\). ✓</p>
-        <p><b>A grafikon:</b> a primitív függvények egymás eltoltjai függőlegesen. Ahol \(f = 0\) (az \(x = 0\) pontban), ott minden \(F + c\) érintője vízszintes, és mivel \(f \ge 0\), mindegyik monoton nő.</p>
       </div>
     </details>
   </article>
@@ -292,13 +281,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\frac{8}{15}\sqrt[8]{x^{15}} + c\quad \big(x \in (0,+\infty),\ c \in \R\big)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Lépésenként:</b> \(x\sqrt x = x^{3/2}\), ennek gyöke \(x^{3/4}\); \(x\cdot x^{3/4} = x^{7/4}\), ennek gyöke \(x^{7/8}\). Szorzásnál a kitevők összeadódnak, gyökvonásnál feleződnek.</p>
-        <p><b>Ellenőrzés:</b> \(\big(\frac{8}{15}x^{15/8}\big)' = \frac{8}{15}\cdot\frac{15}{8}x^{7/8} = x^{7/8}\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1d">
@@ -310,13 +292,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>\(1 + \cos 2x = \sin^2 x + \cos^2 x + \cos^2 x - \sin^2 x = 2\cos^2 x\), így</p>
         \[\int \frac{\cos^2 x - 5}{2\cos^2 x}\,dx = \int \Big(\frac12 - \frac52\cdot\frac{1}{\cos^2 x}\Big)\,dx = \frac12\,x - \frac52\,\tg x + c.\]
         <p>Eredmény: <span class="ans">\(\frac{x}{2} - \frac52\tg x + c\quad \big(|x| \lt \frac\pi2,\ c \in \R\big)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért ez az intervallum?</b> A nevező \(2\cos^2 x\) a \(\pm\frac\pi2\)-ben nulla, és a \(\tg\) is csak a \((-\frac\pi2, \frac\pi2)\) intervallumon (és eltoltjain) deriválható. Egy intervallumon dolgozunk, így egyetlen \(+c\) elég.</p>
-        <p><b>Ellenőrzés:</b> \(\big(\frac x2 - \frac52\tg x\big)' = \frac12 - \frac{5}{2\cos^2 x} = \frac{\cos^2 x - 5}{2\cos^2 x}\). ✓</p>
       </div>
     </details>
   </article>
@@ -332,13 +307,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\ln(x^2+3) + c\quad (x, c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Felismerés:</b> a számláló pontosan a nevező deriváltja. Mivel \(x^2 + 3 \gt 0\) minden \(x\)-re, abszolút érték nélkül írhatjuk a logaritmust.</p>
-        <p><b>Ellenőrzés:</b> \(\big(\ln(x^2+3)\big)' = \frac{2x}{x^2+3}\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2b">
@@ -349,13 +317,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
       <div class="sol">
         \[\int \sin^3 x\cdot(\sin x)'\,dx = \frac{\sin^4 x}{4} + c.\]
         <p>Eredmény: <span class="ans">\(\frac{\sin^4 x}{4} + c\quad (x, c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Felismerés:</b> \(f = \sin\), \(f' = \cos\), \(\alpha = 3\). Mivel \(\alpha \in \mathbb N\), nem kell \(f \gt 0\), tehát az egész \(\R\)-en érvényes.</p>
-        <p><b>Ellenőrzés:</b> \(\big(\frac{\sin^4 x}{4}\big)' = \sin^3 x\cos x\). ✓</p>
       </div>
     </details>
   </article>
@@ -369,13 +330,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Ha \(x \gt 1\), akkor \(\ln x \gt 0\), és</p>
         \[\int \frac{1/x}{\ln x}\,dx = \int \frac{(\ln x)'}{\ln x}\,dx = \ln(\ln x) + c.\]
         <p>Eredmény: <span class="ans">\(\ln(\ln x) + c\quad (x \gt 1,\ c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért fontos az intervallum?</b> Az \(\frac{f'}{f}\) képletben \(\ln f\) csak \(f \gt 0\) esetén értelmes. Itt \(f = \ln x \gt 0\), mert \(x \gt 1\).</p>
-        <p class="tip"><b>Ha \(x \in (0,1)\) lenne:</b> ekkor \(\ln x \lt 0\), és \(\int\frac{dx}{x\ln x} = \ln(-\ln x) + c\). Ellenőrzés: \(\big(\ln(-\ln x)\big)' = \frac{-1/x}{-\ln x} = \frac{1}{x\ln x}\). ✓</p>
       </div>
     </details>
   </article>
@@ -392,14 +346,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\frac{\cos^7 x}{7} - \frac{\cos^5 x}{5} + c\quad (x, c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az ötlet:</b> a <b>páratlan</b> kitevőjű tényezőből (\(\sin^3\)) leválasztunk egyet (\(\sin x\)), ez lesz a \(-(\cos x)'\). A maradék \(\sin^2 x\)-et \(1 - \cos^2 x\)-szel kifejezve minden tag \(\cos^n x\cdot(\cos x)'\) alakú.</p>
-        <p><b>Előjel:</b> \(\sin x = -(\cos x)'\), ezért \(\cos^4 x\sin x = -\cos^4 x(\cos x)'\), és \(-\cos^6 x\sin x = +\cos^6 x(\cos x)'\).</p>
-        <p><b>Ellenőrzés:</b> \(\big(\frac{\cos^7 x}{7} - \frac{\cos^5 x}{5}\big)' = -\cos^6 x\sin x + \cos^4 x\sin x = \cos^4 x\sin x(1 - \cos^2 x) = \sin^3 x\cos^4 x\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2e">
@@ -410,14 +356,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
       <div class="sol">
         \[\int \sin^2 x\,dx = \int \frac{1 - \cos 2x}{2}\,dx = \frac x2 - \frac12\int\cos 2x\,dx = \frac x2 - \frac12\cdot\frac{\sin 2x}{2} + c.\]
         <p>Eredmény: <span class="ans">\(\frac x2 - \frac{\sin 2x}{4} + c\quad (x, c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem \(\frac{\sin^3 x}{3}\)?</b> Mert az \(f^\alpha f'\) típushoz kellene egy \(\cos x\) szorzó is. Páros kitevőnél a linearizáló formulát használjuk.</p>
-        <p><b>Lineáris helyettesítés:</b> \(\int \cos 2x\,dx = \frac{\sin 2x}{2}\): az \(ax + b\) belső függvény miatt \(\frac1a\)-val szorzunk.</p>
-        <p><b>Ellenőrzés:</b> \(\big(\frac x2 - \frac{\sin 2x}{4}\big)' = \frac12 - \frac{\cos 2x}{2} = \sin^2 x\). ✓</p>
       </div>
     </details>
   </article>
@@ -431,13 +369,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Ha \(x \in (0, \frac\pi2)\), akkor \(\cos x \gt 0\) és \(\tg x \gt 0\), ezért</p>
         \[\int (\tg x)^{-3/2}\cdot\frac{1}{\cos^2 x}\,dx = \int (\tg x)^{-3/2}(\tg x)'\,dx = \frac{(\tg x)^{-1/2}}{-1/2} + c = -\frac{2}{\sqrt{\tg x}} + c.\]
         <p>Eredmény: <span class="ans">\(-\dfrac{2}{\sqrt{\tg x}} + c\quad \big(x \in (0,\tfrac\pi2),\ c \in \R\big)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Felismerés:</b> \(\frac{1}{\cos^2 x} = (\tg x)'\), a maradék \(\tg x\) hatványa: \(f = \tg\), \(\alpha = -\frac32\). Mivel \(\alpha \notin \mathbb N\), szükség van az \(f \gt 0\) feltételre, ezt az intervallum biztosítja.</p>
-        <p><b>Ellenőrzés:</b> \(\big(-2(\tg x)^{-1/2}\big)' = -2\cdot(-\tfrac12)(\tg x)^{-3/2}\cdot\frac{1}{\cos^2 x} = \frac{1}{\cos^2 x\sqrt{\tg^3 x}}\). ✓</p>
       </div>
     </details>
   </article>
@@ -459,20 +390,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(-\dfrac{(2x^2+6x+1)\,e^{-2x}}{4} + c\quad (x, c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Szereposztás:</b> \(f = P\) (polinom), \(g' = e^{-2x}\). Minden parciális integrálás eggyel csökkenti a polinom fokát, így másodfokú polinomnál két lépés kell.</p>
-        <p><b>Előjel:</b> az \(e^{-2x}\) primitív függvénye \(-\frac{e^{-2x}}{2}\), ezért a \(-\int f'g\) tag előjele pozitívra fordul.</p>
-        <p><b>Ellenőrzés:</b> \(\Big(-\frac{(2x^2+6x+1)e^{-2x}}{4}\Big)' = -\frac{(4x+6)e^{-2x} - 2(2x^2+6x+1)e^{-2x}}{4} = \frac{(4x^2 + 8x - 4)e^{-2x}}{4} = (x^2+2x-1)e^{-2x}\). ✓</p>
-        <p class="tip"><b>Gyorsabb út (határozatlan együtthatók):</b> a primitív függvény \((Ax^2 + Bx + C)e^{-2x}\) alakú. Deriválva és összevetve: \(-2A = 1\), \(2A - 2B = 2\), \(B - 2C = -1\), azaz \(A = -\frac12\), \(B = -\frac32\), \(C = -\frac14\).</p>
-        <p><b>A másik két változat eredménye:</b></p>
-        <ul>
-          <li>\(e^{2x}\)-szel (a gyakorlati anyag megoldása): \(\displaystyle\int (x^2+2x-1)e^{2x}\,dx = \frac{(2x^2 + 2x - 3)\,e^{2x}}{4} + c\).</li>
-          <li>\(e^{-3x}\)-szel (összevont anyag): \(\displaystyle\int (x^2+2x-1)e^{-3x}\,dx = -\frac{(9x^2 + 24x - 1)\,e^{-3x}}{27} + c\).</li>
-        </ul>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o3b">
@@ -489,15 +406,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\dfrac{e^{2x}(2\sin x - \cos x)}{5} + c\quad (x, c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért egyenlet?</b> Két parciális integrálás után visszakapjuk a kiinduló integrált (\(-4\)-szeres szorzóval). Ezt átvisszük a bal oldalra, és kifejezzük \(I\)-t. A konstanst a végén írjuk hozzá.</p>
-        <p class="warn"><b>Fontos:</b> a második lépésben is ugyanazt a szerepet kell adni a trigonometrikus résznek (\(g'\)). Ha ott megcserélnéd, egyszerűen visszakapnád az \(I = I\) azonosságot.</p>
-        <p><b>Ellenőrzés:</b> \(\Big(\frac{e^{2x}(2\sin x - \cos x)}{5}\Big)' = \frac{e^{2x}\big(2(2\sin x - \cos x) + 2\cos x + \sin x\big)}{5} = \frac{5e^{2x}\sin x}{5} = e^{2x}\sin x\). ✓</p>
-        <p class="tip"><b>Általános képlet:</b> \(\int e^{\alpha x}\sin(ax)\,dx = \frac{e^{\alpha x}(\alpha\sin ax - a\cos ax)}{\alpha^2 + a^2} + c\). Itt \(\alpha = 2\), \(a = 1\).</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o3c">
@@ -511,13 +419,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\frac{x^3}{3}\ln x - \frac{x^3}{9} + c\quad (x \gt 0,\ c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért fordított a szereposztás?</b> A \(\ln x\)-nek nem ismerjük „kényelmesen” a primitív függvényét, de a deriváltja \(\frac1x\), ami a polinommal összeszorozva egyszerűsödik. Ezért \(f = \ln x\) (deriváljuk), \(g' = x^2\) (integráljuk).</p>
-        <p><b>Ellenőrzés:</b> \(\big(\frac{x^3}{3}\ln x - \frac{x^3}{9}\big)' = x^2\ln x + \frac{x^2}{3} - \frac{x^2}{3} = x^2\ln x\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o3d">
@@ -529,15 +430,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\int 1\cdot\arctg(3x)\,dx = x\arctg(3x) - \int x\cdot\frac{3}{1 + 9x^2}\,dx = x\arctg(3x) - \frac16\int\frac{18x}{1 + 9x^2}\,dx\]
         \[= x\arctg(3x) - \frac16\ln(1 + 9x^2) + c.\]
         <p>Eredmény: <span class="ans">\(x\arctg(3x) - \frac16\ln(1+9x^2) + c\quad (x, c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A trükk:</b> \(\arctg(3x) = (x)'\cdot\arctg(3x)\), azaz \(g' = 1\), \(f = \arctg(3x)\). Így az \(\arctg\) helyett annak (racionális) deriváltja jelenik meg.</p>
-        <p><b>Láncszabály:</b> \(\big(\arctg(3x)\big)' = \frac{1}{1 + (3x)^2}\cdot 3\).</p>
-        <p><b>A maradék integrál</b> \(\frac{f'}{f}\) típusú: \((1 + 9x^2)' = 18x\), ezért \(\frac{3x}{1+9x^2} = \frac16\cdot\frac{18x}{1+9x^2}\).</p>
-        <p><b>Ellenőrzés:</b> \(\big(x\arctg 3x - \frac16\ln(1+9x^2)\big)' = \arctg 3x + \frac{3x}{1+9x^2} - \frac{3x}{1+9x^2} = \arctg 3x\). ✓</p>
       </div>
     </details>
   </article>
@@ -555,14 +447,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[= x\sqrt{1-x^2} - \int\sqrt{1-x^2}\,dx + \int\frac{dx}{\sqrt{1-x^2}} = x\sqrt{1-x^2} - I + \arcsin x.\]
         <p>Tehát \(2I = x\sqrt{1-x^2} + \arcsin x\).</p>
         <p>Eredmény: <span class="ans">\(\dfrac{x\sqrt{1-x^2} + \arcsin x}{2} + c\quad \big(x \in (-1,1),\ c \in \R\big)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Kulcslépés:</b> az \(x^2 = -\big((1-x^2) - 1\big)\) átírás. Így a tört szétesik \(\sqrt{1-x^2}\)-re (ez maga \(I\)) és \(\frac{1}{\sqrt{1-x^2}}\)-re (alapintegrál: \(\arcsin\)).</p>
-        <p><b>Ellenőrzés:</b> \(\Big(\frac{x\sqrt{1-x^2} + \arcsin x}{2}\Big)' = \frac12\Big(\sqrt{1-x^2} - \frac{x^2}{\sqrt{1-x^2}} + \frac{1}{\sqrt{1-x^2}}\Big) = \frac12\cdot\frac{2(1-x^2)}{\sqrt{1-x^2}} = \sqrt{1-x^2}\). ✓</p>
-        <p class="tip"><b>Az előadáson</b> ugyanezt az \(x = \sin t\) helyettesítéssel (második helyettesítési szabály) oldották meg: \(\int\cos^2 t\,dt = \frac t2 + \frac{\sin 2t}{4}\), és \(t = \arcsin x\), \(\frac{\sin 2t}{4} = \frac{\sin t\cos t}{2} = \frac{x\sqrt{1-x^2}}{2}\). Ugyanaz jön ki.</p>
       </div>
     </details>
   </article>
@@ -592,13 +476,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(2\sqrt{1 + \tg x} + c\quad \big(x \in (-\tfrac\pi4, \tfrac\pi2),\ c \in \R\big)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Felismerés:</b> ugyanaz a minta, mint az órai 2(f)-ben: \(\frac{1}{\cos^2 x}\) a \(\tg x\) (és így az \(1 + \tg x\)) deriváltja. \(f = 1 + \tg x\), \(\alpha = -\frac12\).</p>
-        <p><b>Ellenőrzés:</b> \(\big(2\sqrt{1+\tg x}\big)' = 2\cdot\frac{1}{2\sqrt{1+\tg x}}\cdot\frac{1}{\cos^2 x}\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1b">
@@ -610,13 +487,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Az első helyettesítési szabály \(f(u) = \frac{1}{1+u^2}\), \(F = \arctg\) és \(g(x) = \ln x\), \(g'(x) = \frac1x\) választással:</p>
         \[\int \frac{1}{1 + (\ln x)^2}\cdot(\ln x)'\,dx = \arctg(\ln x) + c.\]
         <p>Eredmény: <span class="ans">\(\arctg(\ln x) + c\quad (x \gt 0,\ c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Felismerés:</b> az \(\frac1x\) a \(\ln x\) deriváltja, a maradék pedig \(\frac{1}{1+u^2}\) alakú, ahol \(u = \ln x\). Ez nem a három speciális eset egyike, hanem az általános \(\int f(g(x))g'(x)\,dx = F(g(x)) + c\) szabály.</p>
-        <p><b>Ellenőrzés:</b> \(\big(\arctg(\ln x)\big)' = \frac{1}{1 + \ln^2 x}\cdot\frac1x\). ✓</p>
       </div>
     </details>
   </article>
@@ -635,14 +505,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\dfrac{e^{3x+2}\big(3\cos(2x+1) + 2\sin(2x+1)\big)}{13} + c\quad (x, c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Minta:</b> ugyanaz, mint az órai 3(b): \(e^{\alpha x + \beta}\cdot G(ax+b)\) alak, két parciális integrálás után visszakapjuk \(I\)-t. Itt az exponenciálist választottuk \(g'\)-nek; ez is jó, csak mindkét lépésben ugyanígy kell.</p>
-        <p><b>Előjelek:</b> \(\big(\cos(2x+1)\big)' = -2\sin(2x+1)\), ezért az első lépésben \(-\int f'g = +\frac23\int e^{3x+2}\sin(2x+1)\,dx\). A második lépésben \(\big(\sin(2x+1)\big)' = 2\cos(2x+1)\), így ott \(-\frac23 I\) jön.</p>
-        <p><b>Ellenőrzés:</b> legyen \(u = 2x+1\). \(\Big(e^{3x+2}(3\cos u + 2\sin u)\Big)' = e^{3x+2}\big(9\cos u + 6\sin u - 6\sin u + 4\cos u\big) = 13\,e^{3x+2}\cos u\). Osztva 13-mal ✓.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1d">
@@ -657,13 +519,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A maradék \(f^\alpha f'\) típusú (\(f = 1 - 9x^2 \gt 0\), \(f' = -18x\), \(\alpha = -\frac12\)):</p>
         \[\int\frac{3x}{\sqrt{1-9x^2}}\,dx = -\frac16\int(1 - 9x^2)^{-1/2}(-18x)\,dx = -\frac16\cdot 2\sqrt{1 - 9x^2} = -\frac13\sqrt{1 - 9x^2}.\]
         <p>Eredmény: <span class="ans">\(x\arcsin(3x) + \frac13\sqrt{1 - 9x^2} + c\quad \big(x \in (-\tfrac13, \tfrac13),\ c \in \R\big)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Minta:</b> ugyanaz, mint az órai 3(d) (\(\arctg 3x\)): \(g' = 1\), \(f = \arcsin(3x)\), \(f' = \frac{3}{\sqrt{1 - 9x^2}}\).</p>
-        <p><b>Ellenőrzés:</b> \(\big(x\arcsin 3x + \frac13\sqrt{1-9x^2}\big)' = \arcsin 3x + \frac{3x}{\sqrt{1-9x^2}} + \frac13\cdot\frac{-18x}{2\sqrt{1-9x^2}} = \arcsin 3x\). ✓</p>
       </div>
     </details>
   </article>

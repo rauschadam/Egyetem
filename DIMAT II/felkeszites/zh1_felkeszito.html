@@ -164,6 +164,11 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
 
 @media (max-width: 520px) {
@@ -391,47 +396,6 @@ html { scroll-behavior: smooth; }
         <div class="tip"><b>A feladatsor másik kérdése is jöhet:</b> <span class="m"><i>F</i><sub><i>n</i>+3</sub> = 2<i>F</i><sub><i>n</i>+1</sub> + <i>F<sub>n</sub></i></span>, így <span class="m">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>) = (2<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = (2, <i>F<sub>n</sub></i>)</span>, mert <span class="m"><i>F</i><sub><i>n</i>+1</sub></span> relatív prím <span class="m"><i>F<sub>n</sub></i></span>-hez, így egy közös osztó csak a 2-t oszthatja. A paritások 0, 1, 1, 0, 1, 1, … 3-as periódussal ismétlődnek, tehát <span class="m">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>) = 2</span>, ha <span class="m">3 | <i>n</i></span>, különben 1.</div>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat lépésről lépésre</summary>
-      <div class="sol">
-        <p><b>1. Mit kérdez a feladat?</b> A <span class="m">(<i>a</i>, <i>b</i>)</span> jelölés a legnagyobb közös osztót jelenti. Azt kell megmondani, mi a legnagyobb szám, ami egyszerre osztja <span class="m"><i>F</i><sub><i>n</i>+2</sub></span>-t és <span class="m"><i>F<sub>n</sub></i></span>-et, vagyis két olyan Fibonacci-számot, amelyek között egy kimarad.</p>
-
-        <p><b>2. Először nézd meg számokkal.</b> A sorozat eleje:</p>
-        <div class="tbl"><table>
-          <thead><tr><th>n</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th><th class="num">10</th></tr></thead>
-          <tbody><tr><td><i>F<sub>n</sub></i></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">8</td><td class="num">13</td><td class="num">21</td><td class="num">34</td><td class="num">55</td></tr></tbody>
-        </table></div>
-        <p>Néhány pár: <span class="m">(<i>F</i><sub>5</sub>, <i>F</i><sub>3</sub>) = (5, 2) = 1</span>, <span class="m">(<i>F</i><sub>8</sub>, <i>F</i><sub>6</sub>) = (21, 8) = 1</span>, <span class="m">(<i>F</i><sub>10</sub>, <i>F</i><sub>8</sub>) = (55, 21) = 1</span>. Mindig 1 jön ki, tehát ezt a sejtést kell bebizonyítani. Ezt a próbálgatást a dolgozatban is érdemes leírni, mert megmutatja, mire akarsz kijutni.</p>
-
-        <p><b>3. Az egyetlen eszköz, ami kell: <span class="m">(<i>a</i>, <i>b</i>) = (<i>a</i> − <i>b</i>, <i>b</i>)</span>.</b> Ha egy szám osztja <span class="m"><i>a</i></span>-t és <span class="m"><i>b</i></span>-t, akkor a különbségüket is osztja. Visszafelé is igaz: ha osztja <span class="m"><i>a</i> − <i>b</i></span>-t és <span class="m"><i>b</i></span>-t, akkor az összegüket, <span class="m"><i>a</i></span>-t is osztja. A két számpárnak tehát pontosan ugyanazok a közös osztói, így a legnagyobb is ugyanaz. Példa: <span class="m">(55, 21) = (34, 21)</span>, és tényleg mindkettő 1.</p>
-
-        <p><b>4. Miért jó ez a Fibonacci-számoknál?</b> A definíció szerint <span class="m"><i>F</i><sub><i>n</i>+2</sub> = <i>F</i><sub><i>n</i>+1</sub> + <i>F<sub>n</sub></i></span>, vagyis <span class="m"><i>F</i><sub><i>n</i>+2</sub> − <i>F<sub>n</sub></i> = <i>F</i><sub><i>n</i>+1</sub></span>. A kivonás tehát pont egy másik Fibonacci-számot ad:</p>
-        <p class="mb">(<i>F</i><sub><i>n</i>+2</sub>, <i>F<sub>n</sub></i>) = (<i>F</i><sub><i>n</i>+2</sub> − <i>F<sub>n</sub></i>, <i>F<sub>n</sub></i>) = (<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>)</p>
-        <p>A feladat ezzel átalakult: elég belátni, hogy két <em>szomszédos</em> Fibonacci-szám lnko-ja 1.</p>
-
-        <p><b>5. Miért 1 két szomszédos Fibonacci-szám lnko-ja?</b> Ugyanazzal a trükkel lépkedünk lefelé a sorozatban:</p>
-        <p class="mb">(21, 13) = (8, 13) = (13, 8) = (5, 8) = (8, 5) = (3, 5) = … = (1, 1) = (0, 1) = 1</p>
-        <p>Minden kivonás a következő, kisebb Fibonacci-párt adja, a lánc végén pedig <span class="m">(<i>F</i><sub>1</sub>, <i>F</i><sub>0</sub>) = (1, 0) = 1</span> áll. Általános <span class="m"><i>n</i></span>-re ezt a lépkedést <b>teljes indukcióval</b> írjuk le, mert nem tudjuk konkrétan végigírni a láncot:</p>
-        <ul>
-          <li><b>Kezdőlépés</b> (<span class="m"><i>n</i> = 0</span>): <span class="m">(<i>F</i><sub>1</sub>, <i>F</i><sub>0</sub>) = (1, 0) = 1</span>. Ez a lánc alja.</li>
-          <li><b>Indukciós lépés:</b> tegyük fel, hogy <span class="m">(<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = 1</span>. Akkor <span class="m">(<i>F</i><sub><i>n</i>+2</sub>, <i>F</i><sub><i>n</i>+1</sub>) = (<i>F</i><sub><i>n</i>+2</sub> − <i>F</i><sub><i>n</i>+1</sub>, <i>F</i><sub><i>n</i>+1</sub>) = (<i>F<sub>n</sub></i>, <i>F</i><sub><i>n</i>+1</sub>) = 1</span>. Ha egy pár jó, a következő is jó.</li>
-        </ul>
-        <p>A kettő együtt olyan, mint a dominó: az első eldől, és mindegyik dönti a következőt, tehát mind eldől.</p>
-
-        <p><b>6. A kettőt összerakva</b> <span class="m">(<i>F</i><sub><i>n</i>+2</sub>, <i>F<sub>n</sub></i>) = (<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = 1</span>, minden <span class="m"><i>n</i> ≥ 0</span>-ra.</p>
-
-        <div class="tip"><b>Így írd le a dolgozatban (ez 8 pontot ér):</b>
-          <ol>
-            <li>A segédállítás <span class="m">(<i>a</i>, <i>b</i>) = (<i>a</i> − <i>b</i>, <i>b</i>)</span> egy-két mondatos indoklással.</li>
-            <li>A <span class="m">(<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = 1</span> indukcióval, kezdőlépéssel együtt.</li>
-            <li>A <span class="m">(<i>F</i><sub><i>n</i>+2</sub>, <i>F<sub>n</sub></i>) = (<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>)</span> átalakítás.</li>
-            <li>Egyértelmű válasz: „Az lnko minden <span class="m"><i>n</i> ≥ 0</span>-ra 1.”</li>
-          </ol>
-          Csak a végeredmény („1”) és néhány példa kevés: a feladat bizonyítást vár.
-        </div>
-        <div class="warn"><b>Ha az <span class="m">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>)</span> változat jön:</b> ott a kivonás után <span class="m">(2<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>)</span> marad, és a 2-es szorzó miatt az eredmény lehet 2 is. Ellenőrizd: <span class="m">(<i>F</i><sub>6</sub>, <i>F</i><sub>3</sub>) = (8, 2) = 2</span>, de <span class="m">(<i>F</i><sub>7</sub>, <i>F</i><sub>4</sub>) = (13, 3) = 1</span>.</div>
-      </div>
-    </details>
   </article>
 
   <article class="task">
@@ -448,57 +412,6 @@ html { scroll-behavior: smooth; }
         <p>Nemnegativitás: <span class="m"><i>x</i> ≥ 0 ⇒ <i>t</i> ≥ 0</span>, <span class="m"><i>y</i> ≥ 0 ⇒ <i>t</i> ≤ 6/7</span>, így <span class="m"><i>t</i> = 0</span>: <span class="m"><i>x</i> = 8, <i>y</i> = 6</span>.</p>
         <p>Ellenőrzés: <span class="m">14·8 + 20·6 = 112 + 120 = 232</span> ✓. Eredmény: <span class="ans">14 százlábú (8 db 14 lábú, 6 db 20 lábú)</span></p>
         <div class="warn">Az összes egész megoldás felírása önmagában nem elég, a pontot a nemnegativitásból kijövő egyetlen <span class="m"><i>t</i></span> adja.</div>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat lépésről lépésre</summary>
-      <div class="sol">
-        <p><b>1. Fordítsd le egyenletre.</b> Két ismeretlen van: <span class="m"><i>x</i></span> darab 14 lábú és <span class="m"><i>y</i></span> darab 20 lábú százlábú. A lábak száma:</p>
-        <p class="mb">14<i>x</i> + 20<i>y</i> = 232</p>
-        <p>Ez egy egyenlet két ismeretlennel, aminek általában végtelen sok megoldása van. Itt viszont csak az a jó, ahol <span class="m"><i>x</i></span> és <span class="m"><i>y</i></span> <b>nemnegatív egész</b>, hiszen fél vagy −2 százlábú nincs. Ez a feltétel fogja leszűkíteni a megoldásokat. Az ilyen egyenlet neve <b>lineáris diofantikus egyenlet</b>.</p>
-
-        <p><b>2. Van egyáltalán megoldás?</b> A bal oldal mindig osztható <span class="m">(14, 20) = 2</span>-vel, tehát a jobb oldalnak is oszthatónak kell lennie. 232 páros, úgyhogy van megoldás. (Ha 233 lábat számoltunk volna, rögtön mondhatnánk, hogy rosszul számoltunk.) Ez az 1.7. tétel: <span class="m"><i>ax</i> + <i>by</i> = <i>c</i></span> pontosan akkor oldható meg, ha <span class="m">(<i>a</i>, <i>b</i>) | <i>c</i></span>.</p>
-
-        <p><b>3. Egyszerűsíts.</b> Mindent osztva 2-vel:</p>
-        <p class="mb">7<i>x</i> + 10<i>y</i> = 116</p>
-        <p>Most már <span class="m">(7, 10) = 1</span>, kisebb számokkal könnyebb dolgozni.</p>
-
-        <p><b>4. A kulcslépés: nézd mod 10.</b> A <span class="m">10<i>y</i></span> mindig osztható 10-zel, tehát mod 10 eltűnik, és csak <span class="m"><i>x</i></span> marad:</p>
-        <p class="mb">7<i>x</i> ≡ 116 ≡ 6 mod 10</p>
-        <p>Ez azt jelenti, hogy <span class="m">7<i>x</i></span> utolsó jegye 6. Két út is van:</p>
-        <ul>
-          <li><b>Próbálgatás</b> (kis modulusnál teljesen jó): <span class="m">7·0, 7·1, …</span> utolsó jegye 0, 7, 4, 1, 8, 5, 2, 9, <b>6</b>, 3. A 6 az <span class="m"><i>x</i> = 8</span>-nál jön.</li>
-          <li><b>Inverzzel:</b> <span class="m">7·3 = 21 ≡ 1 mod 10</span>, tehát a 3-mal szorzás „visszacsinálja” a 7-tel szorzást. Mindkét oldalt 3-mal szorozva <span class="m">21<i>x</i> ≡ 18</span>, azaz <span class="m"><i>x</i> ≡ 8 mod 10</span>.</li>
-        </ul>
-        <p>Vagyis <span class="m"><i>x</i></span> csak 8, 18, 28, … vagy −2, −12, … lehet: <span class="m"><i>x</i> = 8 + 10<i>t</i></span>, ahol <span class="m"><i>t</i></span> tetszőleges egész.</p>
-
-        <p><b>5. Számold ki <span class="m"><i>y</i></span>-t.</b> Visszaírva a <span class="m">7<i>x</i> + 10<i>y</i> = 116</span>-ba:</p>
-        <p class="mb">7(8 + 10<i>t</i>) + 10<i>y</i> = 116 ⇒ 56 + 70<i>t</i> + 10<i>y</i> = 116 ⇒ 10<i>y</i> = 60 − 70<i>t</i> ⇒ <i>y</i> = 6 − 7<i>t</i></p>
-        <p>Szemléletesen: 10 darab 14 lábú pont annyi láb (140), mint 7 darab 20 lábú. Ezért ha 10-zel több 14 lábú van, 7-tel kevesebb 20 lábúnak kell lennie. Ezt a „cserét” írja le a <span class="m"><i>t</i></span>.</p>
-
-        <p><b>6. Melyik <span class="m"><i>t</i></span> ad értelmes választ?</b></p>
-        <div class="tbl"><table>
-          <thead><tr><th>t</th><th class="num">x = 8 + 10t</th><th class="num">y = 6 − 7t</th><th>jó?</th></tr></thead>
-          <tbody>
-            <tr><td>−1</td><td class="num">−2</td><td class="num">13</td><td>nem, negatív <i>x</i></td></tr>
-            <tr><td><b>0</b></td><td class="num"><b>8</b></td><td class="num"><b>6</b></td><td><b>igen</b></td></tr>
-            <tr><td>1</td><td class="num">18</td><td class="num">−1</td><td>nem, negatív <i>y</i></td></tr>
-          </tbody>
-        </table></div>
-        <p>Formálisan: <span class="m"><i>x</i> ≥ 0 ⇒ <i>t</i> ≥ −0,8</span>, <span class="m"><i>y</i> ≥ 0 ⇒ <i>t</i> ≤ 6/7</span>, és az egyetlen egész köztük a <span class="m"><i>t</i> = 0</span>.</p>
-
-        <p><b>7. Válaszolj a kérdésre és ellenőrizz.</b> A kérdés az, hogy hány százlábú van <em>összesen</em>: <span class="m">8 + 6 = 14</span>. Ellenőrzés: <span class="m">14·8 + 20·6 = 112 + 120 = 232</span> ✓.</p>
-
-        <div class="tip"><b>Így írd le a dolgozatban (7 pont):</b>
-          <ol>
-            <li>Mit jelöl <span class="m"><i>x</i></span> és <span class="m"><i>y</i></span>, és hogy nemnegatív egészek.</li>
-            <li>Az egyenlet, és az lnko-feltétel: <span class="m">(14, 20) = 2 | 232</span>.</li>
-            <li>A kongruencia megoldása (<span class="m"><i>x</i> ≡ 8 mod 10</span>), indoklással.</li>
-            <li>Az általános megoldás: <span class="m"><i>x</i> = 8 + 10<i>t</i>, <i>y</i> = 6 − 7<i>t</i></span>.</li>
-            <li>A nemnegativitásból <span class="m"><i>t</i> = 0</span>, a válasz (14 százlábú) és az ellenőrzés.</li>
-          </ol>
-        </div>
-        <div class="warn"><b>Mod 7 is működik</b>, ott <span class="m"><i>x</i></span> tűnik el: <span class="m">10<i>y</i> ≡ 116 mod 7</span>, azaz <span class="m">3<i>y</i> ≡ 4</span>, és <span class="m">3<sup>−1</sup> ≡ 5</span> miatt <span class="m"><i>y</i> ≡ 20 ≡ 6 mod 7</span>. Ugyanaz jön ki. Mindig azt a modulust válaszd, ahol könnyebb az inverzet megtalálni.</div>
       </div>
     </details>
   </article>
@@ -539,44 +452,6 @@ html { scroll-behavior: smooth; }
         <p><b>Euler–Fermattal is.</b> <span class="m">φ(100) = 100·(1−½)(1−⅕) = 40</span>. Kell <span class="m">3<sup>47</sup> mod 40</span>: <span class="m">3<sup>4</sup> = 81 ≡ 1 mod 40</span>, <span class="m">47 = 4·11 + 3</span>, így <span class="m">3<sup>47</sup> ≡ 27 mod 40</span>. Ezért <span class="m">7<sup>3<sup>47</sup></sup> ≡ 7<sup>27</sup> = (7<sup>4</sup>)<sup>6</sup>·7<sup>3</sup> ≡ 43</span>.</p>
         <p>Eredmény: <span class="ans">az utolsó két jegy 43</span></p>
         <div class="warn">A kitevőt mod φ(100) = 40 (vagy mod 4) kell redukálni, nem mod 100.</div>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat lépésről lépésre</summary>
-      <div class="sol">
-        <p><b>1. Hogyan kell olvasni?</b> <span class="m">7<sup>3<sup>47</sup></sup></span> azt jelenti: 7 a <span class="m">3<sup>47</sup></span>-ediken. A kitevő maga is hatalmas szám, <span class="m">3<sup>47</sup> ≈ 2,7 · 10<sup>22</sup></span>, tehát közvetlenül kiszámolni esélytelen.</p>
-        <div class="warn">Nem ugyanaz, mint <span class="m">(7<sup>3</sup>)<sup>47</sup> = 343<sup>47</sup> = 7<sup>141</sup></span>. A hatványtornyot felülről lefelé kell olvasni.</div>
-
-        <p><b>2. Mit kell kiszámolni?</b> Egy szám utolsó két jegye a 100-zal vett osztási maradéka (pl. 12 345 → 45). A feladat tehát: <span class="m">7<sup>3<sup>47</sup></sup> mod 100</span>.</p>
-
-        <p><b>3. Keresd meg, mikor ismétlődnek a hatványok.</b> Számold ki a 7 első néhány hatványát mod 100. Mindig csak az előző maradékot kell 7-tel szorozni:</p>
-        <div class="tbl"><table>
-          <thead><tr><th>k</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th></tr></thead>
-          <tbody><tr><td>7<sup>k</sup> mod 100</td><td class="num">7</td><td class="num">49</td><td class="num">43</td><td class="num"><b>1</b></td><td class="num">7</td><td class="num">49</td><td class="num">43</td><td class="num"><b>1</b></td></tr></tbody>
-        </table></div>
-        <p>(<span class="m">49 · 7 = 343 → 43</span>, <span class="m">43 · 7 = 301 → 1</span>.) Mivel <span class="m">7<sup>4</sup> ≡ 1</span>, a maradékok 4-es ciklusban ismétlődnek: 7, 49, 43, 1, 7, 49, 43, 1, …</p>
-
-        <p><b>4. Mi következik ebből?</b> Ugyanaz, mint az <span class="m"><i>i</i></span> hatványainál az 1. feladatsorban: csak az számít, hogy a kitevő milyen maradékot ad 4-gyel osztva. Ha <span class="m"><i>k</i> = 4<i>q</i> + <i>r</i></span>, akkor</p>
-        <p class="mb">7<sup><i>k</i></sup> = (7<sup>4</sup>)<sup><i>q</i></sup> · 7<sup><i>r</i></sup> ≡ 1<sup><i>q</i></sup> · 7<sup><i>r</i></sup> = 7<sup><i>r</i></sup> mod 100</p>
-        <p>A feladat ezzel átalakult: <b>mennyi <span class="m">3<sup>47</sup> mod 4</span>?</b></p>
-
-        <p><b>5. A kitevő maradéka mod 4.</b> A 3 hatványai mod 4: <span class="m">3, 9 ≡ 1, 3, 1, …</span>, páratlan kitevőnél 3, párosnál 1. Elegánsabban: <span class="m">3 ≡ −1 mod 4</span>, így <span class="m">3<sup>47</sup> ≡ (−1)<sup>47</sup> = −1 ≡ 3 mod 4</span>.</p>
-
-        <p><b>6. Összerakás.</b> <span class="m">3<sup>47</sup> = 4<i>q</i> + 3</span> valamilyen <span class="m"><i>q</i></span>-ra, tehát</p>
-        <p class="mb">7<sup>3<sup>47</sup></sup> = (7<sup>4</sup>)<sup><i>q</i></sup> · 7<sup>3</sup> ≡ 7<sup>3</sup> = 343 ≡ 43 mod 100</p>
-        <p>Az utolsó két jegy: <span class="ans">43</span></p>
-
-        <p><b>7. Hol van ebben az Euler–Fermat?</b> A tétel garantálja, hogy <span class="m">7<sup>40</sup> ≡ 1 mod 100</span>, mert <span class="m">(7, 100) = 1</span> és <span class="m">φ(100) = 40</span>. Ha nem veszed észre, hogy már <span class="m">7<sup>4</sup> ≡ 1</span>, akkor a kitevőt mod 40 redukálod (<span class="m">3<sup>47</sup> ≡ 27 mod 40</span>), és <span class="m">7<sup>27</sup></span>-ből ugyanúgy 43 jön ki. A rövidebb ciklust megtalálni csak gyorsítás.</p>
-
-        <div class="tip"><b>Így írd le a dolgozatban (8 pont):</b>
-          <ol>
-            <li>„Az utolsó két jegy a maradék mod 100.”</li>
-            <li><span class="m">(7, 100) = 1</span>, és <span class="m">7<sup>4</sup> = 2401 ≡ 1 mod 100</span> (vagy Euler–Fermat: <span class="m">7<sup>40</sup> ≡ 1</span>).</li>
-            <li>Ezért a kitevő csak mod 4 (ill. mod 40) számít, a maradékos osztás tételével indokolva.</li>
-            <li><span class="m">3<sup>47</sup> ≡ 3 mod 4</span>, indoklással.</li>
-            <li><span class="m">7<sup>3</sup> = 343 ≡ 43</span>, és a válasz: az utolsó két jegy 43.</li>
-          </ol>
-        </div>
       </div>
     </details>
   </article>
@@ -708,41 +583,6 @@ html { scroll-behavior: smooth; }
           <li>h) Kis Fermat: <span class="m">5 ∤ <i>x</i> ⇒ <i>x</i><sup>4</sup> ≡ 1</span>; <span class="m">5 | <i>x</i></span> esetén 0. → <span class="m"><i>x</i> ≢ 0 mod 5</span>.</li>
         </ul>
       </div></details>
-      <details><summary>Részletes magyarázat: e), f), g), h)</summary><div class="sol">
-        <p><b>Az alapötlet mind a négyhez.</b> Ha <span class="m"><i>x</i> ≡ <i>y</i> mod <i>m</i></span>, akkor bármilyen szorzás, összeadás, hatványozás után is kongruensek maradnak. Ezért elég a <span class="m">0, 1, …, <i>m</i>−1</span> maradékokat kipróbálni: ami ott jó, az a teljes maradékosztályára jó. Kis modulusnál ez teljes értékű megoldás, csak írd le a táblázatot.</p>
-
-        <p><b>e) <span class="m"><i>x</i>(<i>x</i> − 2) ≡ 0 mod 8</span></b></p>
-        <div class="tbl"><table>
-          <thead><tr><th>x mod 8</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th></tr></thead>
-          <tbody>
-            <tr><td>x(x−2)</td><td class="num">0</td><td class="num">−1</td><td class="num">0</td><td class="num">3</td><td class="num">8</td><td class="num">15</td><td class="num">24</td><td class="num">35</td></tr>
-            <tr><td>mod 8</td><td class="num"><b>0</b></td><td class="num">7</td><td class="num"><b>0</b></td><td class="num">3</td><td class="num"><b>0</b></td><td class="num">7</td><td class="num"><b>0</b></td><td class="num">3</td></tr>
-          </tbody>
-        </table></div>
-        <p>Megoldás: <span class="m"><i>x</i> ≡ 0, 2, 4, 6 mod 8</span>, vagyis <span class="ans">x páros</span></p>
-        <p>Táblázat nélkül is megy. Ha <span class="m"><i>x</i></span> páratlan, mindkét tényező páratlan, a szorzat is, tehát nem osztható 8-cal. Ha <span class="m"><i>x</i> = 2<i>k</i></span>, akkor <span class="m"><i>x</i>(<i>x</i> − 2) = 2<i>k</i> · 2(<i>k</i> − 1) = 4 · <i>k</i>(<i>k</i> − 1)</span>, és két szomszédos egész szorzata páros, tehát a szorzat osztható 8-cal.</p>
-        <div class="warn"><b>Csapda:</b> csábító azt mondani, hogy „a szorzat 0, tehát <span class="m"><i>x</i> ≡ 0</span> vagy <span class="m"><i>x</i> ≡ 2</span>”. Ez mod 8 hamis, mert a 8 nem prím: <span class="m"><i>x</i> = 4</span>-re <span class="m">4 · 2 = 8 ≡ 0</span>, pedig egyik tényező sem 0 mod 8.</div>
-
-        <p><b>f) <span class="m"><i>x</i><sup>2</sup> ≡ 1 mod 5</span></b></p>
-        <p>Vigyél át mindent egy oldalra és alakítsd szorzattá: <span class="m"><i>x</i><sup>2</sup> − 1 = (<i>x</i> − 1)(<i>x</i> + 1) ≡ 0 mod 5</span>. Az 5 <b>prím</b>, és ha egy prím oszt egy szorzatot, akkor valamelyik tényezőt is osztja. Tehát <span class="m"><i>x</i> ≡ 1</span> vagy <span class="m"><i>x</i> ≡ −1 ≡ 4 mod 5</span>.</p>
-        <p>Ellenőrzés táblázattal: <span class="m"><i>x</i><sup>2</sup></span> mod 5 a 0, 1, 2, 3, 4-re: 0, <b>1</b>, 4, 4, <b>1</b>. <span class="ans">x ≡ 1 vagy 4 mod 5</span></p>
-        <div class="tip">Az e) és f) közti különbség a lényeg: prím modulusnál a szorzat-trükk működik, összetett modulusnál nem.</div>
-
-        <p><b>g) <span class="m"><i>x</i><sup>2</sup> ≡ 1 mod 6</span></b></p>
-        <p>A 6 nem prím, a szorzat-trükk nem biztonságos, ezért próbálgatás:</p>
-        <div class="tbl"><table>
-          <thead><tr><th>x mod 6</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr></thead>
-          <tbody><tr><td>x² mod 6</td><td class="num">0</td><td class="num"><b>1</b></td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num"><b>1</b></td></tr></tbody>
-        </table></div>
-        <p><span class="ans">x ≡ 1 vagy 5 mod 6</span></p>
-        <p>Másképp: <span class="m">6 = 2 · 3</span>, tehát <span class="m"><i>x</i><sup>2</sup> ≡ 1</span> kell mod 2 és mod 3 is. Mod 2: <span class="m"><i>x</i> ≡ 1</span>. Mod 3 (prím): <span class="m"><i>x</i> ≡ ±1</span>. A kínai maradéktétellel a két párosítás <span class="m"><i>x</i> ≡ 1</span> és <span class="m"><i>x</i> ≡ 5 mod 6</span>.</p>
-        <div class="tip">Érdekesség: mod 8 a <span class="m"><i>x</i><sup>2</sup> ≡ 1</span>-nek négy megoldása van (1, 3, 5, 7). Összetett modulusnál egy másodfokú kongruenciának kettőnél több megoldása is lehet.</div>
-
-        <p><b>h) <span class="m"><i>x</i><sup>4</sup> ≡ 1 mod 5</span></b></p>
-        <p><b>Kis Fermat-tétellel:</b> ha <span class="m">5 ∤ <i>x</i></span>, akkor <span class="m"><i>x</i><sup>5−1</sup> = <i>x</i><sup>4</sup> ≡ 1 mod 5</span>. Ha <span class="m">5 | <i>x</i></span>, akkor <span class="m"><i>x</i><sup>4</sup> ≡ 0</span>, nem jó.</p>
-        <p>Ellenőrzés: <span class="m">1<sup>4</sup> = 1, 2<sup>4</sup> = 16 ≡ 1, 3<sup>4</sup> = 81 ≡ 1, 4<sup>4</sup> = 256 ≡ 1</span>. <span class="ans">x ≡ 1, 2, 3, 4 mod 5, azaz 5 ∤ x</span></p>
-        <p>Szorzattá alakítással is kijön: <span class="m"><i>x</i><sup>4</sup> − 1 = (<i>x</i> − 1)(<i>x</i> + 1)(<i>x</i><sup>2</sup> + 1)</span>. Az első két tényező az 1-et és a 4-et adja, az <span class="m"><i>x</i><sup>2</sup> ≡ −1 ≡ 4</span> pedig a 2-t és a 3-at.</p>
-      </div></details>
     </article>
 
     <article class="task">
@@ -773,51 +613,6 @@ html { scroll-behavior: smooth; }
       <details><summary>Megoldás</summary><div class="sol">
         <p>Lásd a <a href="#minta">minta Zh 1. feladatát</a>. <span class="ans">(F<sub>n+2</sub>, F<sub>n</sub>) = 1</span> és <span class="ans">(F<sub>n+3</sub>, F<sub>n</sub>) = 2, ha 3 | n, különben 1</span></p>
       </div></details>
-      <details><summary>Részletes magyarázat: (F<sub>n+3</sub>, F<sub>n</sub>)</summary><div class="sol">
-        <p><b>1. Próbáld ki számokkal.</b></p>
-        <div class="tbl"><table>
-          <thead><tr><th>n</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th></tr></thead>
-          <tbody>
-            <tr><td>(F<sub>n+3</sub>, F<sub>n</sub>)</td><td class="num">(2, 0)</td><td class="num">(3, 1)</td><td class="num">(5, 1)</td><td class="num">(8, 2)</td><td class="num">(13, 3)</td><td class="num">(21, 5)</td><td class="num">(34, 8)</td><td class="num">(55, 13)</td><td class="num">(89, 21)</td><td class="num">(144, 34)</td></tr>
-            <tr><td>lnko</td><td class="num"><b>2</b></td><td class="num">1</td><td class="num">1</td><td class="num"><b>2</b></td><td class="num">1</td><td class="num">1</td><td class="num"><b>2</b></td><td class="num">1</td><td class="num">1</td><td class="num"><b>2</b></td></tr>
-          </tbody>
-        </table></div>
-        <p>Ez már nem mindig 1: minden harmadik <span class="m"><i>n</i></span>-nél 2. A sejtés: <span class="m">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>) = 2</span>, ha <span class="m">3 | <i>n</i></span>, különben 1.</p>
-
-        <p><b>2. Fejezd ki <span class="m"><i>F</i><sub><i>n</i>+3</sub></span>-at a két legkisebb taggal.</b></p>
-        <p class="mb"><i>F</i><sub><i>n</i>+3</sub> = <i>F</i><sub><i>n</i>+2</sub> + <i>F</i><sub><i>n</i>+1</sub> = (<i>F</i><sub><i>n</i>+1</sub> + <i>F<sub>n</sub></i>) + <i>F</i><sub><i>n</i>+1</sub> = 2<i>F</i><sub><i>n</i>+1</sub> + <i>F<sub>n</sub></i></p>
-
-        <p><b>3. Vond le <span class="m"><i>F<sub>n</sub></i></span>-et</b>, mint az <span class="m"><i>F</i><sub><i>n</i>+2</sub></span>-nél:</p>
-        <p class="mb">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>) = (<i>F</i><sub><i>n</i>+3</sub> − <i>F<sub>n</sub></i>, <i>F<sub>n</sub></i>) = (2<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>)</p>
-        <p>Itt elakad a kivonós trükk: a <span class="m">2<i>F</i><sub><i>n</i>+1</sub></span> már nem Fibonacci-szám. Ebből a 2-es szorzóból jön az eltérés az <span class="m"><i>F</i><sub><i>n</i>+2</sub></span>-es esethez képest.</p>
-
-        <p><b>4. A kulcslépés: <span class="m">(2<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>)</span> csak 1 vagy 2 lehet.</b> Legyen <span class="m"><i>d</i> = (2<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>)</span>.</p>
-        <ul>
-          <li><span class="m"><i>d</i> | <i>F<sub>n</sub></i></span>, és tudjuk, hogy <span class="m">(<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = 1</span>. Ezért <span class="m"><i>d</i></span>-nek és <span class="m"><i>F</i><sub><i>n</i>+1</sub></span>-nek sincs közös osztója: <span class="m">(<i>d</i>, <i>F</i><sub><i>n</i>+1</sub>) = 1</span>.</li>
-          <li>Bézout (1.6. tétel): van olyan <span class="m"><i>u</i>, <i>v</i></span>, hogy <span class="m"><i>du</i> + <i>F</i><sub><i>n</i>+1</sub><i>v</i> = 1</span>. Szorozd meg 2-vel: <span class="m">2<i>du</i> + 2<i>F</i><sub><i>n</i>+1</sub><i>v</i> = 2</span>.</li>
-          <li>A bal oldal mindkét tagját osztja <span class="m"><i>d</i></span> (az elsőt nyilván, a másodikat azért, mert <span class="m"><i>d</i> | 2<i>F</i><sub><i>n</i>+1</sub></span>). Tehát <span class="m"><i>d</i> | 2</span>, azaz <span class="m"><i>d</i> = 1</span> vagy <span class="m"><i>d</i> = 2</span>.</li>
-        </ul>
-        <p>Mikor 2? Akkor, ha a 2 mindkét számot osztja. A <span class="m">2<i>F</i><sub><i>n</i>+1</sub></span>-et mindig osztja, tehát pontosan akkor, ha <span class="m"><i>F<sub>n</sub></i></span> páros. Röviden: <span class="m">(2<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = (2, <i>F<sub>n</sub></i>)</span>.</p>
-
-        <p><b>5. Mikor páros <span class="m"><i>F<sub>n</sub></i></span>?</b> Csak a paritásokat követve (P = páros, T = páratlan): páros + páratlan = páratlan, páratlan + páratlan = páros.</p>
-        <p class="mb"><i>F</i><sub>0</sub>, <i>F</i><sub>1</sub>, <i>F</i><sub>2</sub>, … :&nbsp; P, T, T, P, T, T, P, T, T, …</p>
-        <p>Minden tag csak az előző kettőtől függ. A (P, T) pár a 0. helyen és a 3. helyen is előfordul, ezért innen minden 3 lépésenként ismétlődik. Indukcióval: ha <span class="m"><i>F</i><sub>3<i>k</i></sub></span> páros és <span class="m"><i>F</i><sub>3<i>k</i>+1</sub></span> páratlan, akkor <span class="m"><i>F</i><sub>3<i>k</i>+2</sub></span> = P + T = páratlan, <span class="m"><i>F</i><sub>3<i>k</i>+3</sub></span> = T + T = páros, <span class="m"><i>F</i><sub>3<i>k</i>+4</sub></span> = T + P = páratlan. Tehát <span class="m"><i>F<sub>n</sub></i></span> páros ⇔ <span class="m">3 | <i>n</i></span>.</p>
-
-        <p><b>6. Összerakás.</b></p>
-        <p class="mb">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>) = (2<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = (2, <i>F<sub>n</sub></i>) = 2, ha 3 | <i>n</i>; különben 1</p>
-        <p>Ez egyezik a táblázattal. <span class="ans">2, ha 3 | n; különben 1</span></p>
-
-        <div class="tip"><b>Így írd le a dolgozatban:</b>
-          <ol>
-            <li><span class="m"><i>F</i><sub><i>n</i>+3</sub> = 2<i>F</i><sub><i>n</i>+1</sub> + <i>F<sub>n</sub></i></span>, és ebből <span class="m">(<i>F</i><sub><i>n</i>+3</sub>, <i>F<sub>n</sub></i>) = (2<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>)</span>.</li>
-            <li><span class="m">(<i>F</i><sub><i>n</i>+1</sub>, <i>F<sub>n</sub></i>) = 1</span> (indukcióval, ha még nem bizonyítottad).</li>
-            <li>A közös osztó csak a 2-t oszthatja, a Bézout-érveléssel.</li>
-            <li>A paritás 3-as periódusa indukcióval.</li>
-            <li>A válasz esetszétválasztással.</li>
-          </ol>
-        </div>
-        <div class="tip">Ugyanígy megy a gyakorló Zh A1 feladata: <span class="m"><i>F</i><sub><i>n</i>+4</sub> = 3<i>F</i><sub><i>n</i>+1</sub> + 2<i>F<sub>n</sub></i></span>, tehát <span class="m">(<i>F</i><sub><i>n</i>+4</sub>, <i>F<sub>n</sub></i>) = (3, <i>F<sub>n</sub></i>)</span>, ami 3, ha <span class="m">4 | <i>n</i></span>, különben 1.</div>
-      </div></details>
     </article>
   </div>
 
@@ -847,38 +642,6 @@ html { scroll-behavior: smooth; }
           <li>c) <span class="m">111 = 90 + 21, 90 = 4·21 + 6, 21 = 3·6 + 3</span>, visszafelé: <span class="m">3 = 13·111 − 16·90</span>, azaz <span class="m">90·(−16) + (−111)·(−13) = 3</span>. Összes: <span class="m"><i>x</i> = −16 + 37<i>t</i>, <i>y</i> = −13 + 30<i>t</i></span>. <span class="m"><i>c</i> = 13</span>: <span class="m">3 ∤ 13</span>, <b>nincs megoldás</b>.</li>
         </ul>
       </div></details>
-      <details><summary>Részletes magyarázat: c) negatív együtthatóval</summary><div class="sol">
-        <p><b>Ötlet:</b> az lnko-t nem érdekli az előjel, <span class="m">(90, −111) = (90, 111)</span>. Futtasd az algoritmust a pozitív számokkal, és csak a legvégén fordítsd meg <span class="m"><i>y</i></span> előjelét.</p>
-        <p><b>1. Euklideszi algoritmus</b> (90 és 111):</p>
-        <p class="mb">111 = 1 · 90 + 21<br>90 = 4 · 21 + 6<br>21 = 3 · 6 + <b>3</b><br>6 = 2 · 3 + 0</p>
-        <p>Az utolsó nem nulla maradék: <span class="m">(90, 111) = 3</span>.</p>
-        <p><b>2. Visszafelé helyettesítés:</b></p>
-        <p class="mb">3 = 21 − 3 · 6<br>&nbsp;&nbsp;= 21 − 3 · (90 − 4 · 21) = 13 · 21 − 3 · 90<br>&nbsp;&nbsp;= 13 · (111 − 90) − 3 · 90 = 13 · 111 − 16 · 90</p>
-        <p>Tehát <span class="m">90 · (−16) + 111 · 13 = 3</span> (ellenőrzés: <span class="m">−1440 + 1443 = 3</span> ✓).</p>
-        <p><b>3. Előjelváltás.</b> <span class="m">111 · 13 = (−111) · (−13)</span>, így</p>
-        <p class="mb">90 · (−16) + (−111) · (−13) = 3 &nbsp;⇒&nbsp; <i>x</i> = −16,&nbsp; <i>y</i> = −13</p>
-        <p><b>4. Összes megoldás:</b> <span class="m"><i>b</i>/<i>d</i> = −37</span>, <span class="m"><i>a</i>/<i>d</i> = 30</span>, tehát <span class="m"><i>x</i> = −16 − 37<i>t</i>, <i>y</i> = −13 − 30<i>t</i></span>, vagy <span class="m"><i>t</i> → −<i>t</i></span> cserével <span class="m"><i>x</i> = −16 + 37<i>t</i>, <i>y</i> = −13 + 30<i>t</i></span>. Ellenőrzés: <span class="m">90 · 37 + (−111) · 30 = 0</span> ✓.</p>
-        <div class="tip">Közvetlenül a −111-gyel is lefut a táblázatos algoritmus, ha a maradékos osztásban <span class="m">0 ≤ <i>r</i> &lt; |<i>b</i>|</span>-t tartod (pl. <span class="m">−111 = (−2) · 90 + 69</span>), és ugyanide jut, csak eggyel több lépéssel. Az előjelváltás egyszerűbb és biztonságosabb.</div>
-      </div></details>
-      <details><summary>Részletes magyarázat: egy megoldásból az összes</summary><div class="sol">
-        <p><b>1. Szemléletesen: a „csere”.</b> Vegyük a <span class="m">13<i>x</i> + 14<i>y</i> = 1</span> egyenletet és egy megoldását: <span class="m"><i>x</i><sub>0</sub> = −1, <i>y</i><sub>0</sub> = 1</span>. Ha <span class="m"><i>x</i></span>-et 14-gyel növeled, a bal oldal <span class="m">13 · 14 = 182</span>-vel nő. Ha közben <span class="m"><i>y</i></span>-t 13-mal csökkented, a bal oldal <span class="m">14 · 13 = 182</span>-vel csökken. A kettő kioltja egymást, az összeg marad 1. Ezt bárhányszor megismételheted, előre vagy hátra:</p>
-        <p class="mb"><i>x</i> = −1 + 14<i>t</i>,&nbsp;&nbsp; <i>y</i> = 1 − 13<i>t</i>,&nbsp;&nbsp; <i>t</i> ∈ ℤ</p>
-        <p>Próba <span class="m"><i>t</i> = 1</span>-re: <span class="m">13 · 13 + 14 · (−12) = 169 − 168 = 1</span> ✓.</p>
-
-        <p><b>2. Miért nincs más megoldás?</b> Legyen <span class="m">(<i>x</i>, <i>y</i>)</span> egy tetszőleges megoldás. Vond ki belőle az ismert megoldás egyenletét:</p>
-        <p class="mb">13(<i>x</i> − <i>x</i><sub>0</sub>) + 14(<i>y</i> − <i>y</i><sub>0</sub>) = 1 − 1 = 0 &nbsp;⇒&nbsp; 13(<i>x</i> − <i>x</i><sub>0</sub>) = −14(<i>y</i> − <i>y</i><sub>0</sub>)</p>
-        <p>A jobb oldal osztható 14-gyel, tehát a bal is. Mivel <span class="m">(13, 14) = 1</span>, a 14-nek az <span class="m"><i>x</i> − <i>x</i><sub>0</sub></span>-t kell osztania: <span class="m"><i>x</i> − <i>x</i><sub>0</sub> = 14<i>t</i></span>. Visszaírva <span class="m">13 · 14<i>t</i> = −14(<i>y</i> − <i>y</i><sub>0</sub>)</span>, azaz <span class="m"><i>y</i> − <i>y</i><sub>0</sub> = −13<i>t</i></span>. Tehát minden megoldás pontosan ilyen alakú.</p>
-
-        <p><b>3. Általánosan (1.7. tétel).</b> Ha <span class="m"><i>d</i> = (<i>a</i>, <i>b</i>)</span> és <span class="m">(<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>)</span> egy megoldás, akkor az összes:</p>
-        <p class="mb"><i>x</i> = <i>x</i><sub>0</sub> + (<i>b</i>/<i>d</i>) · <i>t</i>,&nbsp;&nbsp; <i>y</i> = <i>y</i><sub>0</sub> − (<i>a</i>/<i>d</i>) · <i>t</i>,&nbsp;&nbsp; <i>t</i> ∈ ℤ</p>
-        <p>Recept: <span class="m"><i>x</i></span>-hez a <b>másik</b> együttható jön, <span class="m"><i>y</i></span>-hoz a <b>saját</b> együttható <b>ellentétes előjellel</b>, és mindkettőt el kell osztani az lnko-val.</p>
-
-        <div class="warn"><b>Ne felejtsd el leosztani <span class="m"><i>d</i></span>-vel!</b> A c) részben <span class="m">90<i>x</i> − 111<i>y</i> = 3</span>, <span class="m"><i>d</i> = 3</span>. A helyes lépésköz <span class="m">111/3 = 37</span> és <span class="m">90/3 = 30</span>: <span class="m"><i>x</i> = −16 + 37<i>t</i>, <i>y</i> = −13 + 30<i>t</i></span>. Ha 111-es és 90-es lépésközzel írnád, kimaradnának megoldások, például <span class="m"><i>x</i> = 21, <i>y</i> = 17</span> (<span class="m">1890 − 1887 = 3</span> ✓). A 2. pont érvelésében épp az kell, hogy <span class="m"><i>a</i>/<i>d</i></span> és <span class="m"><i>b</i>/<i>d</i></span> relatív prímek legyenek.</div>
-
-        <p><b>4. A 3/2 feladathoz (<span class="m"><i>ax</i> + <i>by</i> = <i>c</i></span>).</b> Az egy megoldást szorozd meg <span class="m"><i>c</i>/<i>d</i></span>-vel, a lépésköz <b>nem</b> változik. Például <span class="m">13<i>x</i> + 14<i>y</i> = 5</span>: <span class="m"><i>x</i><sub>0</sub> = −5, <i>y</i><sub>0</sub> = 5</span>, összes: <span class="m"><i>x</i> = −5 + 14<i>t</i>, <i>y</i> = 5 − 13<i>t</i></span>.</p>
-
-        <div class="tip">Az előjel-konvenció mindegy: <span class="m"><i>x</i> = −1 − 14<i>t</i>, <i>y</i> = 1 + 13<i>t</i></span> ugyanazt a halmazt írja le, mert <span class="m"><i>t</i></span> végigfut az összes egészen. Ellenőrizni mindig egy konkrét <span class="m"><i>t</i></span>-vel érdemes.</div>
-      </div></details>
     </article>
 
     <article class="task">
@@ -892,20 +655,6 @@ html { scroll-behavior: smooth; }
           <li>c) <span class="m">(18,14) = 2 | 16</span> → <span class="m">9<i>x</i> + 7<i>y</i> = 8</span>. Mod 7: <span class="m">2<i>x</i> ≡ 1 ⇒ <i>x</i> ≡ 4</span>. <span class="m"><i>x</i> = 4 + 7<i>t</i>, <i>y</i> = −4 − 9<i>t</i></span>.</li>
         </ul>
         <p>Ellenőrzés mindig egy konkrét <span class="m"><i>t</i></span>-re, pl. c) <span class="m">18·4 + 14·(−4) = 72 − 56 = 16</span> ✓.</p>
-      </div></details>
-      <details><summary>Részletes magyarázat: a) lépésről lépésre</summary><div class="sol">
-        <p><b>Miért kongruencia?</b> Ha az egyenletet mod 23 nézed, a <span class="m">23<i>y</i></span> tag eltűnik, mert mindig osztható 23-mal. Egy ismeretlen marad, és arra már van módszer (lineáris kongruencia). A 3/4-es százlábú feladat is így ment, ott mod 10.</p>
-        <p><b>1. Megoldható-e?</b> <span class="m">(33, 23) = 1 | 2</span> ✓. (Ha az lnko nagyobb, előbb le kell vele osztani az egész egyenletet.)</p>
-        <p><b>2. Modulus választása.</b> A kisebb együtthatót érdemes választani, így kisebb számokkal kell számolni: mod 23.</p>
-        <p class="mb">33<i>x</i> + 23<i>y</i> ≡ 2 mod 23 &nbsp;⇒&nbsp; 33<i>x</i> ≡ 2 mod 23</p>
-        <p><b>3. Csökkentsd az együtthatót.</b> <span class="m">33 = 23 + 10</span>, tehát <span class="m">33 ≡ 10</span>: <span class="m">10<i>x</i> ≡ 2 mod 23</span>.</p>
-        <p><b>4. Oldd meg.</b> Mivel <span class="m">(2, 23) = 1</span>, szabad 2-vel egyszerűsíteni: <span class="m">5<i>x</i> ≡ 1 mod 23</span>. Kell az 5 inverze: <span class="m">5 · 14 = 70 = 3 · 23 + 1</span>, tehát <span class="m">5<sup>−1</sup> ≡ 14</span>, és <span class="m"><i>x</i> ≡ 14 mod 23</span>.</p>
-        <p class="mb"><i>x</i> = 14 + 23<i>t</i>,&nbsp;&nbsp; <i>t</i> ∈ ℤ</p>
-        <p><b>5. Számold ki <span class="m"><i>y</i></span>-t.</b> Az eredeti egyenletből <span class="m"><i>y</i> = (2 − 33<i>x</i>)/23</span>:</p>
-        <p class="mb"><i>y</i> = (2 − 33 · 14 − 33 · 23<i>t</i>)/23 = (2 − 462)/23 − 33<i>t</i> = −460/23 − 33<i>t</i> = −20 − 33<i>t</i></p>
-        <p>A <span class="m">−460</span> osztható 23-mal. Ez nem véletlen, a 4. lépés épp ezt biztosította. Ha itt nem egész jön ki, valahol számolási hiba van.</p>
-        <p><b>6. Ellenőrzés</b> (<span class="m"><i>t</i> = 0</span>): <span class="m">33 · 14 + 23 · (−20) = 462 − 460 = 2</span> ✓.</p>
-        <p><span class="ans">x = 14 + 23t, y = −20 − 33t, t ∈ ℤ</span></p>
       </div></details>
     </article>
 
@@ -991,16 +740,6 @@ html { scroll-behavior: smooth; }
           <li>(iv) <span class="m"><i>x</i> = 2 + 3<i>k</i> ≡ 3 (4) ⇒ <i>k</i> ≡ 3 ⇒ <i>x</i> ≡ 11 (12)</span>; <span class="m">11 + 12<i>j</i> ≡ 1 (5) ⇒ 2<i>j</i> ≡ 0 ⇒ <i>j</i> ≡ 0</span>. <span class="ans">x ≡ 11 mod 60</span></li>
         </ul>
       </div></details>
-      <details><summary>Részletes magyarázat: (iv)</summary><div class="sol">
-        <p><b>0. Hány megoldás lesz?</b> A 3, 4, 5 páronként relatív prímek, ezért a kínai maradéktétel (1.13.) szerint pontosan egy megoldás van mod <span class="m">3 · 4 · 5 = 60</span>.</p>
-        <p><b>1. Az elsőt írd fel paraméteresen:</b> <span class="m"><i>x</i> ≡ 2 (3)</span> ⇒ <span class="m"><i>x</i> = 2 + 3<i>k</i></span>.</p>
-        <p><b>2. Helyettesítsd a másodikba:</b> <span class="m">2 + 3<i>k</i> ≡ 3 (4) ⇒ 3<i>k</i> ≡ 1 (4)</span>. A 3 inverze mod 4 maga a 3 (<span class="m">9 ≡ 1</span>), tehát <span class="m"><i>k</i> ≡ 3 (4)</span>, <span class="m"><i>k</i> = 3 + 4<i>j</i></span>.</p>
-        <p class="mb"><i>x</i> = 2 + 3(3 + 4<i>j</i>) = 11 + 12<i>j</i> &nbsp;⇒&nbsp; az első kettő együtt: <i>x</i> ≡ 11 mod 12</p>
-        <p><b>3. Helyettesítsd a harmadikba:</b> <span class="m">11 + 12<i>j</i> ≡ 1 (5)</span>. Mod 5: <span class="m">11 ≡ 1</span>, <span class="m">12 ≡ 2</span>, tehát <span class="m">1 + 2<i>j</i> ≡ 1 ⇒ 2<i>j</i> ≡ 0 (5)</span>. Mivel <span class="m">(2, 5) = 1</span>, ebből <span class="m"><i>j</i> ≡ 0 (5)</span>, <span class="m"><i>j</i> = 5<i>s</i></span>.</p>
-        <p class="mb"><i>x</i> = 11 + 12 · 5<i>s</i> = 11 + 60<i>s</i></p>
-        <p><b>4. Ellenőrzés:</b> <span class="m">11 = 3 · 3 + 2</span> ✓, <span class="m">11 = 2 · 4 + 3</span> ✓, <span class="m">11 = 2 · 5 + 1</span> ✓. <span class="ans">x ≡ 11 mod 60</span></p>
-        <div class="tip"><b>Gyorsabb út:</b> <span class="m"><i>x</i> ≡ 2 ≡ −1 (3)</span> és <span class="m"><i>x</i> ≡ 3 ≡ −1 (4)</span>, tehát <span class="m"><i>x</i> + 1</span> osztható 3-mal és 4-gyel is, így 12-vel: <span class="m"><i>x</i> ≡ −1 ≡ 11 (12)</span>. A jelöltek 11, 23, 35, 47, 59, és ezek közül a 11 ad 1-et 5-tel osztva.</div>
-      </div></details>
     </article>
 
     <article class="task">
@@ -1021,40 +760,6 @@ html { scroll-behavior: smooth; }
           <li>e) <span class="m">6<sup>10</sup> ≡ 1</span>, <span class="m">513 = 51·10 + 3</span> → <span class="m">216 = 19·11 + 7</span> → <span class="ans">7</span></li>
           <li>f) <span class="m">φ(9) = 6</span>, <span class="m">610 = 101·6 + 4</span> → <span class="m">7<sup>4</sup> ≡ (−2)<sup>4</sup> = 16 ≡</span> <span class="ans">7</span></li>
         </ul>
-      </div></details>
-      <details><summary>Részletes magyarázat kezdőknek</summary><div class="sol">
-        <p><b>A recept, mind a hat feladathoz ugyanaz:</b></p>
-        <ol>
-          <li><b>Feltétel:</b> <span class="m">(<i>a</i>, <i>n</i>) = 1</span>? Ha igen, használható a tétel.</li>
-          <li><b>φ(n):</b> prím <span class="m"><i>p</i></span>-re <span class="m">φ(<i>p</i>) = <i>p</i> − 1</span>; különben a képlettel vagy összeszámolással.</li>
-          <li><b>Maradékos osztás a kitevőben:</b> <span class="m"><i>k</i> = <i>q</i> · φ(<i>n</i>) + <i>r</i></span>.</li>
-          <li><b>Csere:</b> <span class="m"><i>a<sup>k</sup></i> = (<i>a</i><sup>φ(<i>n</i>)</sup>)<sup><i>q</i></sup> · <i>a<sup>r</sup></i> ≡ 1<sup><i>q</i></sup> · <i>a<sup>r</sup></i> = <i>a<sup>r</sup></i></span>.</li>
-          <li><b>Kis hatvány kiszámolása:</b> lépésenként szorozz, és minden lépés után vedd a maradékot.</li>
-        </ol>
-
-        <p><b>a) <span class="m">2<sup>8</sup> mod 7</span>, minden lépéssel.</b></p>
-        <ol>
-          <li><span class="m">(2, 7) = 1</span> ✓</li>
-          <li>A 7 prím, tehát <span class="m">φ(7) = 6</span>, és a tétel szerint <span class="m">2<sup>6</sup> ≡ 1 mod 7</span>. (Ellenőrzés: <span class="m">64 = 9 · 7 + 1</span> ✓)</li>
-          <li><span class="m">8 = 1 · 6 + 2</span></li>
-          <li><span class="m">2<sup>8</sup> = 2<sup>6</sup> · 2<sup>2</sup> ≡ 1 · 4 = 4</span></li>
-        </ol>
-        <p>Itt még közvetlenül is ellenőrizhető: <span class="m">2<sup>8</sup> = 256 = 36 · 7 + 4</span> ✓. A tétel ott segít, ahol a kitevő akkora, hogy ezt már nem lehet kiszámolni.</p>
-
-        <p><b>A többi ugyanígy:</b></p>
-        <div class="tbl"><table>
-          <thead><tr><th></th><th>(a, n) = 1?</th><th>φ(n)</th><th>kitevő</th><th>marad</th><th>kis hatvány</th><th>eredmény</th></tr></thead>
-          <tbody>
-            <tr><td>b) 3<sup>19</sup> mod 7</td><td>✓</td><td>6</td><td>19 = 3·6 + 1</td><td>3<sup>1</sup></td><td>3</td><td><b>3</b></td></tr>
-            <tr><td>c) 4<sup>122</sup> mod 13</td><td>✓</td><td>12</td><td>122 = 10·12 + 2</td><td>4<sup>2</sup></td><td>16 = 13 + 3</td><td><b>3</b></td></tr>
-            <tr><td>d) 5<sup>413</sup> mod 13</td><td>✓</td><td>12</td><td>413 = 34·12 + 5</td><td>5<sup>5</sup></td><td>5 → 12 → 8 → 1 → 5</td><td><b>5</b></td></tr>
-            <tr><td>e) 6<sup>513</sup> mod 11</td><td>✓</td><td>10</td><td>513 = 51·10 + 3</td><td>6<sup>3</sup></td><td>216 = 19·11 + 7</td><td><b>7</b></td></tr>
-            <tr><td>f) 7<sup>610</sup> mod 9</td><td>✓</td><td>6</td><td>610 = 101·6 + 4</td><td>7<sup>4</sup></td><td>7 → 4 → 1 → 7</td><td><b>7</b></td></tr>
-          </tbody>
-        </table></div>
-        <p>A „kis hatvány” oszlop a lépésenkénti szorzást mutatja. Például d)-ben: <span class="m">5 · 5 = 25 ≡ 12</span>, <span class="m">12 · 5 = 60 ≡ 8</span>, <span class="m">8 · 5 = 40 ≡ 1</span>, <span class="m">1 · 5 = 5</span>. Így sosem kell nagy számokkal dolgozni.</p>
-
-        <div class="warn"><b>f)-nél figyelj:</b> a 9 nem prím, ezért <span class="m">φ(9) ≠ 8</span>. A 9-hez relatív prímek 1 és 9 között: 1, 2, 4, 5, 7, 8, tehát <span class="m">φ(9) = 6</span>. Képlettel: <span class="m">φ(9) = 9 · (1 − ⅓) = 6</span>.</div>
       </div></details>
     </article>
 

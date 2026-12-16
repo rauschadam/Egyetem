@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -255,15 +260,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <figure class="graph"><div id="g-o1"></div><figcaption><span class="lg">\(f(x) = \sqrt{x^2-1}\)</span><span class="lg tay">érintő az \(a = 2\) pontban</span><span class="lg asy">\(x = 1\): függőleges érintő</span></figcaption></figure>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért gyöktelenítünk?</b> Behelyettesítve \(\frac00\) jönne ki (a függvény folytonos). A gyökök különbségét a konjugálttal szorozva a számlálóban \((x^2 - 1) - (a^2 - 1) = x^2 - a^2\) marad, amiből az \(x - a\) kiemelhető és egyszerűsíthető. Ez a kritikus tényező.</p>
-        <p><b>Miért kell \(a \gt 1\)?</b> A nevezőben \(2\sqrt{a^2-1}\) áll, ami \(a = 1\)-nél 0. Valóban: \(a = 1\)-ben a különbségi hányados \(\frac{\sqrt{x^2-1}}{x-1} = \sqrt{\frac{x+1}{x-1}} \to +\infty\) \((x \to 1+0)\), tehát ott nincs (véges) derivált. Ráadásul az \(1\) nem is belső pontja \(D_f\)-nek. A grafikonon ez a függőleges érintő.</p>
-        <p><b>Ellenőrzés:</b> a láncszabállyal \(\big(\sqrt{x^2-1}\big)' = \frac{1}{2\sqrt{x^2-1}}\cdot 2x = \frac{x}{\sqrt{x^2-1}}\). ✓ Numerikusan \(a = 2\)-re \(\frac{f(2+h) - f(2)}{h} \approx 1{,}15469\) \((h = 10^{-4})\), és \(\frac{2}{\sqrt3} \approx 1{,}15470\).</p>
-        <p class="tip"><b>Érintő \(a = 2\)-ben:</b> \(y = \sqrt3 + \frac{2}{\sqrt3}(x - 2)\). Nagy \(x\)-re \(f'(x) \to 1\), a grafikon az \(y = x\) egyeneshez simul.</p>
-      </div>
-    </details>
   </article>
 
   <!-- 2. feladat -->
@@ -276,13 +272,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Ha \(x \in \R\), akkor</p>
         \[f'(x) = 4\,(x^3)' - 2\,(x^2)' + 5\,(x)' - (3)' = 4\cdot 3x^2 - 2\cdot 2x + 5\cdot 1 - 0.\]
         <p>Eredmény: <span class="ans">\(f'(x) = 12x^2 - 4x + 5\quad (x \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Mit használunk?</b> Összeg és konstansszoros deriválási szabálya (tagonként deriválunk, a szorzó kiemelhető), valamint \((x^n)' = nx^{n-1}\) és \((c)' = 0\).</p>
-        <p><b>Ellenőrzés:</b> \(x = 1{,}5\)-ben a véges differencia és \(12\cdot 2{,}25 - 6 + 5 = 26\) megegyezik. ✓</p>
       </div>
     </details>
   </article>
@@ -301,14 +290,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(f'(x) = \dfrac{7}{8\sqrt[8]{x}}\quad (x \gt 0)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért alakítunk át?</b> A háromszoros láncszabály is működne, de sokkal hosszabb és hibalehetőséggel teli. Egyetlen \(x^\alpha\) hatványt viszont egy lépésben deriválunk.</p>
-        <p><b>Lépésenként:</b> \(x\sqrt x = x^{3/2}\), gyöke \(x^{3/4}\); \(x\cdot x^{3/4} = x^{7/4}\), gyöke \(x^{7/8}\). Szorzásnál a kitevők összeadódnak, gyökvonásnál feleződnek.</p>
-        <p><b>Ellenőrzés:</b> \(x = 1\)-ben \(f'(1) = \frac78 = 0{,}875\), a véges differencia ugyanezt adja. ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2c">
@@ -320,14 +301,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Negatív kitevős hatványokként írva: \(f(x) = x^3 + x^{-2} - \frac15 x^{-5}\). Ha \(x \ne 0\), akkor</p>
         \[f'(x) = 3x^2 + (-2)\,x^{-3} - \frac15\cdot(-5)\,x^{-6} = 3x^2 - \frac{2}{x^3} + \frac{1}{x^6}.\]
         <p>Eredmény: <span class="ans">\(f'(x) = 3x^2 - \dfrac{2}{x^3} + \dfrac{1}{x^6}\quad (x \ne 0)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A trükk:</b> \(\frac{1}{x^n} = x^{-n}\), így hányadosszabály helyett a hatványfüggvény deriváltját használjuk: \((x^{-n})' = -n\,x^{-n-1}\).</p>
-        <p class="warn"><b>Figyelj:</b> \(\frac{1}{5x^5}\)-ben az 5 csak a nevező szorzója, tehát \(\frac15 x^{-5}\), és nem \((5x)^{-5}\). A \(\frac15\cdot(-5) = -1\) és az előtte álló mínusz együtt adja a \(+\frac{1}{x^6}\) tagot.</p>
-        <p><b>Ellenőrzés:</b> numerikusan \(x = 0{,}7\), \(x = 2\), \(x = -1{,}3\) pontokban egyezik. ✓</p>
       </div>
     </details>
   </article>
@@ -343,19 +316,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(f'(x) = a\,x^{a-1} + a^x\ln a + a + \dfrac1a - \dfrac{a}{x^2}\quad (x \gt 0)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A lényeg:</b> mindig azt kell nézni, <b>mi a változó</b> (itt \(x\)), és mi konstans (\(a\)).</p>
-        <ul>
-          <li>\(x^a\): hatványfüggvény (változó alap, állandó kitevő) → \(a\,x^{a-1}\).</li>
-          <li>\(a^x\): exponenciális függvény (állandó alap, változó kitevő) → \(a^x\ln a\).</li>
-          <li>\(ax\) és \(\frac xa\): konstansszor \(x\) → \(a\) és \(\frac1a\).</li>
-          <li>\(\frac ax = a\,x^{-1}\) → \(-\frac{a}{x^2}\).</li>
-        </ul>
-        <p><b>Ellenőrzés:</b> \(a = 1{,}7\) mellett \(x = 0{,}5;\ 1;\ 3\) pontokban a véges differencia egyezik. ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2e">
@@ -367,13 +327,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Ha \(x \in \R\), akkor a szorzatszabállyal</p>
         \[f'(x) = (x^2)'\cdot\sin x + x^2\cdot(\sin x)' = 2x\sin x + x^2\cos x.\]
         <p>Eredmény: <span class="ans">\(f'(x) = 2x\sin x + x^2\cos x\quad (x \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Szorzatszabály:</b> \((fg)' = f'g + fg'\): „az első deriváltja szor a második, plusz az első szor a második deriváltja”. A szorzat deriváltja <b>nem</b> a deriváltak szorzata (\(2x\cos x\) rossz lenne).</p>
-        <p><b>Ellenőrzés:</b> numerikusan \(x = -1;\ 0{,}5;\ 2\) pontokban egyezik. ✓</p>
       </div>
     </details>
   </article>
@@ -391,14 +344,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(f'(x) = \dfrac{x^4 + 2x^3 + 15x^2 - 4x - 2}{(x^2+x+5)^2}\quad (x \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért kell a diszkrimináns?</b> A hányadosszabály feltétele \(g(x) \ne 0\). Mivel \(x^2 + x + 5 \gt 0\) minden \(x\)-re, a függvény (és a deriváltja) az egész \(\R\)-en értelmes.</p>
-        <p><b>Sorrend:</b> a számlálóban \(f'g - fg'\), ez nem felcserélhető (a kivonás miatt előjelet váltana).</p>
-        <p><b>Ellenőrzés:</b> \(x = 0\)-ban \(f'(0) = \frac{-2}{25} = -0{,}08\); a véges differencia ugyanezt adja. ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2g">
@@ -410,14 +355,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Az \(f\) a \(h(t) := t^{2023}\) \((t \in \R)\) külső és a \(g(x) := 5x^2 + 3x\) \((x \in \R)\) belső függvény kompozíciója: \(f = h \circ g\). Mivel \(g'(x) = 10x + 3\) és \(h'(t) = 2023\,t^{2022}\) minden pontban létezik, a láncszabály szerint</p>
         \[f'(x) = h'\big(g(x)\big)\cdot g'(x) = 2023\,\big(g(x)\big)^{2022}\cdot g'(x).\]
         <p>Eredmény: <span class="ans">\(f'(x) = 2023\,(5x^2 + 3x)^{2022}\cdot(10x + 3)\quad (x \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem bontjuk ki?</b> A 2023-adik hatvány kibontása reménytelen. A láncszabállyal egy lépés: a külső hatványt deriváljuk (a belsőt változatlanul hagyva), majd szorzunk a belső deriváltjával.</p>
-        <p class="warn"><b>Tipikus hiba:</b> a \((10x+3)\) szorzó elhagyása. \(2023(5x^2+3x)^{2022}\) csak a külső derivált.</p>
-        <p><b>Ellenőrzés:</b> \(x = 0{,}2386\)-ban (ahol \(5x^2 + 3x \approx 1\), így a hatalmas kitevő nem nullázza ki a számokat) a véges differencia \(27049{,}69\), a képlet \(27049{,}69\). ✓</p>
       </div>
     </details>
   </article>
@@ -433,13 +370,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(f'(x) = \dfrac{1}{2\sqrt{x+\sqrt x}}\Big(1 + \dfrac{1}{2\sqrt x}\Big)\quad (x \gt 0)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(x \gt 0\)?</b> A \(\sqrt t\) csak \(t \gt 0\)-ban deriválható (0-ban a különbségi hányados \(+\infty\)-hez tart), és a belső \(\sqrt x\) is csak \(x \gt 0\)-ban. Ezért kell nyílt intervallum.</p>
-        <p><b>Ellenőrzés:</b> \(x = 1\)-ben \(f'(1) = \frac{1}{2\sqrt2}\cdot\frac32 \approx 0{,}5303\), a véges differencia ugyanez. ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2i">
@@ -451,14 +381,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Az \(f\) a \(h(t) := \sin t\) \((t \in \R)\) külső és a \(g(x) := \frac{x^2+1}{x+3}\) \((x \gt -3)\) belső függvény kompozíciója; mindkettő deriválható az értelmezési tartománya minden pontjában. Így</p>
         \[f'(x) = \cos\frac{x^2+1}{x+3}\cdot\Big(\frac{x^2+1}{x+3}\Big)' = \cos\frac{x^2+1}{x+3}\cdot\frac{2x(x+3) - (x^2+1)\cdot 1}{(x+3)^2}.\]
         <p>Eredmény: <span class="ans">\(f'(x) = \cos\dfrac{x^2+1}{x+3}\cdot\dfrac{x^2 + 6x - 1}{(x+3)^2}\quad (x \gt -3)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Két szabály egymásba ágyazva:</b> kívül láncszabály (\(\sin\) → \(\cos\), a belső változatlan), a belső derivált kiszámításához pedig hányadosszabály.</p>
-        <p><b>A számláló:</b> \(2x(x+3) - (x^2+1) = 2x^2 + 6x - x^2 - 1 = x^2 + 6x - 1\).</p>
-        <p><b>Ellenőrzés:</b> \(x = 0\)-ban \(f'(0) = \cos\frac13\cdot\frac{-1}{9} \approx -0{,}1050\); numerikusan ugyanez. ✓</p>
       </div>
     </details>
   </article>
@@ -480,22 +402,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(f'(x) = -\dfrac{\sin\big(2\ln\sqrt{1+\cos^2 x} + 2\big)}{2\,(1+\cos^2 x)}\cdot\sin 2x\quad (x \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A „hagyma” rétegei</b> kívülről befelé: négyzetre emelés → \(\sin\) → \(\ln(\cdot) + 1\) → \(\sqrt{\cdot}\) → \(1 + (\cdot)^2\) → \(\cos\). Minden rétegnél egy szorzótényező keletkezik:</p>
-        <ul>
-          <li>\((\cdot)^2\) → \(2\sin u\),</li>
-          <li>\(\sin\) → \(\cos u\),</li>
-          <li>\(\ln\) → \(\frac{1}{\sqrt{1+\cos^2 x}}\) (a \(+1\) deriváltja 0),</li>
-          <li>\(\sqrt{\cdot}\) → \(\frac{1}{2\sqrt{1+\cos^2 x}}\),</li>
-          <li>\(1 + \cos^2 x\) → \(2\cos x\cdot(-\sin x)\).</li>
-        </ul>
-        <p><b>Egyszerűsítések:</b> \(2\sin u\cos u = \sin 2u\) és \(2\sin x\cos x = \sin 2x\). A két gyökös tényező szorzata \(\frac{1}{2(1+\cos^2 x)}\).</p>
-        <p class="tip"><b>Rövidebb út:</b> \(\ln\sqrt{1+\cos^2 x} = \frac12\ln(1+\cos^2 x)\), így \(u'(x) = \frac12\cdot\frac{-\sin 2x}{1+\cos^2 x}\) egy lépésben.</p>
-        <p><b>Ellenőrzés:</b> numerikusan \(x = -1;\ 0{,}4;\ 2{,}5\) pontokban egyezik. ✓</p>
-      </div>
-    </details>
   </article>
 
   <!-- 3. feladat -->
@@ -515,15 +421,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <figure class="graph"><div id="g-o3a"></div><figcaption><span class="lg">\(f(x) = (1 + \frac1x)^{1-x}\)</span><span class="lg tay">\(f'(x)\)</span><span class="lg asy">\(y = \frac1e\): határérték \(+\infty\)-ben</span></figcaption></figure>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem jó a hatvány- vagy az exponenciális szabály?</b> \((x^a)' = ax^{a-1}\) csak állandó kitevőre, \((a^x)' = a^x\ln a\) csak állandó alapra igaz. Itt egyik sem állandó, ezért írjuk át \(e\)-alapú hatvánnyá: így csak láncszabály és szorzatszabály kell.</p>
-        <p><b>A belső függvény deriválása</b> szorzatszabály: \(\big((1-x)\cdot L(x)\big)' = -L(x) + (1-x)L'(x)\), ahol \(L(x) = \ln(1+\frac1x)\) és \(L'(x) = \frac{1}{1+\frac1x}\cdot(-\frac{1}{x^2}) = -\frac{1}{x(x+1)}\).</p>
-        <p><b>Ellenőrzés:</b> \(x = 1\)-ben \(f(1) = 2^0 = 1\), \(f'(1) = 1\cdot(-\ln 2 - 0) \approx -0{,}693\); a véges differencia ugyanez. ✓</p>
-        <p><b>A grafikon:</b> \(f' \lt 0\), a függvény szigorúan csökken \(+\infty\)-ből (\(x \to 0+0\)) az \(\frac1e\) határértékig (\(x \to +\infty\): \((1+\frac1x)^{x} \to e\), így \((1+\frac1x)^{1-x} \to \frac1e\)).</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o3b">
@@ -537,14 +434,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Az elemi függvények deriváltjai és a deriválási szabályok alapján \(f \in D\{x\}\) minden \(x \gt 1\) pontban, és</p>
         \[f'(x) = \exp\big((x+1)\ln(\ln x)\big)\cdot\Big(1\cdot\ln(\ln x) + (x+1)\cdot\frac{1}{\ln x}\cdot\frac1x\Big).\]
         <p>Eredmény: <span class="ans">\(f'(x) = (\ln x)^{x+1}\cdot\Big(\ln(\ln x) + \dfrac{x+1}{x\ln x}\Big)\quad (x \gt 1)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(x \gt 1\)?</b> Az átíráshoz \(\ln(\ln x)\) kell, ehhez \(\ln x \gt 0\), azaz \(x \gt 1\). (Egy nem pozitív alapú, valós kitevős hatványt nem is értelmezünk.)</p>
-        <p><b>Logaritmikus deriválással:</b> \(\ln f(x) = (x+1)\ln(\ln x)\), deriválva \(\frac{f'(x)}{f(x)} = \ln(\ln x) + \frac{x+1}{x\ln x}\), és \(f(x)\)-szel szorozva ugyanez jön ki.</p>
-        <p><b>Ellenőrzés:</b> \(x = e\)-ben \(\ln x = 1\), így \(f'(e) = 1\cdot\big(0 + \frac{e+1}{e}\big) \approx 1{,}368\); numerikusan ugyanez. ✓</p>
       </div>
     </details>
   </article>
@@ -576,14 +465,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(f'(x) = \dfrac{4x^2 + 1}{x^2\,(1+x^2)^{3/2}}\quad (x \gt 0)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Stratégia:</b> előbb külön kiszámoljuk a nevező deriváltját (ez is szorzat), és csak utána írjuk fel a hányadosszabályt. A számláló törtjét \(\sqrt{1+x^2}\)-tel bővítve tűnik el az emeletes tört.</p>
-        <p class="tip"><b>Más út (logaritmikus deriválás):</b> \(\ln f = \ln(2x^2-1) - \ln x - \frac12\ln(1+x^2)\) (ahol \(2x^2 - 1 \gt 0\)), így \(\frac{f'}{f} = \frac{4x}{2x^2-1} - \frac1x - \frac{x}{1+x^2}\). Közös nevezőre hozva a számláló \(4x^2 + 1\), ugyanaz az eredmény (és a végeredmény \(2x^2 - 1 \le 0\) esetén is érvényes).</p>
-        <p><b>Ellenőrzés:</b> \(x = 1\)-ben \(f'(1) = \frac{5}{2^{3/2}} \approx 1{,}768\); numerikusan \(x = 0{,}3;\ 1;\ 3\) pontokban egyezik. ✓ Mivel \(f' \gt 0\), a függvény szigorúan nő.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1b">
@@ -598,14 +479,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <figure class="graph"><div id="g-h1b"></div><figcaption><span class="lg">\(f(x) = \frac{e^x}{1+e^x}\)</span><span class="lg tay">\(f'(x) = \frac{e^x}{(1+e^x)^2}\)</span><span class="lg asy">\(y = 1\)</span></figcaption></figure>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Hányadosszabály</b> \(f = e^x\), \(g = 1 + e^x\) szereposztással; mindkettő deriváltja \(e^x\), ezért a számlálóban az \(e^{2x}\) tagok kiesnek.</p>
-        <p class="tip"><b>Szép alak:</b> \(f'(x) = f(x)\big(1 - f(x)\big)\), mert \(1 - f(x) = \frac{1}{1+e^x}\). Ez a logisztikus függvény jól ismert tulajdonsága.</p>
-        <p><b>Ellenőrzés:</b> \(f'(0) = \frac{1}{4}\) (ez a derivált maximuma, itt a legmeredekebb a görbe); numerikusan \(x = -2;\ 0;\ 1{,}5\) pontokban egyezik. ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1c">
@@ -617,15 +490,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Az \(f\) a \(h(t) := 3^t\) külső és a \(g(x) := x^2\) belső függvény kompozíciója, \(h'(t) = 3^t\ln 3\), \(g'(x) = 2x\). A láncszabállyal</p>
         \[f'(x) = 3^{x^2}\ln 3\cdot 2x.\]
         <p>Eredmény: <span class="ans">\(f'(x) = 2x\ln 3\cdot 3^{x^2}\quad (x \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Melyik szabály?</b> Az alap (3) állandó, a kitevő változik, tehát exponenciális függvény: \((a^t)' = a^t\ln a\). A hatványszabály (\(x^2\cdot 3^{x^2-1}\)) itt hibás lenne.</p>
-        <p><b>Másképp:</b> \(3^{x^2} = e^{x^2\ln 3}\), így \(f'(x) = e^{x^2\ln 3}\cdot 2x\ln 3\), ugyanaz.</p>
-        <p class="warn"><b>Figyelj:</b> \(3^{x^2} = 3^{(x^2)}\), és nem \((3^x)^2 = 3^{2x}\).</p>
-        <p><b>Ellenőrzés:</b> numerikusan \(x = -1;\ 0{,}4;\ 1{,}3\) pontokban egyezik. ✓</p>
       </div>
     </details>
   </article>
@@ -642,14 +506,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(f'(x) = -\dfrac{1}{x^2}\Big(1 + \dfrac{1}{\sqrt{1+x^2}}\Big)\quad (x \gt 0)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Belső derivált:</b> \(\big(1 + x^{-2}\big)' = -2x^{-3} = -\frac{2}{x^3}\). A \(2\)-es a gyök deriváltjának \(\frac12\)-ével kiesik.</p>
-        <p><b>Az egyszerűsítésnél kell az \(x \gt 0\):</b> \(\sqrt{\frac{x^2+1}{x^2}} = \frac{\sqrt{x^2+1}}{|x|}\), és \(|x| = x\) csak pozitív \(x\)-re.</p>
-        <p><b>Ellenőrzés:</b> \(f'(1) = -\big(1 + \frac{1}{\sqrt2}\big) \approx -1{,}707\); numerikusan \(x = 0{,}3;\ 1;\ 3\) pontokban egyezik. ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1e">
@@ -661,14 +517,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Ha \(x \in (0, \frac\pi2)\), akkor \(\sin x \ne 0\) és \(\cos x \ne 0\), így</p>
         \[f'(x) = 2\cdot\frac{1}{\cos^2 x} - 3\cdot\Big(-\frac{1}{\sin^2 x}\Big).\]
         <p>Eredmény: <span class="ans">\(f'(x) = \dfrac{2}{\cos^2 x} + \dfrac{3}{\sin^2 x}\quad \big(x \in (0, \tfrac\pi2)\big)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Alapderiváltak:</b> \((\tg x)' = \frac{1}{\cos^2 x}\), \((\ctg x)' = -\frac{1}{\sin^2 x}\). Ha nem emlékszel rájuk, a hányadosszabályból: \(\big(\frac{\sin x}{\cos x}\big)' = \frac{\cos^2 x + \sin^2 x}{\cos^2 x}\).</p>
-        <p><b>Előjel:</b> a \(-3\) és a \(\ctg\) deriváltjának mínusza együtt pozitív. Ezért \(f' \gt 0\), \(f\) szigorúan nő a \((0, \frac\pi2)\) intervallumon.</p>
-        <p><b>Ellenőrzés:</b> \(x = \frac\pi4\)-ben \(f'(\frac\pi4) = 4 + 6 = 10\); numerikusan \(x = 0{,}2;\ 0{,}8;\ 1{,}4\) pontokban egyezik. ✓</p>
       </div>
     </details>
   </article>
@@ -684,14 +532,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A láncszabállyal, a belső függvényre szorzatszabállyal:</p>
         \[f'(x) = \exp\big(\cos x\ln(2+\sin x)\big)\cdot\Big(-\sin x\cdot\ln(2+\sin x) + \cos x\cdot\frac{\cos x}{2 + \sin x}\Big).\]
         <p>Eredmény: <span class="ans">\(f'(x) = (2+\sin x)^{\cos x}\Big(\dfrac{\cos^2 x}{2+\sin x} - \sin x\,\ln(2+\sin x)\Big)\quad (x \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Ugyanaz a minta, mint az órai 3. feladat:</b> \(g(x) = 2 + \sin x \gt 0\) alap, \(h(x) = \cos x\) kitevő, és \((g^h)' = g^h\big(h'\ln g + h\frac{g'}{g}\big)\), ahol \(h' = -\sin x\), \(g' = \cos x\).</p>
-        <p><b>Miért \(x \in \R\)?</b> Az alap sosem lesz \(\le 0\) (\(\sin x \ge -1\)), ezért az átírás minden valós \(x\)-re érvényes.</p>
-        <p><b>Ellenőrzés:</b> \(x = 0\)-ban \(f'(0) = 2\cdot\big(\frac12 - 0\big) = 1\); numerikusan \(x = -2;\ 0;\ 1;\ 3\) pontokban egyezik. ✓</p>
       </div>
     </details>
   </article>

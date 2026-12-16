@@ -87,6 +87,15 @@ a { color: var(--accent); }
 .back .arr { color: var(--hue, var(--accent)); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--hue, var(--accent)); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1360px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 900px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+@media (min-width: 1360px) and (max-width: 1479px) {
+  .wrap:has(.rows) .back { position: static; max-width: none; white-space: nowrap; font-size: 1.02rem; line-height: 1; }
+}
+@media (min-width: 1480px) { .wrap:has(.rows) .back { max-width: calc((100vw - 1080px) / 2 - 32px); } }
+/* end back */
 
 /* sticky section bar: jump between the groups of a subject, way home always one click away */
 nav.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin-inline: -16px; padding-inline: 16px; }
@@ -326,9 +335,10 @@ a.item:hover .open, a.item:focus-visible .open { color: var(--hue); }
         {
           title: 'Kidolgozások',
           items: [
-            { kind: 'html', featured: true, icon: 'GYAK', title: 'Gyakorlati feladatok kidolgozva', desc: 'Az 1–6. gyakorlat órán megoldott feladatai struktogramokkal, lenyitható megoldással; a kvízekhez saját megoldás.', href: 'Prog Elmélet/Kidolgozások/gyakorlatok.html', tags: ['6 gyakorlat', 'kvízek is'] },
+            { kind: 'html', featured: true, icon: 'GYAK', title: 'Gyakorlati feladatok kidolgozva', desc: 'Az 1–12. gyakorlat feladatai struktogramokkal, lenyitható megoldással; ahol a lapon nincs, ott saját megoldás.', href: 'Prog Elmélet/Kidolgozások/gyakorlatok.html', tags: ['12 gyakorlat', 'kvízek is'] },
             { kind: 'html', featured: true, icon: 'FOGALOM', title: 'Fogalomtár', desc: 'Az előadás-kivonatok összes definíciója, tétele és jelölése, kereshetően, kikérdezés móddal.', href: 'Prog Elmélet/Kidolgozások/fogalmak.html', tags: ['8 előadás', '90 fogalom'] },
-            { kind: 'html', featured: true, icon: 'ZH', title: 'Minta ZH kidolgozva', desc: 'Az 1. ZH konzultációjának 5 feladata, lenyitható megoldással; jelölve, mi a konzultációs és mi a saját megoldás.', href: 'Prog Elmélet/Kidolgozások/minta_zh1.html', tags: ['1. ZH', '60 pont'] }
+            { kind: 'html', featured: true, icon: 'ZH', title: '1. minta ZH kidolgozva', desc: 'Az 1. ZH konzultációjának 5 feladata, lenyitható megoldással; jelölve, mi a konzultációs és mi a saját megoldás.', href: 'Prog Elmélet/Kidolgozások/minta_zh1.html', tags: ['1. ZH', '60 pont'] },
+            { kind: 'html', featured: true, icon: 'ZH', title: '2. minta ZH kidolgozva', desc: 'A 13. gyakorlat 3 mintafeladata: levezetés, párhuzamos program, végrehajtások; lenyitható megoldással.', href: 'Prog Elmélet/Kidolgozások/minta_zh2.html', tags: ['2. ZH', '60 pont'] }
           ]
         },
         {
@@ -353,21 +363,32 @@ a.item:hover .open, a.item:focus-visible .open { color: var(--hue); }
               { kind: 'pdf', n: '3', title: '3. gyakorlat', desc: 'Megoldás: ellenpéldák, bizonyítások', href: 'Prog Elmélet/Gyakorlat/3.gyakorlat.pdf' },
               { kind: 'pdf', n: '4', title: '4. gyakorlat', desc: 'Ekvivalencia, logika, leggyengébb előfeltétel', href: 'Prog Elmélet/Gyakorlat/4.gyakorlat.pdf' },
               { kind: 'pdf', n: '5', title: '5. gyakorlat', desc: 'lf számolása, specifikáció, paramétertér', href: 'Prog Elmélet/Gyakorlat/5.gyakorlat.pdf' },
-              { kind: 'pdf', n: '6', title: '6. gyakorlat', desc: 'Specifikáció felírása', href: 'Prog Elmélet/Gyakorlat/6.gyakorlat.pdf' }
+              { kind: 'pdf', n: '6', title: '6. gyakorlat', desc: 'Specifikáció felírása', href: 'Prog Elmélet/Gyakorlat/6.gyakorlat.pdf' },
+              { kind: 'pdf', n: '7', title: '7. gyakorlat', desc: 'Szekvencia, elágazás, ciklus', href: 'Prog Elmélet/Gyakorlat/7.gyakorlat.pdf' },
+              { kind: 'pdf', n: '9', title: '9. gyakorlat', desc: 'Ciklus levezetése', href: 'Prog Elmélet/Gyakorlat/9. gyakorlat.pdf' },
+              { kind: 'pdf', n: '11', title: '11. gyakorlat', desc: 'Párhuzamos programok, interferencia', href: 'Prog Elmélet/Gyakorlat/11.gyakorlat.pdf' },
+              { kind: 'pdf', n: '12', title: '12. gyakorlat', desc: 'Várakoztató utasítás, holtpont', href: 'Prog Elmélet/Gyakorlat/12.gyakorlat.pdf' }
             ]},
             { title: 'Órai jegyzetek', items: [
               { kind: 'pdf', n: '2', title: '2. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/2.gyakorlat_orai_jegyzet.pdf' },
               { kind: 'pdf', n: '3', title: '3. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/3.gyakorlat_orai_jegyzet.pdf' },
               { kind: 'pdf', n: '4', title: '4. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/4.gyakorlat_orai_jegyzet.pdf' },
               { kind: 'pdf', n: '5', title: '5. gyakorlat régi órai jegyzete', desc: 'Kézírásos OneNote-jegyzet, részben más feladatokkal', href: 'Prog Elmélet/Gyakorlat/5.gyakorlat_regi_orai_jegyzet.pdf' },
-              { kind: 'pdf', n: '6', title: '6. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/6.gyakorlat_orai_jegyzet.pdf' }
+              { kind: 'pdf', n: '6', title: '6. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/6.gyakorlat_orai_jegyzet.pdf' },
+              { kind: 'pdf', n: '7', title: '7. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/7.gyakorlat_orai_jegyzet.pdf' },
+              { kind: 'pdf', n: '8', title: '8. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/8.gyakorlat_orai_jegyzet.pdf' },
+              { kind: 'pdf', n: '9', title: '9. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/9.gyakorlat_orai_jegyzet.pdf' },
+              { kind: 'pdf', n: '10', title: '10. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/10.gyakorlat_orai_jegyzet.pdf' },
+              { kind: 'pdf', n: '11', title: '11. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/11.gyakorlat_orai_jegyzet.pdf' },
+              { kind: 'pdf', n: '12', title: '12. gyakorlat órai jegyzete', desc: 'Kézírásos OneNote-jegyzet', href: 'Prog Elmélet/Gyakorlat/12.gyakorlat_orai_jegyzet.pdf' }
             ]}
           ]
         },
         {
           title: 'Zárthelyi',
           items: [
-            { kind: 'pdf', icon: 'ZH', title: 'Minta ZH (1. ZH konzultáció)', desc: 'A konzultáció jegyzete a mintafeladatokkal, részben kézzel megoldva', href: 'Prog Elmélet/MintaZH1.pdf' }
+            { kind: 'pdf', icon: 'ZH', title: 'Minta ZH (1. ZH konzultáció)', desc: 'A konzultáció jegyzete a mintafeladatokkal, részben kézzel megoldva', href: 'Prog Elmélet/MintaZH1.pdf' },
+            { kind: 'pdf', icon: 'ZH', title: 'Minta ZH (2. ZH, 13. gyakorlat)', desc: 'A 13. gyakorlat jegyzete a mintafeladatokkal, részben kézzel megoldva', href: 'Prog Elmélet/mintaZH2.pdf' }
           ]
         },
         {

@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -245,13 +250,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(2\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem deriválunk tovább?</b> Az első L'Hospital után is \(\frac00\) a típus, tehát lehetne újra deriválni (háromszor kellene). Ehelyett a \(1 - \cos^2 x = (1-\cos x)(1+\cos x)\) azonossággal a kritikus tényező egyszerűsíthető, és utána már csak be kell helyettesíteni.</p>
-        <p><b>Ellenőrzés Taylor-sorral:</b> \(\tg x = x + \frac{x^3}{3} + \dots\) és \(\sin x = x - \frac{x^3}{6} + \dots\), így a tört \(\approx \frac{x^3/3}{x^3/6} = 2\).</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1b">
@@ -265,14 +263,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Kétszer alkalmazzuk a L'Hospital-szabályt (mindkétszer \(\frac00\)):</p>
         \[\lim_{x\to0} \frac{e^x - 1 - x}{x(e^x-1)} \overset{\text{L'H}}{=} \lim_{x\to0}\frac{e^x - 1}{(e^x - 1) + x e^x} \overset{\text{L'H}}{=} \lim_{x\to0} \frac{e^x}{e^x + e^x + x e^x} = \frac{1}{2}.\]
         <p>Eredmény: <span class="ans">\(\frac12\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A nevező deriváltja</b> szorzatszabállyal: \(\big(x(e^x-1)\big)' = 1\cdot(e^x - 1) + x \cdot e^x\). Ennek második deriváltja \(e^x + e^x + x e^x\), ami 0-ban 2.</p>
-        <p><b>Kétoldali határérték:</b> itt \(x \to 0\) mindkét oldalról. A L'Hospital-szabály kétoldali változata ugyanígy működik, a feltételeket a 0 pontozott környezetében kell ellenőrizni.</p>
-        <div class="tip">Taylor-sorral: \(e^x - 1 - x \approx \frac{x^2}{2}\), a nevező \(x(e^x-1) \approx x^2\), a hányados \(\frac12\).</div>
       </div>
     </details>
   </article>
@@ -290,13 +280,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(0\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Melyik tényezőt vigyük a nevezőbe?</b> Úgy érdemes, hogy a deriválás egyszerű legyen. Itt \(\frac{1}{\ln x}\) került a nevezőbe, ennek deriváltja \(-\frac{1}{\ln^2 x}\cdot\frac1x\). A „\(\ln^2 x\)” így a számlálóba kerül, és a 0-hoz tartó tényezőt a második lépésben már könnyen kezeljük.</p>
-        <p><b>Intuíció:</b> \(x \to 1\)-nél \(\ln x \approx x - 1\), így a szorzat \(\approx (x-1)\ln(1-x) = -t\ln t\) (\(t = 1-x \to 0+\)), és \(t\ln t \to 0\).</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1d">
@@ -308,13 +291,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>\(\lim_{x\to+\infty} e^{1/x} = e^0 = 1\) (mert \(\exp\) folytonos), így \((+\infty) - (+\infty)\) típus. Kiemelés után \((+\infty)\cdot 0\), ebből tört:</p>
         \[\lim_{x\to+\infty} x\left(e^{1/x} - 1\right) = \lim_{x\to+\infty}\frac{e^{1/x} - 1}{\frac1x} \overset{\text{L'H}}{=} \lim_{x\to+\infty}\frac{e^{1/x}\cdot\left(-\frac{1}{x^2}\right)}{-\frac{1}{x^2}} = \lim_{x\to+\infty} e^{1/x} = 1.\]
         <p>Eredmény: <span class="ans">\(1\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Helyettesítéssel még egyszerűbb:</b> \(t = \frac1x \to 0+0\), és a határérték \(\lim_{t\to0+0}\frac{e^t - 1}{t} = 1\), ami nevezetes határérték (\(\exp'(0) = 1\)).</p>
-        <p><b>Jelentése:</b> az \(x e^{1/x}\) függvénynek \(+\infty\)-ben az \(y = x + 1\) egyenes a ferde aszimptotája.</p>
       </div>
     </details>
   </article>
@@ -335,15 +311,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\sqrt[3]{abc}\)</span> (a három szám mértani közepe)</p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Típus:</b> \(x \to 0\)-nál az alap \(\frac{1+1+1}{3} = 1\)-hez, a kitevő \(\pm\infty\)-hez tart: \(1^{\infty}\). Ennek határértéke bármi lehet, ezért kell átírni.</p>
-        <p><b>A deriválás:</b> \((a^x)' = a^x\ln a\), és a 3-as konstans osztó a \(\ln\) deriválásánál kiesik: \(\left(\ln\frac{u}{3}\right)' = \frac{u'}{u}\).</p>
-        <p><b>Ellenőrzés:</b> \(a = 2, b = 3, c = 5\)-re \(x = 10^{-7}\)-nél a kifejezés \(3{,}10723\dots\), és \(\sqrt[3]{30} = 3{,}10723\dots\)</p>
-        <div class="tip">Ugyanez a módszer működik minden \(f^g\) alakú határértéknél: \(\lim f^g = \exp\left(\lim g\ln f\right)\), ha a jobb oldali határérték létezik.</div>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2">
@@ -361,14 +328,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(2x^3 + 5x^2 + 3x + 1 = 1 - (x+1) - (x+1)^2 + 2(x+1)^3\)</span></p>
         <p><b>Általánosítás.</b> Ha \(P\) legfeljebb \(n\)-edfokú, akkor \(P^{(n+1)} \equiv 0\). A Lagrange-formula szerint minden \(x\)-re \(P(x) - T_{a,n}(P,x) = \frac{P^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1} = 0\), vagyis \(P(x) = T_{a,n}(P,x)\).</p>
         <div class="tip"><b>Megjegyzés a forrásról:</b> a gyakorlati anyagban a képlet \(T_{-1,4}(P,x)\)-et ír, de az összeg \(k = 3\)-ig megy. Helyesen \(T_{-1,3}\) (a harmadfokú Taylor-polinom, Lagrange-maradéktaggal \(n = 3\)).</div>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Ellenőrzés kifejtéssel:</b> \(2(x+1)^3 = 2x^3 + 6x^2 + 6x + 2\), \(-(x+1)^2 = -x^2 - 2x - 1\), \(-(x+1) = -x - 1\), \(+1\). Összeadva \(2x^3 + 5x^2 + 3x + 1\). ✓</p>
-        <p><b>Másik módszer (helyettesítés):</b> \(t = x + 1\), \(x = t - 1\). Kifejtve \(2(t-1)^3 + 5(t-1)^2 + 3(t-1) + 1 = 2t^3 - t^2 - t + 1\). Ugyanazt kapjuk.</p>
-        <p><b>Mire jó ez?</b> Polinomnál a Taylor-polinom nem közelítés, hanem pontos egyenlőség, mert a maradéktag 0. A Taylor-polinom tehát „ugyanaz a polinom, más hatványok szerint írva”.</p>
       </div>
     </details>
   </article>
@@ -394,17 +353,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\left|A - T_{0,3}\left(f,\tfrac{3}{100}\right)\right| \le \frac{280}{81}\cdot\frac{1}{4!}\cdot\left(\frac{3}{100}\right)^4 = \frac76\cdot 10^{-7}.\]
         <p>Eredmény: <span class="ans">\(A \approx 0{,}990\,195\,\dot3\), hiba \(\le \frac76\cdot10^{-7}\)</span>. Az első 6 tizedesjegy (\(0{,}990195\)) pontos.</p>
         <div class="tip"><b>Megjegyzés a forrásról:</b> a gyakorlati anyag (b) részében a hibabecslésnél \(T_{3,0}\) szerepel, ez elírás, helyesen \(T_{0,3}\).</div>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A deriváltak mintázata.</b> \((1+x)^\alpha\) deriválásakor a kitevő lejön szorzónak, és eggyel csökken: \(-\frac13 \to -\frac43 \to -\frac73 \to -\frac{10}{3} \to -\frac{13}{3}\). Az együtthatók: \(-\frac13\), \(-\frac13\cdot(-\frac43) = \frac49\), \(\frac49\cdot(-\frac73) = -\frac{28}{27}\), \(-\frac{28}{27}\cdot(-\frac{10}{3}) = \frac{280}{81}\).</p>
-        <p><b>Miért \((1+\xi)^{-13/3} \lt 1\)?</b> Negatív kitevő esetén a függvény csökkenő, és \(1 + \xi \gt 1\). Ezért becsülhetjük a \(\xi\)-t nem ismerve is: a legrosszabb eset a \(\xi \to 0\).</p>
-        <p><b>Előjel (pontosítás).</b> Mivel \(f^{(4)} \gt 0\), a hiba <b>pozitív</b>: \(A \gt T_{0,3}\). Ezért \(0{,}990\,195\,333 \le A \le 0{,}990\,195\,450\). A pontos érték \(A = 0{,}990\,195\,447\dots\), tényleg ebben az intervallumban van.</p>
-        <p><b>Numerikus ellenőrzés (a):</b> \(x = 0{,}1\)-nél a tényleges hiba \(1{,}33\cdot10^{-5}\), a becslés \(1{,}44\cdot10^{-5}\). ✓</p>
-        <figure class="graph"><div id="g-o3"></div><figcaption><span class="lg">\(f(x) = (1+x)^{-1/3}\)</span><span class="lg tay">\(T_{0,3}(f,x)\)</span><span class="lg band">a [0; 0,1] intervallum</span></figcaption></figure>
-        <p class="note">A 0 közelében a két görbe szinte egybeesik, távolabb szétválnak: a Taylor-polinom csak a pont környezetében jó közelítés.</p>
       </div>
     </details>
   </article>
@@ -433,14 +381,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(0\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért a \(\frac{1}{\sin x}\) megy a nevezőbe?</b> Ha a \(\ln x\)-et vinnénk le (\(\frac{\sin x}{1/\ln x}\)), a nevező deriváltja \(-\frac{1}{x\ln^2 x}\) lenne, ami bonyolultabb. Általános szabály: a logaritmust hagyd a számlálóban, mert deriválva eltűnik.</p>
-        <p><b>Az átalakítás:</b> \(\frac{1/x}{-\cos x/\sin^2 x} = -\frac{\sin^2 x}{x\cos x}\), és ezt bontjuk két ismert határértékű tényezőre.</p>
-        <div class="tip">Rövidebben: \(\sin x\ln x = \frac{\sin x}{x}\cdot x\ln x \to 1\cdot 0 = 0\), a nevezetes \(\lim_{x\to0+0}x\ln x = 0\) határérték alapján.</div>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1b">
@@ -452,14 +392,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>\(x - x^2 \to -\infty\), így \(e^{x-x^2} \to 0\); \(x^2 - x + 1 \to +\infty\), így \(\ln(\dots) \to +\infty\). \(0\cdot\infty\) típus, törtként \(\frac{\infty}{\infty}\):</p>
         \[\lim_{x\to+\infty}\frac{\ln(x^2 - x + 1)}{e^{x^2 - x}} \overset{\text{L'H}}{=} \lim_{x\to+\infty}\frac{\frac{2x-1}{x^2-x+1}}{(2x-1)\,e^{x^2-x}} = \lim_{x\to+\infty}\frac{1}{(x^2-x+1)\,e^{x^2-x}} = 0.\]
         <p>(Az utolsó lépésben a nevező \(+\infty\cdot+\infty = +\infty\), ez nem kritikus.) Eredmény: <span class="ans">\(0\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Feltételek:</b> a nevező \(g(x) = e^{x^2-x}\), deriváltja \((2x-1)e^{x^2-x} \ne 0\), ha \(x \gt \frac12\). Mivel \(+\infty\)-ben vizsgálunk, ez elég.</p>
-        <p><b>A szép rész:</b> a számláló deriváltjában is, a nevezőében is ott van a \(2x - 1\) belső derivált, és kiesik.</p>
-        <p><b>Intuíció:</b> \(e^{-x^2}\) sokkal gyorsabban tart 0-hoz, mint ahogy bármilyen logaritmus a végtelenbe. Az exponenciális mindig „legyőzi” a logaritmust és a hatványokat.</p>
       </div>
     </details>
   </article>
@@ -478,14 +410,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(0\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az egyszerűsítés az első lépés után:</b> \(1 - \frac{1}{1+x^2} = \frac{x^2}{1+x^2}\), a nevező \(\arctg x + \frac{x}{1+x^2} = \frac{(1+x^2)\arctg x + x}{1+x^2}\). Az \((1+x^2)\) nevezők kiesnek, és egyszerűbb tört marad.</p>
-        <p><b>A második deriválás:</b> \(\big((1+x^2)\arctg x\big)' = 2x\arctg x + (1+x^2)\cdot\frac{1}{1+x^2} = 2x\arctg x + 1\), plusz az \(x\) deriváltja, 1.</p>
-        <p><b>Ellenőrzés Taylor-sorral:</b> \(\arctg x = x - \frac{x^3}{3} + \dots\), így \(x - \arctg x \approx \frac{x^3}{3}\), a nevező \(\approx x^2\), a hányados \(\approx \frac{x}{3} \to 0\). Numerikusan \(x = 10^{-4}\)-nél \(3{,}33\cdot10^{-5}\).</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1d">
@@ -498,14 +422,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\lim_{x\to0+0}\frac{\ln\cos x}{x^2} \overset{\text{L'H}}{=} \lim_{x\to0+0}\frac{\frac{-\sin x}{\cos x}}{2x} = -\frac12\lim_{x\to0+0}\frac{\sin x}{x}\cdot\frac{1}{\cos x} = -\frac12.\]
         <p>Mivel \(\exp\) folytonos: \(\lim = e^{-1/2}\).</p>
         <p>Eredmény: <span class="ans">\(e^{-1/2} = \dfrac{1}{\sqrt e} \approx 0{,}6065\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem 1?</b> Az alap 1-hez tart, de a kitevő végtelenhez, és a kettő „versenyez”. Mivel \(\cos x \approx 1 - \frac{x^2}{2}\), a kifejezés \(\approx \left(1 - \frac{x^2}{2}\right)^{1/x^2}\), ami az \(\left(1 + \frac{a}{n}\right)^n \to e^a\) mintára \(e^{-1/2}\).</p>
-        <p><b>Numerikus ellenőrzés:</b> \(x = 10^{-3}\)-nál \(0{,}606531\dots\), és \(e^{-1/2} = 0{,}606531\dots\)</p>
-        <div class="warn"><b>Tipikus hiba:</b> „az alap 1-hez tart, tehát a határérték 1”. Az \(1^\infty\) kritikus típus, mindig át kell írni \(e^{g\ln f}\) alakra.</div>
       </div>
     </details>
   </article>
@@ -525,16 +441,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>\((1+\xi)^{-8/3} \lt 1\) és \(x^3 \le \frac{1}{64}\), tehát</p>
         \[\left|f(x) - T_{0,2}(f,x)\right| \le \frac{10}{162}\cdot\frac{1}{64} = \frac{5}{5184} \approx 0{,}000965.\]
         <p>Eredmény: <span class="ans">\(T_{0,2} = 1 + \frac13x - \frac19x^2\), hiba \(\le \frac{5}{5184} \lt 10^{-3}\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Ugyanaz a recept, mint az órai 3. feladatban,</b> csak \(\alpha = \frac13\) és \(n = 2\). A maradéktaghoz a <b>harmadik</b> derivált kell (\(n + 1 = 3\)).</p>
-        <p><b>A deriváltak:</b> \(\frac13\), \(\frac13\cdot(-\frac23) = -\frac29\), \(-\frac29\cdot(-\frac53) = \frac{10}{27}\).</p>
-        <p><b>Numerikus ellenőrzés:</b> \(x = \frac14\)-nél \(f = \sqrt[3]{1{,}25} = 1{,}077217\), \(T_{0,2} = 1{,}076389\), a tényleges hiba \(0{,}000828 \le 0{,}000965\). ✓</p>
-        <p><b>Felhasználás:</b> ezzel például \(\sqrt[3]{1{,}25} \approx 1 + \frac{1}{12} - \frac{1}{144} = \frac{155}{144}\), legfeljebb \(10^{-3}\) hibával.</p>
-        <figure class="graph"><div id="g-h2"></div><figcaption><span class="lg">\(f(x) = \sqrt[3]{1+x}\)</span><span class="lg tay">\(T_{0,2}(f,x)\)</span><span class="lg band">a [0; 0,25] intervallum</span></figcaption></figure>
       </div>
     </details>
   </article>

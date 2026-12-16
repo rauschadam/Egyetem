@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -259,16 +264,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\dfrac32\ln 5 \approx 2{,}414\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért ez a helyettesítés?</b> A gond a köbgyök, ezért azt nevezzük el \(t\)-nek. Ekkor \(x - 2 = t^3\), és a nevező \(t^3 - t = t(t^2-1)\) lesz. Egyszerűsítés után \(\frac{f'}{f}\) alakú integrált kapunk.</p>
-        <p><b>Folytonosság:</b> \(t \in [2,4]\)-re \(t^3 - t \gt 0\), tehát a nevező nem nulla, és a logaritmusban sem kell abszolút érték, mert \(t^2 - 1 \ge 3\).</p>
-        <p><b>Rövidebb út a határok átírásával:</b> \(x = 10 \Rightarrow t = 2\), \(x = 66 \Rightarrow t = 4\), így</p>
-        \[\int_2^4\frac{3t}{t^2-1}\,dt = \frac32\big[\ln(t^2-1)\big]_2^4 = \frac32(\ln 15 - \ln 3).\]
-        <p><b>Becslés:</b> az integrandus \(x = 10\)-ben \(\frac16\), \(x = 66\)-ban \(\frac{1}{60}\), közben fogy; a hossz 56. Az integrál tehát \(\frac{56}{60} \approx 0{,}93\) és \(\frac{56}{6} \approx 9{,}3\) közé esik. A \(2{,}414\) ennek megfelel, és a numerikus integrálás is ennyit ad.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1b">
@@ -282,15 +277,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A Newton–Leibniz-formulával:</p>
         \[\int_1^e\frac{\sin(\ln x)}{x}\,dx = \big[-\cos(\ln x)\big]_1^e = -\cos(\ln e) + \cos(\ln 1) = 1 - \cos 1.\]
         <p>Eredmény: <span class="ans">\(1 - \cos 1 \approx 0{,}4597\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Felismerés:</b> a \(\frac1x\) tényező éppen a belső függvény (\(\ln x\)) deriváltja. Ilyenkor a külső függvény (\(\sin\)) primitív függvényét írjuk fel a belső függvénnyel: \(-\cos(\ln x)\).</p>
-        <p><b>Határok átírással:</b> \(u = \ln x\) mellett \(x = 1 \Rightarrow u = 0\), \(x = e \Rightarrow u = 1\), és \(\int_0^1\sin u\,du = [-\cos u]_0^1 = 1 - \cos 1\).</p>
-        <p><b>Ellenőrzés:</b> \(\big(-\cos(\ln x)\big)' = \sin(\ln x)\cdot\frac1x\). ✓ Az eredmény pozitív, mert \(\ln x \in [0,1]\)-re \(\sin(\ln x) \ge 0\).</p>
-        <p class="note">\(\cos 1\) itt 1 radián koszinusza, nem 1 fokéé.</p>
       </div>
     </details>
   </article>
@@ -308,14 +294,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\dfrac\pi3 \approx 1{,}0472\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Teljes négyzet:</b> \(x^2 + 4x + 5 = (x+2)^2 + 1\). A határok úgy vannak megválasztva, hogy \(x + 2\) éppen \(0\)-tól \(\sqrt3\)-ig fusson.</p>
-        <p><b>Nevezetes értékek:</b> \(\tg\frac\pi3 = \sqrt3\), ezért \(\arctg\sqrt3 = \frac\pi3\); \(\arctg 0 = 0\).</p>
-        <p><b>Becslés:</b> az integrandus \(1\)-ről \(\frac14\)-re csökken egy \(\sqrt3 \approx 1{,}73\) hosszú intervallumon, tehát az integrál \(0{,}43\) és \(1{,}73\) között van. \(\frac\pi3 \approx 1{,}047\) ✓.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1d">
@@ -331,14 +309,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A Newton–Leibniz-formulával:</p>
         \[\int_3^4\frac{dx}{x^2 - 3x + 2} = \Big[\ln\frac{x-2}{x-1}\Big]_3^4 = \ln\frac23 - \ln\frac12 = \ln\frac43.\]
         <p>Eredmény: <span class="ans">\(\ln\dfrac43 \approx 0{,}2877\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Abszolút érték:</b> általában \(\ln|x-2| - \ln|x-1|\), de \(x \gt 2\)-re mindkét kifejezés pozitív, így az abszolút érték elhagyható.</p>
-        <p><b>Behelyettesítéssel gyorsabb:</b> \(1 = A(x-1) + B(x-2)\); \(x = 2\): \(A = 1\); \(x = 1\): \(B = -1\).</p>
-        <p><b>Becslés:</b> az integrandus \(x = 3\)-ban \(\frac12\), \(x = 4\)-ben \(\frac16\). Az integrál a kettő között van, \(\ln\frac43 \approx 0{,}288\) ✓.</p>
       </div>
     </details>
   </article>
@@ -361,15 +331,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A Newton–Leibniz-formulával:</p>
         \[\int_0^\pi e^{-x}\cos^2 x\,dx = \Big[\frac{e^{-x}}{10}\big(2\sin(2x) - \cos(2x) - 5\big)\Big]_0^\pi = \frac{e^{-\pi}}{10}\cdot(-6) - \frac{1}{10}\cdot(-6) = \frac35\big(1 - e^{-\pi}\big).\]
         <p>Eredmény: <span class="ans">\(\dfrac35\big(1 - e^{-\pi}\big) \approx 0{,}5741\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért linearizálunk?</b> A \(\cos^2 x\) közvetlenül nehezen integrálható szorzatként; \(\cos(2x)\)-szel viszont az \(e^{-x}\cos(2x)\) a jól ismert „visszatérő” típus.</p>
-        <p><b>Visszatérő parciális integrálás:</b> kétszer parciálisan integrálunk, mindkétszer az exponenciális tényezőt integrálva. A második lépés után ugyanaz az \(I\) jelenik meg (\(-4\)-es szorzóval), és \(I\)-re egy egyenletet kapunk: \(5I = e^{-x}(2\sin 2x - \cos 2x)\).</p>
-        <p><b>Behelyettesítés:</b> \(\sin(2\pi) = \sin 0 = 0\), \(\cos(2\pi) = \cos 0 = 1\), tehát a zárójel mindkét végpontban \(-1 - 5 = -6\).</p>
-        <p><b>Becslés:</b> \(0 \le \cos^2 x \le 1\), és \(\int_0^\pi e^{-x}\,dx = 1 - e^{-\pi} \approx 0{,}957\). Az eredmény ennek \(\frac35\)-e, ami hihető: a \(\cos^2\) átlaga \(\frac12\), de az \(e^{-x}\) súly a 0 közelében nagy, ahol \(\cos^2 x \approx 1\).</p>
       </div>
     </details>
   </article>
@@ -396,15 +357,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(t(A) = 18\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért kell szétvágni?</b> A \(t(A) = \int(g - f)\) képlethez végig ugyanannak a görbének kell alul és felül lennie. \(x = -1\)-nél az alsó határ a parabola alsó ágáról átvált az egyenesre, ezért ott vágunk.</p>
-        <p><b>A primitív függvény:</b> \(\int(2x+6)^{1/2}\,dx = \frac{(2x+6)^{3/2}}{\frac32\cdot 2} = \frac13(2x+6)^{3/2}\) (lineáris belső függvény, a 2-vel osztani kell).</p>
-        <p><b>Ellenőrzés \(y\) szerinti integrálással:</b> a parabolát \(x = \frac{y^2 - 6}{2}\), az egyenest \(x = y + 1\) alakban írva minden \(y \in [-2,4]\)-re a parabola van balra, így egyetlen integrál elég:</p>
-        \[\int_{-2}^{4}\Big(y + 1 - \frac{y^2 - 6}{2}\Big)\,dy = \Big[-\frac{y^3}{6} + \frac{y^2}{2} + 4y\Big]_{-2}^{4} = \frac{40}{3} + \frac{14}{3} = 18. \;✓\]
-      </div>
-    </details>
   </article>
 
   <!-- 3. feladat -->
@@ -428,15 +380,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\((3\pi + 2) : (9\pi - 2) \approx 0{,}435\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért derékszög?</b> \(\overrightarrow{OP} = (2,2)\) és \(\overrightarrow{OQ} = (2,-2)\) skaláris szorzata \(4 - 4 = 0\). A két sugár \(+45°\)-os és \(-45°\)-os irányú.</p>
-        <p><b>Integrállal is megy:</b> \(t(A_2) = \int_2^{\sqrt8}2\sqrt{8 - x^2}\,dx\), de ehhez \(x = \sqrt8\sin t\) helyettesítés kellene; a geometriai út sokkal rövidebb. Numerikusan mindkettő \(2\pi - 4 \approx 2{,}283\).</p>
-        <p><b>A két rész:</b> \(t(A) \approx 7{,}617\) és \(t(K) - t(A) \approx 17{,}516\), összegük \(8\pi \approx 25{,}133\). ✓ A parabola tehát kb. \(30\%\)–\(70\%\) arányban vágja a körlapot.</p>
-        <p class="note">Az arány fordítva is megadható: \(\frac{9\pi - 2}{3\pi + 2} \approx 2{,}30\).</p>
-      </div>
-    </details>
   </article>
 
   <!-- 4. feladat -->
@@ -457,15 +400,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <figure class="graph"><div id="g-o4"></div><figcaption><span class="lg">\(y = \pm\sin^2 x\)</span><span class="lg band">a forgástest metszete az <i>xy</i>-síkkal</span></figcaption></figure>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A képlet:</b> az \(x\) helyen a test keresztmetszete \(f(x) = \sin^2 x\) sugarú körlap, területe \(\pi\sin^4 x\). A térfogat ezeknek az „integrálösszege”.</p>
-        <p><b>Linearizálás kétszer:</b> \(\sin^2 x = \frac{1 - \cos 2x}{2}\), majd a négyzetre emelésnél megjelenő \(\cos^2(2x)\)-re \(\frac{1 + \cos 4x}{2}\).</p>
-        <p><b>Behelyettesítés:</b> \(\sin(2\pi) = \sin(4\pi) = 0\), és \(0\)-ban minden tag nulla, így csak \(\frac38\pi\) marad.</p>
-        <p><b>Ellenőrzés:</b> a \(\sin^4\) átlaga egy perióduson \(\frac38\), tehát \(\int_0^\pi\sin^4 x\,dx = \frac{3\pi}{8}\) és \(V = \frac{3\pi^2}{8}\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <!-- 5. feladat -->
@@ -480,14 +414,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>továbbá \(f' \in C[2,5]\), azaz \(f \in C^1[2,5]\). Az ívhossz:</p>
         \[\ell = \int_2^5\sqrt{1 + [f'(x)]^2}\,dx = \int_2^5\sqrt{1 + x - 1}\,dx = \int_2^5 x^{1/2}\,dx = \Big[\frac{x^{3/2}}{3/2}\Big]_2^5 = \frac23\big(\sqrt{5^3} - \sqrt{2^3}\big).\]
         <p>Eredmény: <span class="ans">\(\ell = \dfrac23\big(5\sqrt5 - 2\sqrt2\big) \approx 5{,}568\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért ilyen a függvény?</b> Az ívhossz-feladatok többségében a \(\sqrt{1 + f'^2}\) nem integrálható elemien. Itt \(f'^2 = x - 1\), és az 1-gyel összeadva a gyök alatt csak \(x\) marad.</p>
-        <p><b>Végpontok:</b> \(f(2) = \frac23\), \(f(5) = \frac23\cdot 8 = \frac{16}{3}\).</p>
-        <p><b>Ellenőrzés:</b> az ív legalább olyan hosszú, mint a végpontokat összekötő húr: \(\sqrt{3^2 + (\frac{14}{3})^2} \approx 5{,}548 \le 5{,}568\). ✓ A kis különbség azért van, mert a görbe \([2,5]\)-en alig hajlik.</p>
       </div>
     </details>
   </article>
@@ -507,15 +433,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Mivel \(f \in C[0,1] \Rightarrow f \in R[0,1]\), a tétel szerint</p>
         \[\lim_{n\to+\infty}s_n = \int_0^1\frac{dx}{1+x} = \big[\ln(1+x)\big]_0^1 = \ln 2 - \ln 1 = \ln 2.\]
         <p>Eredmény: <span class="ans">\(\lim s_n = \ln 2\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Hogyan ismerjük fel?</b> \(n\) darab tag van, és mindegyik nevezője \(n\)-nel arányos (\(n + k\)). Kiemelve \(\frac1n\)-et, a maradék csak \(\frac kn\)-től függ: ez lesz \(f\big(\frac kn\big)\).</p>
-        <p><b>Felosztás és közbülső helyek:</b> \([0,1]\)-et \(n\) egyenlő részre osztjuk, mindegyik \(\frac1n\) hosszú, és \(f\)-et a részintervallumok jobb végpontjában (\(\frac kn\)) vesszük.</p>
-        <p><b>Egy elemi becslés is ugyanezt adja:</b> \(f\) szigorúan fogy, így a jobb végpontos összeg alsó, a bal végpontos felső közelítés: \(s_n \lt \ln 2 \lt s_n + \frac1n\big(f(0) - f(1)\big) = s_n + \frac{1}{2n}\). Innen a rendőr-elvvel is \(s_n \to \ln 2\).</p>
-        <p><b>Numerikusan:</b> \(s_{10} \approx 0{,}6688\), \(s_{100} \approx 0{,}6907\), \(\ln 2 \approx 0{,}6931\). A különbség kb. \(\frac{1}{4n}\).</p>
       </div>
     </details>
   </article>
@@ -548,15 +465,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\dfrac{e^\pi + 1}{2} \approx 12{,}070\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért tér vissza?</b> \(\sin\) kétszeri deriválása \(-\sin\), az \(e^x\) pedig önmaga. Két lépés után az eredeti integrál jelenik meg \(-1\)-szeres szorzóval, és egyenletet kapunk rá.</p>
-        <p><b>Figyelj:</b> mindkét lépésben ugyanazt a tényezőt (itt \(e^x\)-et) kell integrálni, különben visszajutunk a kiindulási alakhoz, és \(0 = 0\) jön ki.</p>
-        <p><b>Ellenőrzés:</b> \(\Big(\frac{e^x(\sin x - \cos x)}{2}\Big)' = \frac{e^x(\sin x - \cos x) + e^x(\cos x + \sin x)}{2} = e^x\sin x\). ✓</p>
-        <p><b>Becslés:</b> \([0,\pi]\)-en \(\sin x \ge 0\), az \(e^x\) pedig \(\pi\) közelében már \(\approx 23\), tehát a nagyságrend (\(\approx 12\)) hihető.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1b">
@@ -570,15 +478,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A Newton–Leibniz-formulával:</p>
         \[\int_0^{\pi/2}\sin^3 x\,dx = \Big[-\cos x + \frac{\cos^3 x}{3}\Big]_0^{\pi/2} = (0 + 0) - \Big(-1 + \frac13\Big) = \frac23.\]
         <p>Eredmény: <span class="ans">\(\dfrac23\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Páratlan kitevő:</b> ha \(\sin\) páratlan hatványon áll, egyet leválasztunk, a maradék páros hatványt \(\cos\)-szal fejezzük ki, és \(f^\alpha f'\) alakot kapunk (\(f = \cos x\), \(f' = -\sin x\)).</p>
-        <p><b>Előjel:</b> \(\int\cos^2 x\cdot(-\sin x)\,dx = \frac{\cos^3 x}{3}\), ezért \(-\int\cos^2 x\sin x\,dx = +\frac{\cos^3 x}{3}\).</p>
-        <p><b>Ellenőrzés:</b> \(\big(-\cos x + \frac{\cos^3 x}{3}\big)' = \sin x - \cos^2 x\sin x = \sin x(1 - \cos^2 x) = \sin^3 x\). ✓ Az eredmény kisebb, mint \(\int_0^{\pi/2}\sin x\,dx = 1\), ahogy kell, mert \(0 \le \sin^3 x \le \sin x\).</p>
-        <p class="note">Linearizálással is megy: \(\sin^3 x = \frac{3\sin x - \sin 3x}{4}\), és \(\int_0^{\pi/2} = \frac{3 - \frac13}{4} = \frac23\).</p>
       </div>
     </details>
   </article>
@@ -603,15 +502,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(t = \dfrac52\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Melyik a gyök?</b> Az összevont anyagban a gyökjel csak az \(x\)-et fedi, tehát \(y = \sqrt x + 1\) (és nem \(\sqrt{x+1}\)). Ezzel szépek a metszéspontok; \(\sqrt{x+1}\)-gyel \(\frac{7 - \sqrt{17}}{2}\) jönne ki.</p>
-        <p><b>Melyik a korlátos síkidom?</b> A három görbe és az \(y\)-tengely egy négyszögszerű tartományt zár közre, csúcsai \((0,0)\), \((0,1)\), \((1,2)\), \((2,1)\). (A \(\sqrt x + 1\) és \(\frac{x^2}{4}\) még \(x \approx 3{,}37\)-nél is metszi egymást, de az ott keletkező kis tartományt nem határolja az \(x = 0\) egyenes.)</p>
-        <p><b>Sorrend-ellenőrzés:</b> \([0,1]\)-en pl. \(x = \frac14\): \(\sqrt x + 1 = 1{,}5 \lt 3 - x = 2{,}75\), tehát tényleg \(\sqrt x + 1\) van felül; \([1,2]\)-n \(x = 1{,}5\): \(3 - x = 1{,}5 \lt \sqrt{1{,}5} + 1 \approx 2{,}22\).</p>
-        <p><b>Másképp:</b> a felső határ alatti terület mínusz a parabola alatti terület: \(\int_0^1(\sqrt x + 1)\,dx + \int_1^2(3 - x)\,dx - \int_0^2\frac{x^2}{4}\,dx = \frac53 + \frac32 - \frac23 = \frac52\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h3">
@@ -628,15 +518,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A Newton–Leibniz-formulával:</p>
         \[V = \pi\Big[\frac{e^{2x}}{5}(2\sin x - \cos x)\Big]_0^\pi = \pi\Big(\frac{e^{2\pi}}{5}\cdot 1 - \frac15\cdot(-1)\Big) = \frac{\pi\big(e^{2\pi} + 1\big)}{5}.\]
         <p>Eredmény: <span class="ans">\(V = \dfrac{\pi\big(e^{2\pi} + 1\big)}{5} \approx 337{,}09\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A gyök eltűnik:</b> a térfogatképletben \(f^2\) áll, így \(\big(\sqrt{\sin x}\,e^x\big)^2 = \sin x\cdot e^{2x}\). Ezért adták meg a függvényt gyökkel: a négyzetre emelés után kényelmes integrandus marad.</p>
-        <p><b>Értelmezési tartomány:</b> \(\sqrt{\sin x}\) csak ott értelmes, ahol \(\sin x \ge 0\); a \([0,\pi]\) éppen ilyen.</p>
-        <p><b>Ellenőrzés:</b> \(\Big(\frac{e^{2x}}{5}(2\sin x - \cos x)\Big)' = \frac{e^{2x}}{5}\big(4\sin x - 2\cos x + 2\cos x + \sin x\big) = e^{2x}\sin x\). ✓</p>
-        <p><b>Nagyságrend:</b> \(e^{2\pi} \approx 535{,}5\), így \(V \approx \pi\cdot 107{,}3 \approx 337\). A test \(x = \pi\) közelében nagyon kiszélesedik (\(f\) maximuma \(\approx 15{,}4\) körül van), ezért ilyen nagy a térfogat.</p>
       </div>
     </details>
   </article>

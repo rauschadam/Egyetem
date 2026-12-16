@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -216,7 +221,7 @@ svg .bd2 { fill: var(--ok); opacity: .22; }
   </div>
   <span class="label">Analízis II. · 2. zárthelyi minta · 2021. december 10.</span>
   <h1>A 2. ZH mintája kidolgozva</h1>
-  <p class="sub">A 2021-es 2. ZH öt feladata: primitív függvény parciális törtekkel, \(e^x\)-es helyettesítés, határozott integrál, terület és forgástest térfogata. A megoldások a feladatlap hivatalos megoldását követik, a „Részletes magyarázat” lépésenként elmondja, mit miért csinálunk. Előbb próbáld meg magad, és csak utána nyisd le a megoldást.</p>
+  <p class="sub">A 2021-es 2. ZH öt feladata: primitív függvény parciális törtekkel, \(e^x\)-es helyettesítés, határozott integrál, terület és forgástest térfogata. A megoldások a feladatlap hivatalos megoldását követik. Előbb próbáld meg magad, és csak utána nyisd le a megoldást.</p>
   <div class="facts">
     <div class="fact"><span class="label">Feladat</span><b>5</b></div>
     <div class="fact"><span class="label">Összpontszám</span><b>50 pont</b></div>
@@ -264,19 +269,6 @@ svg .bd2 { fill: var(--ok); opacity: .22; }
         <p>Eredmény: <span class="ans">\(\Big\{\,\ln\!\Big(\dfrac{x-1}{x}\Big) + c \;\Big|\; c \in \R\Big\}\quad (x \lt 0)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Mit kérdez a feladat?</b> A „primitív függvények halmaza” a határozatlan integrál: egy primitív függvény és hozzá egy tetszőleges \(c\) konstans. A válaszban szerepeljen a \(+\,c\), \(c \in \R\), és az intervallum is.</p>
-        <p><b>1. lépés: mindig nézd meg, lehet-e egyszerűsíteni.</b> A nevező \(x(x-1)^2\), a számlálóban pedig \((x-1)\) áll. Egyszerűsítés után csak egy egyszerű \(\frac{1}{x(x-1)}\) tört marad. Ha ezt kihagyod, a \(\frac{A}{x} + \frac{B}{x-1} + \frac{C}{(x-1)^2}\) bontással is célba érsz, csak sokkal több számolással (ott \(C = 0\) jönne ki).</p>
-        <p><b>2. lépés: a bontás.</b> A hivatalos megoldás trükkje: a számláló \(1 = x - (x-1)\), így a tört rögtön két részre esik. A szokásos módszerrel ugyanez jön ki:</p>
-        \[\frac{1}{x(x-1)} = \frac{A}{x} + \frac{B}{x-1} \;\Longrightarrow\; 1 = A(x-1) + Bx \;\Longrightarrow\; x = 0:\ A = -1,\quad x = 1:\ B = 1.\]
-        <p><b>3. lépés: a logaritmus negatív intervallumon.</b> \(\int\frac{1}{x}\,dx = \ln|x|\). Mivel itt \(x \lt 0\), ez \(\ln(-x)\). Ugyanígy \(x - 1 \lt 0\), tehát \(\ln|x-1| = \ln(1-x)\). Ha \(\ln x\)-et írnál, az a negatív számokon nincs is értelmezve.</p>
-        <p><b>4. lépés: összevonás.</b> \(\ln(1-x) - \ln(-x) = \ln\frac{1-x}{-x} = \ln\frac{x-1}{x}\). Ez \(x \lt 0\)-ra értelmes, mert \(\frac{x-1}{x} \gt 0\).</p>
-        <p><b>Ellenőrzés deriválással:</b></p>
-        \[\Big(\ln(1-x) - \ln(-x)\Big)' = \frac{-1}{1-x} - \frac{-1}{-x} = \frac{1}{x-1} - \frac{1}{x} = \frac{1}{x(x-1)}. \;✓\]
-      </div>
-    </details>
   </article>
 
   <!-- 2. feladat -->
@@ -300,21 +292,6 @@ svg .bd2 { fill: var(--ok); opacity: .22; }
         <p>Eredmény: <span class="ans">\(\ln\big(e^{2x} + 2e^x + 3\big) + \dfrac{1}{\sqrt2}\arctg\dfrac{e^x + 1}{\sqrt2} + c\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Felismerés.</b> Minden \(x\)-es tag \(e^x\)-en keresztül szerepel (\(e^{2x} = (e^x)^2\)). Ilyenkor a \(t = e^x\) helyettesítés működik: racionális törtfüggvényt kapunk \(t\)-ben.</p>
-        <p><b>A \(dx\) átírása.</b> \(x = \ln t\), ezért \(dx = \frac{1}{t}\,dt\). Ez a \(\frac1t\) szorzó a második helyettesítési szabály \(\varphi'(t)\) tényezője. Ha kihagyod, hibás lesz az eredmény. Itt szerencsére egyszerűsít: \(\frac{2t^2 + 3t}{t} = 2t + 3\).</p>
-        <p><b>A tört szétbontása.</b> A nevező deriváltja \(2t + 2\), a számláló \(2t + 3 = (2t + 2) + 1\). Így két rész marad:</p>
-        <ul>
-          <li>\(\displaystyle\int\frac{2t + 2}{t^2 + 2t + 3}\,dt = \ln\big(t^2 + 2t + 3\big)\), mert ez \(\frac{f'}{f}\) alakú. Abszolút érték nem kell, mert \(t^2 + 2t + 3 = (t+1)^2 + 2 \gt 0\).</li>
-          <li>\(\displaystyle\int\frac{1}{(t+1)^2 + 2}\,dt\): a nevezőnek nincs valós gyöke (a diszkrimináns \(4 - 12 \lt 0\)), ezért teljes négyzetté alakítunk, és arctg-re vezetjük vissza.</li>
-        </ul>
-        <p><b>Az arctg-es rész.</b> A 2-t kiemelve \(\frac{1}{(t+1)^2 + 2} = \frac12\cdot\frac{1}{u^2 + 1}\), ahol \(u = \frac{t+1}{\sqrt2}\). A belső függvény lineáris, deriváltja \(\frac{1}{\sqrt2}\), ezért integráláskor \(\sqrt2\)-vel szorzunk:</p>
-        \[\int\frac{1}{\Big(\frac{t+1}{\sqrt2}\Big)^2 + 1}\,dt = \sqrt2\,\arctg\frac{t+1}{\sqrt2}, \qquad \frac12\cdot\sqrt2 = \frac{1}{\sqrt2}.\]
-        <p><b>Ne felejtsd el a visszahelyettesítést!</b> A végeredményben \(t\) helyére \(e^x\) kerül, így \(t^2 = e^{2x}\).</p>
-      </div>
-    </details>
   </article>
 
   <!-- 3. feladat -->
@@ -336,16 +313,6 @@ svg .bd2 { fill: var(--ok); opacity: .22; }
         <p><b>2. módszer (\(f^\alpha f'\) alak).</b> Minden \(x \in [1, e]\) esetén \(\frac{1 + \ln x}{x} = \frac1x + \ln x\cdot\frac1x\), ezért</p>
         \[\int_1^e\Big(\frac1x + \ln x\cdot\frac1x\Big)\,dx = \Big[\ln x + \frac{\ln^2 x}{2}\Big]_1^e = \ln e + \frac{\ln^2 e}{2} - \ln 1 - \frac{\ln^2 1}{2} = 1 + \frac12 - 0 - 0 = \frac32.\]
         <p>Eredmény: <span class="ans">\(\displaystyle\int_1^e\frac{1 + \ln x}{x}\,dx = \frac32\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az „indokolja meg” rész.</b> Egy mondat elég, de pontot ér: <i>„\(f\) folytonos \([1, e]\)-n, és folytonos függvény integrálható.”</i> Ez a 7. tétel (\(C[a,b] \subset R[a,b]\)). Ne hagyd ki, mert ez a feladat külön kérdése.</p>
-        <p><b>Mit kell észrevenni?</b> \(\frac1x\) éppen \(\ln x\) deriváltja. Az integrandus tehát \((1 + \ln x)\cdot(1 + \ln x)'\) alakú, vagyis \(g\cdot g'\), és ennek primitív függvénye \(\frac{g^2}{2}\).</p>
-        <p><b>1. módszer: a határok is változnak.</b> A határozott integrálra vonatkozó helyettesítési szabály (12. tétel): \(\int_\alpha^\beta(h \circ \varphi)\cdot\varphi' = \int_{\varphi(\alpha)}^{\varphi(\beta)} h\). Az új határok \(\varphi(1) = 1 + \ln 1 = 1\) és \(\varphi(e) = 1 + \ln e = 2\). Ha a régi határokkal (\(1\) és \(e\)) integrálnál \(u\) szerint, rossz eredményt kapnál.</p>
-        <p><b>2. módszer: határcsere nélkül.</b> \(\ln x\cdot\frac1x = \ln x\cdot(\ln x)'\), ennek primitív függvénye \(\frac{\ln^2 x}{2}\). Így közvetlenül a Newton–Leibniz-formula alkalmazható. Ugyanígy működik egyben is: \(\int\frac{1 + \ln x}{x}\,dx = \frac{(1 + \ln x)^2}{2}\), és \(\big[\frac{(1 + \ln x)^2}{2}\big]_1^e = \frac42 - \frac12 = \frac32\).</p>
-        <p><b>Gyakori hiba:</b> \(\ln^2 e\) nem \(2\), hanem \((\ln e)^2 = 1\).</p>
       </div>
     </details>
   </article>
@@ -372,22 +339,6 @@ svg .bd2 { fill: var(--ok); opacity: .22; }
         <p>Eredmény: <span class="ans">\(t(S) = \dfrac{5}{12},\quad t(T) = \dfrac{11}{12}\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Rajzolj!</b> A feladat nehézsége az, hogy lássuk, melyik görbe határolja a részeket alul és felül. A rajz nélkül könnyű elrontani.</p>
-        <p><b>Hol kell szétvágni?</b> A \(t = \int(\text{felső} - \text{alsó})\) képlethez egy darabon belül mindig ugyanannak a görbének kell felül, illetve alul lennie. Az \(y = 1\) egyenes két helyen „vált”:</p>
-        <ul>
-          <li>\(x = \frac12\)-nél: itt metszi az \(y = 2x\) egyenest (\(2x = 1\)). Ettől balra az \(S\) rész tetején az \(y = 2x\) egyenes van, jobbra az \(y = 1\).</li>
-          <li>\(x = 1\)-nél: itt metszi a parabolát (\(x^2 = 1\), \(x \ge 0\)). Ettől balra a \(T\) rész alján az \(y = 1\) van, jobbra a parabola.</li>
-        </ul>
-        <p><b>Ellenőrzés:</b> a két rész együtt az egész közrezárt tartomány, ezért</p>
-        \[t(S) + t(T) = \frac{5}{12} + \frac{11}{12} = \frac43 = \int_0^2(2x - x^2)\,dx = 4 - \frac83. \;✓\]
-        <p><b>Gyorsabb út: integrálás \(y\) szerint.</b> \(x\)-et kifejezve a parabola \(x = \sqrt y\), az egyenes \(x = \frac y2\). Minden \(y \in [0, 4]\)-re a parabola van jobbra, így szétvágás nélkül, egy-egy integrállal:</p>
-        \[t(S) = \int_0^1\Big(\sqrt y - \frac y2\Big)\,dy = \Big[\frac23 y^{3/2} - \frac{y^2}{4}\Big]_0^1 = \frac23 - \frac14 = \frac5{12},\]
-        \[t(T) = \int_1^4\Big(\sqrt y - \frac y2\Big)\,dy = \frac23(8 - 1) - \frac{16 - 1}{4} = \frac{14}{3} - \frac{15}{4} = \frac{11}{12}. \;✓\]
-      </div>
-    </details>
   </article>
 
   <!-- 5. feladat -->
@@ -405,21 +356,6 @@ svg .bd2 { fill: var(--ok); opacity: .22; }
         \[= \frac{\pi^2 + 4}{8} + \frac12 + 0 - 0 + \Big[\frac{\cos(2x)}{4}\Big]_0^{\pi/2} = \frac{\pi^2 + 4}{8} + \frac12 - \frac14 - \frac14 = \frac{\pi^2 + 4}{8}.\]
         <figure class="graph"><div id="g-f5"></div><figcaption><span class="lg">\(y = \pm f(x)\)</span><span class="lg band">a forgástest metszete az <i>xy</i>-síkkal</span></figcaption></figure>
         <p>Eredmény: <span class="ans">\(V = \dfrac{\pi\,(\pi^2 + 4)}{8} \approx 5{,}447\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A képlet.</b> Ha \(f \ge 0\) folytonos \([a, b]\)-n, a grafikon \(x\)-tengely körüli megforgatásával kapott test térfogata \(V = \pi\int_a^b f^2(x)\,dx\). Minden \(x\)-nél a metszet egy \(f(x)\) sugarú kör, amelynek területe \(\pi f^2(x)\).</p>
-        <p><b>A gyök eltűnik.</b> Ezért van a feladatban gyök: négyzetre emelve \(f^2 = (x^2 + 1)\sin(2x)\). Ez \([0, \frac\pi2]\)-n nemnegatív, mert ott \(2x \in [0, \pi]\), így \(\sin(2x) \ge 0\), tehát \(f\) értelmes.</p>
-        <p><b>Első parciális integrálás.</b> A polinomot deriváljuk, mert így csökken a fokszáma: \(u = x^2 + 1\), \(v' = \sin(2x)\), azaz \(u' = 2x\), \(v = -\frac{\cos(2x)}{2}\).</p>
-        \[\int(x^2 + 1)\sin(2x)\,dx = -\frac{(x^2 + 1)\cos(2x)}{2} + \int 2x\cdot\frac{\cos(2x)}{2}\,dx = -\frac{(x^2 + 1)\cos(2x)}{2} + \int x\cos(2x)\,dx.\]
-        <p><b>A határokba helyettesítés.</b> \(\cos\pi = -1\) és \(\cos 0 = 1\):</p>
-        \[\Big[-\frac{(x^2 + 1)\cos(2x)}{2}\Big]_0^{\pi/2} = -\frac{(\frac{\pi^2}{4} + 1)(-1)}{2} - \Big(-\frac{1\cdot 1}{2}\Big) = \frac{\pi^2 + 4}{8} + \frac12.\]
-        <p><b>Második parciális integrálás.</b> \(u = x\), \(v' = \cos(2x)\), azaz \(u' = 1\), \(v = \frac{\sin(2x)}{2}\). A határokon \(\sin\pi = \sin 0 = 0\), ezért az első tag 0, a maradék pedig:</p>
-        \[-\int_0^{\pi/2}\frac{\sin(2x)}{2}\,dx = \Big[\frac{\cos(2x)}{4}\Big]_0^{\pi/2} = -\frac14 - \frac14 = -\frac12.\]
-        <p>A \(+\frac12\) és a \(-\frac12\) kiejti egymást, így \(\frac{V}{\pi} = \frac{\pi^2 + 4}{8}\).</p>
-        <p><b>Gyakori hibák:</b> a végén elmarad a \(\pi\)-vel való szorzás (a hivatalos megoldás is \(\frac{V}{\pi}\)-t számolja, a térfogat \(\pi\)-szer ennyi); \(\sin(2x)\) integráljánál elmarad az \(\frac12\)-es szorzó; \(\cos\pi\) előjele.</p>
       </div>
     </details>
   </article>

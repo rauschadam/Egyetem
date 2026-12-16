@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programozáselmélet · 2. minta ZH kidolgozva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']],
+      macros: {
+        N: '\\mathbb{N}', Z: '\\mathbb{Z}', R: '\\mathbb{R}', LL: '\\mathbb{L}',
+        D: '\\mathcal{D}', fail: '\\mathit{fail}', lf: '\\mathit{lf}',
+        sgn: '\\operatorname{sgn}', prim: '\\operatorname{prim}', perm: '\\operatorname{perm}', sorted: '\\operatorname{sorted}',
+        igaz: '\\mathit{igaz}', hamis: '\\mathit{hamis}', SKIP: '\\mathit{SKIP}', ABORT: '\\mathit{ABORT}',
+        lnko: '\\operatorname{lnko}', kw: ['\\textbf{#1}', 1],
+        sq: ['\\langle #1 \\rangle', 1]
+      }
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+/* Layout: same exam-paper look as the other prep pages, in the Programozáselmélet violet; each task = statement + folded solution */
+:root {
+  --paper: #f5f7fa;
+  --grid: rgba(107, 70, 193, 0.06);
+  --card: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6574;
+  --rule: #d7dde6;
+  --accent: #6b46c1;
+  --accent-soft: #efe9fb;
+  --mark: #b8352a;
+  --mark-soft: #fbe9e6;
+  --ok: #2c7a4b;
+  --ok-soft: #e3f3e9;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-label: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f141b; --grid: rgba(196, 167, 255, 0.05); --card: #161c25; --ink: #e5e9f0; --muted: #9aa5b5;
+    --rule: #2a3442; --accent: #c4a7ff; --accent-soft: #261f3d; --mark: #ff8b7b; --mark-soft: #3a1f1c;
+    --ok: #74d39c; --ok-soft: #173225; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f141b; --grid: rgba(196, 167, 255, 0.05); --card: #161c25; --ink: #e5e9f0; --muted: #9aa5b5;
+  --rule: #2a3442; --accent: #c4a7ff; --accent-soft: #261f3d; --mark: #ff8b7b; --mark-soft: #3a1f1c;
+  --ok: #74d39c; --ok-soft: #173225; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 80px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+.label { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: 6px 0 !important; min-width: 0; max-width: 100%; }
+
+/* back to subject page */
+.back { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--ink); text-decoration: none; font-family: var(--f-display); font-weight: 700; font-size: 1.02rem; line-height: 1; white-space: nowrap; transition: background .15s, color .15s; }
+.back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
+.back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
+.back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
+
+header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
+.hero .sub { color: var(--muted); max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.fact { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; min-width: 120px; }
+.fact b { font-family: var(--f-display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+
+nav.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin-inline: -16px; padding-inline: 16px; }
+nav.bar ul { list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+nav.bar a { display: block; white-space: nowrap; text-decoration: none; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink); padding: 6px 10px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); }
+nav.bar .lbl { align-self: center; margin-left: 8px; font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+nav.bar a:hover, nav.bar a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+section { padding-top: 44px; display: grid; gap: 16px; scroll-margin-top: 56px; }
+.section-head { display: grid; gap: 6px; }
+.section-head p { color: var(--muted); max-width: 66ch; }
+.taskgroup { display: grid; gap: 12px; }
+.sub-head { font-family: var(--f-label); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding-top: 10px; }
+
+/* tasks */
+.task { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; scroll-margin-top: 60px; }
+.task-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.task-head .no { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; }
+.task-head .kind { margin-left: auto; font-family: var(--f-label); font-size: 0.72rem; padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.task-head .kind.quiz { background: var(--ok-soft); color: var(--ok); }
+.task-head .kind.fog { background: var(--accent); color: var(--card); }
+
+/* concept card: a definition written on the sheet, shown open, separate from the tasks */
+.concept { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 6px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.concept .body { display: grid; gap: 6px; max-width: 76ch; min-width: 0; font-size: 0.97rem; }
+.concept .body ul { margin: 0; padding-left: 20px; display: grid; gap: 3px; }
+.concept .body p, .concept .body li { overflow-x: auto; overflow-y: hidden; }
+.stmt { display: grid; gap: 8px; max-width: 72ch; min-width: 0; }
+details { border-top: 1px dashed var(--rule); padding-top: 8px; min-width: 0; }
+summary { cursor: pointer; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); list-style: none; display: inline-flex; gap: 8px; align-items: center; padding: 4px 0; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.8rem; }
+details[open] > summary::before { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 6px; max-width: 76ch; min-width: 0; }
+.sol ol, .sol ul, .stmt ol, .stmt ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+.sol p, .sol li, .stmt p, .stmt li, .tip, .warn, .own { overflow-x: auto; overflow-y: hidden; }
+/* numbered lists: own counters, because the scrollable list items would clip the built-in markers */
+.stmt ol, .sol ol, .concept ol { list-style: none; counter-reset: n; margin: 0; padding-left: 2px; display: grid; gap: 4px; }
+.stmt ol > li, .sol ol > li, .concept ol > li { counter-increment: n; position: relative; padding-left: 1.9em; }
+ol > li::before { content: counter(n) "."; position: absolute; left: 0; color: var(--accent); }
+ol[type="a"] > li::before { content: counter(n, lower-alpha) ")"; }
+ol[type="i"] > li::before { content: counter(n, lower-roman) ")"; }
+.ans { display: inline-block; background: var(--ok-soft); color: var(--ok); font-weight: 600; padding: 1px 9px; border-radius: 4px; }
+.warn { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
+.tip { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 4px 4px 0; font-size: 0.95rem; }
+.own { border: 1px dashed var(--ok); padding: 8px 12px; border-radius: 4px; font-size: 0.95rem; }
+.own > b:first-child, .tip > b:first-child, .warn > b:first-child { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 2px; }
+.own > b:first-child { color: var(--ok); }
+
+.tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+
+/* struktogram (Nassi–Shneiderman) */
+.sgrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.sgwrap { max-width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, auto); gap: 4px; justify-items: start; }
+.sgwrap > .label { color: var(--accent); }
+.stmt > .sg, .sol > .sg { justify-self: start; }
+.sg { display: inline-grid; min-width: 210px; max-width: 100%; overflow-x: auto; scrollbar-width: thin; border: 1.5px solid var(--ink); background: var(--card); font-size: 0.98rem; }
+.sg > * + * { border-top: 1.5px solid var(--ink); }
+.st { padding: 6px 14px; text-align: center; }
+/* ciklus: the condition and the left strip form one L-shaped area, only the body is framed (top + left) */
+.loop > .cond { padding: 6px 14px; text-align: center; }
+.loop > .body { margin-left: 26px; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); display: grid; }
+.loop > .body > * + * { border-top: 1.5px solid var(--ink); }
+/* elágazás: one condition, corner triangles marked T (left = true branch) and F (right = false branch) */
+.ifh { display: grid; grid-template-columns: 30px 1fr 30px; border-bottom: 1.5px solid var(--ink); }
+.ifh > .c { padding: 6px 4px; text-align: center; }
+.ifh > .t, .ifh > .f { display: flex; align-items: flex-end; padding: 0 4px 3px; font-family: var(--f-label); font-size: 0.7rem; font-weight: 500; line-height: 1; }
+.ifh > .t { justify-content: flex-start; background: linear-gradient(to top right, transparent calc(50% - 0.75px), var(--ink) 50%, transparent calc(50% + 0.75px)); }
+.ifh > .f { justify-content: flex-end; background: linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--ink) 50%, transparent calc(50% + 0.75px)); }
+.ifb { display: grid; grid-template-columns: 1fr 1fr; }
+.ifb > * + * { border-left: 1.5px solid var(--ink); }
+
+/* többágú elágazás: every branch carries its own condition, slash in the corner as on the board */
+.mif { display: grid; grid-auto-flow: column; }
+.mif > .br { display: grid; align-content: start; }
+.mif > .br + .br { border-left: 1.5px solid var(--ink); }
+.mif .g { padding: 6px 14px 6px 24px; text-align: center; border-bottom: 1.5px solid var(--ink); background: linear-gradient(to top right, transparent calc(50% - 0.75px), var(--ink) 50%, transparent calc(50% + 0.75px)) left / 20px 100% no-repeat; }
+.mif .st + .st { border-top: 1.5px solid var(--ink); }
+/* párhuzamos blokk: double line above, below and between the branches */
+.par { display: grid; grid-auto-flow: column; border-block: 5px double var(--ink); }
+.sg > .par:first-child { border-top-width: 5px; }
+.par > .col { display: grid; align-content: start; }
+.par > .col + .col { border-left: 5px double var(--ink); }
+.par > .col > * + * { border-top: 1.5px solid var(--ink); }
+/* await: the guard sits under an arc */
+.aw > .arc { margin-top: 4px; padding: 9px 28px 4px; text-align: center; border-top: 1.5px solid var(--ink); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.aw > .st { border-top: 1.5px solid var(--ink); }
+.own .sol { padding-top: 0; }
+
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 520px) { body { font-size: 1rem; } .task { padding: 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <a class="back" href="../../index.html#/progelm"><span class="arr" aria-hidden="true">←</span>Vissza: Programozáselmélet</a>
+  <span class="label">Programozáselmélet · 2. ZH · minta</span>
+  <h1>2. minta ZH kidolgozva</h1>
+  <p class="sub">A 13. gyakorlaton átvett minta ZH három feladata. Előbb oldd meg magad, utána nyisd le a megoldást. Amit a jegyzet nem fejt ki, az <b>saját kidolgozás</b>, és ezt jelöltem.</p>
+  <div class="facts">
+    <div class="fact"><span class="label">Feladat</span><b>3</b></div>
+    <div class="fact"><span class="label">Összpontszám</span><b>60</b></div>
+    <div class="fact"><span class="label">Témák</span><b>7–12. gyak</b></div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Feladatok">
+  <ul>
+    <li><a class="nav-back" href="../../index.html#/progelm" aria-label="Vissza: Programozáselmélet">← PROG ELM</a></li>
+    <li><a href="#zh1">1. feladat</a></li>
+    <li><a href="#zh2">2. feladat</a></li>
+    <li><a href="#zh3">3. feladat</a></li>
+  </ul>
+</nav>
+
+<!-- ======================= 1. FELADAT ======================= -->
+<section id="zh1">
+  <div class="section-head">
+    <span class="label">1. feladat · 42 pont</span>
+    <h2>Maximumkiválasztás levezetése</h2>
+    <p>Szekvencia → ciklus → elágazás, mint a <a href="gyakorlatok.html#gy10">10. gyakorlat</a> feladataiban.</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="task">
+    <div class="task-head"><span class="no">1. feladat</span><span class="kind">42 pont</span></div>
+    <div class="stmt">\[\begin{aligned} A &= (x:\Z^n,\ max:\Z) \qquad B = (x':\Z^n) \qquad Q = (x = x' \wedge n \geq 1) \\ R &= \big(Q \wedge (\forall k \in [1..n] : x[k] \leq max) \wedge (\exists j \in [1..n] : max = x[j])\big) \end{aligned}\]
+<p>Bizonyítsd be, hogy a fenti feladatot megoldja a következő \(S\) program! (\(i:\N\) segédváltozó, az \(x\) tömböt 1-től \(n\)-ig indexeljük.)</p>
+<div class="sg"><div class="st">\(i, max := 2,\ x[1]\)</div><div class="loop"><div class="cond">\(i \neq n+1\)</div><div class="body"><div class="mif"><div class="br"><div class="g">\(x[i] > max\)</div><div class="st">\(max, i := x[i],\ i+1\)</div></div><div class="br"><div class="g">\(x[i] \leq max\)</div><div class="st">\(i := i+1\)</div></div></div></div></div></div>
+<ul>
+<li>\(Q' = (Q \wedge i = 2 \wedge max = x[1])\) a szekvencia közbülső állítása</li>
+<li>\(P = \big(Q \wedge i \in [2..n+1] \wedge (\forall k \in [1..i-1] : x[k] \leq max)\)<br>\(\wedge\ (\exists j \in [1..i-1] : max = x[j])\big)\) a ciklus invariánsa</li>
+<li>\(t = n - i + 1\) a terminálófüggvény</li>
+</ul></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<p><b>ST</b> miatt elég: \(Q \Rightarrow \lf(S,R)\). Ehhez <b>SZLSZ</b> miatt elég:</p>
+<ul>
+<li>1. \(Q \Rightarrow \lf(i,max := 2,x[1],\ Q') = (\igaz \wedge Q \wedge 2 = 2 \wedge x[1] = x[1])\) ✓ (\(x[1]\) létezik, mert \(n \geq 1\))</li>
+<li>2. \(Q' \Rightarrow \lf(DO, R)\)</li>
+</ul>
+
+<p>A 2.-hoz <b>CLSZ</b> miatt elég:</p>
+<ul>
+<li>a) \(Q' \Rightarrow P\): \(i = 2\), és \(n \geq 1\) miatt \(2 \in [2..n+1]\); az \([1..i-1] = [1..1]\)-en \(x[1] \leq max\) és \(max = x[1]\) ✓</li>
+<li>b) \(P \Rightarrow i \neq n+1 \vee i = n+1\) ✓</li>
+<li>c) \(P \wedge i = n+1 \Rightarrow R\): \(i - 1 = n\), ezt \(P\)-be írva \(R\)-et kapjuk ✓</li>
+<li>d) \(P \wedge i \neq n+1 \Rightarrow n-i+1 > 0\): \(i \in [2..n]\), tehát \(n - i + 1 \geq 1\) ✓</li>
+<li>e) \(P \wedge i \neq n+1 \wedge n-i+1 = t_0 \Rightarrow \lf(IF,\ P \wedge n-i+1 \lt  t_0)\)</li>
+</ul>
+
+<p>Az e)-hez <b>ELSZ</b> miatt elég (a bal oldal, \(P \wedge i \neq n+1 \wedge n-i+1 = t_0\), mindenhol ugyanaz, ezért \(\dots\)):</p>
+<ul>
+<li>i) \(\dots \Rightarrow (x[i] > max \vee x[i] \leq max) \wedge (x[i] \leq max \vee x[i] > max)\): \(i \in [2..n]\), tehát \(x[i]\) létezik ✓</li>
+<li>ii) \(\dots \Rightarrow x[i] > max \vee x[i] \leq max\) ✓</li>
+<li>iii) \(\dots \wedge x[i] > max \Rightarrow \lf(max,i := x[i],i+1,\ P \wedge n-i+1 \lt  t_0)\), ami
+\[\begin{aligned} \big(Q \wedge i+1 \in [2..n+1] &\wedge (\forall k \in [1..i] : x[k] \leq x[i]) \\ &\wedge (\exists j \in [1..i] : x[i] = x[j]) \wedge n-i \lt  t_0\big) \end{aligned}\]</li>
+</ul>
+<ul>
+<li>\(i + 1 \in [2..n+1]\), mert \(i \in [2..n]\) ✓</li>
+<li>ha \(k \in [1..i-1]\), akkor \(x[k] \leq max \lt  x[i]\); ha \(k = i\), akkor \(x[i] \leq x[i]\) ✓</li>
+<li>\(j = i\) megfelel ✓</li>
+<li>\(n - i \lt  n - i + 1 = t_0\) ✓</li>
+</ul>
+<div class="own"><b>Saját befejezés (a jegyzetben a iv) pont csak fel van írva)</b><div class="sol"><p>iv) \(\dots \wedge x[i] \leq max \Rightarrow \lf(i := i+1,\ P \wedge n-i+1 \lt  t_0)\), ami</p>
+\[\begin{aligned} \big(Q \wedge i+1 \in [2..n+1] &\wedge (\forall k \in [1..i] : x[k] \leq max) \\ &\wedge (\exists j \in [1..i] : max = x[j]) \wedge n-i \lt  t_0\big) \end{aligned}\]
+<ul>
+<li>\(i + 1 \in [2..n+1]\) és \(n - i \lt  t_0\): mint iii)-ban ✓</li>
+<li>ha \(k \in [1..i-1]\), akkor \(P\) miatt \(x[k] \leq max\); ha \(k = i\), akkor az ágfeltétel miatt \(x[i] \leq max\) ✓</li>
+<li>a \(P\)-beli \(j \in [1..i-1]\) az \([1..i]\)-ben is benne van ✓</li>
+</ul></div></div><p><span class="ans">Tehát \(S\) megoldja a feladatot.</span></p>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<!-- ======================= 2. FELADAT ======================= -->
+<section id="zh2">
+  <div class="section-head">
+    <span class="label">2. feladat · 12 pont</span>
+    <h2>Párhuzamos program várakoztató utasítással</h2>
+    <p>A <a href="gyakorlatok.html#gy12">12. gyakorlat</a> 1. feladatának párja, csak itt a kezdőérték 0.</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="task">
+    <div class="task-head"><span class="no">2. feladat</span><span class="kind">12 pont</span></div>
+    <div class="stmt"><p>\(A = (x:\Z)\), \(B = (x':\Z)\), \(Q = (x = x' \wedge x = 0)\), \(R = (x = 1)\)</p>
+<p>Bizonyítsd be, hogy a \(\kw{parbegin}\ S_1 \parallel S_2\ \kw{parend}\) program megoldja a megadott feladatot!</p>
+<div class="tbl"><table><thead><tr><th>\(S_1\)</th><th>\(S_2\)</th></tr></thead><tbody>
+<tr><td>\(\{x = 0 \vee x = 1\}\)<br>\(\kw{await}\ x = 1\ \kw{then}\ \SKIP\ \kw{ta}\)<br>\(\{x = 1\}\)</td><td>\(\{x = 0\}\)<br>\(x := 1\)<br>\(\{x = 1\}\)</td></tr>
+</tbody></table></div></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="own"><b>Saját megoldás (a jegyzetben csak a feladat van)</b><div class="sol">\[Q_1 = (x = 0 \vee x = 1), \qquad Q_2 = (x = 0), \qquad R_1 = R_2 = (x = 1)\]
+<p><b>ST</b> miatt elég: \(Q \Rightarrow \lf(S,R)\). Ehhez <b>PLSZ</b> miatt elég:</p>
+<ul>
+<li><b>belépés:</b> \(Q \Rightarrow Q_1 \wedge Q_2\): \((x = x' \wedge x = 0) \Rightarrow (x = 0 \vee x = 1) \wedge x = 0\) ✓</li>
+<li><b>kilépés:</b> \(R_1 \wedge R_2 \Rightarrow R\): \((x = 1 \wedge x = 1) \Rightarrow x = 1\) ✓</li>
+<li><b>1. ág:</b> \(Q_1 \Rightarrow \lf(\kw{await}\ x = 1\ \kw{then}\ \SKIP\ \kw{ta},\ R_1)\), ehhez <b>VLSZ</b> miatt elég:<br>
+1. \(Q_1 \Rightarrow x = 1 \vee x \neq 1\) ✓<br>
+2. \(Q_1 \wedge x = 1 \Rightarrow \lf(\SKIP, R_1) = R_1 = (x = 1)\) ✓</li>
+<li><b>2. ág:</b> \(Q_2 \Rightarrow \lf(x := 1,\ R_2) = (\igaz \wedge 1 = 1)\) ✓</li>
+</ul>
+
+<p><b>Interferencia-mentesség</b></p>
+<ul>
+<li>1. ág ↝ 2. ág: az 1. ágban nincs értékadás, tehát nincs kritikus utasítása ✓</li>
+<li>2. ág ↝ 1. ág: \(\{Q_2\}\ x := 1 \leadsto Q_1, R_1\)<br>
+\(Q_1 \wedge Q_2 \Rightarrow \lf(x := 1,\ Q_1) = (1 = 0 \vee 1 = 1)\) ✓<br>
+\(R_1 \wedge Q_2 \Rightarrow \lf(x := 1,\ R_1) = (1 = 1)\) ✓</li>
+</ul>
+
+<p><b>Holtpontmentesség.</b> Csak az 1. ág várakozhat, tehát holtpont csak úgy lehetne, hogy az 1. ág blokkolt, a 2. pedig befejeződött:</p>
+\[Q_1 \wedge x \neq 1 \wedge R_2 = (x = 0 \vee x = 1) \wedge x \neq 1 \wedge x = 1 = \hamis \ \ ✓\]
+<p><span class="ans">Tehát a program megoldja a feladatot.</span></p></div></div>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<!-- ======================= 3. FELADAT ======================= -->
+<section id="zh3">
+  <div class="section-head">
+    <span class="label">3. feladat · 6 pont</span>
+    <h2>Struktogram és végrehajtások</h2>
+    <p>Szekvencia, ciklus és elágazás végrehajtási sorozatai, mint a <a href="gyakorlatok.html#gy7">7. gyakorlaton</a>.</p>
+  </div>
+  <div class="taskgroup">
+
+  <article class="task">
+    <div class="task-head"><span class="no">3. feladat</span><span class="kind">6 pont</span></div>
+    <div class="stmt"><p>\(A = (i:\N,\ n:\N)\)</p>
+\[\begin{aligned} S = \big(i := 1;\ DO(i \neq n,\ IF(&2 \mid i \wedge i \leq 12 : i := i+1, \\ &2 \nmid i \vee (2 \mid i \wedge 12 \leq i \lt  20) : i := i+3))\big) \end{aligned}\]
+<p>Rajzold fel az \(S\) program struktogramját, és határozd meg, mit rendel az \(\{i:2,\ n:12\}\) és az \(\{i:1,\ n:13\}\) állapotokhoz!</p></div>
+    <details><summary>Megoldás</summary><div class="sol">
+<div class="sg"><div class="st">\(i := 1\)</div><div class="loop"><div class="cond">\(i \neq n\)</div><div class="body"><div class="mif"><div class="br"><div class="g">\(2 \mid i \wedge i \leq 12\)</div><div class="st">\(i := i+1\)</div></div><div class="br"><div class="g">\(2 \nmid i \vee (2 \mid i \wedge 12 \leq i \lt  20)\)</div><div class="st">\(i := i+3\)</div></div></div></div></div></div>
+<p><b>\((2,12)\)</b>: egy végrehajtás van. \(i = 12\)-nél \(i = n\), a ciklus megáll.</p>
+\[(2,12) \to \sq{(2,12),\ (1,12),\ (4,12),\ (5,12),\ (8,12),\ (9,12),\ (12,12)}\]
+<p><b>\((1,13)\)</b>: \(i = 12\)-nél még \(i \neq n\), és <b>mindkét</b> feltétel igaz (\(12 \leq 12\) és \(12 \leq 12 \lt  20\)), ezért két végrehajtás van:</p>
+\[\begin{aligned} (1,13) &\to \sq{(1,13),\ (1,13),\ (4,13),\ (5,13),\ (8,13),\ (9,13),\ (12,13),\ (13,13)} \\ (1,13) &\to \langle (1,13),\ (1,13),\ (4,13),\ (5,13),\ (8,13),\ (9,13),\ (12,13), \\ &\qquad (15,13),\ (18,13),\ (21,13),\ (24,13),\ \fail \rangle \end{aligned}\]
+<p>A másodiknál \(i = 24\)-re egyik feltétel sem igaz (páros, de \(24 > 12\) és \(24 \geq 20\)), ezért az elágazás \(\fail\)-re fut.</p>
+<div class="warn"><b>Megjegyzés</b>A jegyzetben \((1,13)\)-hoz csak az első végrehajtás szerepel, és abban is csak egyszer van leírva \((1,13)\). Az \(i := 1\) is egy lépés, akkor is, ha nem változtat az állapoton, ezért kell kétszer. A teljes válaszhoz pedig a \(\fail\)-re futó sorozat is hozzátartozik.</div>
+    </div></details>
+  </article>
+
+  </div>
+</section>
+
+<footer>Forrás: <a href="../mintaZH2.pdf" target="_blank" rel="noopener">a 13. gyakorlat jegyzete a 2. minta ZH-val (PDF)</a>. A „saját” jelölésű részek nem az óráról származnak.</footer>
+</div>
+
+<!-- Fejezetsáv: az éppen olvasott szakasz gombja kiemelve -->
+<style>
+nav.bar a.active, nav.bar a.active:hover, nav.bar a.active:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+</style>
+<script>
+(function () {
+  var nav = document.querySelector('nav.bar');
+  if (!nav) return;
+  var links = Array.prototype.filter.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    return a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1));
+  });
+  var current = null, ticking = false;
+  function sectionOf(a) { return document.getElementById(a.getAttribute('href').slice(1)); }
+  function update() {
+    ticking = false;
+    var line = nav.getBoundingClientRect().bottom + 12, active = null;
+    var visible = links.filter(function (a) { return sectionOf(a).offsetParent !== null; });
+    visible.forEach(function (a) { if (sectionOf(a).getBoundingClientRect().top <= line) active = a; });
+    // a lap alján az utolsó szakasz az aktuális akkor is, ha rövid
+    if (visible.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = visible[visible.length - 1];
+    if (active === current) return;
+    if (current) { current.classList.remove('active'); current.removeAttribute('aria-current'); }
+    current = active;
+    if (!active) return;
+    active.classList.add('active');
+    active.setAttribute('aria-current', 'location');
+    var ul = active.closest('ul'), ur = ul.getBoundingClientRect(), ar = active.getBoundingClientRect();
+    var left = ar.left - ur.left + ul.scrollLeft, right = left + ar.width;
+    if (left < ul.scrollLeft || right > ul.scrollLeft + ul.clientWidth) ul.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+  }
+  function schedule() { if (!ticking) { ticking = true; setTimeout(update, 40); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  document.addEventListener('input', schedule);   // a keresés elrejthet szakaszokat
+  document.addEventListener('toggle', schedule, true);
+  update();
+})();
+</script>
+</body>
+</html>

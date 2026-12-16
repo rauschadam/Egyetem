@@ -46,6 +46,11 @@ code { font-family: var(--f-label); font-size: 0.86em; background: var(--accent-
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1360px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 900px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
 .hero .sub { color: var(--muted); max-width: 66ch; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
@@ -138,7 +143,7 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   <a class="back" href="../../index.html#/cpp"><span class="arr" aria-hidden="true">←</span>Vissza: Programozási nyelvek (C++)</a>
   <span class="label">Programozási nyelvek (C++) · előadások</span>
   <h1>Az előadások kódpéldái kidolgozva</h1>
-  <p class="sub">Minden kódrészlet és kérdés a diákról („mit ír ki?”, „mi a hiba?”, ellenőrző kérdések), előadásonként. Előbb gondold végig, aztán nyisd le a <b>Megoldást</b>; a <b>Részletes magyarázat</b> a miértet és a csapdákat mutatja.</p>
+  <p class="sub">Minden kódrészlet és kérdés a diákról („mit ír ki?”, „mi a hiba?”, ellenőrző kérdések), előadásonként. Előbb gondold végig, aztán nyisd le a <b>Megoldást</b>.</p>
   <div class="facts">
     <div class="fact"><span class="label">Előadás</span><b>6</b></div>
     <div class="fact"><span class="label">Feladat</span><b>38</b></div>
@@ -158,7 +163,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <div class="task-head"><span class="no">1.1</span><h3>Vizsgajegy kiszámítása</h3><span class="kind">saját feladat</span></div>
 <div class="stmt"><p>Számold ki a vizsgajegyet!</p><ol><li>elmélet: 12 pont, gyakorlat: 3-as</li><li>elmélet: 9 pont, gyakorlat: 5-ös</li><li>elmélet: 7 pont, gyakorlat: 5-ös</li><li>elmélet: 14 pont, gyakorlat: 4-es</li></ol></div>
 <details><summary>Megoldás</summary><div class="sol"><ol><li>12 pont → 4-es; (4 + 3) / 2 = 3,5 → a gyakorlat (3) felé kerekítve: <span class="ans">3</span></li><li>9 pont → 2-es; (2 + 5) / 2 = 3,5 → a gyakorlat (5) felé: <span class="ans">4</span></li><li>7 pont → 1-es elmélet, így a vizsga <span class="ans">nem sikerült</span> (mindkét résznek legalább 2-esnek kell lennie)</li><li>14 pont → 5-ös; (5 + 4) / 2 = 4,5 → a gyakorlat (4) felé: <span class="ans">4</span></li></ol></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Ponthatárok: 8 alatt 1, 8–9: 2, 10–11: 3, 12–13: 4, 14-től 5.</li><li>Ha az átlag egész, nincs kerekítés; ha ,5-re jön ki, mindig a <b>gyakorlati</b> jegy felé kerekítünk, tehát a gyakorlat súlya nagyobb.</li></ul><div class="note"><b>Megjegyzés</b>A dián a képlet így szerepel: „elmélet + gyakorlat / 2.0”. C++-ban olvasva ez a precedencia miatt <code>elmélet + (gyakorlat / 2.0)</code> lenne (a <code>/</code> erősebben köt, ld. 4. előadás); a szándék nyilván <code>(elmélet + gyakorlat) / 2.0</code>.</div></div></details>
 </article>
 </div></section>
 <section id="ea2" class="lect"><div class="section-head"><span class="label">2. előadás · 4 feladat · <a href="../Előadás/preproc.pdf" target="_blank" rel="noopener">dia PDF ↗</a></span><h2>Preprocesszor</h2></div>
@@ -173,7 +177,6 @@ void f( int i )        void g( int i )
 <details><summary>Megoldás</summary><div class="sol"><p><code>b.cpp</code> fordításakor a fordító nem ismeri <code>f</code>-et:</p><pre class="out">b.cpp:3:8: error: 'f' was not declared in this scope</pre><p>Javítás: <code>b.cpp</code>-ben a hívás előtt <b>deklaráljuk</b> a függvényt (<code>void f( int );</code>), vagy (jobb) a deklarációt egy <code>a.h</code> headerbe tesszük, és <code>#include "a.h"</code>-val emeljük be. Ezután mindkettőt lefordítjuk és összeszerkesztjük:</p><pre class="out">$ g++ -c a.cpp
 $ g++ -c b.cpp
 $ g++ a.o b.o -o prog</pre></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A fordító <b>fordítási egységenként</b> dolgozik: <code>b.cpp</code> fordításakor <code>a.cpp</code> tartalmáról nem tud semmit.</li><li>A deklaráció (<code>void f( int );</code>) csak azt ígéri, hogy van ilyen függvény; a fordító ebből ellenőrzi a hívást (paraméter típusa, száma).</li><li>A <b>definíciót</b> (a törzset) a <b>linker</b> keresi meg. Ha <code>a.o</code>-t kihagyjuk a szerkesztésből, a hiba már linkelési: <i>„undefined reference to <code>f(int)</code>”</i>.</li><li>Header nélkül minden hívó fájlba kézzel kellene beírni a deklarációt, és ha <code>f</code> paraméterei változnak, mindenhol javítani kellene.</li></ul></div></details>
 </article>
 <article class="task" id="t2-2">
 <div class="task-head"><span class="no">2.2</span><h3>A SQUARE makró</h3><span class="kind">dia: Makrók</span></div>
@@ -186,7 +189,6 @@ std::cout &lt;&lt; SQUARE( 2 + 3 );    // (3)
 int i = 5;
 std::cout &lt;&lt; SQUARE( i++ );      // (4)</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th></th><th>kifejtés</th><th>eredmény</th></tr><tr><td>(1)</td><td><code>5 * 5</code></td><td><b>25</b></td></tr><tr><td>(2)</td><td><code>2 + 3 * 2 + 3</code></td><td><b>11</b> (nem 25!)</td></tr><tr><td>(3)</td><td><code>((2 + 3) * (2 + 3))</code></td><td><b>25</b></td></tr><tr><td>(4)</td><td><code>((i++) * (i++))</code></td><td><b>nem definiált</b> (pl. 30 vagy 25), <code>i</code> kétszer nő</td></tr></table></div><p>(A négy szám elválasztó nélkül kerül egymás után a kimenetre.)</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A makró <b>szövegcsere</b>: a preprocesszor a paraméter szövegét bemásolja, nem számolja ki előre. A (2)-nél a <code>*</code> erősebben köt, mint a <code>+</code>.</li><li>A zárójelezett változat a precedencia-problémát megoldja, de a <b>mellékhatásosat nem</b>: az <code>i++</code> szövegesen kétszer szerepel, és két szekvenciapont között kétszer módosítja <code>i</code>-t → nem definiált viselkedés.</li><li>A második <code>#define SQUARE</code> újradefiniálás; a g++ figyelmeztet („SQUARE redefined”). Szabályosan előtte <code>#undef SQUARE</code> kellene.</li><li>C++-os megoldás: <code>inline int square( int x ) { return x * x; }</code>: ez valódi függvény, a paraméter egyszer értékelődik ki, és van típusellenőrzés.</li></ul></div></details>
 </article>
 <article class="task" id="t2-3">
 <div class="task-head"><span class="no">2.3</span><h3>Include guard</h3><span class="kind">dia: Include guard</span></div>
@@ -202,7 +204,6 @@ public:
 };
 #endif</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Guard nélkül az osztálydefiníció kétszer szerepel a fordítási egységben → fordítási hiba:</p><pre class="out">error: redefinition of 'class Complex'</pre><p>Guarddal: az első bemásoláskor <code>COMPLEX__H</code> még nem definiált, ezért a tartalom bekerül, és definiálódik a makró. A másodiknál az <code>#ifndef</code> hamis, így az egész <code>#endif</code>-ig kimarad → <span class="ans">a definíció csak egyszer szerepel</span></p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Az include guard <b>egy fordítási egységen belül</b> véd. Különböző <code>.cpp</code>-kbe ugyanaz a header bekerülhet (és be is kell kerülnie), mert azokat külön fordítjuk.</li><li><code>#pragma once</code> ugyanezt egy sorban csinálja; nem szabványos, de minden elterjedt fordító ismeri.</li><li>A makró nevének egyedinek kell lennie (szokás: fájlnév nagybetűvel).</li></ul><div class="note"><b>Megjegyzés</b>A dián a makró neve <code>COMPLEX__H</code>. A dupla aláhúzást tartalmazó azonosítók szigorúan véve <b>fenntartottak</b> (ld. 3. előadás, aláhúzásos azonosítók), ezért biztonságosabb a <code>COMPLEX_H</code> név.</div></div></details>
 </article>
 <article class="task" id="t2-4">
 <div class="task-head"><span class="no">2.4</span><h3>Mire jó ez a header-részlet?</h3><span class="kind">dia: C/C++ feltételes fordítás</span></div>
@@ -214,7 +215,6 @@ int add( int a, int b );
 }
 #endif</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Ugyanazt a headert <b>C-ből és C++-ból is</b> be lehet emelni. C++ fordításkor (<code>__cplusplus</code> definiált) a deklaráció <code>extern "C" { … }</code> blokkba kerül, így a függvény <b>C-s szerkesztésű</b> lesz; C fordításkor a blokk nyitó és záró sora kimarad (a C nem ismeri az <code>extern "C"</code>-t).</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A C++ fordító a szimbólumnevekbe belekódolja a névteret és a paramétertípusokat (<i>name mangling</i>, pl. <code>_Z3addii</code>); a C fordító nem (<code>add</code>).</li><li>Ha egy C-ben fordított <code>add</code>-ot C++-ból hívunk <code>extern "C"</code> nélkül, a linker <code>_Z3addii</code>-t keresne, és nem találná: <i>undefined reference</i>.</li><li>A <code>__cplusplus</code> egyike a fordító által előre definiált makróknak; a listát a <code>g++ -dM -E -x c++ - &lt; /dev/null</code> írja ki.</li></ul></div></details>
 </article>
 </div></section>
 <section id="ea3" class="lect"><div class="section-head"><span class="label">3. előadás · 7 feladat · <a href="../Előadás/cpplex.pdf" target="_blank" rel="noopener">dia PDF ↗</a></span><h2>Lexikális egységek</h2></div>
@@ -230,7 +230,6 @@ void f( int a, int b )
   }
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><pre class="out">ex.cpp:5:8: error: 'i' was not declared in this scope</pre><p>Javítás: <code>for( int i = a; i &lt;= b; ++i )</code>. Kimenet: <span class="ans"><code>1 2 3 4 5 </code></span> (a végén is van szóköz).</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A ciklusváltozót deklarálni kell; a <code>for</code> fejében deklarált <code>i</code> csak a ciklusban látszik.</li><li>Ez <b>hiba</b>, nem figyelmeztetés: nem készül tárgykód.</li><li>A dián a <code>' '</code> görbe idézőjelekkel (’ ’) szerepel: ez csak a diakészítő program tipográfiája, a kódban egyenes <code>'</code> kell.</li></ul></div></details>
 </article>
 <article class="task" id="t3-2">
 <div class="task-head"><span class="no">3.2</span><h3>Előjeles–előjel nélküli összehasonlítás</h3><span class="kind">dia: Fordítási figyelmeztetés</span></div>
@@ -245,7 +244,6 @@ else
   std::cout &lt;&lt; "WTF?";
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Kiírás: <span class="ans">WTF?</span></p><pre class="out">warning: comparison between signed and unsigned integer expressions [-Wsign-compare]</pre></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Ha egy <code>int</code> és egy <code>unsigned int</code> egy műveletben találkozik, az <code>int</code> <b><code>unsigned int</code>-té konvertálódik</b> (szokásos aritmetikai konverziók).</li><li>−2 kettes komplemensben <code>0xFFFFFFFE</code>, előjel nélkül olvasva <b>4 294 967 294</b> (32 bites <code>int</code>-nél). Ez nem kisebb 3-nál.</li><li>Javítás: azonos előjelű típusokkal hasonlítsunk (pl. <code>if ( i &lt; static_cast&lt;int&gt;( j ) )</code>), vagy előbb nézzük meg, hogy <code>i &lt; 0</code>.</li><li>Tipikus előfordulás: <code>for( int k = 0; k &lt; v.size(); ++k )</code>: a <code>size()</code> előjel nélküli.</li></ul></div></details>
 </article>
 <article class="task" id="t3-3">
 <div class="task-head"><span class="no">3.3</span><h3>VLA: változó hosszúságú tömb</h3><span class="kind">dia: Fordítási figyelmeztetés</span></div>
@@ -255,7 +253,6 @@ else
   return x[ 0 ] + x[ 1 ];
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><pre class="out">warning: ISO C++ forbids variable length array 'x' [-Wvla]</pre><p><span class="ans">Nem szabványos</span>: C++-ban a tömbméretnek fordítási idejű konstansnak kell lennie; a g++ csak bővítményként fogadja el, <code>-pedantic</code>-kal figyelmeztet.</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A VLA C99-ben szabályos, onnan „szivárgott át” a g++-ba.</li><li>További hibák: a tömbelemek <b>inicializálatlanok</b>, így <code>x[ 0 ] + x[ 1 ]</code> szemét; ha <code>i &lt; 2</code>, a tömbön <b>kívülre</b> olvasunk (nem definiált viselkedés); nagy <code>i</code>-re a verem túlcsordulhat.</li><li>C++-os megoldás: <code>std::vector&lt;int&gt; x( i );</code> (a heapen foglal, az elemek 0-ra inicializálódnak).</li></ul></div></details>
 </article>
 <article class="task" id="t3-4">
 <div class="task-head"><span class="no">3.4</span><h3>Melyik módosítás szabályos?</h3><span class="kind">dia: Konstans szövegliterálok típusa</span></div>
@@ -264,7 +261,6 @@ char b[] = "Hello";       // b[ 1 ] = 'a';
 const char* p = ":-)";    // p[ 2 ] = 'D';
 char* q = "WTF?";         // q[ 3 ] = '!';</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th></th><th>lefordul?</th><th>fut?</th></tr><tr><td><code>a[ 0 ] = 'h';</code></td><td>nem: <code>a</code> elemei <code>const</code>-ok</td><td>–</td></tr><tr><td><code>b[ 1 ] = 'a';</code></td><td>igen</td><td><b>igen</b>: <code>b</code> saját tömb, a literál másolata → "Hallo"</td></tr><tr><td><code>p[ 2 ] = 'D';</code></td><td>nem: <code>p</code> <code>const char</code>-ra mutat</td><td>–</td></tr><tr><td><code>char* q = "WTF?";</code> + <code>q[ 3 ] = '!';</code></td><td>igen, figyelmeztetéssel</td><td><b>nem definiált</b>: a literált írnánk, ami csak olvasható memóriában van → tipikusan <i>Segmentation fault</i></td></tr></table></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A literál típusa <code>const char[ N ]</code>; a statikus tárterületen, gyakran <b>csak olvasható</b> lapon van.</li><li><code>char b[] = "Hello";</code> egy <b>új, 6 elemű tömböt</b> hoz létre a veremen, és belemásolja a literált: ez szabadon írható.</li><li><code>const char* p = ":-)";</code> nem másol: <code>p</code> magára a literálra mutat; a <code>const</code> miatt a fordító nem enged írni.</li><li><code>char* q = "WTF?";</code> a <code>const</code> elhagyása: C-kompatibilitás miatt C++98-ban még elfogadott volt (elavultként), C++11 óta nem szabályos; a g++ figyelmeztet:</li></ul><pre class="out">warning: deprecated conversion from string constant to 'char*' [-Wwrite-strings]</pre></div></details>
 </article>
 <article class="task" id="t3-5">
 <div class="task-head"><span class="no">3.5</span><h3>sizeof és strlen</h3><span class="kind">dia: Stringek hossza</span></div>
@@ -290,7 +286,6 @@ int main()
 6 2
 8
 8</pre></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li><code>sizeof( h )</code>: a <b>tömb</b> mérete bájtban, a lezáró <code>'\0'</code>-val: 5 + 1 = 6. Fordítási időben dől el, ezért a <code>h[ 2 ] = '\0'</code> után sem változik.</li><li><code>strlen( h )</code>: az első <code>'\0'</code>-ig számol: először 5, a <code>h[ 2 ] = '\0'</code> után 2 ("He").</li><li><code>sizeof( p )</code>: <code>p</code> egy <b>pointer</b>, a mérete a pointer mérete (64 biten 8, 32 biten 4), függetlenül attól, mire mutat: a hosszú szövegnél is 8.</li><li>A dián a <code>#include &lt;cstring&gt;</code> hiányzik; a <code>std::strlen</code> ehhez a headerhez tartozik (néha az <code>&lt;iostream&gt;</code> véletlenül behúzza, de erre nem szabad építeni).</li><li>A <code>p = "It is …";</code> sor ismét <code>const</code>-ot hagy el (<code>char*</code>-ba literál), erre a fordító figyelmeztet.</li></ul></div></details>
 </article>
 <article class="task" id="t3-6">
 <div class="task-head"><span class="no">3.6</span><h3>Szövegek összehasonlítása</h3><span class="kind">dia: Szövegtartalmak összehasonlítása</span></div>
@@ -306,13 +301,11 @@ if ( 0 == std::strcmp( a, b ) )     // (2)
 else
   std::cout &lt;&lt; "WTF?";</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>(1): <span class="ans">WTF?</span>, (2): <span class="ans">OK</span></p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Az <code>==</code> két tömbnél a tömbök <b>első elemének címét</b> hasonlítja össze (a tömb pointerré konvertálódik). <code>a</code> és <code>b</code> két külön tömb, a címük biztosan különbözik.</li><li><code>std::strcmp</code> karakterenként hasonlít, és 0-t ad, ha a tartalom azonos (negatívat/pozitívat, ha az első kisebb/nagyobb).</li><li>A <code>0 == …</code> „Yoda-sorrend” miatt egy elírt <code>=</code> fordítási hibát okozna.</li><li>Újabb g++ már erre is figyelmeztet (<code>-Warray-compare</code>). <code>std::string</code>-nél az <code>==</code> tartalmat hasonlít, ott ez a csapda nincs.</li></ul></div></details>
 </article>
 <article class="task" id="t3-7">
 <div class="task-head"><span class="no">3.7</span><h3>Tokenekre bontás</h3><span class="kind">saját feladat</span></div>
 <div class="stmt"><p>Bontsd lexikális elemekre és osztályozd a következő sort!</p><pre class="code">std::cout &lt;&lt; "Hello World!" &lt;&lt; std::endl;</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th>token</th><th>fajta</th></tr><tr><td><code>std</code></td><td>azonosító</td></tr><tr><td><code>::</code></td><td>operátor</td></tr><tr><td><code>cout</code></td><td>azonosító</td></tr><tr><td><code>&lt;&lt;</code></td><td>operátor</td></tr><tr><td><code>"Hello World!"</code></td><td>konstans szövegliterál</td></tr><tr><td><code>&lt;&lt;</code></td><td>operátor</td></tr><tr><td><code>std</code></td><td>azonosító</td></tr><tr><td><code>::</code></td><td>operátor</td></tr><tr><td><code>endl</code></td><td>azonosító</td></tr><tr><td><code>;</code></td><td>szeparátor</td></tr></table></div><p>Összesen <span class="ans">10 token</span>. A szóközök nem tokenek, csak elválasztanak.</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A <code>std</code>, <code>cout</code>, <code>endl</code> <b>nem kulcsszavak</b>, hanem a szabványkönyvtár azonosítói (lehetne saját <code>cout</code> nevű változónk is egy másik névtérben).</li><li>A szövegliterál egyetlen token, a benne lévő szóközzel együtt.</li><li>Hasonlóan <code>return 0;</code> = kulcsszó + konstans + szeparátor; <code>int main()</code> = kulcsszó + azonosító + két szeparátor.</li></ul></div></details>
 </article>
 </div></section>
 <section id="ea4" class="lect"><div class="section-head"><span class="label">4. előadás · 9 feladat · <a href="../Előadás/cppexpr.pdf" target="_blank" rel="noopener">dia PDF ↗</a></span><h2>Típusok és kifejezések</h2></div>
@@ -321,7 +314,6 @@ else
 <div class="task-head"><span class="no">4.1</span><h3>Konstansok típusa és értéke</h3><span class="kind">dia: Konstansok / Lebegőpontos konstansok típusa</span></div>
 <div class="stmt"><p>Add meg a típusát és az értékét!</p><p><code>42</code>, <code>0x2A</code>, <code>052</code>, <code>010</code>, <code>0x10</code>, <code>42L</code>, <code>42U</code>, <code>42UL</code>, <code>12.34</code>, <code>12.34f</code>, <code>88e-1</code>, <code>1234e-2f</code>, <code>54e-1L</code></p></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th>konstans</th><th>típus</th><th>érték</th></tr><tr><td><code>42</code>, <code>0x2A</code>, <code>052</code></td><td><code>int</code></td><td>42</td></tr><tr><td><code>010</code></td><td><code>int</code></td><td><b>8</b> (oktális)</td></tr><tr><td><code>0x10</code></td><td><code>int</code></td><td>16</td></tr><tr><td><code>42L</code></td><td><code>long</code></td><td>42</td></tr><tr><td><code>42U</code></td><td><code>unsigned int</code></td><td>42</td></tr><tr><td><code>42UL</code></td><td><code>unsigned long</code></td><td>42</td></tr><tr><td><code>12.34</code></td><td><code>double</code></td><td>12,34</td></tr><tr><td><code>12.34f</code></td><td><code>float</code></td><td>12,34</td></tr><tr><td><code>88e-1</code></td><td><code>double</code></td><td>8,8</td></tr><tr><td><code>1234e-2f</code></td><td><code>float</code></td><td>12,34</td></tr><tr><td><code>54e-1L</code></td><td><code>long double</code></td><td>5,4</td></tr></table></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Egész literál: <code>0x</code> → 16-os, vezető <code>0</code> → <b>8-as</b> számrendszer. Utótag nélkül <code>int</code> (ha belefér).</li><li>Lebegőpontos literál utótag nélkül mindig <b><code>double</code></b>; <code>f</code> → <code>float</code>, <code>L</code> → <code>long double</code>. Az <code>e</code> utáni szám 10-es kitevő.</li><li>A <code>12.34f</code> értéke a <code>float</code> pontatlansága miatt csak közelítőleg 12,34 (ahogy a <code>12.34</code> is).</li></ul></div></details>
 </article>
 <article class="task" id="t4-2">
 <div class="task-head"><span class="no">4.2</span><h3>Kifejezések eredménye és mellékhatása</h3><span class="kind">dia: Példák</span></div>
@@ -333,7 +325,6 @@ x += ( y == 3 );
 12 / 5
 12. / 5</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th>kifejezés</th><th>eredmény</th><th>mellékhatás</th></tr><tr><td><code>7+x</code></td><td>8</td><td>nincs</td></tr><tr><td><code>x++</code></td><td>1 (a régi érték)</td><td><code>x</code> = 2</td></tr><tr><td><code>x = 7 * a + 5 * b</code></td><td>34</td><td><code>x</code> = 34</td></tr><tr><td><code>x = y++ * y++</code></td><td><b>nem definiált</b></td><td><code>y</code> kétszer módosul szekvenciapont nélkül</td></tr><tr><td><code>x += ( y == 3 )</code></td><td>2</td><td><code>x</code> = 2 (<code>true</code> → 1)</td></tr><tr><td><code>12 / 5</code></td><td>2 (<code>int</code>)</td><td>nincs</td></tr><tr><td><code>12. / 5</code></td><td>2.4 (<code>double</code>)</td><td>nincs</td></tr></table></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Az értékadás is kifejezés: az eredménye az új érték, a mellékhatása a változó módosítása.</li><li><code>y++ * y++</code>: a <code>*</code> operandusainak kiértékelési sorrendje nem rögzített, és nincs köztük szekvenciapont → a szabvány semmit nem garantál (lehet 9, 12, …, vagy bármi más).</li><li><code>y == 3</code> típusa <code>bool</code>; aritmetikában <code>true</code> → 1, <code>false</code> → 0.</li><li><code>12 / 5</code>: két <code>int</code> → egész osztás, a tört rész levágódik. <code>12.</code> már <code>double</code>, így a <code>5</code> is <code>double</code>-lé konvertálódik.</li></ul></div></details>
 </article>
 <article class="task" id="t4-3">
 <div class="task-head"><span class="no">4.3</span><h3>Precedencia és kötés</h3><span class="kind">dia: Kiértékelés, példa / AST / Kötés</span></div>
@@ -345,7 +336,6 @@ x += ( y == 3 );
 1   *
    / \
   2   3</pre><ul><li><code>x = a + b + c + d;</code> → <code>x = (((a + b) + c) + d);</code> (a <code>+</code> balról köt)</li><li><code>a = b = c = d = x;</code> → <code>a = (b = (c = (d = x)));</code> (az <code>=</code> jobbról köt)</li></ul></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A precedencia dönti el, melyik operátor köt erősebben: a <code>*</code> előbb, mint a <code>+</code>.</li><li>Azonos precedenciánál a kötés (asszociativitás) dönt. A fa gyökerében az <b>utoljára</b> elvégzett művelet áll: itt a második <code>+</code>.</li><li>Az értékadás jobbról köt, és értéke az új érték, ezért a láncolt értékadás mind a négy változónak <code>x</code>-et adja.</li><li>Figyelem: a precedencia és a kötés a <b>zárójelezést</b> határozza meg, nem a <b>kiértékelési sorrendet</b>! <code>f() + g()</code> esetén nem garantált, hogy <code>f</code> hívódik előbb.</li></ul></div></details>
 </article>
 <article class="task" id="t4-4">
 <div class="task-head"><span class="no">4.4</span><h3>Prefix és postfix inkrementálás</h3><span class="kind">dia: Inkrementálás, dekrementálás</span></div>
@@ -356,7 +346,6 @@ int j = 1;
 std::cout &lt;&lt; j++;   // (2)
 std::cout &lt;&lt; j;     // (3)</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>(1): <span class="ans">2</span>, (2): <span class="ans">1</span>, (3): <span class="ans">2</span></p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Mellékhatás mindkét esetben: a változó eggyel nő.</li><li>Eredmény: <code>++i</code> az <b>új</b> értéket, <code>j++</code> a <b>régit</b> adja vissza.</li><li>A <code>for( int i = 0; i &lt; n; ++i )</code> fejlécben az eredményt nem használjuk, ott mindegy; objektumoknál (iterátor) a <code>++i</code> hatékonyabb, mert a postfix változatnak másolatot kell készítenie a régi értékről.</li></ul></div></details>
 </article>
 <article class="task" id="t4-5">
 <div class="task-head"><span class="no">4.5</span><h3>Értékadás a feltételben</h3><span class="kind">dia: Értékadás – mit ír ki az alábbi kódrészlet?</span></div>
@@ -369,7 +358,6 @@ if ( x = 4 )
   std::cout &lt;&lt; 'B' &lt;&lt; std::endl;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Kimenet: <span class="ans">B</span>, és <code>x == 4</code>.</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li><code>x = 0</code> értékadás: <code>x</code> 0 lesz, a kifejezés értéke 0 → hamis, az <code>A</code> nem íródik ki.</li><li><code>x = 4</code>: értéke 4 → igaz (minden nem nulla érték igaz), kiíródik a <code>B</code>.</li><li>A <code>-Wall</code> figyelmeztet: <i>„suggest parentheses around assignment used as truth value”</i>. Ha tényleg értékadást akarunk a feltételben, dupla zárójellel jelezzük: <code>if ( ( x = f() ) )</code>.</li></ul></div></details>
 </article>
 <article class="task" id="t4-6">
 <div class="task-head"><span class="no">4.6</span><h3>f() == g() == h()</h3><span class="kind">dia: Példa (szekvenciapontok)</span></div>
@@ -382,7 +370,6 @@ if ( f() == g() == h() )
 else
   std::cout &lt;&lt; ":-(";</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>A feltétel <span class="ans">igaz</span>, így a vége <span class="ans">:-)</span>. Az <code>f</code>, <code>g</code>, <code>h</code> betűk <b>sorrendje nem meghatározott</b>; a g++ tipikusan <code>fgh:-)</code>-t ír ki.</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Az <code>==</code> balról köt: <code>( f() == g() ) == h()</code>.</li><li><code>f() == g()</code>: <code>false == true</code> → <code>false</code>. Utána <code>false == h()</code>: <code>false == false</code> → <code>true</code>.</li><li>A <code>==</code> operandusainak kiértékelési sorrendje nincs rögzítve, és nincs köztük szekvenciapont: a fordító hívhatja előbb <code>h</code>-t, vagy <code>g</code>-t <code>f</code> előtt. Az <b>eredmény</b> ettől nem függ, csak a kiírt betűk sorrendje.</li><li>A tanulság: ne írjunk olyan kifejezést, amelynek eredménye a mellékhatások sorrendjén múlik. A <code>a == b == c</code> ráadásul nem azt jelenti, hogy „mind egyenlő”.</li></ul></div></details>
 </article>
 <article class="task" id="t4-7">
 <div class="task-head"><span class="no">4.7</span><h3>v[ i ] = i++</h3><span class="kind">dia: Példa (szekvenciapontok)</span></div>
@@ -393,7 +380,6 @@ for( int i = 0; i &lt; s; )
   v[ i ] = i++;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Az <code>i</code> egy kifejezésen belül módosul (<code>i++</code>) és olvasódik (<code>v[ i ]</code>) is, köztük nincs szekvenciapont: C++98-ban (a diák <code>-ansi</code> módjában) <span class="ans">nem definiált viselkedés</span>.</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Ha a fordító előbb a bal oldalt értékeli ki: <code>v[0]=0, v[1]=1, …</code> (amire a szerző gondolt). Ha előbb a jobb oldalt: <code>v[1]=0, v[2]=1, …, v[5]=4</code>: ez már <b>a tömbön kívülre ír</b>, <code>v[0]</code> pedig kimarad.</li><li>C++17 óta az értékadás jobb oldala garantáltan a bal oldal előtt értékelődik ki: így éppen a második, <b>hibás</b> eset a kötelező (<code>v[5]</code>-be is ír).</li><li>Helyesen: <code>v[ i ] = i; ++i;</code>, vagy egyszerűen <code>for( int i = 0; i &lt; s; ++i ) v[ i ] = i;</code>.</li></ul></div></details>
 </article>
 <article class="task" id="t4-8">
 <div class="task-head"><span class="no">4.8</span><h3>Vessző operátor és függvényargumentumok</h3><span class="kind">dia: Szekvenciapontok</span></div>
@@ -408,7 +394,6 @@ void g()
   f( ( x++, x++ ) );
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><ul><li><code>d</code> = <span class="ans">5</span> (nem 2,5!)</li><li><code>f( x++, x++ )</code> a kétparaméteres <code>f</code>-et hívja. C++98–14-ben <b>nem definiált viselkedés</b>; C++17 óta az argumentumok sorrendje csak nem meghatározott, így <code>2 3 2</code> vagy <code>3 2 2</code> (a g++ jellemzően jobbról balra értékel, így <code>3 2 2</code>). Utána <code>x</code> = 4.</li><li><code>f( ( x++, x++ ) )</code> az egyparaméteres <code>f</code>-et hívja: az első <code>x++</code> után <code>x</code> = 5, a második <code>x++</code> értéke 5 (utána <code>x</code> = 6) → <code>5 1</code>.</li></ul><p>Mivel nincs sortörés, a teljes kimenet pl.: <span class="ans"><code>3 2 25 1</code></span></p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A <code>(2,5)</code> zárójelben a vessző <b>operátor</b>: kiértékeli a 2-t, eldobja, az eredmény az 5. (Magyar tizedesvessző-szokás itt nem működik!) A g++ figyelmeztet: <i>„left operand of comma operator has no effect”</i>.</li><li>Függvényhívásban a vessző <b>elválasztó</b>, nem operátor, nincs utána szekvenciapont. A két <code>x++</code> ugyanazt a változót módosítja: régi szabvány szerint ez UB.</li><li>A dupla zárójel <code>( x++, x++ )</code> egyetlen argumentum, benne vessző operátor, ami szekvenciapont: előbb az első <code>x++</code> teljesen lezajlik, utána a második.</li><li>A két <code>f</code> túlterhelés (overload): a fordító az argumentumok száma alapján választ.</li></ul></div></details>
 </article>
 <article class="task" id="t4-9">
 <div class="task-head"><span class="no">4.9</span><h3>Szekvenciapontok, kérdések</h3><span class="kind">dia: Szekvenciapontok, kérdések</span></div>
@@ -417,7 +402,6 @@ if ( f() || g() ) // (2)
 if ( f(), g() )   // (3)
 if ( g(), f() )   // (4)</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th></th><th>kiírás</th><th>feltétel</th></tr><tr><td>(1)</td><td><code>f</code></td><td>hamis</td></tr><tr><td>(2)</td><td><code>fg</code></td><td>igaz</td></tr><tr><td>(3)</td><td><code>fg</code></td><td>igaz</td></tr><tr><td>(4)</td><td><code>gf</code></td><td>hamis</td></tr></table></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>(1) <code>&amp;&amp;</code> <b>lusta</b>: <code>f()</code> hamis, így az eredmény biztosan hamis, <code>g()</code> meg sem hívódik.</li><li>(2) <code>||</code>: <code>f()</code> hamis, ezért ki kell értékelni <code>g()</code>-t is, ami igaz.</li><li>(3)–(4) vessző operátor: mindkét oldal kiértékelődik, <b>balról jobbra</b> (szekvenciapont), az eredmény a <b>jobb</b> oldal értéke.</li><li>Itt a sorrend mindenhol garantált, mert <code>&amp;&amp;</code>, <code>||</code> és a vessző operátor után szekvenciapont van (szemben az előző <code>==</code>-s példával).</li></ul></div></details>
 </article>
 </div></section>
 <section id="ea5" class="lect"><div class="section-head"><span class="label">5. előadás · 11 feladat · <a href="../Előadás/cppscope.pdf" target="_blank" rel="noopener">dia PDF ↗</a></span><h2>Láthatóság és memóriamodell</h2></div>
@@ -439,7 +423,6 @@ if ( g(), f() )   // (4)</pre></div>
   ++y;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th>pont</th><th>látható</th></tr><tr><td>(1)</td><td><code>y</code>, <code>x</code></td></tr><tr><td>(2)</td><td><code>y</code>, <code>x</code> (a <code>t</code> még nem!)</td></tr><tr><td>(3)</td><td><code>y</code>, <code>x</code>, <code>t</code></td></tr><tr><td>(4)</td><td><code>y</code>, <code>x</code></td></tr></table></div><p>A (3)-as helyen <code>++t;</code> <span class="ans">lehetne</span>; a (4)-es helyen viszont már fordítási hiba lenne: <i>„'t' was not declared in this scope”</i>.</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Egy lokális név a <b>deklarációja után</b> kezd látszani, és a <b>tartalmazó blokk végéig</b> látszik.</li><li>A <code>t</code> az <code>if</code> blokkjában születik; a <code>}</code> után megszűnik a láthatósága (és az élettartama is).</li></ul></div></details>
 </article>
 <article class="task" id="t5-2">
 <div class="task-head"><span class="no">5.2</span><h3>Újradeklarálás</h3><span class="kind">dia: Azonos nevű változók</span></div>
@@ -450,7 +433,6 @@ if ( g(), f() )   // (4)</pre></div>
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p><span class="ans">Fordítási hiba</span>:</p><pre class="out">a.cpp:4:7: error: redeclaration of 'int i'
 a.cpp:3:7: note: 'int i' previously declared here</pre></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Ugyanabban a blokkban egy név csak egyszer deklarálható.</li><li>Ha a második <code>int i</code> egy <b>belső</b> blokkban (<code>{ int i = 3; }</code>) lenne, az szabályos: elfedné a külsőt.</li></ul></div></details>
 </article>
 <article class="task" id="t5-3">
 <div class="task-head"><span class="no">5.3</span><h3>Elfedés</h3><span class="kind">dia: Azonos nevű változók</span></div>
@@ -468,7 +450,6 @@ a.cpp:3:7: note: 'int i' previously declared here</pre></div></details>
   std::cout &lt;&lt; x &lt;&lt; std::endl;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><ul><li>bemenet <code>5</code>: <span class="ans">5, majd 6</span> (két sorban)</li><li>bemenet <code>-3</code>: <span class="ans">-2</span></li></ul></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A blokkon belüli első kiírásnál a belső <code>x</code> <b>még nincs deklarálva</b>, ezért a külső <code>x</code> (5) íródik ki.</li><li><code>int x = 2; ++x;</code> egy új, belső változót hoz létre és növel (3 lesz); a blokk végén megszűnik, a külsőt nem érinti.</li><li>A blokk után ismét a külső <code>x</code> látszik: 5 → 6.</li><li>A g++ <code>-Wshadow</code> kapcsolóval figyelmeztet az ilyen elfedésre.</li></ul></div></details>
 </article>
 <article class="task" id="t5-4">
 <div class="task-head"><span class="no">5.4</span><h3>Globális és lokális x, ::x</h3><span class="kind">saját feladat</span></div>
@@ -485,7 +466,6 @@ void f()
   ++x;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>A globális <code>x</code> = <span class="ans">3</span></p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><div class="tbl"><table><tr><th>sor</th><th>melyik x</th><th>érték utána</th></tr><tr><td><code>int x = 1;</code></td><td>f lokális x-e</td><td>1</td></tr><tr><td><code>if ( x &gt; 0 )</code></td><td>f lokális x-e (1 > 0)</td><td>igaz</td></tr><tr><td><code>int x = 2; ++x;</code></td><td>a blokk belső x-e</td><td>3</td></tr><tr><td><code>::x = x;</code></td><td>globális ← belső</td><td>globális = 3</td></tr><tr><td><code>++x;</code></td><td>f lokális x-e</td><td>2 (aztán megszűnik)</td></tr></table></div></div></details>
 </article>
 <article class="task" id="t5-5">
 <div class="task-head"><span class="no">5.5</span><h3>Egymásba ágyazott elfedések</h3><span class="kind">dia: Azonos nevű változók</span></div>
@@ -505,7 +485,6 @@ void f()
   }
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><ul><li><code>int x;</code>: a globális változó <b>0-ra inicializálódik</b>, ezért <code>x &gt; 0</code> hamis → <span class="ans">semmi nem történik</span>.</li><li><code>int x = 5;</code> esetén: az első <code>++x</code> még a <b>globálist</b> növeli (6); utána egy belső <code>x</code> (2 → 3); a legbelső blokkban egy harmadik <code>x</code> (1 → 2). A végén a globális <span class="ans">6</span>, a két belső megszűnt.</li></ul></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A globális (statikus tárolású) változók kezdőérték nélkül nullák; a lokálisak viszont inicializálatlanok (szemét).</li><li>Mindhárom <code>++x</code> más-más változóra vonatkozik: mindig a legbelső, <b>már deklarált</b> <code>x</code>-re.</li></ul></div></details>
 </article>
 <article class="task" id="t5-6">
 <div class="task-head"><span class="no">5.6</span><h3>Több fordítási egység</h3><span class="kind">saját feladat</span></div>
@@ -516,7 +495,6 @@ static int s;
 void f() { /* ... */ }
 void g() { /* ... */ }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Melyik sor definíció és melyik deklaráció? Használhatja <code>n.cpp</code> az <code>x</code>-et, illetve az <code>s</code>-et?</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><div class="tbl"><table><tr><th>név</th><th>definíció</th><th>deklaráció</th><th>elérhető</th></tr><tr><td><code>x</code></td><td><code>a.cpp</code>: <code>int x;</code></td><td>–</td><td>bárhonnan, ahol <code>extern int x;</code> deklarálja</td></tr><tr><td><code>y</code></td><td><code>b.cpp</code>: <code>int y;</code></td><td><code>a.cpp</code>, <code>n.cpp</code>: <code>extern int y;</code></td><td>mindhárom fájlból</td></tr><tr><td><code>s</code></td><td><code>a.cpp</code>: <code>static int s;</code></td><td>–</td><td><b>csak <code>a.cpp</code>-ből</b></td></tr></table></div><p><code>n.cpp</code> az <code>x</code>-et <span class="ans">használhatja</span>, ha előtte <code>extern int x;</code>-et ír; az <code>s</code>-et <span class="ans">nem</span>: egy <code>extern int s;</code> deklaráció lefordulna, de a linker nem találná (<i>undefined reference to <code>s</code></i>).</p></div></details>
 </article>
 <article class="task" id="t5-7">
 <div class="task-head"><span class="no">5.7</span><h3>Melyik x-et növeli A::f?</h3><span class="kind">dia: Névtér</span></div>
@@ -531,7 +509,6 @@ void A::f()
   ++x;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Az <span class="ans"><code>A::x</code></span>-et.</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li><code>A::f</code> törzse az <code>A</code> névtér része (akkor is, ha a definíció a névtéren kívül van), ezért a névkeresés az <code>A</code>-ban kezdődik, és ott talál <code>x</code>-et.</li><li>A globálist így érné el: <code>++::x;</code>.</li><li>A két változó a tárgykódban is külön szimbólum: a globális <code>x</code> neve <code>x</code>, az <code>A::x</code>-é <code>_ZN1A1xE</code>.</li></ul></div></details>
 </article>
 <article class="task" id="t5-8">
 <div class="task-head"><span class="no">5.8</span><h3>Hol tárolódik?</h3><span class="kind">saját feladat</span></div>
@@ -546,7 +523,6 @@ void f( int x )
   delete p;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th>mi</th><th>hol</th></tr><tr><td><code>g</code></td><td>statikus tárterület</td></tr><tr><td><code>c</code></td><td>statikus tárterület (lokális statikus)</td></tr><tr><td><code>x</code>, <code>y</code></td><td>verem (f stack frame-je)</td></tr><tr><td><code>s</code> (a pointer)</td><td>verem</td></tr><tr><td><code>"Hello"</code> (a karakterek)</td><td>statikus tárterület (csak olvasható)</td></tr><tr><td><code>p</code> (a pointer)</td><td>verem</td></tr><tr><td><code>*p</code> (az 5-ös <code>int</code>)</td><td>heap</td></tr><tr><td><code>f</code> gépi kódja</td><td>kódszegmens</td></tr></table></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Fontos különbség: a <b>pointer</b> maga lokális változó (verem), de amire <b>mutat</b>, az lehet a heapen vagy a statikus területen.</li><li>A tárolási helyet nem a típus, hanem a létrehozás módja dönti el.</li></ul></div></details>
 </article>
 <article class="task" id="t5-9">
 <div class="task-head"><span class="no">5.9</span><h3>Stack overflow</h3><span class="kind">saját feladat</span></div>
@@ -559,7 +535,6 @@ int main()
   fac( 3 );
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Mi történik futtatáskor, és hogyan javítható?</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><pre class="out">Segmentation fault (core dumped)</pre><p>Javítás: megállási feltétel: <code>if ( n &lt;= 1 ) return 1;</code>.</p></div></details>
 </article>
 <article class="task" id="t5-10">
 <div class="task-head"><span class="no">5.10</span><h3>Ellenőrző kérdések: question0–2</h3><span class="kind">dia: Ellenőrző kérdések</span></div>
@@ -587,7 +562,6 @@ void question2( int i )
   q[ 0 ] = 123;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th></th><th>hiba</th></tr><tr><td>question0</td><td><b>dupla felszabadítás</b> (double free): <code>p</code> és <code>q</code> ugyanarra a tömbre mutat, kétszer szabadítjuk fel → nem definiált viselkedés, tipikusan összeomlás</td></tr><tr><td>question1</td><td><b>nincs hiba</b>: egyszer szabadítunk fel (<code>q</code>-n át), utána <code>p</code>-t nullázzuk; nincs szivárgás</td></tr><tr><td>question2</td><td><b>lógó pointer</b> (use after free): a tömb felszabadítása után <code>q</code>-n keresztül írunk bele → nem definiált viselkedés</td></tr></table></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A <code>delete []</code> a <b>memóriát</b> szabadítja fel, nem a pointert; a pointerváltozó értéke (a cím) nem változik. Minden pointer, ami oda mutatott, lógóvá válik.</li><li>question1: <code>p = 0</code> (C++11-ben <code>nullptr</code>) után egy esetleges <code>delete [] p</code> sem lenne baj, a null pointer törlése megengedett, nem csinál semmit. <code>q</code> lógó marad, de nem használjuk.</li><li>Az ilyen hibák fordításkor nem derülnek ki; <code>valgrind ./prog</code> futás közben jelzi őket („Invalid free”, „Invalid write of size 4”).</li></ul></div></details>
 </article>
 <article class="task" id="t5-11">
 <div class="task-head"><span class="no">5.11</span><h3>Kivétel és szivárgás</h3><span class="kind">dia: Problémák / RAII</span></div>
@@ -608,7 +582,6 @@ void question2( int i )
   f( ... );
   g( ... );
 }                                // minden automatikusan megszűnik</pre></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A lokális objektumok destruktora <b>minden</b> kilépéskor lefut (normál visszatérés, <code>return</code>, kivétel).</li><li>A <code>complex</code>-et semmi nem indokolja a heapen: felhasználói típusú objektum is lehet a vermen.</li><li>Ha mégis heap kell egy objektumnak: <code>std::unique_ptr&lt;complex&gt; c( new complex( 1.2, 3.4 ) );</code> (C++14-től <code>std::make_unique</code>).</li></ul></div></details>
 </article>
 </div></section>
 <section id="ea6" class="lect"><div class="section-head"><span class="label">6. előadás · 6 feladat · <a href="../Előadás/cpplife.pdf" target="_blank" rel="noopener">dia PDF ↗</a></span><h2>Élettartam szabályok</h2></div>
@@ -628,7 +601,6 @@ void question2( int i )
   ++x;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th>sor</th><th>s</th><th>külső x</th><th>belső x</th></tr><tr><td><code>int x = s;</code></td><td>3</td><td>3 (létrejön)</td><td>–</td></tr><tr><td><code>++x;</code></td><td>3</td><td>4</td><td>–</td></tr><tr><td><code>++s;</code></td><td>4</td><td>4</td><td>–</td></tr><tr><td><code>int x = s;</code></td><td>4</td><td>4 (elfedve)</td><td>4 (létrejön)</td></tr><tr><td><code>++x;</code></td><td>4</td><td>4</td><td>5</td></tr><tr><td><code>}</code></td><td>4</td><td>4</td><td>megszűnik</td></tr><tr><td><code>++x;</code></td><td>4</td><td>5</td><td>–</td></tr><tr><td>függvény vége</td><td>megszűnik</td><td>megszűnik</td><td>–</td></tr></table></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Mindkét <code>x</code> automatikus változó: a deklarációnál jön létre, a deklaráló blokk végén szűnik meg.</li><li>A paraméter (<code>s</code>) is automatikus változó, a függvény blokkjához tartozik; a módosítása nem hat vissza a hívóra (érték szerinti átadás).</li></ul></div></details>
 </article>
 <article class="task" id="t6-2">
 <div class="task-head"><span class="no">6.2</span><h3>Vektorok élettartama</h3><span class="kind">dia: Élettartam szabályok (vector)</span></div>
@@ -645,7 +617,6 @@ void question2( int i )
   v.push_back( s );
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><ul><li><code>s = 3</code>: <code>v</code> = {0,0,0} → push → {0,0,0,3}; <code>v[0] &lt; v[1]</code> → 0 < 0 hamis → push → <span class="ans">{0,0,0,3,3}</span></li><li><code>s = 1</code>: <code>v</code> = {0} → {0,1}; 0 < 1 igaz → <code>s</code> = 2, a belső <code>v</code> = {0,0} → {0,0,2}, és a <code>}</code>-nél megszűnik → a külső kap egy 2-t: <span class="ans">{0,1,2}</span></li><li><code>s = 0</code>: <code>v</code> = {} → {0}; <code>v[ 1 ]</code> a vektoron <b>kívülre</b> olvas → <span class="ans">nem definiált viselkedés</span></li></ul></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li><code>std::vector&lt;int&gt; v( s )</code> <code>s</code> darab <b>nullát</b> tartalmazó vektort hoz létre.</li><li>A belső <code>v</code> egy teljesen új objektum: létrejöttekor a konstruktora foglal memóriát, a blokk végén a destruktora felszabadítja. A külső <code>v</code>-t nem érinti.</li><li>A <code>v[ i ]</code> nem ellenőrzi az indexet; <code>v.at( i )</code> kivételt dobna (<code>std::out_of_range</code>).</li></ul></div></details>
 </article>
 <article class="task" id="t6-3">
 <div class="task-head"><span class="no">6.3</span><h3>Lokális statikus változó</h3><span class="kind">dia: Példa: lokális statikus</span></div>
@@ -662,7 +633,6 @@ int main()
   f();
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p><code>static</code>-kal: <span class="ans">1, majd 2</span>; nélküle: <span class="ans">1, majd 1</span></p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>A lokális statikus változó <b>egyszer</b> jön létre és inicializálódik: amikor a vezérlés először eléri. A program végéig él, így a második hívás a megnövelt értéket látja.</li><li>Láthatósága ettől még lokális: <code>main</code>-ből nem érhető el.</li><li><code>static</code> nélkül <code>x</code> automatikus: minden hívásnál újra létrejön 1-gyel, és a függvény végén megszűnik.</li></ul></div></details>
 </article>
 <article class="task" id="t6-4">
 <div class="task-head"><span class="no">6.4</span><h3>Adattagok és tömbelemek</h3><span class="kind">saját feladat</span></div>
@@ -685,7 +655,6 @@ void g()
   arr[ 2 ].data.push_back( 4.44 );
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p>Mit ír ki <code>f()</code>? Hány <code>std::vector</code> jön létre <code>g()</code>-ben, és mikor szűnnek meg?</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li><code>f()</code> kiírja: <span class="ans">0</span> (az adattag a <code>stat</code>-tal együtt, üresen jön létre).</li><li><code>g()</code>-ben <span class="ans">5 vektor</span> jön létre (minden tömbelem egy <code>Statistics</code>, mindegyikben egy vektor); mind a <code>g</code> végén szűnik meg, a tömbbel együtt.</li></ul></div></details>
 </article>
 <article class="task" id="t6-5">
 <div class="task-head"><span class="no">6.5</span><h3>Temporális és c_str()</h3><span class="kind">dia: Temporálisok / Példa</span></div>
@@ -694,7 +663,6 @@ std::string w = "World";
 const char* p = (h + w).c_str();
 std::cout &lt;&lt; p;</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><p><code>h + w</code> egy <b>temporális</b> <code>std::string</code>; a <code>c_str()</code> az ő belső tárára mutató pointert ad. A temporális a <b>teljes kifejezés végén</b> (a 3. sor <code>;</code>-jénél) megszűnik, így <code>p</code> <span class="ans">lógó pointer</span>, a kiírás nem definiált viselkedés.</p></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>Rövid szövegnél gyakran „véletlenül működik” (kiírja, hogy <code>HelloWorld</code>), mert a felszabadított memória még nem íródott felül, de ez nem garantált.</li><li>Javítás: tegyük el az eredményt egy változóba: <code>std::string hw = h + w; const char* p = hw.c_str();</code>, vagy közvetlenül írjuk ki: <code>std::cout &lt;&lt; h + w;</code>.</li><li>Ugyanabban a kifejezésben szabad használni: <code>std::cout &lt;&lt; (h + w).c_str();</code> helyes, mert a temporális a <code>;</code>-ig él.</li></ul></div></details>
 </article>
 <article class="task" id="t6-6">
 <div class="task-head"><span class="no">6.6</span><h3>Az answer függvény változatai</h3><span class="kind">dia: Feladat / Implementáció / Válasz</span></div>
@@ -726,7 +694,6 @@ std::string answer( const char* question )
   return ans;
 }</pre></div>
 <details><summary>Megoldás</summary><div class="sol"><div class="tbl"><table><tr><th></th><th>működik?</th><th>probléma</th></tr><tr><td>(1)</td><td><b>nem</b></td><td>lokális tömb címét adja vissza → lógó pointer; a <code>&gt;&gt;</code> ráadásul csak egy szót olvas ("Jól vagyok" → "Jól"), és 79 karakternél hosszabb szónál túlírja a tömböt</td></tr><tr><td>(2)</td><td><b>nem</b></td><td>a <code>getline</code> már egész sort olvas, méretkorláttal, de a lógó pointer megmaradt</td></tr><tr><td>(3)</td><td>részben</td><td>él a tömb, de <b>minden hívás ugyanazt a tömböt</b> írja felül; globális változó</td></tr><tr><td>(4)</td><td>részben</td><td>mint (3), csak a tömb a függvényen kívülről nem látszik</td></tr><tr><td>(5)</td><td>igen</td><td>a hívónak kell <code>delete []</code>-et hívnia; a <code>std::cout &lt;&lt; answer( … )</code> mintában ezt senki nem teszi → <b>szivárgás</b></td></tr><tr><td>(6)</td><td>igen</td><td>helyes, de kényelmetlen: a hívó foglal puffert és adja át a méretet</td></tr><tr><td>(7)</td><td><b>igen</b></td><td>a jó megoldás: a hívó saját <code>std::string</code>-et kap, nincs méretkorlát, nincs kézi memóriakezelés</td></tr></table></div></div></details>
-<details><summary>Részletes magyarázat</summary><div class="sol"><ul><li>(1)–(2): a g++ figyelmeztet: <i>„address of local variable 'ans' returned”</i>. Futáskor bármi lehet: szemét, üres kiírás vagy összeomlás (újabb g++ a lógó cím helyett null pointert is visszaadhat).</li><li>(3)–(4) problémája: <code>std::cout &lt;&lt; answer( "Hogy vagy?" ) &lt;&lt; std::endl &lt;&lt; answer( "Biztos?" ) &lt;&lt; std::endl;</code>. Régi szabvány szerint a fordító előbb mindkét <code>answer</code>-t meghívhatja, és csak utána ír ki: ilyenkor mindkét pointer ugyanarra a tömbre mutat, így <b>a második választ írja ki kétszer</b>. (C++17 óta a <code>&lt;&lt;</code> lánc balról jobbra értékelődik ki, így ez a konkrét kiírás jó lenne, de pl. <code>const char* a = answer( … ); const char* b = answer( … );</code> után <code>a</code> és <code>b</code> ugyanazt mutatja.)</li><li>(4) a lokális statikus élettartam miatt működik: a tömb a program végéig él.</li><li>(7): a visszaadás nem drága: a fordító RVO-val a hívó helyén hozza létre a stringet, vagy (C++11 óta) <b>mozgatja</b>.</li></ul><div class="note"><b>Megjegyzés</b>A dián a (7)-es változatban <code>ans.getline( std::cin );</code> szerepel. Ilyen tagfüggvénye az <code>std::string</code>-nek nincs; a helyes alak a szabad függvény: <code>std::getline( std::cin, ans );</code> (itt így szerepel).</div></div></details>
 </article>
 </div></section>
 

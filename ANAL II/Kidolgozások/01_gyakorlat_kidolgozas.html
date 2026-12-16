@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -266,16 +271,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <figure class="graph"><div id="g-o1"></div><figcaption><span class="lg">\(\frac{1-\cos x}{x}\)</span><span class="lg tay">\(\frac{e^x-1}{x}\)</span><span class="lg fam">\(\frac{\sin x}{x}\)</span><span>pöttyök: a határértékek x = 0-ban (ott a függvények nincsenek értelmezve)</span></figcaption></figure>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem elég behelyettesíteni?</b> \(\frac{1 - \cos 0}{0} = \frac00\) nincs értelmezve. A kifejezést úgy kell átalakítani, hogy olyan tényezők szorzata legyen, amelyek határértéke külön-külön ismert (és a szorzat már nem kritikus).</p>
-        <p><b>Melyik módszert válaszd?</b> Az 1. és 2. a nevezetes \(\frac{\sin x}{x} \to 1\) határértékre vezet vissza, ezt zárthelyin is bátran használhatod. A 3. a legáltalánosabb: a hatványsorból azt is látjuk, hogy \(\frac{1 - \cos x}{x} \approx \frac x2\) kis \(x\)-re, vagyis a függvény „úgy viselkedik, mint” \(\frac x2\).</p>
-        <p><b>Buktató a 2. megoldásban:</b> \(\frac{\sin(x/2)}{x/2} \to 1\) azért igaz, mert \(x \to 0\) esetén \(\frac x2 \to 0\) és \(\frac x2 \ne 0\). A \(\frac{\sin u}{u}\) alakban a nevezőnek pontosan a szinusz argumentumának kell lennie.</p>
-        <p><b>Ellenőrzés:</b> \(x = 0{,}01\)-re \(\frac{1 - \cos 0{,}01}{0{,}01} \approx 0{,}005 = \frac{0{,}01}{2}\), ahogy a hatványsor jósolja. ✓</p>
-        <p class="tip">Megjegyzés: ugyanígy \(\displaystyle\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac12\) (a hatványsorban eggyel kevesebb \(x\)-szel osztunk).</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1b">
@@ -290,15 +285,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Az \(1 + \frac{x}{2!} + \frac{x^2}{3!} + \frac{x^3}{4!} + \cdots\) hatványsor konvergenciahalmaza \(\R\), ezért a határérték a \(0\) behelyettesítésével kapott érték:</p>
         \[\lim_{x \to 0} \frac{e^x - 1}{x} = \lim_{x \to 0} \Big(1 + \frac{x}{2!} + \frac{x^2}{3!} + \cdots\Big) = 1.\]
         <p>Eredmény: <span class="ans">\(\displaystyle\lim_{x \to 0} \frac{e^x - 1}{x} = 1\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az ötlet:</b> az \(e^x - 1\) hatványsorának minden tagjában van legalább egy \(x\)-es szorzó, így \(x\)-szel tagonként oszthatunk. Az osztás után kapott sor konstans tagja (itt \(1\)) a határérték.</p>
-        <p><b>Miért kell a tétel?</b> Egy végtelen összeg határértékét nem vehetjük „tagonként” csak úgy. A hatványsor összegfüggvényének határértékére vonatkozó tétel mondja ki, hogy a konvergenciahalmaz belsejében ez megengedett. Ehhez meg kell mondani, hogy a sor mindenütt konvergens (pl. a hányadoskritériummal: \(\frac{|x|}{n+2} \to 0\)).</p>
-        <p><b>Ellenőrzés:</b> \(x = 0{,}001\)-re \(\frac{e^{0,001} - 1}{0{,}001} \approx 1{,}0005\). ✓</p>
-        <p class="tip">Ezt a nevezetes határértéket a 2. (g) feladatban és a házi 2. (d)-ben újra felhasználjuk. Jegyezd meg: \(\displaystyle\lim_{x \to 0} \frac{e^x - 1}{x} = 1\).</p>
       </div>
     </details>
   </article>
@@ -316,13 +302,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(0\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért 0 és nem „\(\frac00\)”?</b> A határértéknél csak \(x \ne a\) pontokat nézünk. Ezekben a tört értéke pontosan \(\frac{0}{x - a} = 0\), vagyis a függvény az \(a\) körül (kipontozva) azonosan 0, és a konstans 0 függvény határértéke 0.</p>
-        <p><b>Szemléletesen:</b> a konstans függvény grafikonja vízszintes egyenes, bármely két pontját összekötő szelő meredeksége 0.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2b">
@@ -336,14 +315,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\lim_{x \to 0+0} \frac{|x|}{x} = \lim_{x \to 0+0} \frac{x}{x} = 1, \qquad \lim_{x \to 0-0} \frac{|x|}{x} = \lim_{x \to 0-0} \frac{-x}{x} = -1.\]
         <p>Mivel \(1 \ne -1\), a határérték nem létezik.</p>
         <p>Eredmény: <span class="ans">\(\nexists\, \lim_{x \to 0} \frac{|x| - 0}{x - 0}\) (jobbról \(1\), balról \(-1\))</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért egyoldali határértékek?</b> Az \(|x|\) képlete \(x \gt 0\) és \(x \lt 0\) esetén más. Ha a képlet „eltörik” a vizsgált pontban, mindig a két oldalt külön számoljuk.</p>
-        <p><b>Hogyan bizonyítjuk a nemlétezést?</b> Ha \(\lim_0 f = A\) létezne, akkor mindkét egyoldali határérték is \(A\) lenne. Két különböző egyoldali érték tehát kizárja a határérték létezését. (Sorozatokkal: \(x_n = \frac1n \to 0\) mentén a hányados \(1\), \(x_n = -\frac1n\) mentén \(-1\).)</p>
-        <p><b>Szemléletesen:</b> az \(|x|\) grafikonjának 0-ban „töréspontja” van: a jobb oldali szelők meredeksége 1, a bal oldaliaké \(-1\). Ezért nem lesz \(|x|\) deriválható a 0-ban.</p>
       </div>
     </details>
   </article>
@@ -360,15 +331,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(4a^3\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az azonosság:</b> \(x^n - a^n = (x - a)(x^{n-1} + x^{n-2}a + \dots + x a^{n-2} + a^{n-1})\). Ez emeli ki a „rossz” \(x - a\) tényezőt, ami \(x \ne a\) miatt egyszerűsíthető.</p>
-        <p><b>Az utolsó lépés:</b> polinom határértéke a műveleti szabályok és \(\lim_{x \to a} x^k = a^k\) miatt a behelyettesítési érték. Mind a 4 tag \(a^3\)-ra megy.</p>
-        <p><b>Ellenőrzés:</b> \(a = 3\)-ra \(\frac{3{,}0001^4 - 81}{0{,}0001} \approx 108{,}005\), és \(4 \cdot 27 = 108\). ✓</p>
-        <p class="tip">Általában \(\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}\), ez lesz az \((x^n)' = n x^{n-1}\) szabály.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2d">
@@ -379,14 +341,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
       <div class="sol">
         \[\lim_{x \to a} \frac{\frac1x - \frac1a}{x - a} = \lim_{x \to a} \frac{\frac{a - x}{xa}}{x - a} = \lim_{x \to a} \frac{a - x}{xa(x - a)} = \lim_{x \to a} \Big(-\frac{1}{xa}\Big) = -\frac{1}{a^2}.\]
         <p>Eredmény: <span class="ans">\(-\dfrac{1}{a^2}\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Lépések:</b> (1) a számlálóban közös nevezőre hozunk; (2) az emeletes törtet egyszerű törtté írjuk; (3) \(a - x = -(x - a)\), így az \(x - a\) egyszerűsíthető; (4) a maradék \(-\frac{1}{xa}\) már nem kritikus, \(x \to a\) esetén \(-\frac{1}{a \cdot a}\).</p>
-        <p><b>Buktató:</b> az előjel. \(\frac{a - x}{x - a} = -1\), nem \(+1\).</p>
-        <p><b>Ellenőrzés:</b> \(a = 3\)-ra \(\frac{1/3{,}0001 - 1/3}{0{,}0001} \approx -0{,}1111 = -\frac19\). ✓</p>
       </div>
     </details>
   </article>
@@ -403,14 +357,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\dfrac{1}{2\sqrt a}\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért éppen ezzel bővítünk?</b> \((\sqrt x - \sqrt a)(\sqrt x + \sqrt a) = x - a\) (nevezetes szorzat), így a számlálóban megjelenik a nevező „rossz” tényezője, és egyszerűsíthetünk.</p>
-        <p><b>Az utolsó lépés:</b> a nevezetes \(\lim_{x \to a} \sqrt x = \sqrt a\) miatt \(\sqrt x + \sqrt a \to 2\sqrt a \gt 0\), és ez nem 0, tehát a hányados szabálya alkalmazható.</p>
-        <p><b>Ellenőrzés:</b> \(a = 4\)-re \(\frac{\sqrt{4{,}0001} - 2}{0{,}0001} \approx 0{,}25 = \frac{1}{2 \cdot 2}\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2f">
@@ -425,15 +371,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Mivel \(+\infty \ne -\infty\), a határérték nem létezik.</p>
         <p>Eredmény: <span class="ans">\(\nexists\) (jobbról \(+\infty\), balról \(-\infty\))</span></p>
         <figure class="graph"><div id="g-o2f"></div><figcaption><span class="lg">\(f(x) = \sqrt[3]{x^2}\)</span><span class="lg tay">különbségi hányados: 1/∛x</span></figcaption></figure>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az egyszerűsítés:</b> \(x \ne 0\) esetén \(x = \sqrt[3]{x^3}\), így \(\frac{\sqrt[3]{x^2}}{\sqrt[3]{x^3}} = \frac{1}{\sqrt[3]{x}}\). Ez negatív \(x\)-re is igaz, mert a köbgyök páratlan gyök, negatív számra is értelmezett (és negatív).</p>
-        <p><b>Egyoldali határértékek:</b> ha \(x \to 0+0\), akkor \(\sqrt[3]{x} \to 0\) pozitív értékeken, ezért \(\frac{1}{\sqrt[3]{x}} \to +\infty\) („\(\frac{1}{+0}\)”); balról negatív értékeken, ezért \(-\infty\).</p>
-        <p><b>Szemléletesen:</b> az \(\sqrt[3]{x^2}\) grafikonjának a 0-ban „csúcsa” van, függőleges érintővel: jobbról a szelők egyre meredekebben emelkednek, balról egyre meredekebben esnek.</p>
-        <p><b>Ellenőrzés:</b> \(x = 10^{-6}\)-ra a hányados \(10^{2} = 100\), \(x = -10^{-6}\)-ra \(-100\). ✓</p>
       </div>
     </details>
   </article>
@@ -456,14 +393,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(e^a\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az ötlet:</b> az \(e^x\) függvényegyenlete (\(e^{u+v} = e^u e^v\)) segítségével „visszatoljuk” a problémát a 0 pontba, ahol a határértéket már ismerjük. Az \(e^a\) konstans, kiemelhető.</p>
-        <p><b>Miért szabad \(h\)-ra áttérni?</b> \(x \to a\) pontosan akkor, ha \(h = x - a \to 0\), és \(x \ne a \iff h \ne 0\). Ez az eltolás nem változtat a határértéken.</p>
-        <p><b>Ellenőrzés:</b> \(a = 1\)-re \(\frac{e^{1{,}0001} - e}{0{,}0001} \approx 2{,}7184 \approx e\). ✓ Az \(e^x\) tehát „önmaga deriváltja”.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2h">
@@ -478,15 +407,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Mivel \(\lim_{h \to 0} \frac{\sin h}{h} = 1\) és (1. (a) szerint) \(\lim_{h \to 0} \frac{1 - \cos h}{h} = 0\), ezért</p>
         \[\lim_{x \to a} \frac{\sin x - \sin a}{x - a} = \cos a \cdot 1 - \sin a \cdot 0 = \cos a.\]
         <p>Eredmény: <span class="ans">\(\cos a\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért jó a \(h\)?</b> Az \(\sin(a + h)\)-ra van addíciós tételünk, és utána a két nevezetes határérték (\(\frac{\sin h}{h}\), \(\frac{1 - \cos h}{h}\)) pont \(h \to 0\) esetén ismert.</p>
-        <p><b>Az átrendezés:</b> \(\sin a \cos h - \sin a = -\sin a\,(1 - \cos h)\). Ezt a tagot és a \(\cos a \sin h\) tagot külön osztjuk \(h\)-val. Mindkét tag határértéke létezik és véges, ezért a különbség határértéke a határértékek különbsége.</p>
-        <p><b>Ellenőrzés:</b> \(a = 0\)-ra visszakapjuk \(\frac{\sin x}{x} \to 1 = \cos 0\). \(a = \frac\pi2\)-re \(\cos\frac\pi2 = 0\): a szinusz maximumában a szelők vízszintes felé közelednek. ✓</p>
-        <p class="tip">Ugyanígy a házi 2. (b)-ben: \(\lim_{x \to a} \frac{\cos x - \cos a}{x - a} = -\sin a\).</p>
       </div>
     </details>
   </article>
@@ -504,15 +424,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p class="warn"><b>Megjegyzés a forráshoz.</b> A gyakorlati anyagban az utolsó előtti lépésben egy elírás van („\(\frac{x+7}{8(x^2-9)} == \frac{6}{-64}\)”, dupla egyenlőségjel, a behelyettesítés lépése kimaradt). A számolás helyes: \(\frac{-1+7}{8\,(1-9)} = \frac{6}{-64}\).</p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A számláló:</b> közös nevezőre hozva \(\frac{x+2}{x^2-9} + \frac18 = \frac{8(x+2) + (x^2-9)}{8(x^2-9)} = \frac{x^2 + 8x + 7}{8(x^2-9)}\).</p>
-        <p><b>Miért kell, hogy \(x = -1\) gyöke legyen?</b> Mivel a számláló \(x = -1\)-ben biztosan 0 (hiszen \(f(x) - f(-1)\) ott 0), az \(x^2 + 8x + 7\)-nek gyöke a \(-1\), tehát kiemelhető belőle \((x + 1)\). A másik gyököt Viète-formulával kapjuk: \((-1)\cdot x_2 = 7\), így \(x_2 = -7\).</p>
-        <p><b>A végén</b> a maradék tört nevezője \(x = -1\)-ben \(8 \cdot (-8) = -64 \ne 0\), tehát behelyettesíthetünk.</p>
-        <p><b>Ellenőrzés:</b> \(x = -0{,}9999\)-re a különbségi hányados \(\approx -0{,}09375 = -\frac{3}{32}\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2j">
@@ -525,14 +436,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\lim_{x \to 0} \frac{f(x) - f(0)}{x - 0} = \lim_{x \to 0} \frac{x^4\big(\sqrt2 + \sin\frac1x\big) - 0}{x - 0} = \lim_{x \to 0} x^3\Big(\sqrt2 + \sin\frac1x\Big).\]
         <p>Mivel a \(\mathcal D_f \ni x \mapsto \sqrt2 + \sin\frac1x\) függvény korlátos (értékei \([\sqrt2 - 1, \sqrt2 + 1]\)-ben vannak) és \(\lim_{x \to 0} x^3 = 0\), a kérdezett határérték 0.</p>
         <p>Eredmény: <span class="ans">\(0\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem lehet a műveleti szabályt használni?</b> A \(\sin\frac1x\)-nek nincs határértéke \(x \to 0\) esetén (a \(-1\) és \(1\) között végtelen sokszor oszcillál), így a „\(\lim x^3 \cdot \lim(\dots)\)” szorzatszabály nem alkalmazható.</p>
-        <p><b>A helyes eszköz:</b> korlátos függvény szorozva 0-hoz tartóval 0-hoz tart. Becsléssel: \(\big|x^3(\sqrt2 + \sin\frac1x)\big| \le (\sqrt2 + 1)\,|x|^3 \to 0\). Az \(\varepsilon\)-\(\delta\) definícióval: adott \(\varepsilon\)-hoz \(\delta := \sqrt[3]{\varepsilon / (\sqrt2 + 1)}\) jó.</p>
-        <p><b>Ellenőrzés:</b> \(x = 10^{-3}\)-ra a hányados \(\approx 2{,}2 \cdot 10^{-9}\), \(x = -10^{-4}\)-re \(\approx -1{,}7 \cdot 10^{-12}\): gyorsan tart 0-hoz. ✓</p>
       </div>
     </details>
   </article>
@@ -566,15 +469,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(1\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az ötlet:</b> a nevezetes határérték \(\frac{\sin u}{u}\) alakú, ahol a nevezőben <i>pontosan</i> a szinusz argumentuma áll. Ezért \(\frac{\sin 3x}{x}\)-et \(3 \cdot \frac{\sin 3x}{3x}\)-re írjuk (bővítünk 3-mal).</p>
-        <p><b>Buktató:</b> \(\frac{\sin 3x}{x} \to 1\) <i>rossz</i>, a helyes érték \(3\). Általában \(\lim_{x \to 0} \frac{\sin(kx)}{x} = k\).</p>
-        <p><b>A hatványsoros út:</b> \(\sin 3x - \sin 2x = (3x - 2x) - \frac{27x^3 - 8x^3}{3!} + \cdots\), \(x\)-szel osztva a konstans tag \(3 - 2 = 1\). A kapott sor mindenütt konvergens, így behelyettesíthetünk.</p>
-        <p><b>Ellenőrzés:</b> \(x = 10^{-3}\)-ra \(\frac{\sin 0{,}003 - \sin 0{,}002}{0{,}001} \approx 0{,}999997\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1b">
@@ -591,15 +485,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A közrefogási elv szerint</p>
         \[\lim_{x \to +\infty} \frac{x}{e^x - 1} = 0.\]
         <p>Eredmény: <span class="ans">\(0\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem jó itt az 1. (b) eredménye?</b> Az \(\frac{e^x - 1}{x} \to 1\) csak \(x \to 0\) esetén igaz. Itt \(x \to +\infty\), ez egészen más kérdés: azt kell megmutatni, hogy az \(e^x\) „gyorsabban nő”, mint \(x\).</p>
-        <p><b>Az ötlet:</b> az \(e^x\) hatványsora alulról becsülhető bármelyik részletösszegével (pozitív \(x\)-re), és már \(\frac{x^2}{2}\) is gyorsabban nő, mint \(x\). Ezért a tört felülről becsülhető egy 0-hoz tartó kifejezéssel, alulról 0-val: közrefogás.</p>
-        <p><b>Szemléletesen:</b> \(e^x\) bármely polinomnál gyorsabban nő, így \(\frac{x}{e^x}\), sőt \(\frac{x^k}{e^x}\) is 0-hoz tart, ha \(x \to +\infty\) (az utóbbinál \(\frac{x^{k+1}}{(k+1)!}\)-gyel becsülünk).</p>
-        <p><b>Ellenőrzés:</b> \(x = 10\)-re \(\frac{10}{e^{10} - 1} \approx 4{,}5 \cdot 10^{-4}\), \(x = 50\)-re \(\approx 10^{-20}\). ✓</p>
       </div>
     </details>
   </article>
@@ -620,15 +505,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <figure class="graph"><div id="g-h2a"></div><figcaption><span class="lg">\(f(x) = \frac{1}{|x|+1}\)</span><span class="lg tay">egyoldali „érintők”: y = 1 − x (x ≥ 0), y = 1 + x (x ≤ 0)</span></figcaption></figure>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Felismerés:</b> az \(|x|\) miatt a képlet a 0-ban „eltörik”, pont úgy, mint az órai 2. (b)-ben. Ezért rögtön egyoldali határértékeket számolunk: \(x \gt 0\)-ra \(|x| = x\), \(x \lt 0\)-ra \(|x| = -x\).</p>
-        <p><b>Az átalakítás:</b> közös nevező után a számláló \(-|x|\) lesz, és \(\frac{|x|}{x} = \operatorname{sgn} x\). A maradék \(\frac{1}{|x| + 1} \to 1\) nem kritikus. Tehát a hányados \(\approx -\operatorname{sgn} x\), ami a 0-ban ugrik.</p>
-        <p><b>Szemléletesen:</b> a grafikon a \((0;\,1)\) pontban csúcsos: jobbról \(-1\), balról \(+1\) meredekséggel érkezik (lásd a grafikont). Így \(f\) a 0-ban nem deriválható.</p>
-        <p><b>Ellenőrzés:</b> \(x = \pm 10^{-6}\)-ra a hányados \(\mp 0{,}999999\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h2b">
@@ -641,14 +517,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\lim_{x \to a} \frac{\cos x - \cos a}{x - a} = \lim_{h \to 0} \frac{\cos a \cos h - \sin a \sin h - \cos a}{h}\]
         \[= \lim_{h \to 0} \Big(-\cos a \cdot \frac{1 - \cos h}{h} - \sin a \cdot \frac{\sin h}{h}\Big) = -\cos a \cdot 0 - \sin a \cdot 1 = -\sin a.\]
         <p>Eredmény: <span class="ans">\(-\sin a\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az átrendezés:</b> \(\cos a \cos h - \cos a = -\cos a\,(1 - \cos h)\), a megmaradó tag \(-\sin a \sin h\). Mindkettőt \(h\)-val osztjuk, és a két nevezetes határértéket használjuk: \(\frac{1 - \cos h}{h} \to 0\) (órai 1. (a)) és \(\frac{\sin h}{h} \to 1\).</p>
-        <p><b>Buktató:</b> az előjel. A koszinusz addíciós tételében mínusz van: \(\cos(a + h) = \cos a \cos h \,\mathbf{-}\, \sin a \sin h\). Ebből jön a \(-\sin a\).</p>
-        <p><b>Ellenőrzés:</b> \(a = \frac\pi2\)-re \(-\sin\frac\pi2 = -1\): a koszinusz ott \(-1\) meredekséggel halad át a 0-n. Numerikusan \(a = 2\)-re \(\approx -0{,}9093 = -\sin 2\). ✓</p>
       </div>
     </details>
   </article>
@@ -672,15 +540,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(a \gt 1\): \(\dfrac{a}{\sqrt{a^2 - 1}}\); \(a = 1\): \(+\infty\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Módszer:</b> ugyanaz a gyöktelenítés, mint az órai 2. (e)-ben: \((\sqrt A - \sqrt B)(\sqrt A + \sqrt B) = A - B\). Itt \(A - B = x^2 - a^2 = (x - a)(x + a)\), így az \(x - a\) egyszerűsíthető.</p>
-        <p><b>Miért kell \(a \gt 1\) a végén?</b> A nevező határértéke \(2\sqrt{a^2 - 1}\), ez csak \(a \gt 1\) esetén pozitív. Ha \(a = 1\), a nevező 0-hoz tart, a számláló \(2\)-höz: \(\frac{2}{+0} = +\infty\). Ugyanezt kaptuk a közvetlen számolással is.</p>
-        <p><b>Az \(a = 1\) eset trükkje:</b> \(x \gt 1\) esetén \(x - 1 = \sqrt{(x - 1)^2}\), így egy gyökjel alá vihető. Szemléletesen: a grafikon az \((1;\,0)\) pontból függőleges érintővel indul.</p>
-        <p><b>Ellenőrzés:</b> numerikusan \(a = 1{,}5\)-re \(\approx 1{,}3416 = \frac{1{,}5}{\sqrt{1{,}25}}\), \(a = 4\)-re \(\approx 1{,}0328 = \frac{4}{\sqrt{15}}\) jön ki; \(a = 1\)-re \(h = 10^{-4}\)-nél \(\approx 141\), \(h = 10^{-7}\)-nél \(\approx 4472\) (nő). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h2d">
@@ -695,16 +554,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\lim_{t \to 0} \frac{\ln(1 + t)}{t} = \lim_{u \to 0} \frac{u}{e^u - 1} = \frac{1}{\lim_{u \to 0} \frac{e^u - 1}{u}} = \frac11 = 1.\]
         \[\lim_{x \to a} \frac{\ln x - \ln a}{x - a} = \frac1a \cdot 1 = \frac1a.\]
         <p>Eredmény: <span class="ans">\(\dfrac1a\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az ötlet:</b> a \(\ln\) az \(\exp\) inverze, ezért a \(\frac{\ln(1+t)}{t}\) határértéke az \(\frac{e^u - 1}{u}\) „megfordítása”. Az 1. (b) eredményéből (\(\frac{e^u-1}{u} \to 1\)) azonnal \(\frac{u}{e^u-1} \to 1\) következik (reciprok, \(1 \ne 0\)).</p>
-        <p><b>Mire kell figyelni a helyettesítésnél?</b> Két dolog kell: (1) \(u = \ln(1 + t) \to 0\), ha \(t \to 0\) – ez a \(\ln\) folytonossága az 1 pontban; (2) \(u \ne 0\), ha \(t \ne 0\) – ez a \(\ln\) szigorú monotonitása (injektivitása) miatt igaz. Így az összetett függvény határértékére vonatkozó tétel alkalmazható.</p>
-        <p><b>Az \(a = 1\) eset:</b> a feltétel \(a \gt 1\), de ugyanez a számolás \(a = 1\)-re is működik (ott csak jobb oldali határértéket vehetünk), és \(1\)-et ad.</p>
-        <p><b>Ellenőrzés:</b> \(a = 4\)-re \(\frac{\ln 4{,}0001 - \ln 4}{0{,}0001} \approx 0{,}25 = \frac14\). ✓</p>
-        <p class="tip">Megjegyzés: a feladat \(x \ge 1\) értelmezési tartománya szűkebb a \(\ln\) természetes \((0, +\infty)\) tartományánál; ez a határértéket \(a \gt 1\) esetén nem befolyásolja, mert \(a\) körül van olyan környezet, amely \([1, +\infty)\)-ben van.</p>
       </div>
     </details>
   </article>

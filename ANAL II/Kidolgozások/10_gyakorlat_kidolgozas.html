@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -253,17 +258,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\ln\big(\tg\frac x2\big) + c\quad \big(x \in (0, \pi),\ c \in \R\big)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért ez a helyettesítés?</b> Az integrandus \(R(\sin x, \cos x)\) alakú (\(R(u, v) = \frac1u\)). A \(t = \tg\frac x2\) után minden racionális lesz \(t\)-ben, és itt a tört ráadásul \(\frac1t\)-re egyszerűsödik.</p>
-        <p><b>Miért \(J = (0, +\infty)\)?</b> A szabály feltétele, hogy \(g\) bijekció legyen \(J\) és \(I = (0, \pi)\) között. A \(\tg\) a \((0, \frac\pi2)\) intervallumot pontosan \((0, +\infty)\)-re képezi, ezért ez a jó \(J\). Ebből jön az is, hogy \(t \gt 0\), és \(\ln|t| = \ln t\).</p>
-        <p><b>Visszahelyettesítés:</b> a \(t\)-ben kapott primitív függvénybe \(t = g^{-1}(x) = \tg\frac x2\)-t írunk.</p>
-        <p><b>Ellenőrzés:</b></p>
-        \[\Big(\ln\tg\frac x2\Big)' = \frac{1}{\tg\frac x2}\cdot\frac{1}{\cos^2\frac x2}\cdot\frac12 = \frac{1}{2\sin\frac x2\cos\frac x2} = \frac{1}{\sin x}. \quad\checkmark\]
-        <p class="tip"><b>Más alak:</b> \(\tg\frac x2 = \frac{1 - \cos x}{\sin x}\), így az eredmény \(\ln\frac{1 - \cos x}{\sin x} + c\) alakban is írható.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1b">
@@ -284,18 +278,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Visszahelyettesítve \(t = \tg\frac x2\) (és \(\frac{1}{\tg\frac x2} = \ctg\frac x2\)):</p>
         \[\int\frac{1+\sin x}{1-\cos x}\,dx = -\ctg\frac x2 + 2\ln\Big(\tg\frac x2\Big) - \ln\Big(1 + \tg^2\frac x2\Big) + c.\]
         <p>Eredmény: <span class="ans">\(-\ctg\frac x2 + 2\ln\big(\tg\frac x2\big)\) \(- \ln\big(1 + \tg^2\frac x2\big) + c\) \(\big(x \in (0, \pi)\big)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>A számolás menete:</b> (1) \(\sin\), \(\cos\) helyére a \(t\)-s törtek; (2) emeletes tört egyszerűsítése \((1+t^2)\)-tel; (3) a \(g'(t) = \frac{2}{1+t^2}\) szorzó <b>nem maradhat el</b>; (4) racionális törtfüggvény integrálása parciális törtekkel.</p>
-        <p><b>Felbontás:</b> \(\frac{(1+t^2) + 2t}{t^2(1+t^2)}\)-t két részre szedjük: \(\frac{1+t^2}{t^2(1+t^2)} = \frac{1}{t^2}\), és \(\frac{2t}{t^2(1+t^2)} = \frac{2}{t(1+t^2)}\). Csak a második kell parciális törtekre bontani.</p>
-        <p><b>Abszolút érték:</b> \(t \gt 0\), és \(1 + t^2 \gt 0\), ezért egyik logaritmusban sem kell \(|\cdot|\).</p>
-        <p><b>Egyszerűbb alak:</b> \(1 + \tg^2\frac x2 = \frac{1}{\cos^2\frac x2}\), ezért</p>
-        \[2\ln\tg\frac x2 - \ln\Big(1 + \tg^2\frac x2\Big) = 2\ln\sin\frac x2 - 2\ln\cos\frac x2 + 2\ln\cos\frac x2\]
-        \[= 2\ln\sin\frac x2,\]
-        <p>vagyis az eredmény \(-\ctg\frac x2 + 2\ln\sin\frac x2 + c\). Ez épp a 2. (b) eredménye; ott van a deriválással való ellenőrzés is.</p>
       </div>
     </details>
   </article>
@@ -321,15 +303,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(-\ctg x + \ln\big(\tg\frac x2\big)\) \(- \frac{1}{\sin x} + \ln(\sin x) + c\) \(\big(x \in (0, \pi)\big)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért ez a bővítés?</b> Az \((1 - \cos x)(1 + \cos x) = 1 - \cos^2 x = \sin^2 x\) azonosság miatt a nevező egyetlen hatvány lesz, és a tagonkénti osztás után csupa ismert típus marad. Ez ugyanaz a trükk, mint a gyökös kifejezések „gyöktelenítése”.</p>
-        <p><b>Ahol nem működik:</b> a bővítő tört \(1 + \cos x = 0\)-nál, azaz \(x = \pi\)-nél nem értelmes; a \((0, \pi)\) intervallumon ez nem gond.</p>
-        <p><b>Abszolút érték:</b> \((0, \pi)\)-n \(\sin x \gt 0\) és \(\tg\frac x2 \gt 0\), így a logaritmusok rendben vannak.</p>
-        <p><b>Ellenőrzés:</b> a négy tag deriváltja \(\frac{1}{\sin^2 x}\), \(\frac{1}{\sin x}\), \(\frac{\cos x}{\sin^2 x}\), \(\frac{\cos x}{\sin x}\), ezek összege \(\frac{(1 + \sin x)(1 + \cos x)}{\sin^2 x} = \frac{1 + \sin x}{1 - \cos x}\). ✓</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2b">
@@ -344,19 +317,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[\int\frac{1 + 2\sin\frac x2\cos\frac x2}{1 - \big(\cos^2\frac x2 - \sin^2\frac x2\big)}\,dx = \int\frac{1 + 2\sin\frac x2\cos\frac x2}{2\sin^2\frac x2}\,dx\]
         \[= \int\Big(-\frac12\cdot\frac{-1}{\sin^2\frac x2} + \frac{\cos\frac x2}{\sin\frac x2}\Big)\,dx = -\ctg\frac x2 + 2\ln\Big(\sin\frac x2\Big) + c.\]
         <p>Eredmény: <span class="ans">\(-\ctg\frac x2 + 2\ln\big(\sin\frac x2\big) + c\quad \big(x \in (0, \pi)\big)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az első tag:</b> \(\big(\ctg\frac x2\big)' = -\frac{1}{\sin^2\frac x2}\cdot\frac12\), ezért \(\int\frac{1}{2\sin^2\frac x2}\,dx = -\ctg\frac x2\) (lineáris helyettesítés a \(\int\frac{dx}{\sin^2 x}\) alapintegrálba).</p>
-        <p><b>A második tag:</b> \(\frac{\cos\frac x2}{\sin\frac x2} = 2\cdot\frac{\big(\sin\frac x2\big)'}{\sin\frac x2}\), ez \(\frac{f'}{f}\) típus, primitív függvénye \(2\ln\big|\sin\frac x2\big|\).</p>
-        <p><b>Ellenőrzés:</b></p>
-        \[\Big(-\ctg\frac x2 + 2\ln\sin\frac x2\Big)' = \frac{1}{2\sin^2\frac x2} + \frac{\cos\frac x2}{\sin\frac x2}\]
-        \[= \frac{1 + 2\sin\frac x2\cos\frac x2}{2\sin^2\frac x2} = \frac{1 + \sin x}{1 - \cos x}. \quad\checkmark\]
-        <p><b>Miért jó a bővebb \((0, 2\pi)\) intervallumon is?</b> Itt sehol nem használtuk, hogy \(x \lt \pi\). Az egyetlen kérdéses lépés a logaritmus: ha \(x \in (0, 2\pi)\), akkor \(\frac x2 \in (0, \pi)\), így \(\sin\frac x2 \gt 0\), és \(2\ln\sin\frac x2\) értelmes; \(\ctg\frac x2\) is értelmes. Tehát \(F(x) = -\ctg\frac x2 + 2\ln\sin\frac x2\) az egész \((0, 2\pi)\)-n primitív függvény.</p>
-        <figure class="graph"><div id="g-o2b"></div><figcaption><span class="lg tay">\(f(x) = \frac{1 + \sin x}{1 - \cos x}\)</span><span class="lg">\(F(x) = -\ctg\frac x2 + 2\ln\sin\frac x2\)</span><span class="lg asy">\(x = \pi,\ x = 2\pi\)</span></figcaption></figure>
-        <p class="note">Szaggatott zöld: az integrandus; narancs: a primitív függvény; függőleges szaggatott vonal: \(x = \pi\) (itt \(\tg\frac x2\) nem értelmes) és \(x = 2\pi\). A grafikonon \(F\) simán halad át \(x = \pi\)-n, holott az 1. (b) és a 2. (a) módszere itt elakad: a \(t = \tg\frac x2\) helyettesítés \(x = \pi\)-ben nem értelmes, a \(\frac{1+\cos x}{1+\cos x}\) bővítés pedig \(\cos x = -1\)-nél nulla per nulla.</p>
       </div>
     </details>
   </article>
@@ -382,14 +342,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">a három primitív függvény \((0, \pi)\)-n egy konstansban tér el: 1. (b) \(=\) 2. (b), és 2. (a) \(=\) 2. (b) \(+ \ln 2\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem baj a különbség?</b> Egy intervallumon két primitív függvény különbsége konstans. A határozatlan integrál egy halmaz (\(F + c\), \(c \in \R\)), így a \(\ln 2\) beolvad a \(c\)-be: a három határozatlan integrál ugyanaz.</p>
-        <p><b>Melyik módszer a legjobb?</b> A 2. (b): ez adja a legrövidebb alakot, és esetekre bontás nélkül a teljes \((0, 2\pi)\) intervallumon működik. Az 1. feladat helyettesítése \(x = \pi\)-t kizárja, a 2. (a) bővítése szintén.</p>
-        <p class="tip"><b>Gyors ellenőrzés:</b> ha két eredmény különbsége konstans, akkor a deriváltjuk ugyanaz. Gyakran elég egy-két pontban kiszámolni a különbséget (itt pl. \(x = \frac\pi2\)-ben: \(-0 + \ln 1 - 1 + 0 = -1\) és \(-1 + 2\ln\frac{\sqrt2}{2} = -1 - \ln 2\); a különbség \(\ln 2\)).</p>
-      </div>
-    </details>
   </article>
 
   <!-- 3. feladat -->
@@ -405,16 +357,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Mindkét tag \(f^\alpha\cdot f'\) típusú (\(f = \sin\)):</p>
         \[\int\big(\sin^2 x\cdot\cos x - \sin^4 x\cdot\cos x\big)\,dx = \frac{\sin^3 x}{3} - \frac{\sin^5 x}{5} + c.\]
         <p>Eredmény: <span class="ans">\(\dfrac{\sin^3 x}{3} - \dfrac{\sin^5 x}{5} + c\quad (x, c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem \(t = \tg\frac x2\)?</b> Elvileg működne, de (1) \(\R\)-en nem alkalmazható (\(x = \pi + 2k\pi\) kiesik), csak pl. \((-\pi, \pi)\)-n, \(J = \R\)-rel; (2) a kapott tört nagyon magas fokú:</p>
-        \[\int\Big(\frac{2t}{1+t^2}\Big)^2\Big(\frac{1-t^2}{1+t^2}\Big)^3\frac{2}{1+t^2}\,dt.\]
-        <p><b>A trükk:</b> a páratlan kitevőjű \(\cos^3 x\)-ből leválasztunk egy \(\cos x\)-et, ez lesz \(f' = (\sin x)'\). A maradék \(\cos^2 x = 1 - \sin^2 x\) már \(\sin\)-ben kifejezhető, így minden tag \(\sin^k x\cdot\cos x\) alakú, aminek primitív függvénye \(\frac{\sin^{k+1}x}{k+1}\).</p>
-        <p><b>Ellenőrzés:</b> \(\big(\frac{\sin^3 x}{3} - \frac{\sin^5 x}{5}\big)' = \sin^2 x\cos x - \sin^4 x\cos x = \sin^2 x\cos x\,(1 - \sin^2 x) = \sin^2 x\cos^3 x\). ✓</p>
-        <p class="note">Általában: \(\int\sin^n x\cos^m x\,dx\) így számolható, ha legalább az egyik kitevő páratlan.</p>
       </div>
     </details>
   </article>
@@ -457,16 +399,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>vagy ugyanez a második alakban: <span class="ans">\(-\frac16\sin x\cos^5 x + \frac{1}{24}\sin x\cos^3 x\) \(+ \frac{1}{16}\sin x\cos x + \frac{x}{16} + c\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért nem megy az (a) trükkje?</b> Ha \(\cos^4 x\)-ből leválasztunk egy \(\cos x\)-et, \(\cos^3 x\) marad, ami páratlan hatvány, ezért nem írható fel \(\sin\)-nel gyök nélkül. Ugyanez a \(\sin^2 x\)-szel. Páros-páros esetben a kitevőt kell csökkenteni.</p>
-        <p><b>Linearizálás:</b> \(\sin^2\) és \(\cos^2\) helyett \(\cos 2x\)-es kifejezések jönnek, a fokszám feleződik. A kapott \(\sin^2(2x)\cos(2x)\) már páratlan kitevős, tehát az (a) módszerével megy.</p>
-        <p><b>A szorzók:</b> \(\int\sin^2(2x)\,dx = \frac x2 - \frac{\sin 4x}{8}\) (a \(\frac x2 - \frac{\sin 2x}{4}\) képletben \(x \to 2x\), és \(\frac12\)-del osztunk), \(\int\sin^2(2x)\cos(2x)\,dx = \frac{\sin^3(2x)}{3\cdot 2}\), mert \((\sin 2x)' = 2\cos 2x\).</p>
-        <p><b>Rekurzió:</b> a parciális integrálás után az eredeti \(\int\cos^n x\,dx\) a jobb oldalon is megjelenik; átvisszük a bal oldalra, és \(n\)-nel osztunk.</p>
-        <p class="tip"><b>A két alak ugyanaz:</b> mindkettő \(0\)-t ad \(x = 0\)-ban, és a deriváltjuk egyenlő, ezért a két függvény azonos (numerikusan is ellenőriztük). Nem csak konstansban különböznek, hanem egyenlők.</p>
-      </div>
-    </details>
   </article>
 
   </div>
@@ -497,17 +429,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\ln\dfrac{1 + \tg\frac x2}{1 - \tg\frac x2} + c\) \(= \ln\dfrac{1 + \sin x}{\cos x} + c\) \(\big(x \in (-\frac\pi2, \frac\pi2)\big)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Az intervallum:</b> a \(t\) itt nem csak pozitív: \(J = (-1, 1)\). Ezért kell figyelni a logaritmusokra: \(\int\frac{dt}{1-t} = -\ln|1-t| = -\ln(1-t)\), mert \(t \lt 1\).</p>
-        <p><b>Egyszerűbb alak:</b> \(\frac{1+t}{1-t} = \frac{(1+t)^2}{1-t^2} = \frac{1+t^2}{1-t^2} + \frac{2t}{1-t^2} = \frac{1}{\cos x} + \tg x = \frac{1 + \sin x}{\cos x}\).</p>
-        <p><b>Ellenőrzés:</b></p>
-        \[\Big(\ln(1 + \sin x) - \ln\cos x\Big)' = \frac{\cos x}{1 + \sin x} + \frac{\sin x}{\cos x}\]
-        \[= \frac{\cos^2 x + \sin x + \sin^2 x}{(1 + \sin x)\cos x} = \frac{1}{\cos x}. \quad\checkmark\]
-        <p class="tip"><b>Más út:</b> \(\frac{1}{\cos x} = \frac{\cos x}{1 - \sin^2 x}\), és a \(t = \sin x\) (első) helyettesítéssel \(\frac12\ln\frac{1 + \sin x}{1 - \sin x}\) jön ki, ami ugyanez, mert \(\frac{1+\sin x}{1-\sin x} = \frac{(1+\sin x)^2}{\cos^2 x}\). Az addíciós tétellel az eredmény \(\ln\tg\big(\frac x2 + \frac\pi4\big)\) alakban is írható.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1b">
@@ -524,17 +445,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\ln\big(1 + \tg\frac x2\big) + c\quad \big(x \in (0, \pi),\ c \in \R\big)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Szerencsés kiesés:</b> a \(t^2\)-es tagok kiesnek a nevezőből, és az \((1+t^2)\) is egyszerűsödik, így elsőfokú nevező marad.</p>
-        <p><b>Ugyanez félszögekkel:</b> \(1 + \cos x = 2\cos^2\frac x2\), \(\sin x = 2\sin\frac x2\cos\frac x2\), így</p>
-        \[\frac{1}{1 + \sin x + \cos x} = \frac{1}{2\cos^2\frac x2\,\big(1 + \tg\frac x2\big)} = \frac{\big(1 + \tg\frac x2\big)'}{1 + \tg\frac x2},\]
-        <p>ami \(\frac{f'}{f}\) típus: helyettesítés nélkül is \(\ln\big(1 + \tg\frac x2\big)\) jön ki.</p>
-        <p><b>Ellenőrzés:</b> \(\Big(\ln\big(1 + \tg\frac x2\big)\Big)' = \dfrac{\frac{1}{2\cos^2\frac x2}}{1 + \tg\frac x2} = \dfrac{1}{2\cos^2\frac x2 + 2\sin\frac x2\cos\frac x2} = \dfrac{1}{1 + \cos x + \sin x}\). ✓</p>
-        <p class="note">\(x = \pi\)-ben a nevező \(1 + 0 - 1 = 0\), az integrandus ott nem értelmes, így a \((0, \pi)\) intervallum jobbról nem bővíthető.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1c">
@@ -549,14 +459,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Mivel \((\cos x)' = -\sin x\), mindkét tag \(-f^\alpha f'\) típus:</p>
         \[= -\frac{\cos^3 x}{3} + \frac{\cos^5 x}{5} + c.\]
         <p>Eredmény: <span class="ans">\(-\dfrac{\cos^3 x}{3} + \dfrac{\cos^5 x}{5} + c\quad (x, c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Előjel:</b> \(\int\cos^k x\sin x\,dx = -\int\cos^k x\,(\cos x)'\,dx = -\frac{\cos^{k+1}x}{k+1}\). A mínusz itt a leggyakoribb hibaforrás.</p>
-        <p><b>Ellenőrzés:</b> \(\big(-\frac{\cos^3 x}{3} + \frac{\cos^5 x}{5}\big)' = \cos^2 x\sin x - \cos^4 x\sin x = \sin x\cos^2 x\,(1 - \cos^2 x) = \sin^3 x\cos^2 x\). ✓</p>
-        <p class="note">Ez az órai 3. (a) „tükörképe”: ott a \(\cos\), itt a \(\sin\) kitevője páratlan.</p>
       </div>
     </details>
   </article>

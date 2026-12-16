@@ -166,6 +166,11 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
 
 @media (max-width: 520px) {
@@ -243,11 +248,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> <span class="m"><i>a</i> = 18</span>, <span class="m"><i>b</i> = 7</span>. A 7 legnagyobb többszöröse, ami még nem nagyobb 18-nál: <span class="m">7 · 2 = 14</span> (a <span class="m">7 · 3 = 21</span> már túl nagy). Így <span class="m"><i>q</i> = 2</span>, <span class="m"><i>r</i> = 18 − 14 = 4</span>, és valóban <span class="m">0 ≤ 4 &lt; 7</span>.</p>
       <p><span class="ans"><span class="m">18 = 7 · 2 + 4</span>, &nbsp;<span class="m"><i>q</i> = 2</span>, <span class="m"><i>r</i> = 4</span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A tétel két feltételt mond ki: az egyenlőséget és a <span class="m">0 ≤ <i>r</i> &lt; |<i>b</i>|</span> korlátot. Mindkettőt írd le, mert a pont a teljes kimondásért jár (és az „egyértelműen” szó is benne van).</p>
-      <p>A maradék feltétele teszi egyértelművé a felírást: <span class="m">18 = 7 · 1 + 11</span> is igaz egyenlőség, de <span class="m">11 ≥ 7</span>, ezért ez nem maradékos osztás.</p>
-      <p>Negatív osztandónál is nemnegatív a maradék: <span class="m">−18 = 7 · (−3) + 3</span>, nem <span class="m">7 · (−2) − 4</span>.</p>
-  </div></details>
 </article>
 <article class="task" id="b-szam-2">
   <div class="task-head"><span class="no">Sz2.</span><span class="src">1.2. tétel</span></div>
@@ -260,10 +260,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Ellenőrzés: <span class="m">1 · 3<sup>2</sup> + 1 · 3 + 1 = 9 + 3 + 1 = 13</span>.</p>
       <p><span class="ans"><span class="m">13 = (111)<sub>3</sub></span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A maradékok fordított sorrendben adják a számjegyeket: az első maradék a <span class="m"><i>d</i><sub>0</sub></span>, az egyesek helyiértéke. Itt mindhárom jegy 1, ezért a sorrendhiba nem látszik. Például <span class="m">11 = (102)<sub>3</sub></span>, ott már számít: <span class="m">11 = 3 · 3 + 2</span>, <span class="m">3 = 3 · 1 + 0</span>, <span class="m">1 = 3 · 0 + 1</span>, alulról felfelé olvasva 102.</p>
-      <p>3-as számrendszerben csak 0, 1, 2 lehet számjegy. A végén mindig számolj vissza.</p>
-  </div></details>
 </article>
 <article class="task" id="b-szam-3">
   <div class="task-head"><span class="no">Sz3.</span><span class="src">1.3. definíció</span></div>
@@ -273,10 +269,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> Euklideszi algoritmus: <span class="m">18 = 12 · 1 + 6</span>, <span class="m">12 = 6 · 2 + 0</span>. Az utolsó nem nulla maradék a 6.</p>
       <p>Ellenőrzés a definícióval: <span class="m">6 | 12</span> és <span class="m">6 | 18</span>; a 12 és 18 közös osztói <span class="m">±1, ±2, ±3, ±6</span>, és ezek mind osztói a 6-nak.</p>
       <p><span class="ans"><span class="m">(12, 18) = 6</span></span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A jegyzet definíciója nem a „legnagyobb” szóra épül, hanem az oszthatóságra: olyan közös osztó, amelyet minden közös osztó oszt. Ezt mondd ki, ne azt, hogy „a legnagyobb szám, ami mindkettőt osztja”.</p>
-      <p>A „nemnegatív” is a definíció része: enélkül a <span class="m">−6</span> is megfelelne. A <span class="m">(0, 0) = 0</span> külön megállapodás.</p>
   </div></details>
 </article>
 <article class="task" id="b-szam-4">
@@ -288,10 +280,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Közvetlenül is látszik: <span class="m">12<i>x</i> + 18<i>y</i> = 6(2<i>x</i> + 3<i>y</i>)</span> minden egész <span class="m"><i>x</i>, <i>y</i></span> esetén osztható 6-tal, az 5 nem.</p>
       <p><span class="ans">Nem oldható meg, mert <span class="m">(12, 18) = 6 ∤ 5</span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Itt az indoklás ér pontot: a tétel feltételét kell ellenőrizni, <span class="m">(<i>a</i>, <i>b</i>) | <i>c</i></span>. Elég a paritás is: a bal oldal mindig páros, a jobb oldal páratlan.</p>
-      <p>Ha a jobb oldal például 6 lenne: egy megoldás <span class="m"><i>x</i><sub>0</sub> = −1</span>, <span class="m"><i>y</i><sub>0</sub> = 1</span> (<span class="m">−12 + 18 = 6</span>), az összes megoldás <span class="m"><i>x</i><sub><i>k</i></sub> = −1 + 3<i>k</i></span>, <span class="m"><i>y</i><sub><i>k</i></sub> = 1 − 2<i>k</i></span>, <span class="m"><i>k</i> ∈ ℤ</span>. Figyelj az előjelre: <span class="m"><i>x</i></span>-hez <span class="m"><i>b</i>/(<i>a</i>, <i>b</i>)</span>-t adunk, <span class="m"><i>y</i></span>-ból <span class="m"><i>a</i>/(<i>a</i>, <i>b</i>)</span>-t vonunk le.</p>
-  </div></details>
 </article>
 <article class="task" id="b-szam-5">
   <div class="task-head"><span class="no">Sz5.</span><span class="src">1.8. definíció</span></div>
@@ -300,10 +288,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <div class="tip"><b>1.8. definíció.</b> Legyen <span class="m"><i>m</i> ≥ 1</span> egész szám. Ekkor <span class="m"><i>a</i>, <i>b</i> ∈ ℤ</span> esetén <div class="mb"><span class="m"><i>a</i> ≡ <i>b</i> mod <i>m</i></span>,</div> azaz <span class="m"><i>a</i></span> kongruens <span class="m"><i>b</i></span>-vel modulo <span class="m"><i>m</i></span>, ha <span class="m"><i>m</i> | <i>a</i> − <i>b</i></span>.</div>
       <p><b>Alkalmazás.</b> <span class="m"><i>x</i> ≡ 3 mod 4</span> pontosan akkor, ha <span class="m">4 | <i>x</i> − 3</span>, azaz <span class="m"><i>x</i> = 3 + 4<i>k</i></span> valamilyen <span class="m"><i>k</i> ∈ ℤ</span>-re. Például <span class="m"><i>k</i> = 0</span> és <span class="m"><i>k</i> = 1</span>: <span class="m"><i>x</i> = 3</span> (<span class="m">4 | 0</span>) és <span class="m"><i>x</i> = 7</span> (<span class="m">4 | 4</span>).</p>
       <p><span class="ans">pl. <span class="m"><i>x</i> = 3</span> és <span class="m"><i>x</i> = 7</span></span> &nbsp;(jó még: <span class="m">−1</span>, <span class="m">11</span>, <span class="m">15</span>, …)</p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Minden példát ellenőrizz a definícióval: a különbség osztható-e 4-gyel. <span class="m">7 − 3 = 4</span> ✓, <span class="m">−1 − 3 = −4</span> ✓.</p>
-      <p>A 3 maga is jó példa (<span class="m">4 | 0</span>). Negatív szám is lehet. Két <b>különböző</b> szám kell, de mindkettő a <span class="m">3 + 4<i>k</i></span> alakból.</p>
   </div></details>
 </article>
 <article class="task" id="b-szam-6">
@@ -316,11 +300,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>A tétel szerint <span class="m"><i>x</i><sub><i>k</i></sub> = 1 + <i>k</i> · 10/2 = 1 + 5<i>k</i></span>, <span class="m"><i>k</i> = 0, 1</span>: <span class="m"><i>x</i><sub>0</sub> = 1</span>, <span class="m"><i>x</i><sub>1</sub> = 6</span>.</p>
       <p>Ellenőrzés: <span class="m">12 · 1 = 12 ≡ 2</span>, <span class="m">12 · 6 = 72 ≡ 2 mod 10</span>.</p>
       <p><span class="ans"><span class="m"><i>x</i> ≡ 1 mod 10</span> vagy <span class="m"><i>x</i> ≡ 6 mod 10</span></span> &nbsp;(együtt: <span class="m"><i>x</i> ≡ 1 mod 5</span>)</p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Az „összes megoldás” modulo 10 két maradékosztály. Ha csak <span class="m"><i>x</i> ≡ 1 mod 5</span>-öt írsz, mondd ki, hogy ez modulo 10-ben az 1 és a 6.</p>
-      <p>Mod 10 végigszámolva, <span class="m"><i>x</i> = 0, 1, …, 9</span> esetén <span class="m">12<i>x</i> mod 10</span> értéke: 0, 2, 4, 6, 8, 0, 2, 4, 6, 8. A 2 pontosan <span class="m"><i>x</i> = 1</span>-nél és <span class="m"><i>x</i> = 6</span>-nál jön ki.</p>
-      <p>Tipikus csapda: 2-vel egyszerűsítéskor a modulust is osztani kell. <span class="m">2<i>x</i> ≡ 2 mod 10</span>-ből <span class="m"><i>x</i> ≡ 1 mod 5</span> lesz, nem <span class="m"><i>x</i> ≡ 1 mod 10</span> (az elveszítené a 6-ot).</p>
   </div></details>
 </article>
 <article class="task" id="b-szam-7">
@@ -335,10 +314,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Ellenőrzés: <span class="m">5 = 2 · 2 + 1</span> ✓, <span class="m">5 = 3 · 1 + 2</span> ✓.</p>
       <p><span class="ans"><span class="m"><i>x</i> ≡ 5 mod 6</span>, azaz <span class="m"><i>x</i> = 5 + 6<i>k</i></span>, <span class="m"><i>k</i> ∈ ℤ</span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Ilyen kis modulusnál a felsorolás a leggyorsabb: <span class="m"><i>x</i> ≡ 2 mod 3</span> miatt mod 6-ban <span class="m"><i>x</i> ∈ {2, 5}</span>, ebből a páratlan az 5.</p>
-      <p>A tétel feltétele a <b>páronkénti relatív prímség</b>; írd le, hogy <span class="m">(2, 3) = 1</span>. Az összes megoldás egy teljes maradékosztály, nem csak az 5: <span class="m">…, −1, 5, 11, 17, …</span></p>
-  </div></details>
 </article>
 <article class="task" id="b-szam-8">
   <div class="task-head"><span class="no">Sz8.</span><span class="src">1.14. definíció</span></div>
@@ -348,10 +323,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> Az <span class="m">1, 2, 3, 4, 5, 6</span> közül a 6-hoz relatív prímek: <span class="m">1</span> és <span class="m">5</span> (a 2, 4, 6 páros, a 3 osztója a 6-nak).</p>
       <p>Képlettel (1.15. tétel): <span class="m">6 = 2 · 3</span>, így <span class="m">φ(6) = 6 · (1 − 1/2) · (1 − 1/3) = 6 · 1/2 · 2/3 = 2</span>.</p>
       <p><span class="ans"><span class="m">φ(6) = 2</span></span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A definíció egy halmaz elemszáma: az <span class="m"><i>n</i></span>-hez relatív prím számok száma 1 és <span class="m"><i>n</i></span> között. A <span class="m">| … |</span> jelet ne hagyd le.</p>
-      <p>Csapda: <span class="m">φ(<i>n</i>) = <i>n</i> − 1</span> csak prím <span class="m"><i>n</i></span>-re igaz. <span class="m">φ(6) ≠ 5</span>. Ellenőrzésre a képlet (1.15. tétel) jó, de a kérdésre a definíció a válasz.</p>
   </div></details>
 </article>
 <article class="task" id="b-szam-9">
@@ -363,10 +334,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Az Euler–Fermat-tétel szerint <span class="m">3<sup>4</sup> = 3<sup>φ(8)</sup> ≡ 1 mod 8</span>.</p>
       <p>Ellenőrzés: <span class="m">3<sup>4</sup> = 81 = 8 · 10 + 1</span>.</p>
       <p><span class="ans"><span class="m">3<sup>4</sup> ≡ 1 mod 8</span></span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Az indoklásban két dolog kell: <span class="m">(3, 8) = 1</span> (a tétel feltétele) és <span class="m">φ(8) = 4</span>. Ezután a kitevő pontosan <span class="m">φ(8)</span>, ezért 1 a maradék.</p>
-      <p>Csapda: ez nem a kis Fermat-tétel, a 8 nem prím. <span class="m">φ(8) = 4</span>, nem 7, és például <span class="m">3<sup>7</sup> ≡ 3 mod 8</span>, nem 1.</p>
   </div></details>
 </article>
 </section>
@@ -386,11 +353,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> <span class="m"><i>x</i><sup>3</sup> + <i>x</i> − 1 = 1 · <i>x</i><sup>3</sup> + 0 · <i>x</i><sup>2</sup> + 1 · <i>x</i> + (−1)</span>. A legnagyobb kitevő, amelynek együtthatója nem nulla, a 3 (<span class="m"><i>c</i><sub>3</sub> = 1 ≠ 0</span>).</p>
       <p><span class="ans"><span class="m">deg(<i>x</i><sup>3</sup> + <i>x</i> − 1) = 3</span></span> &nbsp;(főegyüttható 1)</p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A fok a legnagyobb olyan kitevő, amelynek az együtthatója <b>nem nulla</b>; a <span class="m"><i>c</i><sub><i>n</i></sub> ≠ 0</span> feltétel a definíció lényege.</p>
-      <p>Csapda <span class="m">ℤ<sub><i>m</i></sub></span> fölött: az együttható eltűnhet. Például <span class="m">3<i>x</i><sup>2</sup> + <i>x</i> ∈ ℤ<sub>3</sub>[<i>x</i>]</span> foka 1, mert <span class="m">3 = 0</span>.</p>
-      <p>Nem nulla konstans foka 0, a nullpolinomé <span class="m">−∞</span> (nem 0).</p>
-  </div></details>
 </article>
 <article class="task" id="b-poli-2">
   <div class="task-head"><span class="no">P2.</span><span class="src">2.21. tétel</span></div>
@@ -403,11 +365,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Ellenőrzés: <span class="m">(<i>x</i> + 1)(<i>x</i><sup>2</sup> − <i>x</i> + 4) = <i>x</i><sup>3</sup> + 3<i>x</i> + 4</span>, ehhez <span class="m">−3</span>-at adva <span class="m"><i>x</i><sup>3</sup> + 3<i>x</i> + 1</span> ✓.</p>
       <p><span class="ans"><span class="m"><i>q</i> = <i>x</i><sup>2</sup> − <i>x</i> + 4</span>, <span class="m"><i>r</i> = −3</span>, &nbsp;azaz <span class="m"><i>x</i><sup>3</sup> + 3<i>x</i> + 1 = (<i>x</i><sup>2</sup> − <i>x</i> + 4)(<i>x</i> + 1) − 3</span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A hiányzó tagot (<span class="m"><i>x</i><sup>2</sup></span>) mindig írd ki 0 együtthatóval, különben elcsúsznak az oszlopok.</p>
-      <p>Gyors próba elsőfokú osztónál: az <span class="m"><i>x</i> − <i>c</i></span>-vel való osztás maradéka <span class="m"><i>f</i>(<i>c</i>)</span>. Itt <span class="m"><i>x</i> + 1 = <i>x</i> − (−1)</span>, és <span class="m"><i>f</i>(−1) = −1 − 3 + 1 = −3</span> ✓.</p>
-      <p>A maradék lehet negatív szám: polinomoknál nincs „nemnegatív” feltétel, csak <span class="m">deg <i>r</i> &lt; deg <i>g</i></span>.</p>
-  </div></details>
 </article>
 <article class="task" id="b-poli-3">
   <div class="task-head"><span class="no">P3.</span><span class="src">2.24. állítás</span></div>
@@ -419,11 +376,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Ellenőrzés: <span class="m"><i>g</i><sub>1</sub>(1) = 1 − 3 + 2 = 0</span>, <span class="m"><i>g</i><sub>1</sub>(2) = 4 − 6 + 2 = 0</span>; <span class="m"><i>g</i><sub>2</sub> = <i>x</i> · <i>g</i><sub>1</sub></span>, így neki is gyöke az 1 és a 2.</p>
       <p><span class="ans">pl. <span class="m"><i>x</i><sup>2</sup> − 3<i>x</i> + 2</span> és <span class="m"><i>x</i><sup>3</sup> − 3<i>x</i><sup>2</sup> + 2<i>x</i></span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Az állítás egy gyökről szól, két gyöknél kétszer alkalmazod: <span class="m"><i>f</i> = (<i>x</i> − 1) <i>q</i></span>, majd <span class="m">0 = <i>f</i>(2) = (2 − 1) <i>q</i>(2)</span>, tehát <span class="m"><i>q</i>(2) = 0</span> és <span class="m"><i>q</i> = (<i>x</i> − 2) <i>h</i></span>.</p>
-      <p>A kérdésben a <span class="m"><i>g</i></span> a keresett polinom, az állításban viszont a <span class="m"><i>g</i></span> a hányados; ne keverd össze. Csapda: <span class="m">(<i>x</i> + 1)(<i>x</i> + 2)</span> gyökei <span class="m">−1</span> és <span class="m">−2</span>, nem 1 és 2.</p>
-      <p>A <span class="m">2(<i>x</i> − 1)(<i>x</i> − 2)</span> is jó második példa. A nullpolinomnak is minden szám gyöke, de azt ne add meg.</p>
-  </div></details>
 </article>
 <article class="task" id="b-poli-4">
   <div class="task-head"><span class="no">P4.</span><span class="src">2.22. tétel</span></div>
@@ -433,10 +385,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> <span class="m"><i>f</i> ≠ 0</span> és <span class="m">deg <i>f</i> = 5</span>, tehát a tétel szerint <span class="m"><i>f</i></span>-nek legfeljebb 5 gyöke lehet.</p>
       <p><span class="ans">legfeljebb 5</span></p>
       <p>Pontosan <span class="m">ℚ</span>-ban: egy sincs. Racionális gyök csak <span class="m">±1</span> lehetne (a főegyüttható és a konstans tag is 1), de <span class="m"><i>f</i>(1) = 3</span> és <span class="m"><i>f</i>(−1) = −1</span>. Valóban <span class="m"><i>f</i> = (<i>x</i><sup>2</sup> + <i>x</i> + 1)(<i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> + 1)</span>, és egyik tényezőnek sincs racionális gyöke. <span class="m">ℝ</span>-ben 1 gyöke van, <span class="m">ℂ</span>-ben 5.</p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A tétel csak felső korlátot ad. A kérdésre („hány gyöke <b>lehet</b>”) a várt válasz a legfeljebb 5; a pontos szám a testtől függ (<span class="m">ℚ</span>: 0, <span class="m">ℝ</span>: 1, <span class="m">ℂ</span>: 5).</p>
-      <p>A „nem-nulla” feltételt mondd ki: a nullpolinomnak minden elem gyöke.</p>
   </div></details>
 </article>
 <article class="task" id="b-poli-5">
@@ -448,10 +396,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Szorzat alakból is: a közös tényezők a kisebbik kitevővel, <span class="m">(<i>x</i> − 1)<sup>1</sup>(<i>x</i> + 1)<sup>1</sup></span>; az <span class="m"><i>x</i></span> csak <span class="m"><i>g</i></span>-ben van.</p>
       <p><span class="ans"><span class="m">(<i>f</i>, <i>g</i>) = (<i>x</i> − 1)(<i>x</i> + 1) = <i>x</i><sup>2</sup> − 1</span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Csapda: a nagyobbik kitevő (<span class="m">(<i>x</i> − 1)<sup>2</sup></span>) vagy a <span class="m"><i>g</i></span>-ben lévő <span class="m"><i>x</i></span> nem kerül bele. Ha egyik osztja a másikat, a kisebbik (1 főegyütthatósra normálva) az lnko.</p>
-      <p>Az 1 főegyütthatós feltétel miatt egyértelmű: <span class="m">2<i>x</i><sup>2</sup> − 2</span> is közös osztó, és minden közös osztó osztja, de nem 1 főegyütthatós, tehát nem ez az lnko.</p>
-  </div></details>
 </article>
 <article class="task" id="b-poli-6">
   <div class="task-head"><span class="no">P6.</span><span class="src">2.32. definíció</span></div>
@@ -460,10 +404,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <div class="tip"><b>2.32. definíció.</b> Polinomok algebrai deriváltját a következőképp definiáljuk:<ol><li>Legyen <span class="m">1' = 0</span> és adott <span class="m"><i>n</i> ∈ ℕ</span>, <span class="m"><i>n</i> &gt; 0</span> esetén legyen <span class="m">(<i>x</i><sup><i>n</i></sup>)' = <i>n</i> · <i>x</i><sup><i>n</i>−1</sup></span>.</li><li>Adott <span class="m"><i>c</i> ∈ 𝕂</span> és <span class="m"><i>f</i> ∈ 𝕂[<i>x</i>]</span> esetén legyen <span class="m">(<i>c</i> · <i>f</i>)' = <i>c</i> · <i>f</i>'</span>.</li><li>Adott <span class="m"><i>f</i>, <i>g</i> ∈ 𝕂[<i>x</i>]</span> esetén legyen <span class="m">(<i>f</i> + <i>g</i>)' = <i>f</i>' + <i>g</i>'</span>.</li></ol>Ebből: <span class="m">(<i>c</i><sub><i>n</i></sub> <i>x</i><sup><i>n</i></sup> + ⋯ + <i>c</i><sub>1</sub> <i>x</i> + <i>c</i><sub>0</sub>)' = <i>n</i> <i>c</i><sub><i>n</i></sub> <i>x</i><sup><i>n</i>−1</sup> + ⋯ + <i>c</i><sub>1</sub></span>. (A jegyzet „algebrai deriváltnak” hívja, ez ugyanaz, mint a formális derivált.)</div>
       <p><b>Alkalmazás.</b> <span class="m"><i>f</i>' = (<i>x</i><sup>2</sup>)' + (<i>x</i>)' + 1' = 2<i>x</i> + 1 + 0 = 2<i>x</i> + 1</span>. <span class="m">ℤ<sub>2</sub></span>-ben <span class="m">2 = 0</span>, ezért <span class="m">2<i>x</i> = 0</span>.</p>
       <p><span class="ans"><span class="m"><i>f</i>' = 1</span></span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Csapda: a <span class="m">2<i>x</i> + 1</span> nem végeredmény, <span class="m">ℤ<sub>2</sub></span>-ben az együtthatókat mod 2 kell venni. <span class="m">ℤ<sub><i>p</i></sub>[<i>x</i>]</span>-ben az <span class="m"><i>x</i><sup><i>p</i></sup></span> deriváltja is 0.</p>
-      <p>Mire jó: a 2.34. tétel szerint a többszörös gyökök éppen <span class="m">(<i>f</i>, <i>f</i>')</span> gyökei. Itt <span class="m">(<i>f</i>, <i>f</i>') = (<i>f</i>, 1) = 1</span>, tehát <span class="m"><i>f</i></span>-nek nincs többszörös gyöke (sőt, <span class="m"><i>f</i>(0) = <i>f</i>(1) = 1</span>, gyöke sincs <span class="m">ℤ<sub>2</sub></span>-ben).</p>
   </div></details>
 </article>
 <article class="task" id="b-poli-7">
@@ -474,10 +414,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> <span class="m"><i>f</i> = <i>g</i> · <i>h</i></span> a <span class="m"><i>g</i> = <i>x</i> + 1</span>, <span class="m"><i>h</i> = <i>x</i> + 2</span> választással, és <span class="m">deg <i>g</i> = deg <i>h</i> = 1</span>, egyik sem 0. Ez a definíciót sértő felbontás.</p>
       <p>Másképp (2.39. állítás): <span class="m">deg <i>f</i> = 2</span>, és <span class="m"><i>f</i></span>-nek van gyöke (<span class="m">−1</span> és <span class="m">−2</span>), ezért nem irreducibilis.</p>
       <p><span class="ans">Nem irreducibilis</span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A felbontás adott, csak meg kell mutatni, hogy mindkét tényező pozitív fokú. Egy konstans kiemelése (pl. <span class="m"><i>f</i> = 2 · (1/2) <i>f</i></span>) nem számít valódi felbontásnak, ezért szerepel a definícióban a <span class="m">deg = 0</span>.</p>
-      <p>A „nincs gyöke ⟺ irreducibilis” csak 2. (és 3.) fokra igaz. Magasabb fokra nem: <span class="m">(<i>x</i><sup>2</sup> + 1)<sup>2</sup> ∈ ℝ[<i>x</i>]</span>-nek nincs gyöke, mégis felbontható (4. megjegyzés).</p>
   </div></details>
 </article>
 <article class="task" id="b-poli-8">
@@ -490,10 +426,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Ellenőrzés: <span class="m"><i>x</i><sup>2</sup> − (<i>x</i> + 1) = <i>x</i><sup>2</sup> − <i>x</i> − 1 = <i>x</i><sup>2</sup> + <i>x</i> + 1</span> (<span class="m">ℤ<sub>2</sub></span>-ben <span class="m">−1 = 1</span>), ez osztható <span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1</span>-gyel ✓.</p>
       <p><span class="ans">pl. <span class="m"><i>g</i> = <i>x</i> + 1</span> és <span class="m"><i>g</i> = <i>x</i><sup>2</sup></span></span> &nbsp;(jó még: <span class="m"><i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 1</span>)</p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p><span class="m">ℤ<sub>2</sub></span>-ben a kivonás ugyanaz, mint az összeadás, ezért a különbség helyett az összeget is nézheted: <span class="m"><i>x</i><sup>2</sup> + (<i>x</i> + 1) = <i>x</i><sup>2</sup> + <i>x</i> + 1</span>.</p>
-      <p>Csapda: a különbségnek a modulus <b>többszörösének</b> kell lennie. Például <span class="m"><i>g</i> = <i>x</i></span> nem jó, mert <span class="m"><i>x</i> − (<i>x</i> + 1) = 1</span>, és ezt nem osztja <span class="m"><i>x</i><sup>2</sup> + <i>x</i> + 1</span>.</p>
-  </div></details>
 </article>
 <article class="task" id="b-poli-9">
   <div class="task-head"><span class="no">P9.</span><span class="src">2.47. tétel</span></div>
@@ -505,11 +437,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Kiszámolva (ellenőrzésnek). Az <span class="m">(1, 0)</span>, <span class="m">(3, 2)</span>, <span class="m">(0, −1)</span> pontok az <span class="m"><i>x</i> − 1</span> egyenesen vannak, ezért <span class="m"><i>f</i> = <i>x</i> − 1 + <i>c</i> · <i>x</i>(<i>x</i> − 1)(<i>x</i> − 3)</span>. A 6 helyen: <span class="m"><i>f</i>(6) = 5 + <i>c</i> · 6 · 5 · 3 = 5 + 90<i>c</i> = −9</span>, így <span class="m"><i>c</i> = −7/45</span>:</p>
       <div class="mb"><span class="m"><i>f</i> = −(7/45) <i>x</i><sup>3</sup> + (28/45) <i>x</i><sup>2</sup> + (8/15) <i>x</i> − 1</span></div>
       <p>Lagrange-alakban ugyanez: <span class="m"><i>f</i> = 2<i>L</i><sub>0</sub> + 0 · <i>L</i><sub>1</sub> − 9<i>L</i><sub>2</sub> − 1 · <i>L</i><sub>3</sub></span>, ahol <span class="m"><i>L</i><sub>0</sub> = −<i>x</i>(<i>x</i> − 1)(<i>x</i> − 6)/18</span>, <span class="m"><i>L</i><sub>2</sub> = <i>x</i>(<i>x</i> − 1)(<i>x</i> − 3)/90</span>, <span class="m"><i>L</i><sub>3</sub> = −(<i>x</i> − 1)(<i>x</i> − 3)(<i>x</i> − 6)/18</span>. Behelyettesítve: <span class="m"><i>f</i>(3) = 2</span>, <span class="m"><i>f</i>(1) = 0</span>, <span class="m"><i>f</i>(6) = −9</span>, <span class="m"><i>f</i>(0) = −1</span> ✓.</p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Először nézd meg, hogy az alappontok (3, 1, 6, 0) páronként különbözők-e; enélkül a tétel nem alkalmazható. Itt különbözők, 4 pont van, tehát <span class="m"><i>n</i> = 3</span>, és a „legfeljebb harmadfokú” pontosan a tétel <span class="m">deg <i>f</i> ≤ <i>n</i></span> feltétele.</p>
-      <p>Az egyetlen polinom itt valóban harmadfokú (<span class="m"><i>c</i> = −7/45 ≠ 0</span>): a 4 pont nincs egy egyenesen vagy parabolán, mert a <span class="m">(6, −9)</span> nincs rajta az <span class="m"><i>x</i> − 1</span> egyenesen. Ha rajta lenne, a polinom alacsonyabb fokú volna, de akkor is csak egy.</p>
-      <p>Csapda: ha „legfeljebb negyedfokú” lenne a kérdés, végtelen sok lenne: <span class="m"><i>f</i> + <i>c</i> · <i>x</i>(<i>x</i> − 1)(<i>x</i> − 3)(<i>x</i> − 6)</span> minden <span class="m"><i>c</i></span>-re jó. A törtes együtthatók nem baj, <span class="m">ℚ</span> test.</p>
   </div></details>
 </article>
 </section>
@@ -529,10 +456,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> <span class="m">010</span> és <span class="m">110</span> csak az 1. helyen tér el. <span class="m">0000</span> és <span class="m">0009</span> csak a 4. helyen tér el.</p>
       <p><span class="ans"><span class="m"><i>d</i>(010, 110) = 1</span>, &nbsp;<span class="m"><i>d</i>(0000, 0009) = 1</span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A távolság az eltérő <b>pozíciók száma</b>, nem az eltérés nagysága: a 0 és a 9 egy helyen tér el, ez 1, nem 9.</p>
-      <p>A <span class="m"><i>d</i>(0000, 0009)</span> csak olyan <span class="m">Σ</span> ábécé fölött értelmes, amelyben a 9 is betű, pl. <span class="m">Σ = {0, 1, …, 9}</span> (bináris ábécé fölött a 0009 nem szó). A definíció tetszőleges <span class="m">Σ</span>-ra szól, ezért ez rendben van. Csak azonos hosszú szavak távolsága értelmezett.</p>
-  </div></details>
 </article>
 <article class="task" id="b-kod-2">
   <div class="task-head"><span class="no">K2.</span><span class="src">4.51. definíció</span></div>
@@ -541,10 +464,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <div class="tip"><b>4.51. definíció.</b> Legyen <span class="m">𝒞</span> egy kód. Ekkor a <span class="m">𝒞</span> kód <span class="m"><i>d</i>(𝒞)</span> kódtávolsága <div class="mb"><span class="m"><i>d</i>(𝒞) = min{<i>d</i>(<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>) : <i>c</i><sub>1</sub>, <i>c</i><sub>2</sub> ∈ 𝒞, <i>c</i><sub>1</sub> ≠ <i>c</i><sub>2</sub>}</span>.</div></div>
       <p><b>Alkalmazás.</b> Mindhárom pár: <span class="m"><i>d</i>(010, 101) = 3</span>, <span class="m"><i>d</i>(010, 111) = 2</span>, <span class="m"><i>d</i>(101, 111) = 1</span>. A minimum 1.</p>
       <p><span class="ans"><span class="m"><i>d</i>(𝒞) = 1</span></span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Minden különböző párt nézz meg (3 kódszó → 3 pár), és a minimumot vedd. A <span class="m"><i>c</i><sub>1</sub> ≠ <i>c</i><sub>2</sub></span> feltétel nélkül mindig 0 jönne ki.</p>
-      <p>Csapda: a „legkisebb súly” módszer (4.56. tétel) csak lineáris kódra jó. Ez a kód nem lineáris (nincs benne <span class="m">000</span>), itt a súlyok minimuma csak véletlenül szintén 1. Egy <span class="m"><i>d</i> = 1</span> távolságú kód egyetlen hibát sem jelez.</p>
   </div></details>
 </article>
 <article class="task" id="b-kod-3">
@@ -555,10 +474,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> <span class="m"><i>d</i> = 8</span>: jelez <span class="m"><i>d</i> − 1 = 7</span> hibát, javít <span class="m">⌊(8 − 1)/2⌋ = ⌊ 3.5⌋ = 3</span> hibát.</p>
       <p><span class="ans">7 hibát jelez, 3 hibát javít</span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Csapda: a javítás nem <span class="m">8/2 = 4</span>. Négy hibával pontosan két kódszó „közé” érhetünk (mindkettőtől 4 távolságra), ilyenkor nincs egyértelműen legközelebbi kódszó. Páros <span class="m"><i>d</i></span> esetén <span class="m">(<i>d</i> − 2)/2</span> hiba javítható, páratlan <span class="m"><i>d</i></span> esetén <span class="m">(<i>d</i> − 1)/2</span>.</p>
-      <p>A jegyzetben ez nem számozott tétel, hanem a 4.51. definíció utáni 8. megjegyzés; a kimondáshoz elég a két képlet a feltételekkel: <span class="m"><i>d</i> − 1</span> jelez, <span class="m">⌊(<i>d</i> − 1)/2⌋</span> javít.</p>
-  </div></details>
 </article>
 <article class="task" id="b-kod-4">
   <div class="task-head"><span class="no">K4.</span><span class="src">4.55. definíció</span></div>
@@ -567,10 +482,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <div class="tip"><b>4.55. definíció</b> (első rész). Egy <span class="m"><i>u</i> ∈ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span> szó <span class="m"><i>w</i>(<i>u</i>)</span> Hamming-súlya a nem-nulla koordinátáinak száma: <div class="mb"><span class="m"><i>w</i>(<i>u</i>) = |{1 ≤ <i>i</i> ≤ <i>n</i> : <i>u</i><sub><i>i</i></sub> ≠ 0}|</span>.</div></div>
       <p><b>Alkalmazás.</b> <span class="m">010</span>-ban egy nem nulla koordináta van, <span class="m">0009</span>-ben is egy (a 9).</p>
       <p><span class="ans"><span class="m"><i>w</i>(010) = 1</span>, &nbsp;<span class="m"><i>w</i>(0009) = 1</span></span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A súly a nem nulla <b>pozíciókat</b> számolja, nem az értékeket összegzi: <span class="m"><i>w</i>(0009) = 1</span>, nem 9.</p>
-      <p>A <span class="m">0009</span> nem bináris szó; a jegyzet a súlyt <span class="m">𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span>-ben definiálja, tehát itt pl. <span class="m">𝔽<sub>11</sub><sup>4</sup></span>-re (<span class="m"><i>q</i> = 11</span>) gondolj, ahol a 9 egy nem nulla elem. Összhangban a K1-gyel: <span class="m"><i>d</i>(0000, 0009) = <i>w</i>(0009 − 0000) = 1</span>.</p>
   </div></details>
 </article>
 <article class="task" id="b-kod-5">
@@ -581,10 +492,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p><b>Alkalmazás.</b> A nem nulla kódszavak súlya: <span class="m"><i>w</i>(010) = 1</span>, <span class="m"><i>w</i>(101) = 2</span>, <span class="m"><i>w</i>(111) = 3</span>. A <span class="m">000</span> kimarad.</p>
       <p><span class="ans"><span class="m"><i>w</i>(𝒞) = 1</span></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Csapda: a <span class="m">000</span> súlya 0, ha beszámolnád, mindig 0 jönne ki. Ezért szerepel a <span class="m">𝒞 ∖ {0}</span> és a <span class="m">𝒞 ≠ {0}</span> feltétel.</p>
-      <p>Ez a kód lineáris (<span class="m">010 + 101 = 111</span>, és minden összeg benne van), ezért a 4.56. tétel szerint <span class="m"><i>d</i>(𝒞) = <i>w</i>(𝒞) = 1</span>; valóban <span class="m"><i>d</i>(000, 010) = 1</span>.</p>
-  </div></details>
 </article>
 <article class="task" id="b-kod-6">
   <div class="task-head"><span class="no">K6.</span><span class="src">4.53. definíció</span></div>
@@ -593,10 +500,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <div class="tip"><b>4.53. definíció.</b> Egy <span class="m">𝒞 ⊂ 𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span>, <span class="m"><i>n</i></span> hosszú kódszavakból álló, <span class="m">𝔽<sub><i>q</i></sub></span> ábécé fölötti kód lineáris, ha <span class="m">𝒞</span> lineáris alteret alkot az <span class="m">𝔽<sub><i>q</i></sub><sup><i>n</i></sup></span> vektortérben. Ebben az esetben <span class="m"><i>k</i> = dim 𝒞</span> a kód dimenziója. (Altér: nem üres, és minden <span class="m"><i>a</i> ∈ 𝔽<sub><i>q</i></sub></span>, <span class="m"><i>v</i> ∈ 𝒞</span> esetén <span class="m"><i>a</i> · <i>v</i> ∈ 𝒞</span>; minden <span class="m"><i>u</i>, <i>v</i> ∈ 𝒞</span> esetén <span class="m"><i>u</i> + <i>v</i> ∈ 𝒞</span>.)</div>
       <p><b>Alkalmazás.</b> <span class="m">0 · 110 = 000 ∉ 𝒞</span>, tehát <span class="m">𝒞</span> nem zárt a skalárral szorzásra. Az összeadásra sem: <span class="m">110 + 101 = 011 ∉ 𝒞</span>.</p>
       <p><span class="ans">Nem lineáris</span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Első ellenőrzés mindig: benne van-e a nullvektor. Ha nincs, a kód nem lineáris. Egy ellenpélda elég, de azt írd le konkrétan.</p>
-      <p>Másik gyors jel: lineáris kód elemszáma <span class="m"><i>q</i><sup><i>k</i></sup></span>, binárisan 2-hatvány. Itt <span class="m">|𝒞| = 3</span>, ez nem 2-hatvány. A kérdésben <span class="m">ℤ<sub>2</sub><sup>3</sup> = 𝔽<sub>2</sub><sup>3</sup></span>.</p>
   </div></details>
 </article>
 <article class="task" id="b-kod-7">
@@ -609,10 +512,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <p>Ellenőrzés: <span class="m"><i>G</i> (<i>b</i><sub>1</sub>, <i>b</i><sub>2</sub>)<sup>T</sup> = <i>b</i><sub>1</sub> (1, 0, 1)<sup>T</sup> + <i>b</i><sub>2</sub> (0, 1, 1)<sup>T</sup> = (<i>b</i><sub>1</sub>, <i>b</i><sub>2</sub>, <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub>)<sup>T</sup></span> ✓. A kódszavak: <span class="m">000, 011, 101, 110</span>.</p>
       <p><span class="ans"><span class="m"><i>G</i> = </span><table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td></tr></table></span></p>
   </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>A jegyzetben a vektorok oszlopvektorok, <span class="m"><i>G</i></span> mérete <span class="m"><i>n</i> × <i>k</i> = 3 × 2</span>, és a <b>oszlopai</b> a bázis. A sorvektoros konvencióval (egyes tankönyvekben) a transzponált <span class="m">2 × 3</span>-as mátrix jönne ki; a jegyzet szerint ne így írd.</p>
-      <p>Ez éppen a jegyzet (27) paritásbites kódja <span class="m"><i>k</i> = 2</span>-vel. A kódnak más bázisa, így más generátormátrixa is van (pl. oszlopok <span class="m">(1, 0, 1)<sup>T</sup>, (1, 1, 0)<sup>T</sup></span>), de az adott kódoláshoz ez a <span class="m"><i>G</i></span> tartozik.</p>
-  </div></details>
 </article>
 <article class="task" id="b-kod-8">
   <div class="task-head"><span class="no">K8.</span><span class="src">4.59. definíció</span></div>
@@ -623,10 +522,6 @@ div.mb .m, div.stmt .m { white-space: nowrap; }
       <div class="mb"><span class="m"><i>H</i> = </span><table class="mx"><tr><td>1</td><td>1</td><td>1</td></tr></table><span class="m"> ∈ 𝔽<sub>2</sub><sup>1×3</sup></span></div>
       <p>Ellenőrzés: <span class="m"><i>H</i><i>G</i> = (1 + 1, 1 + 1) = (0, 0)</span>, tehát minden kódszóra <span class="m"><i>H</i><i>w</i> = 0</span>; és a <span class="m"><i>H</i><i>w</i> = 0</span> megoldásainak száma <span class="m">2<sup>3−1</sup> = 4 = |𝒞|</span>, tehát pontosan a kódszavak (<span class="m">000, 011, 101, 110</span>).</p>
       <p><span class="ans"><span class="m"><i>H</i> = </span><table class="mx"><tr><td>1</td><td>1</td><td>1</td></tr></table></span></p>
-  </div></details>
-  <details><summary>Részletes magyarázat</summary><div class="sol">
-      <p>Méret: <span class="m">(<i>n</i> − <i>k</i>) × <i>n</i> = 1 × 3</span>, nem <span class="m">3 × 1</span> és nem <span class="m">2 × 3</span>. A definíció „⟺”: nem elég, hogy a kódszavakra <span class="m"><i>H</i><i>w</i> = 0</span>, a nem kódszavakra <span class="m"><i>H</i><i>w</i> ≠ 0</span> kell. Ezt mutatja, hogy a megoldáshalmaz elemszáma is 4.</p>
-      <p><span class="m">𝔽<sub>2</sub></span> fölött ez az egyetlen ellenőrző mátrix (az egyetlen nem nulla skalár az 1). Ez a jegyzet (27) paritásbites kódjának <span class="m"><i>H</i> = (1 1 … 1)</span> mátrixa <span class="m"><i>k</i> = 2</span>-re.</p>
   </div></details>
 </article>
 </section>

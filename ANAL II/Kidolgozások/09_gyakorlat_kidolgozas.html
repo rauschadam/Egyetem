@@ -85,6 +85,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2
 .back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
 .back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1320px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 860px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+}
+/* end back */
 
 /* header */
 header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
@@ -255,18 +260,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <figure class="graph"><div id="g-o0"></div><figcaption><span class="lg tay">integrandus: \(f(x) = \sqrt{1-x^2}\)</span><span class="lg">\(F(x) = \frac x2\sqrt{1-x^2} - \frac12\arccos x\)</span></figcaption></figure>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(x = \cos t\)?</b> A gyök alatt \(1 - x^2\) áll, és \(1 - \cos^2 t = \sin^2 t\) teljes négyzet: a gyök „eltűnik”.</p>
-        <p><b>Invertálhatóság:</b> a \(\cos\) a \((0,\pi)\) intervallumon szigorúan csökken, értékkészlete \((-1,1) = I\), az inverze \(\arccos\). A \(g'(t) = -\sin t\) itt sehol sem nulla. Ha pl. \((-\pi, \pi)\)-t választanánk, \(g\) nem lenne injektív.</p>
-        <p><b>Visszahelyettesítés:</b> \(\sin(\arccos x) = \sqrt{1 - \cos^2(\arccos x)} = \sqrt{1-x^2}\), és itt nincs előjelgond, mert \(\arccos x \in (0,\pi)\), ahol \(\sin \gt 0\).</p>
-        <p><b>Ellenőrzés:</b></p>
-        \[\Big(\frac x2\sqrt{1-x^2}\Big)' = \frac12\sqrt{1-x^2} - \frac{x^2}{2\sqrt{1-x^2}}, \qquad \Big(-\frac12\arccos x\Big)' = \frac{1}{2\sqrt{1-x^2}},\]
-        <p>összegük \(\frac{(1 - x^2) - x^2 + 1}{2\sqrt{1-x^2}} = \frac{2(1-x^2)}{2\sqrt{1-x^2}} = \sqrt{1-x^2}\). ✓</p>
-        <p class="tip"><b>Összevetés.</b> Parciális integrálással korábban \(\frac x2\sqrt{1-x^2} + \frac12\arcsin x + c\) jött ki. Mivel \(\arcsin x = \frac\pi2 - \arccos x\), a két eredmény csak a \(\frac\pi4\) konstansban tér el, tehát mindkettő helyes.</p>
-      </div>
-    </details>
   </article>
 
   <!-- 1. feladat -->
@@ -285,17 +278,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(-x + \frac12\ln(e^x - 2) + \frac12\ln(e^x + 2) + c = -x + \frac12\ln(e^{2x} - 4) + c\quad (x \gt \ln 2,\ c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(t = e^x\)?</b> Az integrandusban \(x\) csak \(e^x\)-en keresztül szerepel. A helyettesítés után \(S(t)\)-t kapunk, és a \(g'(t) = \frac1t\) szorzó sem rontja el, hogy racionális törtről van szó.</p>
-        <p><b>Invertálhatóság:</b> \(\ln\) szigorúan nő a \((2,+\infty)\)-en, és ezt \((\ln 2, +\infty)\)-re képezi. \(J\)-t az \(I\) képeként kapjuk: \(J = \{e^x : x \gt \ln 2\} = (2, +\infty)\).</p>
-        <p><b>Visszahelyettesítés:</b> \(-\ln t = -\ln e^x = -x\), és \(\frac12\ln(t-2) + \frac12\ln(t+2) = \frac12\ln(t^2 - 4)\).</p>
-        <p><b>Ellenőrzés:</b></p>
-        \[\Big(-x + \tfrac12\ln(e^{2x} - 4)\Big)' = -1 + \frac{e^{2x}}{e^{2x} - 4} = \frac{4}{e^{2x} - 4}. \;\checkmark\]
-        <p class="tip"><b>Általánosítás.</b> A vizsgálat jórészt független \(S\)-től: tetszőleges \(I\) nyílt intervallumon \(g(t) = \ln t\), \(J = \exp(I)\) bijekció, \(g' \gt 0\), és \(\int S(e^x)\,dx = \int S(t)\cdot\frac1t\,dt\,\big|_{t = e^x}\).</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o1b">
@@ -309,18 +291,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A számláló foka nagyobb, ezért maradékos osztás: \(t^2 = (t+2)(t-2) + 4\).</p>
         \[\int\Big(t - 2 + \frac{4}{t+2}\Big)dt = \frac{t^2}{2} - 2t + 4\ln(t+2) + c.\]
         <p>Eredmény: <span class="ans">\(\dfrac{e^{2x}}{2} - 2e^x + 4\ln(e^x + 2) + c\quad (x, c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(t = e^x\)?</b> \(e^{3x} = (e^x)^3\), tehát ez is \(S(e^x)\) alakú, \(S(u) = \frac{u^3}{u+2}\).</p>
-        <p><b>Invertálhatóság:</b> \(\ln : (0,+\infty) \to \R\) szigorúan növő bijekció, \(g'(t) = \frac1t \ne 0\).</p>
-        <p><b>Visszahelyettesítés:</b> \(t^2 = e^{2x}\); \(t + 2 \gt 0\), így \(\ln(t+2)\)-nél sem kell abszolút érték.</p>
-        <p><b>Ellenőrzés:</b></p>
-        \[\Big(\frac{e^{2x}}{2} - 2e^x + 4\ln(e^x+2)\Big)' = e^{2x} - 2e^x + \frac{4e^x}{e^x+2}\]
-        \[= \frac{e^{3x} + 2e^{2x} - 2e^{2x} - 4e^x + 4e^x}{e^x+2} = \frac{e^{3x}}{e^x+2}. \;\checkmark\]
-        <p class="tip"><b>Más út:</b> \(\frac{e^{3x}}{e^x+2} = \frac{(e^x)^2}{e^x+2}\cdot(e^x)'\), tehát itt az első helyettesítési szabály is elég. A második szabály előnye, hogy ugyanez a recept akkor is működik, ha nincs ilyen „kéznél lévő” \(e^x\) szorzó (mint az (a)-ban).</p>
       </div>
     </details>
   </article>
@@ -338,16 +308,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(2\sqrt x - 2\ln(\sqrt x + 1) + c\quad (x \gt 0,\ c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(t = \sqrt x\)?</b> Ez az \(R\big(x, \sqrt[n]{\frac{ax+b}{cx+d}}\big)\) típus \(n = 2\), \(a = 1\), \(b = 0\), \(c = 0\), \(d = 1\) esettel. A gyököt nevezzük el, így eltűnik.</p>
-        <p><b>Invertálhatóság:</b> \(t \mapsto t^2\) a \((0, +\infty)\)-en szigorúan nő és \((0,+\infty)\)-re képez. (Az egész \(\R\)-en nem lenne injektív, ezért kell \(J = (0,+\infty)\).)</p>
-        <p><b>Ellenőrzés:</b></p>
-        \[\big(2\sqrt x - 2\ln(\sqrt x + 1)\big)' = \frac{1}{\sqrt x} - \frac{1}{\sqrt x(\sqrt x + 1)} = \frac{1}{\sqrt x}\cdot\frac{\sqrt x}{\sqrt x + 1} = \frac{1}{1 + \sqrt x}. \;\checkmark\]
-        <p class="tip"><b>Helyettesítés nélkül</b> is meg lehetne csinálni, de nagyon nehezen észrevehető átalakításokkal (\(\frac{1}{1+\sqrt x} = \frac{1}{\sqrt x} - \frac{1}{\sqrt x(1+\sqrt x)}\), majd \(\frac{(\sqrt x)'}{1+\sqrt x}\) típus). A helyettesítés után viszont „standard” racionális törtet kapunk.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="o2b">
@@ -361,17 +321,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         \[= \Big(\frac{2}{125}t^5 - \frac{2}{25}t^3 + c\Big)\Big|_{t = \sqrt{5x+3}}.\]
         <p>Eredmény: <span class="ans">\(\dfrac{2}{125}\sqrt{(5x+3)^5} - \dfrac{2}{25}\sqrt{(5x+3)^3} + c\quad \big(x \gt -\frac35,\ c \in \R\big)\)</span></p>
         <p class="note">Kiemeléssel: \(\frac{2}{125}(5x - 2)\sqrt{(5x+3)^3} + c\).</p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(t = \sqrt{5x+3}\)?</b> Ez a \(\sqrt[n]{ax+b}\) speciális eset (\(n = 2\)). A \(t\)-vel kifejezve \(x\) polinom, \(g'\) is polinom, így polinomot kell integrálni.</p>
-        <p><b>Invertálhatóság:</b> \(t \mapsto \frac{t^2-3}{5}\) a \((0,+\infty)\)-en szigorúan nő, \(t \to 0^+\)-ra \(-\frac35\)-höz, \(t \to +\infty\)-re \(+\infty\)-hez tart, tehát \(J\)-t \(I\)-re képezi.</p>
-        <p><b>Ellenőrzés</b> (a kiemelt alakon):</p>
-        \[\Big(\frac{2}{125}(5x-2)(5x+3)^{3/2}\Big)' = \frac{2}{125}\Big(5(5x+3)^{3/2} + (5x-2)\cdot\frac{15}{2}(5x+3)^{1/2}\Big)\]
-        \[= \frac{2}{25}\sqrt{5x+3}\,\Big(5x + 3 + \frac32(5x-2)\Big) = \frac{2}{25}\sqrt{5x+3}\cdot\frac{25x}{2} = x\sqrt{5x+3}. \;\checkmark\]
-        <p class="tip"><b>Más út:</b> \(x = \frac{(5x+3) - 3}{5}\), így \(x\sqrt{5x+3} = \frac15(5x+3)^{3/2} - \frac35(5x+3)^{1/2}\), és ez tagonként az első helyettesítési szabállyal (lineáris belső függvény) is integrálható.</p>
       </div>
     </details>
   </article>
@@ -393,16 +342,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <figure class="graph"><div id="g-o2c"></div><figcaption><span class="lg">\(x = g(t) = \frac{1}{t^3-1}\), \(t \in (1, +\infty)\) (vízszintes tengely: \(t\))</span><span class="lg asy">\(t = 1\)</span></figcaption></figure>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért ez a helyettesítés?</b> Ez az \(R\big(x, \sqrt[n]{\frac{ax+b}{cx+d}}\big)\) típus \(n = 3\), \(a = b = c = 1\), \(d = 0\) esettel: \(x = \frac{b - dt^n}{ct^n - a} = \frac{1}{t^3 - 1}\).</p>
-        <p><b>Invertálhatóság:</b> \(\frac{x+1}{x} = 1 + \frac1x\), ami \(x \gt 0\)-ra az \((1, +\infty)\)-et futja be, ezért \(t \gt 1\). A grafikonon látszik, hogy \(g\) a \((1,+\infty)\)-et szigorúan csökkenően, kölcsönösen egyértelműen képezi \((0,+\infty)\)-re. A tételhez csökkenő \(g\) is jó, csak \(g' \ne 0\) kell.</p>
-        <p><b>A szerencsés egyszerűsítés:</b> \(\frac{1}{x^2}\) éppen \((t^3-1)^2\), ami kiejti \(g'\) nevezőjét, így egyetlen hatványfüggvény marad.</p>
-        <p><b>Ellenőrzés:</b> legyen \(u = 1 + \frac1x\), \(u' = -\frac{1}{x^2}\). Ekkor</p>
-        \[\Big(-\frac34u^{4/3}\Big)' = -\frac34\cdot\frac43u^{1/3}\cdot\Big(-\frac{1}{x^2}\Big) = \frac{1}{x^2}\sqrt[3]{\frac{x+1}{x}}. \;\checkmark\]
-      </div>
-    </details>
   </article>
 
   <!-- 3. feladat -->
@@ -417,16 +356,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A számlálóban \(t^3 = (t^3 + 1) - 1 = (t+1)(t^2 - t + 1) - 1\), így</p>
         \[6\int\Big(t^2 - t + 1 - \frac{1}{t+1}\Big)dt = 2t^3 - 3t^2 + 6t - 6\ln(t+1) + c,\quad t = \sqrt[6]{x}.\]
         <p>Eredmény: <span class="ans">\(2\sqrt x - 3\sqrt[3]{x} + 6\sqrt[6]{x} - 6\ln\big(\sqrt[6]{x} + 1\big) + c\quad (x \gt 0,\ c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(t^6\)?</b> A feladat nem esik a tárgyalt típusokba, de \(6 = [2, 3]\): \(t^6\)-ból négyzetgyököt és köbgyököt is egész kitevővel tudunk vonni. \(x = t^2\) után \(\sqrt[3]{t^2}\), \(x = t^3\) után \(\sqrt{t^3}\) maradna.</p>
-        <p><b>Invertálhatóság:</b> \(t \mapsto t^6\) a \((0,+\infty)\)-en szigorúan nő, inverze \(\sqrt[6]{x}\).</p>
-        <p><b>Ellenőrzés:</b> legyen \(s = \sqrt[6]{x}\). A deriválás után \(\frac{1}{s^3} - \frac{1}{s^4} + \frac{1}{s^5} - \frac{1}{s^5(s+1)}\) adódik, ami közös nevezőre hozva</p>
-        \[\frac{s^2(s+1) - s(s+1) + (s+1) - 1}{s^5(s+1)} = \frac{s^3}{s^5(s+1)} = \frac{1}{s^3 + s^2} = \frac{1}{\sqrt x + \sqrt[3]x}. \;\checkmark\]
-        <p class="tip"><b>Az anyag megjegyzése:</b> \(J = (-\infty, 0)\) is jó lett volna, hiszen ott \(g' = 6t^5 \lt 0\), és \(g(J) = (0,+\infty)\). Ekkor viszont \(t = -\sqrt[6]{x}\), \(\sqrt x = \sqrt{t^6} = |t|^3 = -t^3\) (a \(\sqrt[3]x = t^2\) változatlan), és a \(-6\int\frac{t^3}{t-1}\,dt = -2t^3 - 3t^2 - 6t - 6\ln(1 - t) + c\) integrál visszahelyettesítve ugyanezt adja. (\(t \lt 0\) miatt \(t - 1 \lt 0\), ezért \(\ln(1 - t)\).)</p>
       </div>
     </details>
   </article>
@@ -455,15 +384,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Eredmény: <span class="ans">\(\arctg(e^x) + c\quad (x, c \in \R)\)</span></p>
       </div>
     </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(t = e^x\)?</b> \(S(u) = \frac{u}{1+u^2}\), tehát \(S(e^x)\) típus. A \(\frac1t\) szorzó éppen kiejti a számlálót, és alapintegrál marad.</p>
-        <p><b>Invertálhatóság:</b> \(\ln : (0,+\infty) \to \R\) szigorúan növő bijekció.</p>
-        <p><b>Ellenőrzés:</b> \(\big(\arctg(e^x)\big)' = \frac{1}{1 + (e^x)^2}\cdot e^x = \frac{e^x}{1 + e^{2x}}\). ✓</p>
-        <p class="tip"><b>Más út:</b> \(\frac{e^x}{1 + (e^x)^2} = \frac{(e^x)'}{1 + (e^x)^2}\), ez \(\arctg\)-os \(f'/(1+f^2)\) alak, az első helyettesítési szabály azonnal adja.</p>
-      </div>
-    </details>
   </article>
 
   <article class="task" id="h1b">
@@ -478,16 +398,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>A számláló a nevező deriváltjának \(\frac32\)-szerese (\((t^2-1)' = 2t\)), és \(t \gt 1\) miatt \(t^2 - 1 \gt 0\):</p>
         \[\int\frac{3t}{t^2-1}\,dt = \frac32\int\frac{2t}{t^2-1}\,dt = \frac32\ln(t^2 - 1) + c.\]
         <p>Eredmény: <span class="ans">\(\dfrac32\ln\Big(\sqrt[3]{(x+1)^2} - 1\Big) + c\quad (x \gt 0,\ c \in \R)\)</span></p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért \(t = \sqrt[3]{x+1}\)?</b> Ez a \(\sqrt[n]{ax+b}\) speciális eset (\(n = 3\)): a gyököt elnevezve \(x = t^3 - 1\) polinom, és a nevező is polinom lesz \(t\)-ben.</p>
-        <p><b>Invertálhatóság:</b> \(t \mapsto t^3 - 1\) szigorúan nő, \((1,+\infty)\)-et \((0,+\infty)\)-re képezi. A nevező \(t(t-1)(t+1)\) itt pozitív, tehát az integrandus az egész \(I\)-n értelmes.</p>
-        <p><b>Parciális törtekkel</b> is megy: \(\frac{3t}{(t-1)(t+1)} = \frac{3/2}{t-1} + \frac{3/2}{t+1}\), ebből \(\frac32\ln(t-1) + \frac32\ln(t+1)\), ami ugyanaz.</p>
-        <p><b>Ellenőrzés:</b> \(\big((x+1)^{2/3}\big)' = \frac23(x+1)^{-1/3}\), így</p>
-        \[\Big(\frac32\ln\big((x+1)^{2/3} - 1\big)\Big)' = \frac{(x+1)^{-1/3}}{(x+1)^{2/3} - 1} = \frac{1}{(x+1) - (x+1)^{1/3}} = \frac{1}{x - \sqrt[3]{x+1} + 1}. \;\checkmark\]
       </div>
     </details>
   </article>
@@ -511,17 +421,6 @@ h3.sub-head { font-family: var(--f-label); font-size: 0.78rem; font-weight: 500;
         <p>Egyszerűbb alakban (a tört számlálóját és nevezőjét \(\sqrt x\)-szel szorozva, majd gyöktelenítve \(\frac{\sqrt{2x} + \sqrt{2x-3}}{\sqrt{2x} - \sqrt{2x-3}} = \frac{(\sqrt{2x} + \sqrt{2x-3})^2}{3}\)):</p>
         <p><span class="ans">\(-2\sqrt{\dfrac{2x-3}{x}} + 2\sqrt2\ln\big(\sqrt{2x} + \sqrt{2x-3}\big) + c\)</span></p>
         <p class="note">A két alak különbsége a \(-\sqrt2\ln 3\) konstans, ami beolvad \(c\)-be.</p>
-      </div>
-    </details>
-    <details>
-      <summary>Részletes magyarázat</summary>
-      <div class="sol">
-        <p><b>Miért ez a helyettesítés?</b> \(R\big(x, \sqrt{\frac{ax+b}{cx+d}}\big)\) típus \(n = 2\), \(a = 2\), \(b = -3\), \(c = 1\), \(d = 0\) esettel: \(x = \frac{b - dt^n}{ct^n - a} = \frac{-3}{t^2 - 2} = \frac{3}{2 - t^2}\).</p>
-        <p><b>\(J\) meghatározása:</b> ez a feladat kulcsa. \(J\) nem \((0, +\infty)\), hanem \((0, \sqrt2)\), mert \(\frac{2x-3}{x} \lt 2\) minden \(x \gt 0\)-ra. Ezen \(g\) szigorúan nő (\(g' \gt 0\)), \(t \to 0^+\)-ra \(g \to \frac32\), \(t \to \sqrt2^-\)-re \(g \to +\infty\). Ebből tudjuk azt is, hogy \(\ln(\sqrt2 - t)\)-nél nem kell abszolút érték.</p>
-        <p><b>Az \(\frac{4}{2 - t^2}\) felbontása:</b> \(4 = A(\sqrt2 + t) + B(\sqrt2 - t)\); \(t = \sqrt2\): \(A = \frac{4}{2\sqrt2} = \sqrt2\); \(t = -\sqrt2\): \(B = \sqrt2\). Figyelj: \(\int\frac{\sqrt2}{\sqrt2 - t}\,dt = -\sqrt2\ln(\sqrt2 - t)\) (belső derivált \(-1\)).</p>
-        <p><b>Ellenőrzés</b> (az egyszerűbb alakon):</p>
-        \[\Big(-2\sqrt{2 - \tfrac3x}\Big)' = -\frac{3}{x^2\sqrt{2 - \frac3x}} = -\frac{3}{x^{3/2}\sqrt{2x-3}}, \qquad \Big(2\sqrt2\ln\big(\sqrt{2x} + \sqrt{2x-3}\big)\Big)' = \frac{2}{\sqrt x\,\sqrt{2x-3}},\]
-        \[\text{összegük: } \frac{2x - 3}{x^{3/2}\sqrt{2x-3}} = \frac{\sqrt{2x-3}}{x\sqrt x} = \frac1x\sqrt{\frac{2x-3}{x}}. \;\checkmark\]
       </div>
     </details>
   </article>
