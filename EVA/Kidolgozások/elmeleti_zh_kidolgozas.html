@@ -168,6 +168,8 @@ figure.shot figcaption { font-family: var(--f-label); font-size: 0.72rem; color:
 .task-head { flex-wrap: nowrap; align-items: flex-start; }
 .task-head .ask { font-weight: 600; max-width: 70ch; min-width: 0; }
 .ask code { font-weight: 500; }
+.ext { font-family: var(--f-label); font-size: 0.78rem; line-height: normal; padding: 8px 12px; border-radius: 4px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+.ext:hover, .ext:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
 .task-head .kind { flex: none; margin-top: 3px; white-space: nowrap; }
 .key { border-left: 3px solid var(--ok); background: var(--ok-soft); padding: 7px 12px; border-radius: 0 4px 4px 0; }
 .key code { background: transparent; color: var(--ok); padding: 0; font-weight: 500; }
@@ -190,7 +192,7 @@ figure.shot figcaption { font-family: var(--f-label); font-size: 0.72rem; color:
     <div class="fact"><span class="label">Ötös</span><b>27 ponttól</b></div>
     <div class="fact"><span class="label">Segédeszköz</span><b>nincs</b></div>
   </div>
-  <div class="tools"><button type="button" id="toggle-all" aria-pressed="false">Minden válasz megnyitása</button></div>
+  <div class="tools"><button type="button" id="toggle-all" aria-pressed="false">Minden válasz megnyitása</button><a class="ext" href="https://quizlet.com/hu/1122296270/elte-ik-esemenyvezerelt-alkalmazasok-eva-beugro-flash-cards/" target="_blank" rel="noopener">Gyakorlás a Quizleten ↗</a></div>
 </header>
 
 <nav class="bar" aria-label="Fejezetek">
