@@ -485,6 +485,12 @@ a.item:hover .open, a.item:focus-visible .open { color: var(--hue); }
           ]
         },
         {
+          title: 'Jegyzet',
+          items: [
+            { kind: 'pdf', icon: 'JEGYZ', title: 'C++ gyakorlat- és előadásjegyzet', desc: 'Umann Kristóf jegyzete Horváth Gábor gyakorlata alapján (2018): alapok, mutatók, élettartam, osztályok, template-ek, STL konténerek és algoritmusok', href: 'C++/Előadás/cpp_book.pdf' }
+          ]
+        },
+        {
           title: 'Előadások', note: 'Pataki Norbert diái PDF-ben, új fülön nyílnak.',
           items: [
             { kind: 'pdf', n: '1', title: 'Bevezetés', desc: 'Számonkérés, nyelvek osztályozása, paradigmák, a C++ története és alapelvei', href: 'C++/Előadás/cppintro.pdf' },
@@ -503,6 +509,7 @@ a.item:hover .open, a.item:focus-visible .open { color: var(--hue); }
         {
           title: 'Kidolgozások',
           items: [
+            { kind: 'html', featured: true, icon: 'ELM', title: 'Elméleti ZH kidolgozás', desc: 'Egy 114 kérdéses kvízkészlet kérdései témák szerint: rövid válasz, indoklás és a tipikus csapdák, az előadásokkal összevetve.', href: 'EVA/Kidolgozások/elmeleti_zh_kidolgozas.html', tags: ['elméleti ZH', '30 kérdés'] },
             { kind: 'html', featured: true, icon: 'ZH', title: 'WinForms ZH: mire figyelj', desc: 'Felkészítő az 1. gyakorlati ZH-ra: keretek, időterv, ellenőrzőlista, modell- és nézetszabályok, és a minta ZH (SameGame) lefordított teljes megoldása.', href: 'EVA/Kidolgozások/winforms_zh_felkeszito.html', tags: ['1. ZH', 'mintamegoldás'] },
             { kind: 'pdf', icon: 'PDF', title: 'WinForms ZH puska (nyomtatható)', desc: 'Papír alapú jegyzet a ZH-ra: esemény a modellből és feliratkozás, gombrács kódból, Timer, MessageBox, új játék menüből, hibakereső táblázat.', href: 'EVA/Kidolgozások/winforms_puska_1.05CD.pdf', tags: ['1. ZH', 'nyomtatható'] }
           ]
@@ -510,8 +517,11 @@ a.item:hover .open, a.item:focus-visible .open { color: var(--hue); }
         {
           title: 'Zárthelyi',
           items: [
-            { kind: 'pdf', icon: 'ZH', title: 'Minta ZH: SameGame', desc: 'WinForms, MV architektúra; közepes és jeles szint', href: 'EVA/elte_eva_mintazh_winforms.pdf', tags: ['van kidolgozás'] },
-            { kind: 'html', icon: 'ZH', title: 'Gyakorló ZH: Vakondvadász', desc: 'Saját feladat a minta ZH mintájára: időzítős WinForms játék, közepes és jeles szint, 90 perces stopper, pontosítások és fokozatos tippek.', href: 'EVA/Kidolgozások/vakondvadasz_minta_zh_1.02CD.html', tags: ['1. ZH', 'saját', 'Timer'] }
+            { kind: 'pdf', icon: 'ZH', title: 'Minta ZH: SameGame', desc: 'WinForms, MV architektúra; közepes és jeles szint', href: 'EVA/Minta ZH/1. ZH/elte_eva_mintazh_winforms.pdf', tags: ['1. ZH', 'van kidolgozás'] },
+            { kind: 'html', icon: 'ZH', title: 'Gyakorló ZH: Vakondvadász', desc: 'Saját feladat a minta ZH mintájára: időzítős WinForms játék, közepes és jeles szint, 90 perces stopper, pontosítások és fokozatos tippek.', href: 'EVA/Kidolgozások/vakondvadasz_minta_zh_1.02CD.html', tags: ['1. ZH', 'saját', 'Timer'] },
+            { kind: 'pdf', icon: 'ZH', title: 'Minta ZH: Támadás (2021)', desc: 'WPF, MVVM; kétszemélyes táblajáték sorban lépő bábukkal, állítható táblamérettel', href: 'EVA/Minta ZH/2. ZH/elte_eva_mintazh_wpf.pdf', tags: ['2. ZH', 'WPF'] },
+            { kind: 'pdf', icon: 'ZH', title: 'Minta ZH: Dáma (2024)', desc: 'WPF, MVVM; egyszerűsített dáma ütéskényszerrel, dámává alakulással és képekkel', href: 'EVA/Minta ZH/2. ZH/elte_eva_mintazh_wpf_2.pdf', tags: ['2. ZH', 'WPF'] },
+            { kind: 'pdf', icon: 'ZH', title: 'Minta ZH: Mastermind (2022)', desc: 'WPF, MVVM; színkitaláló játék 30 másodperces időkorláttal, automatikus mentéssel és visszatöltéssel', href: 'EVA/Minta ZH/2. ZH/elte_eva_mintazh_wpf_3.pdf', tags: ['2. ZH', 'WPF', 'Timer', 'mentés'] }
           ]
         },
         {

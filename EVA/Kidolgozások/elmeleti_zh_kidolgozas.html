@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVA · Elméleti ZH kidolgozás</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* EVA theory test prep: question + collapsible answer, grouped by lecture topic */
+:root {
+  --paper: #f5f7fa; --grid: rgba(79, 122, 18, 0.06); --card: #ffffff; --ink: #1b2430; --muted: #5a6574; --rule: #d7dde6;
+  --accent: #4f7a12; --accent-soft: #eef6dc; --mark: #b8352a; --mark-soft: #fbe9e6; --ok: #2c7a4b; --ok-soft: #e3f3e9;
+  --warm: #9a5b00; --warm-soft: #fbf0dc; --blue: #2346a8; --blue-soft: #e6ecfb; --vio: #6b46c1; --vio-soft: #efe9fb;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-label: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f141b; --grid: rgba(182, 221, 106, 0.05); --card: #161c25; --ink: #e5e9f0; --muted: #9aa5b5; --rule: #2a3442;
+    --accent: #b6dd6a; --accent-soft: #262f17; --mark: #ff8b7b; --mark-soft: #3a1f1c; --ok: #74d39c; --ok-soft: #173225;
+    --warm: #f2c46d; --warm-soft: #33291a; --blue: #93abff; --blue-soft: #1d2846; --vio: #c4a7ff; --vio-soft: #261f3d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f141b; --grid: rgba(182, 221, 106, 0.05); --card: #161c25; --ink: #e5e9f0; --muted: #9aa5b5; --rule: #2a3442;
+  --accent: #b6dd6a; --accent-soft: #262f17; --mark: #ff8b7b; --mark-soft: #3a1f1c; --ok: #74d39c; --ok-soft: #173225;
+  --warm: #f2c46d; --warm-soft: #33291a; --blue: #93abff; --blue-soft: #1d2846; --vio: #c4a7ff; --vio-soft: #261f3d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; color: var(--ink); font-family: var(--f-body); font-size: 1.06rem; line-height: 1.6; }
+.wrap { max-width: 900px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 80px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent); }
+code { font-family: var(--f-label); font-size: 0.86em; background: var(--accent-soft); padding: 0 4px; border-radius: 3px; overflow-wrap: anywhere; }
+.label { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+
+.back { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--ink); text-decoration: none; font-family: var(--f-display); font-weight: 700; font-size: 1.02rem; line-height: 1; white-space: nowrap; transition: background .15s, color .15s; }
+.back .arr { color: var(--accent); font-size: 1.25rem; transition: transform .15s, color .15s; }
+.back:hover, .back:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
+.back:hover .arr, .back:focus-visible .arr { color: var(--paper); transform: translateX(-3px); }
+/* wide screen: the back button moves to the top of the left margin and stays there while scrolling */
+@media (min-width: 1360px) {
+  .back { position: fixed; z-index: 6; top: 14px; left: 16px; max-width: calc((100vw - 900px) / 2 - 32px); white-space: normal; font-size: 0.94rem; line-height: 1.15; }
+  nav li:has(> .nav-back) { display: none; }  /* the pinned button is enough */
+}
+/* end back */
+header.hero { display: grid; gap: 14px; padding-block: 0 26px; border-bottom: 2px solid var(--accent); }
+.hero .sub { color: var(--muted); max-width: 66ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.fact { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; min-width: 120px; }
+.fact b { font-family: var(--f-display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+
+nav.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin-inline: -16px; padding-inline: 16px; }
+nav.bar ul { list-style: none; margin: 0; padding: 10px 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+nav.bar li[hidden] { display: none; }
+nav.bar a { display: block; white-space: nowrap; text-decoration: none; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink); padding: 6px 10px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); }
+nav.bar a:hover, nav.bar a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+nav.bar a.nav-back { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+nav.bar a.active, nav.bar a.active:hover, nav.bar a.active:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+.tools input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 0.98rem; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); color: var(--ink); }
+.tools input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button { font-family: var(--f-label); font-size: 0.78rem; padding: 8px 12px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; }
+button:hover, button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.seg { display: inline-flex; border: 1px solid var(--accent); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 8px 14px; }
+.seg button + button { border-left: 1px solid var(--accent); }
+.seg button[aria-pressed="false"] { background: var(--card); color: var(--ink); }
+
+section.lect { padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; scroll-margin-top: 56px; }
+section.lect[hidden] { display: none; }
+.section-head { display: grid; gap: 6px; }
+.section-head p { color: var(--muted); max-width: 68ch; }
+
+/* code: highlighted by the script below; .out = terminal / program output */
+pre.code, pre.out { margin: 0; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 6px; font-family: var(--f-label); font-size: 0.84rem; line-height: 1.5; overflow-x: auto; tab-size: 4; }
+pre.code { background: var(--paper); }
+pre.out { background: #0a0d12; color: #cfd6e0; border-color: #222b37; }
+pre.out::before { content: "kimenet / terminál"; display: block; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7d8898; margin-bottom: 4px; }
+.cr { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.cr > pre { flex: 1 1 260px; min-width: 0; }
+.tk-kw { color: var(--vio); font-weight: 500; }
+.tk-str { color: var(--ok); }
+.tk-num { color: var(--warm); }
+.tk-com { color: var(--muted); font-style: italic; }
+.tk-pp { color: var(--blue); }
+
+.warn, .tip, .own, .note { max-width: 74ch; font-size: 0.95rem; }
+.warn { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: 8px 12px; border-radius: 0 4px 4px 0; }
+.tip { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 4px 4px 0; }
+.note { background: var(--warm-soft); border-left: 3px solid var(--warm); padding: 8px 12px; border-radius: 0 4px 4px 0; }
+.own { border: 1px dashed var(--ok); padding: 8px 12px; border-radius: 4px; }
+.own > b:first-child, .tip > b:first-child, .warn > b:first-child, .note > b:first-child { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 2px; }
+.own > b:first-child { color: var(--ok); }
+.warn > b:first-child { color: var(--mark); }
+.tip > b:first-child { color: var(--accent); }
+.note > b:first-child { color: var(--warm); }
+.ans { display: inline-block; background: var(--ok-soft); color: var(--ok); font-weight: 600; padding: 1px 9px; border-radius: 4px; }
+.ans code { background: transparent; color: inherit; }
+
+.tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-label); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { white-space: nowrap; }
+
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
+.empty { color: var(--muted); padding-top: 24px; }
+
+h3 { font-size: 1.08rem; font-weight: 600; }
+.taskgroup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.task { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; scroll-margin-top: 60px; }
+.task-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.task-head .no { font-family: var(--f-label); font-weight: 500; font-size: 0.82rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 0 6px; }
+.task-head .kind { margin-left: auto; font-family: var(--f-label); font-size: 0.7rem; padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); }
+.stmt, .sol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.stmt > p, .sol > p { max-width: 74ch; }
+.sol ol, .sol ul, .stmt ol, .stmt ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; max-width: 76ch; }
+details { border-top: 1px dashed var(--rule); padding-top: 8px; min-width: 0; }
+summary { cursor: pointer; font-family: var(--f-label); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); list-style: none; display: inline-flex; gap: 8px; align-items: center; padding: 4px 0; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.8rem; }
+details[open] > summary::before { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sol { padding-top: 6px; }
+@media (max-width: 520px) { body { font-size: 1rem; } .task { padding: 14px; } .task-head .kind { margin-left: 0; } }
+
+
+header.hero { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1359px) { .back { max-width: 100%; white-space: normal; } }
+section { padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; scroll-margin-top: 56px; }
+h3 { margin-top: 6px; }
+h4 { font-family: var(--f-display); font-size: 1rem; font-weight: 600; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card ul, .card ol, ul.plain, .rule ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+.card li, .rule li, ul.plain li { font-size: 0.97rem; }
+.card.good { border-top: 3px solid var(--ok); }
+.card.bad { border-top: 3px solid var(--mark); }
+.rules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.rule { background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.rule p { max-width: 76ch; }
+ol.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ol.timeline li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px; }
+ol.timeline .t { font-family: var(--f-label); font-size: 0.82rem; color: var(--accent); font-weight: 500; padding-top: 2px; }
+.checklist { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px 16px; display: grid; gap: 6px; }
+.checklist h3 { font-size: 0.95rem; color: var(--accent); margin-top: 10px; }
+.checklist label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; cursor: pointer; font-size: 0.97rem; }
+.checklist input { width: 17px; height: 17px; margin-top: 4px; accent-color: var(--accent); }
+.checklist label:has(input:checked) { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--muted); }
+.checklist button { justify-self: start; margin-top: 8px; }
+figure.shot { margin: 0; display: grid; gap: 6px; justify-items: center; }
+figure.shot img { max-width: min(100%, 520px); height: auto; border: 1px solid var(--rule); border-radius: 6px; }
+figure.shot figcaption { font-family: var(--f-label); font-size: 0.72rem; color: var(--muted); }
+.tk-type { color: var(--blue); }
+@media (max-width: 520px) { ol.timeline li { grid-template-columns: 1fr; gap: 4px; } }
+.task-head { flex-wrap: nowrap; align-items: flex-start; }
+.task-head .ask { font-weight: 600; max-width: 70ch; min-width: 0; }
+.ask code { font-weight: 500; }
+.task-head .kind { flex: none; margin-top: 3px; white-space: nowrap; }
+.key { border-left: 3px solid var(--ok); background: var(--ok-soft); padding: 7px 12px; border-radius: 0 4px 4px 0; }
+.key code { background: transparent; color: var(--ok); padding: 0; font-weight: 500; }
+.trap { color: var(--muted); }
+.trap > b:first-child { font-family: var(--f-label); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--mark); margin-right: 4px; }
+.trap b { color: var(--ink); }
+@media (max-width: 520px) { .task-head { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <a class="back" href="../../index.html#/eva"><span class="arr" aria-hidden="true">←</span>Vissza: Eseményvezérelt alkalmazások</a>
+  <span class="label">Eseményvezérelt alkalmazások · elméleti ZH</span>
+  <h1>Elméleti ZH kidolgozás</h1>
+  <p class="sub">Egy 114 kérdéses <a href="https://quizlet.com/hu/1122296270/elte-ik-esemenyvezerelt-alkalmazasok-eva-beugro-flash-cards/" target="_blank" rel="noopener">Quizlet-készlet</a> összes kérdése témák szerint, saját szavakkal, az előadásdiákkal összevetve. Az ismétlődőket összevontam. A „kvíz 12.” jelölés a készletbeli sorszám, ott a négy válaszlehetőség is megvan.</p>
+  <div class="facts">
+    <div class="fact"><span class="label">ZH</span><b>30 kérdés · 30 perc</b></div>
+    <div class="fact"><span class="label">Kettes</span><b>18 ponttól</b></div>
+    <div class="fact"><span class="label">Ötös</span><b>27 ponttól</b></div>
+    <div class="fact"><span class="label">Segédeszköz</span><b>nincs</b></div>
+  </div>
+  <div class="tools"><button type="button" id="toggle-all" aria-pressed="false">Minden válasz megnyitása</button></div>
+</header>
+
+<nav class="bar" aria-label="Fejezetek">
+  <ul>
+    <li><a class="nav-back" href="../../index.html#/eva" aria-label="Vissza: Eseményvezérelt alkalmazások">← EVA</a></li>
+    <li><a href="#csharp">C#</a></li>
+    <li><a href="#esemenyek">Események</a></li>
+    <li><a href="#winforms">WinForms</a></li>
+    <li><a href="#architektura">Rétegek</a></li>
+    <li><a href="#teszteles">Teszt</a></li>
+    <li><a href="#szalak">Szálak</a></li>
+    <li><a href="#wpf">WPF</a></li>
+    <li><a href="#mvvm">MVVM</a></li>
+    <li><a href="#avalonia">Avalonia</a></li>
+    <li><a href="#lokalizacio">Lokalizáció</a></li>
+    <li><a href="#egyeb">Egyéb</a></li>
+  </ul>
+</nav>
+
+<section id="csharp">
+  <div class="section-head">
+    <span class="label">0. előadás · 25 kérdés</span>
+    <h2>C# nyelv és .NET</h2>
+    <p>Típusok, osztályok, öröklődés, lambdák, LINQ.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k59">
+    <div class="task-head"><p class="ask">Miben rosszabb a régi .NET Framework, mint a .NET Core?</p><span class="kind">kvíz 59.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Monolitikus, nem modularizált, ezért kis (pl. beágyazott) rendszerekre nehézkes.</p>
+      <p>A .NET Core moduláris: csak a szükséges komponensek kerülnek az alkalmazás mellé. Emellett cross-platform és nyílt forráskódú.</p>
+      <p class="trap"><b>Csapda</b> A keretrendszer zárt forráskódja nem korlátozza, hogy a te programod milyen licencű. Linuxra pedig létezett megvalósítás (Mono).</p>
+    </div></details>
+  </article>
+  <article class="task" id="k25">
+    <div class="task-head"><p class="ask">Mi történik valójában, ha osztály és <code>Main</code> nélkül, csak utasításokkal írjuk meg a főprogramot (top-level statements)?</p><span class="kind">kvíz 25.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A fordító legenerálja hozzá az objektumorientált keretet.</p>
+      <p>A .NET 6 óta a belépési pont procedurális szintaxissal is írható, de a háttérben ugyanúgy osztály és metódus készül belőle.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k39">
+    <div class="task-head"><p class="ask">Hogyan gondoskodik a C# a biztonságos memóriakezelésről?</p><span class="kind">kvíz 39.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Szemétgyűjtéssel (garbage collection).</p>
+      <p>A referencia szerinti objektumokat a virtuális gép felügyeli, és törli, ha már nem érhetők el.</p>
+      <p class="trap"><b>Csapda</b> A C# <b>erősen</b> típusos, és csak <b>egyszeres</b> öröklődés van benne.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k100">
+    <div class="task-head"><p class="ask">Melyik .NET típus rövid neve az <code>int</code>?</p><span class="kind">kvíz 100.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>System.Int32</code></p>
+      <p>A primitív típusoknak két nevük van: a C# kulcsszó és a .NET típusnév. <code>short</code> = <code>Int16</code>, <code>int</code> = <code>Int32</code>, <code>long</code> = <code>Int64</code>, <code>float</code> = <code>Single</code>.</p>
+      <p class="trap"><b>Csapda</b> Nem függ a fordítótól vagy a platformtól (a C++-szal ellentétben).</p>
+    </div></details>
+  </article>
+  <article class="task" id="k75">
+    <div class="task-head"><p class="ask">Beépített típus-e a <code>BigInteger</code>?</p><span class="kind">kvíz 75.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Nem, az egy könyvtári struktúra a <code>System.Numerics</code> névtérben.</p>
+      <p>Beépített az, amelynek C# kulcsszava van: <code>bool</code>, <code>char</code>, az egészek, <code>float</code>, <code>double</code>, <code>decimal</code>, <code>string</code>, <code>object</code>.</p>
+      <p class="trap"><b>Csapda</b> A <code>System.Single</code> ismeretlennek tűnhet, pedig az a <code>float</code>.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k53">
+    <div class="task-head"><p class="ask">Milyen láthatósági szintek vannak C#-ban, és melyik nincs?</p><span class="kind">kvíz 53.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Van <code>public</code>, <code>private</code>, <code>protected</code>, <code>internal</code>. <b>Nincs</b> <code>package</code>.</p>
+      <p>A „csomagszintű” láthatóság Javás fogalom, C#-ban a szerelvényen belüli láthatóság az <code>internal</code>.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k88">
+    <div class="task-head"><p class="ask">Hány ősosztálya és hány interfésze lehet egy osztálynak?</p><span class="kind">kvíz 88.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Legfeljebb egy ősosztálya, de akárhány interfészt megvalósíthat.</p>
+      <p>A többszörös öröklődést az interfészek váltják ki.</p>
+      <p class="trap"><b>Csapda</b> A <code>struct</code> <b>érték</b> szerint kezelt. Az osztály alapértelmezett láthatósága <code>internal</code>, nem <code>public</code>.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k73">
+    <div class="task-head"><p class="ask">Mi <b>nem</b> lehet egy interfészben?</p><span class="kind">kvíz 73.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Adattag (példányszintű mező).</p>
+      <p>Az interfész deklarációk halmaza: metódust, tulajdonságot, eseményt írhat elő, tárolt adatot nem.</p>
+      <p class="trap"><b>Csapda</b> Az <code>I</code> kezdőbetű csak szokás, nem nyelvi szabály.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k103">
+    <div class="task-head"><p class="ask">Igaz-e, hogy egy <code>struct</code> csak elemi típusú mezőket tartalmazhat?</p><span class="kind">kvíz 103.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Nem, bármilyen típusú mezője lehet, akár <code>string</code> vagy osztály is.</p>
+      <p>Ami valóban jellemző rá: érték szerint másolódik, mindig van alapértelmezett konstruktora, és nem vehet részt öröklődésben (interfészt viszont megvalósíthat).</p>
+    </div></details>
+  </article>
+  <article class="task" id="k109">
+    <div class="task-head"><p class="ask">Mi a tulajdonság (property)?</p><span class="kind">kvíz 109.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A lekérdező és a beállító művelet (get / set) nyelvi absztrakciója.</p>
+      <p>Kívülről mezőnek látszik, belül viszont metódusok futnak, ezért lehet benne ellenőrizni vagy eseményt kiváltani.</p>
+      <p class="trap"><b>Csapda</b> A statikus adattag és az attribútum más fogalom.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k41">
+    <div class="task-head"><p class="ask">Mire való az <code>init</code> a tulajdonságokban?</p><span class="kind">kvíz 41.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A tulajdonság csak az objektum inicializálásakor kaphat értéket, utána nem módosítható.</p>
+      <p>A <code>set</code> helyére írjuk (C# 9 óta).</p>
+    </div></details>
+  </article>
+  <article class="task" id="k33">
+    <div class="task-head"><p class="ask">Mi történik a második sornál, ha a <code>Width</code> tulajdonság <code>get; init;</code>?</p><span class="kind">kvíz 33.</span></div>
+    <pre class="code">var box = new Box { Width = 5 };
+box.Width = 8;</pre>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Fordítási hiba.</p>
+      <p>Az <code>init</code> megszegését már a fordító észreveszi, a program el sem indul.</p>
+      <p class="trap"><b>Csapda</b> Nem futási hiba, és nem is marad meg „csendben” a régi érték.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k77">
+    <div class="task-head"><p class="ask">Melyik metódust <b>nem</b> lehet felüldefiniálni?</p><span class="kind">kvíz 77.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A lezártat (<code>sealed</code>).</p>
+      <p>Felüldefiniálni csak <code>virtual</code> vagy <code>abstract</code> metódust lehet, a leszármazottban az <code>override</code> kulcsszóval.</p>
+      <p class="trap"><b>Csapda</b> A <code>virtual</code> az <b>ősben</b> engedélyezi a felüldefiniálást, a leszármazottban <code>override</code> kell. A hívás a <b>dinamikus</b> típus szerint dől el.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k49">
+    <div class="task-head"><p class="ask">Mi a parciális osztály?</p><span class="kind">kvíz 49.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Olyan osztály, amelynek a definíciója több forrásfájlban van.</p>
+      <p>WinForms-ban és WPF-ben így válik szét a kézzel írt és a generált kód (pl. <code>MyForm.cs</code> és <code>MyForm.Designer.cs</code>).</p>
+      <p class="trap"><b>Csapda</b> A tervező által generált ablakosztály csak példa rá, nem a definíciója.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k44">
+    <div class="task-head"><p class="ask">Mire jó a parciális metódus?</p><span class="kind">kvíz 44.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Egy parciális osztályban bevezethetünk metódust megvalósítás nélkül.</p>
+      <p>A törzs az osztály másik részében adható meg.</p>
+      <p class="trap"><b>Csapda</b> Kész osztály kívülről bővítése új metódussal a <b>bővítő metódus</b> (extension method), az más.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k110">
+    <div class="task-head"><p class="ask">Hogyan kell átadni két <code>int</code> paramétert, hogy a metódus a hívó változóit cserélje fel?</p><span class="kind">kvíz 110.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>ref</code> kulcsszóval mindkettőt.</p>
+      <p>A <code>ref</code> cím szerint ad át: a metódus olvassa és írja is a hívó változóját.</p>
+      <p class="trap"><b>Csapda</b> Kulcsszó nélkül csak a másolatok cserélődnek. <code>out</code>-nál a bejövő érték nem olvasható, <code>in</code>-nél a paraméter nem írható.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k9">
+    <div class="task-head"><p class="ask">Mit csinál a <code>?.</code> operátor?</p><span class="kind">kvíz 9.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Ha a bal oldala <code>null</code>, a jobb oldali tagot nem értékeli ki.</p>
+      <p>Ilyenkor az egész kifejezés értéke <code>null</code>. Tipikus használata: <code>MyEvent?.Invoke(this, e);</code></p>
+      <p class="trap"><b>Csapda</b> Alapértéket a <code>??</code> operátor ad <code>null</code> helyett, nem a <code>?.</code>.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k71">
+    <div class="task-head"><p class="ask">Mi a különbség a <code>string</code> és a <code>string?</code> között?</p><span class="kind">kvíz 71.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Csak a fordító null-ellenőrzésében térnek el, futás közben ugyanaz a típus.</p>
+      <p>A <code>string?</code> azt jelzi, hogy a <code>null</code> megengedett, és a fordító figyelmeztet, ha ellenőrzés nélkül használod.</p>
+      <p class="trap"><b>Csapda</b> Csábító azt mondani, hogy a <code>string</code> „nem tartalmazhat” nullt, pedig futás közben tartalmazhat, csak a fordító szól érte.</p>
+      <div class="note"><b>Megjegyzés</b>A kvíz szerint a fordító csak a <code>string?</code> típusra végez null-elemzést. Ez pontatlan: bekapcsolt nullable módban a <code>string</code>-re is figyelmeztet, ha nullt kap. A megadott lehetőségek közül így is ez a várt válasz.</div>
+    </div></details>
+  </article>
+  <article class="task" id="k107">
+    <div class="task-head"><p class="ask">Mi lesz az <code>r</code> típusa?</p><span class="kind">kvíz 107.</span></div>
+    <pre class="code">int n = 7; string s = "körte";
+var r = n &gt; 3 ? n : s;</pre>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Fordítási hiba.</p>
+      <p>A <code>? :</code> két ágának közös típusra kell hoznia az eredményt, <code>int</code> és <code>string</code> között viszont nincs átalakítás.</p>
+      <p class="trap"><b>Csapda</b> A fordító nem választja automatikusan az <code>object</code>-et.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k97">
+    <div class="task-head"><p class="ask">Mikor fut le a <code>finally</code> ág?</p><span class="kind">kvíz 97.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Mindig, akár volt kivétel, akár nem.</p>
+      <p>Ezért ide kerül a takarítás, például a fájl lezárása.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k5">
+    <div class="task-head"><p class="ask">Hogyan garantálható, hogy egy <code>StreamReader</code> <code>Dispose()</code> metódusa biztosan lefusson?</p><span class="kind">kvíz 5., 26.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>using</code> blokkal.</p>
+      <p>A <code>StreamReader</code> megvalósítja az <code>IDisposable</code> interfészt. A <code>using</code> a blokk végén magától hívja a <code>Dispose()</code>-t, kivétel esetén is.</p>
+      <p class="trap"><b>Csapda</b> A kvíz kétszer is hamis állítást kerestet: hamis, hogy nincs ilyen nyelvi elem, és az is, hogy a <code>StreamReader</code> nem <code>IDisposable</code>.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k4">
+    <div class="task-head"><p class="ask">Milyen <code>Func</code> típusú ez a lambda?</p><span class="kind">kvíz 4.</span></div>
+    <pre class="code">v =&gt; { v = v * v; return v % 2 == 0; }</pre>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Például <code>Func&lt;double, bool&gt;</code>.</p>
+      <p>A <code>Func</code> <b>utolsó</b> típusparamétere a visszatérési típus, előtte a bemenetek állnak. Itt egy szám megy be, és logikai érték jön ki.</p>
+      <p class="trap"><b>Csapda</b> A <code>Func&lt;bool&gt;</code> bemenet nélküli. A <code>Func&lt;bool, double&gt;</code> fordítva van.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k89">
+    <div class="task-head"><p class="ask">Milyen típusú az a lambda, amely két szövegből egy egész számot számol?</p><span class="kind">kvíz 89.</span></div>
+    <pre class="code">(a, b) =&gt; a.Length + b.Length</pre>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>Func&lt;string, string, int&gt;</code></p>
+      <p>Két bemenet, és a végén a visszatérési típus.</p>
+      <p class="trap"><b>Csapda</b> A <code>Func&lt;string, string&gt;</code> egy bemenetű, szöveget adó függvény.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k72">
+    <div class="task-head"><p class="ask">Mit ad vissza ez a lekérdezés?</p><span class="kind">kvíz 72.</span></div>
+    <pre class="code">people.Where(p =&gt; p.Age &gt;= 18)
+      .Select(p =&gt; p.Name)
+      .OrderBy(n =&gt; n);</pre>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A legalább 18 évesek <b>neveit</b>, név szerint rendezve.</p>
+      <p><code>Where</code> szűr, <code>Select</code> átalakít (innen már csak nevek vannak), <code>OrderBy</code> rendez.</p>
+      <p class="trap"><b>Csapda</b> A <code>Select</code> után már nem személyek vannak a sorozatban, ezért életkor szerint sem rendezhetne.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k113">
+    <div class="task-head"><p class="ask">Hogyan számolod ki LINQ-val egy lista pozitív elemeinek átlagát?</p><span class="kind">kvíz 113.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Előbb szűrsz, aztán átlagolsz: <code>list.Where(x =&gt; x &gt; 0).Average()</code></p>
+      <p>Az <code>Average</code> egyetlen számot ad, ezért utána már nem lehet szűrni.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="esemenyek">
+  <div class="section-head">
+    <span class="label">1–2. előadás · 4 kérdés</span>
+    <h2>Események és delegáltak</h2>
+    <p>Feliratkozás, leiratkozás, kiváltás.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k105">
+    <div class="task-head"><p class="ask">Mi a delegált (delegate)?</p><span class="kind">kvíz 105.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Egy metódus-szignatúra típusként megadva.</p>
+      <p>Megmondja, milyen paraméterű és visszatérésű metódus iratkozhat fel egy eseményre. Az alapértelmezett az <code>EventHandler</code>.</p>
+      <p class="trap"><b>Csapda</b> Nem maga az eseménykezelő, hanem a „formája”.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k6">
+    <div class="task-head"><p class="ask">Mi igaz és mi hamis a C# eseményeire?</p><span class="kind">kvíz 6., 81.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Igaz: nyelvi szinten támogatott, egy eseményre több kezelő is feliratkozhat, egy kezelő több eseményre is, és le is lehet iratkozni. <b>Hamis: bármilyen szignatúrájú kezelő feliratkozhat.</b></p>
+      <p>A kezelő szignatúrájának illeszkednie kell az esemény delegáltjához.</p>
+      <p class="trap"><b>Csapda</b> A kvíz mindkét változatban a <b>hamis</b> állítást kéri, és az egyikben azt tagadja, hogy az események nyelvi szintűek.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k74">
+    <div class="task-head"><p class="ask">Mikor jön létre ténylegesen az esemény objektuma?</p><span class="kind">kvíz 74.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Amikor az első eseménykezelőt hozzárendeljük.</p>
+      <p>Addig az értéke <code>null</code>, ezért kell kiváltáskor a <code>?.Invoke(…)</code>.</p>
+      <p class="trap"><b>Csapda</b> A deklaráció önmagában nem példányosít.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k78">
+    <div class="task-head"><p class="ask">Hogyan veszel le egy eseménykezelőt egy gombról?</p><span class="kind">kvíz 78.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A <code>-=</code> operátorral: <code>button.Click -= Button_Click;</code></p>
+      <p>A <code>+=</code> feliratkoztat, a <code>-=</code> leiratkoztat.</p>
+      <p class="trap"><b>Csapda</b> Kívülről az esemény nem állítható <code>null</code>-ra, és <code>Remove</code> vagy <code>Unsubscribe</code> metódusa sincs.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="winforms">
+  <div class="section-head">
+    <span class="label">1–3. előadás · 13 kérdés</span>
+    <h2>Windows Forms</h2>
+    <p>Ablakok, vezérlők, billentyűzet, egér, rajzolás.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k90">
+    <div class="task-head"><p class="ask">Miből épül fel egy WinForms alkalmazás?</p><span class="kind">kvíz 90.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Alkalmazásból (<code>Application</code>), ablakokból (<code>Form</code>) és vezérlőkből (<code>Control</code>).</p>
+      <p><b>Oldalak (page) nincsenek benne</b>, azok más keretrendszerekre jellemzők.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k86">
+    <div class="task-head"><p class="ask">Mi a vezérlők közös őse?</p><span class="kind">kvíz 86.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A <code>Control</code> osztály, az ablak (<code>Form</code>) is ebből származik.</p>
+      <p>Teljes származtatási hierarchiát alkotnak.</p>
+      <p class="trap"><b>Csapda</b> Az elrendezők egymásba ágyazhatók, és saját vezérlőt meglévő vezérlőből is származtathatunk.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k12">
+    <div class="task-head"><p class="ask">Mit csinál az <code>InitializeComponent()</code>?</p><span class="kind">kvíz 12.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Létrehozza és beállítja a tervezőben felvett vezérlőket.</p>
+      <p>Generált kód a <code>Designer.cs</code> fájlban, a konstruktor hívja.</p>
+      <p class="trap"><b>Csapda</b> Ha kimarad, a program lefordul és el is indulhat, csak a vezérlők nem jönnek létre.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k65">
+    <div class="task-head"><p class="ask">Adhatsz-e futás közben vezérlőt egy Designerrel készített ablakhoz?</p><span class="kind">kvíz 65.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Igen.</p>
+      <p>A Designer is csak C# kódot generál, ezért a két módszer keverhető.</p>
+      <p class="trap"><b>Csapda</b> A tervezett vezérlők a kódból elérhetők és módosíthatók, a definíciójuk pedig a <code>Designer.cs</code>-ben van, nem a <code>.resx</code>-ben.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k28">
+    <div class="task-head"><p class="ask">Mikor jelenik meg egy kódból létrehozott vezérlő?</p><span class="kind">kvíz 28.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Amikor bekerül az ablak vagy egy elrendező <code>Controls</code> gyűjteményébe.</p>
+      <p>A <code>new Button()</code> önmagában semmit nem rajzol ki.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k51">
+    <div class="task-head"><p class="ask">Mikor törölheti a szemétgyűjtő a vezérlőt?</p><span class="kind">kvíz 51.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Ha már nincs rá elérhető hivatkozás.</p>
+      <p>Ez minden objektumra igaz, a vezérlőkre is.</p>
+      <p class="trap"><b>Csapda</b> A <code>Controls</code>-ból kivett vezérlőre lehet még mező vagy változó. A <code>Dispose()</code> erőforrást szabadít fel, nem az objektumot törli. <code>delete</code> pedig nincs C#-ban.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k34">
+    <div class="task-head"><p class="ask">Mit jelent, hogy egy dialógusablak modális?</p><span class="kind">kvíz 34.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Amíg be nem zárják, az őt megnyitó eljárás nem megy tovább.</p>
+      <p>Így nyit a <code>ShowDialog()</code>. A <code>Show()</code> után viszont a hívó kód azonnal folytatódik.</p>
+      <p class="trap"><b>Csapda</b> A <code>MessageBox</code> is modális, de csak egy példa rá.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k37">
+    <div class="task-head"><p class="ask">Melyik eseményben inicializálhatod az ablakot, mielőtt láthatóvá válik?</p><span class="kind">kvíz 37.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>Load</code></p>
+      <p>A <code>Shown</code> már a megjelenés után jön.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k61">
+    <div class="task-head"><p class="ask">Hogyan akadályozod meg, hogy az X gomb bezárja az ablakot?</p><span class="kind">kvíz 61.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A <code>FormClosing</code> kezelőjében <code>e.Cancel = true;</code></p>
+      <p>Ez a bezárás <b>előtt</b> fut, így még visszavonható. Tipikus használata a „Biztosan kilépsz?” kérdés.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k62">
+    <div class="task-head"><p class="ask">Hogyan kapja meg a billentyűt csak az ablak, a fókuszban lévő vezérlő pedig ne?</p><span class="kind">kvíz 62.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>KeyPreview = true</code> az ablakon, a kezelőben pedig <code>e.SuppressKeyPress = true</code>.</p>
+      <p>A <code>KeyPreview</code> miatt az ablak előbb látja az eseményt, a <code>SuppressKeyPress</code> pedig nem engedi tovább.</p>
+      <p class="trap"><b>Csapda</b> A kettő együtt kell. A <code>KeyPreview</code> egyedül nem tartja vissza a vezérlőtől.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k112">
+    <div class="task-head"><p class="ask">Milyen billentyűesemények vannak?</p><span class="kind">kvíz 112.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>KeyDown</code>, <code>KeyPress</code>, <code>KeyUp</code> (és <code>PreviewKeyDown</code>).</p>
+      <p>**<code>KeyPush</code> nincs.**</p>
+    </div></details>
+  </article>
+  <article class="task" id="k36">
+    <div class="task-head"><p class="ask">Hogy hívják azt az eseményt, amikor az egér elhagyja a vezérlőt?</p><span class="kind">kvíz 36.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>MouseLeave</code></p>
+      <p>A párja a <code>MouseEnter</code>. További egéresemények: <code>MouseDown</code>, <code>MouseUp</code>, <code>MouseMove</code>, <code>MouseHover</code>.</p>
+      <p class="trap"><b>Csapda</b> **<code>MouseExit</code> nincs**, a kvíz ezt keresteti.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k101">
+    <div class="task-head"><p class="ask">Mi végzi a rajzolást WinForms-ban, és mivel rajzolunk?</p><span class="kind">kvíz 101.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A processzor (GDI+). Tollal (<code>Pen</code>) vonalat, ecsettel (<code>Brush</code>) kitöltést.</p>
+      <p>Bármely vezérlőre lehet rajzolni.</p>
+      <p class="trap"><b>Csapda</b> Ezért <b>hamis</b>, hogy a sebesség a grafikus kártyától függ. Az a WPF-re jellemző.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="architektura">
+  <div class="section-head">
+    <span class="label">2., 4. előadás · 7 kérdés</span>
+    <h2>MV, háromrétegű architektúra, függőségek</h2>
+    <p>Ki kit ismer, és melyik réteg miért felel.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k57">
+    <div class="task-head"><p class="ask">Mi a szoftverarchitektúra?</p><span class="kind">kvíz 57.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A rendszer magas szintű komponenseinek és a kapcsolataiknak a meghatározása.</p>
+      <p>Az elsődleges tervezési döntések halmaza, ezért a fejlesztés elején dől el.</p>
+      <p class="trap"><b>Csapda</b> Nem az osztálydiagramból vezetjük le, és nem a programnyelv kiválasztásáról szól.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k82">
+    <div class="task-head"><p class="ask">Modell–nézet architektúrában ki ismeri a másikat?</p><span class="kind">kvíz 82.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A nézet ismeri a modellt, a modell <b>nem</b> ismeri a nézetet.</p>
+      <p>A modell eseményekkel üzen, így más felülettel is használható.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k29">
+    <div class="task-head"><p class="ask">Mit nyersz azzal, ha a nézetet leválasztod a logikáról?</p><span class="kind">kvíz 29.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Újrafelhasználható, könnyebben módosítható és tesztelhető részeket.</p>
+      <p>A monolitikus felépítésben minden egy helyen van.</p>
+      <p class="trap"><b>Csapda</b> A memóriahasználaton vagy a biztonságon ez önmagában nem javít.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k111">
+    <div class="task-head"><p class="ask">Mi tartozik a modellhez, és mi nem (MV)?</p><span class="kind">kvíz 111.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Hozzá tartozik az üzleti logika, az állapotkezelés és az adatkezelés. <b>A megjelenítés nem.</b></p>
+      <p>A megjelenítés és az eseménykezelők a nézet dolga.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k19">
+    <div class="task-head"><p class="ask">Mi <b>nem</b> a modell feladata, ha külön perzisztencia réteg is van?</p><span class="kind">kvíz 19., 47.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Az adatok tartós tárolása és az adatbázis szerkezetének leírása.</p>
+      <p>Ezek a perzisztenciához tartoznak. A modell dolga az üzleti logika, az adatok ellenőrzése és a változások jelzése.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k10">
+    <div class="task-head"><p class="ask">Mit nyer a tesztelés a háromrétegű felépítéssel?</p><span class="kind">kvíz 10.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A rétegek külön-külön tesztelhetők, mert kevés köztük a függőség.</p>
+      <p>A perzisztencia például mockkal helyettesíthető a modell tesztjében.</p>
+      <p class="trap"><b>Csapda</b> A tesztek száma nem csökken, és a felület tesztelése sem erről szól.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k45">
+    <div class="task-head"><p class="ask">Mitől függjön egy réteg, és mi a függőség-befecskendezés?</p><span class="kind">kvíz 45.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Csak a másik réteg <b>interfészétől</b> függjön, a konkrét megvalósítást kívülről kapja meg.</p>
+      <p>Átadható konstruktorban, metódusban vagy tulajdonságon át. A cél a minél lazább kapcsolat (loose coupling).</p>
+      <p class="trap"><b>Csapda</b> A kvíz hamis állítása: a konkrét megvalósítástól kell függeni.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="teszteles">
+  <div class="section-head">
+    <span class="label">4. előadás · 6 kérdés</span>
+    <h2>Tesztelés</h2>
+    <p>Egységteszt, attribútumok, mock objektumok.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k93">
+    <div class="task-head"><p class="ask">Mi az egységteszt?</p><span class="kind">kvíz 93.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Egyes osztályok, objektumok viselkedésének önálló, automatikusan futtatható ellenőrzése.</p>
+      <p class="trap"><b>Csapda</b> A komponensek együttműködését az integrációs teszt, a teljes programot a rendszerteszt vizsgálja.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k2">
+    <div class="task-head"><p class="ask">Milyen szintjei vannak a tesztelésnek?</p><span class="kind">kvíz 2.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Egységteszt, integrációs teszt, rendszerteszt.</p>
+      <p>„Dekompozíciós teszt” <b>nincs</b>.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k22">
+    <div class="task-head"><p class="ask">Milyen keretrendszerrel írhatsz egységtesztet .NET-ben?</p><span class="kind">kvíz 22.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">MSTest, NUnit, xUnit.</p>
+      <p>„MSUnit” <b>nincs</b>, az az MSTest és az NUnit nevének keveréke.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k17">
+    <div class="task-head"><p class="ask">Melyik attribútum jelöli a tesztesetet MSTestben?</p><span class="kind">kvíz 17.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>[TestMethod]</code></p>
+      <p>Az osztályra a <code>[TestClass]</code> kerül.</p>
+      <p class="trap"><b>Csapda</b> A <code>[Test]</code> az NUnit jelölése. Az <code>IsTrue</code> nem attribútum, hanem az <code>Assert</code> művelete.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k58">
+    <div class="task-head"><p class="ask">Mi minek felel meg MSTestben és xUnitban?</p><span class="kind">kvíz 58.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>[TestMethod]</code> – <code>[Fact]</code>, <code>[TestInitialize]</code> – konstruktor, <code>[TestCleanup]</code> – <code>Dispose</code>, <code>[DataRow]</code> – <code>[Theory]</code> + <code>[InlineData]</code>.</p>
+      <p>A <code>[TestClass]</code>-nak xUnitban <b>nincs megfelelője</b>.</p>
+      <p class="trap"><b>Csapda</b> A <code>[Theory]</code> paraméteres <b>tesztesetet</b> jelöl, nem osztályt.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k94">
+    <div class="task-head"><p class="ask">Mi a mock objektum, és mi kell az előállításához Moq-kal?</p><span class="kind">kvíz 94.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A függőség egyszerű, hibamentes helyettesítője. Kell hozzá a függőség interfésze (vagy osztálya).</p>
+      <p>Így a teszt csak a vizsgált egységet ellenőrzi. A Moq a hívásokat is nyomon tudja követni.</p>
+      <p class="trap"><b>Csapda</b> Hamis, hogy típus nélkül is előállítható: <code>new Mock&lt;IDependency&gt;()</code>.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="szalak">
+  <div class="section-head">
+    <span class="label">5. előadás · 13 kérdés</span>
+    <h2>Többszálúság, aszinkron műveletek, időzítők</h2>
+    <p>Szál, kölcsönös kizárás, Task, Invoke, Timer.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k40">
+    <div class="task-head"><p class="ask">Mi a különbség a folyamat és a szál között?</p><span class="kind">kvíz 40.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A folyamatnak saját memóriája és erőforrásai vannak, a szálak egy folyamaton belül ezeken osztoznak.</p>
+      <p>Egy folyamatban több szál is futhat, és a szál könnyebb súlyú.</p>
+      <p class="trap"><b>Csapda</b> Fordítva nem igaz: szálban nincs folyamat.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k50">
+    <div class="task-head"><p class="ask">Hogyan indítasz új szálat?</p><span class="kind">kvíz 50.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Példányosítod a <code>Thread</code> osztályt a metódussal, majd <code>Start()</code>.</p>
+      <pre class="code">Thread worker = new Thread(new ThreadStart(DoWork));
+worker.Start();</pre>
+      <p class="trap"><b>Csapda</b> <code>Run()</code>, <code>Begin()</code>, <code>Execute()</code> metódusa nincs a <code>Thread</code>-nek.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k63">
+    <div class="task-head"><p class="ask">Mik a nyers <code>Thread</code> használatának hátrányai?</p><span class="kind">kvíz 63.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Nem ad vissza eredményt, nem továbbítja a kivételt, és a paraméterátadás nem erősen típusos.</p>
+      <p>Ezeket a <code>Task</code> megoldja.</p>
+      <p class="trap"><b>Csapda</b> A <b>megszakítás hiánya nem</b> szerepel köztük: az előadás szerint a szál leállítható (<code>Abort()</code>).</p>
+      <div class="note"><b>Megjegyzés</b>Az <code>Abort()</code> a mai .NET-ben már nem támogatott, kivételt dob. A ZH-n az előadás szerinti választ add.</div>
+    </div></details>
+  </article>
+  <article class="task" id="k80">
+    <div class="task-head"><p class="ask">Mit garantál a kölcsönös kizárás?</p><span class="kind">kvíz 80.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Hogy a közös erőforráshoz egyszerre csak egy szál fér hozzá.</p>
+      <p>Így nem alakul ki versenyhelyzet (race condition).</p>
+      <p class="trap"><b>Csapda</b> A többi szál közben futhat, csak a kritikus szakaszba nem léphet be. Az sem számít, melyik szál lép be.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k98">
+    <div class="task-head"><p class="ask">Mivel lehet <b>folyamatok</b> között kölcsönös kizárást megvalósítani?</p><span class="kind">kvíz 98.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>Mutex</code>-szel.</p>
+      <p>Elnevezhető és rendszerszintű. A <code>Monitor</code> és a vele egyenértékű <code>lock</code> csak az alkalmazáson belül működik.</p>
+      <div class="note"><b>Megjegyzés</b>Az előadás táblázata szerint az elnevezett <code>Semaphore</code> is lehet rendszerszintű, de több belépőt is engedhet, és szálak közé ajánlott. A várt válasz a <code>Mutex</code>.</div>
+    </div></details>
+  </article>
+  <article class="task" id="k92">
+    <div class="task-head"><p class="ask">Mikor szálbiztos egy adatszerkezet?</p><span class="kind">kvíz 92.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Ha több szálról egyszerre hívva is helyesen működik, és konzisztens marad.</p>
+      <p>Ilyenek a <code>System.Collections.Concurrent</code> gyűjteményei, például a <code>ConcurrentDictionary</code>.</p>
+      <p class="trap"><b>Csapda</b> Nem azt jelenti, hogy mindig ugyanaz az eredmény: a sorrend változhat.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k96">
+    <div class="task-head"><p class="ask">Mi jellemző a <b>szinkron</b> hívásra?</p><span class="kind">kvíz 96.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A hívó megvárja a végét, addig a szála blokkolódik.</p>
+      <p>Ezért fagy le a felület egy hosszú szinkron művelettől.</p>
+      <p class="trap"><b>Csapda</b> Hamis, hogy külön szálon fut.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k56">
+    <div class="task-head"><p class="ask">Mi jellemző az <b>aszinkron</b> hívásra?</p><span class="kind">kvíz 56.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A hívó nem várja meg, hanem továbbfut, az eredmény később érkezik.</p>
+      <p>A tevékenység közben külön szálon fut.</p>
+      <p class="trap"><b>Csapda</b> Hamis, hogy a hívó szál blokkolódik.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k13">
+    <div class="task-head"><p class="ask">Hogyan jelölöd az aszinkron műveletet interfészben és megvalósításban?</p><span class="kind">kvíz 13.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Az interfészben csak a <code>Task</code> visszatérési típust adod meg, az <code>async</code> a megvalósításba kerül.</p>
+      <p>A <code>Task&lt;T&gt;</code> eredményt is hordoz. Szinkron művelet is futtatható háttérben: <code>Task.Run(() =&gt; …)</code>.</p>
+      <p class="trap"><b>Csapda</b> Hamis, hogy az interfészbe is kell <code>async</code>.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k52">
+    <div class="task-head"><p class="ask">Mikor kell <code>Invoke</code> vagy <code>BeginInvoke</code> egy WinForms vezérlőn?</p><span class="kind">kvíz 52.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Ha nem arról a szálról éred el, amelyik létrehozta.</p>
+      <p>Különben kivételt kapsz. Az <code>Invoke</code> megvárja a frissítést, a <code>BeginInvoke</code> nem.</p>
+      <p class="trap"><b>Csapda</b> A <b>vezérlőt létrehozó</b> szál számít, nem az, hogy hol váltódott ki az esemény.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k70">
+    <div class="task-head"><p class="ask">Mire kell figyelni a <code>System.Timers.Timer</code> használatakor grafikus felületnél?</p><span class="kind">kvíz 70.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Háttérszálon jelez, ezért a felülettel szinkronizálni kell.</p>
+      <p>WinForms-ban <code>BeginInvoke</code>, WPF-ben és Avaloniában a <code>Dispatcher</code> segít.</p>
+      <p class="trap"><b>Csapda</b> Az időköz az <code>Interval</code>, az esemény az <code>Elapsed</code>. A <code>Tick</code> a felületi időzítőké, és az is esemény, nem tulajdonság.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k106">
+    <div class="task-head"><p class="ask">Melyik időzítő <b>nem</b> való WPF alkalmazásba?</p><span class="kind">kvíz 106.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A <code>System.Windows.Forms.Timer</code>.</p>
+      <p>Az a WinForms vezérlője. WPF-ben <code>DispatcherTimer</code>, <code>System.Timers.Timer</code> vagy <code>System.Threading.Timer</code> jöhet szóba.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k11">
+    <div class="task-head"><p class="ask">Milyen időzítőt használj egy Avalonia alkalmazás logikájában?</p><span class="kind">kvíz 11.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>System.Timers.Timer</code> vagy az Avalonia saját <code>DispatcherTimer</code>-e (<b>két jó válasz</b>).</p>
+      <p>Az első független a felülettől, a második szinkronizál vele.</p>
+      <p class="trap"><b>Csapda</b> Az Avalonia <code>DispatcherTimer</code>-e nem azonos a WPF ugyanilyen nevű osztályával.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="wpf">
+  <div class="section-head">
+    <span class="label">6., 8. előadás · 10 kérdés</span>
+    <h2>WPF alapok, erőforrások, animáció</h2>
+    <p>XAML, függőségi tulajdonság, stílus, Storyboard.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k64">
+    <div class="task-head"><p class="ask">Mit rövidít a WPF, az UWP és az IoC?</p><span class="kind">kvíz 64., 66., 102.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">WPF: Windows <b>Presentation Foundation</b>. UWP: <b>Universal</b> Windows <b>Platform</b>. IoC: <b>Inversion of Control</b>.</p>
+      <p>Az IoC lényege, hogy nem a komponens, hanem a környezet dönti el, melyik megvalósítást kapja.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k14">
+    <div class="task-head"><p class="ask">Mi a WPF legnagyobb korlátja?</p><span class="kind">kvíz 14.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Csak Windowson fut.</p>
+      <p>Előnyei: deklaratív felület (XAML), MVVM támogatás, a 3D grafikus kártya kihasználása.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k55">
+    <div class="task-head"><p class="ask">Milyen nyelven írjuk le a WPF nézeteit?</p><span class="kind">kvíz 55.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">XAML-ben.</p>
+      <p>Ez XML alapú, de a kérdésre a pontos név a XAML.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k3">
+    <div class="task-head"><p class="ask">Mi a deklaratív felületleírás előnye?</p><span class="kind">kvíz 3.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Különválik a megjelenés és a vezérlés.</p>
+      <p>Így a grafikus és a programozó egymástól függetlenül dolgozhat.</p>
+      <p class="trap"><b>Csapda</b> A felületet C# kódból is fel lehet építeni, csak nem célszerű. A 3D gyorsításnak nincs köze hozzá.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k91">
+    <div class="task-head"><p class="ask">Miért hibás, ha egy <code>Window</code> közvetlenül két <code>Label</code>-t tartalmaz?</p><span class="kind">kvíz 91.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Mert a <code>Window</code> tartalma csak <b>egyetlen</b> elem lehet.</p>
+      <p>Több vezérlőt egy elrendezőbe kell tenni (<code>StackPanel</code>, <code>Grid</code>, <code>Canvas</code>), és az lesz az ablak tartalma.</p>
+      <pre class="code">&lt;Window …&gt;
+  &lt;StackPanel&gt;
+    &lt;Label&gt;Név&lt;/Label&gt;
+    &lt;Label&gt;Pont&lt;/Label&gt;
+  &lt;/StackPanel&gt;
+&lt;/Window&gt;</pre>
+      <p class="trap"><b>Csapda</b> A <code>Canvas.Top</code> elhagyható, attól még nem érvénytelen a leírás.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k99">
+    <div class="task-head"><p class="ask">Mi a függőségi tulajdonság?</p><span class="kind">kvíz 99.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Olyan tulajdonság, amelyet egy <b>másik objektumon keresztül</b> adhatunk meg.</p>
+      <p>Példa: a <code>Grid.Row="1"</code> a címkén áll, de a rácsbeli helyét adja meg. Adatkötés célja és animáció tárgya is ilyen tulajdonság lehet.</p>
+      <p class="trap"><b>Csapda</b> Semmi köze a függőség-befecskendezéshez. Az pedig, hogy XAML-ből állítható, igaz rá, de nem ez a definíciója.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k30">
+    <div class="task-head"><p class="ask">Mi lehet WPF erőforrás?</p><span class="kind">kvíz 30.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Stílus (<code>Style</code>), sablon (<code>Template</code>), forgatókönyv (<code>Storyboard</code>).</p>
+      <p>Az alkalmazásleíró (manifest) <b>nem</b> az.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k76">
+    <div class="task-head"><p class="ask">Hol adhatsz meg stílust WPF-ben?</p><span class="kind">kvíz 76.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Egyetlen vezérlőn vagy erőforrásként is.</p>
+      <p>A stílus <code>Setter</code> elemekkel ad értéket függőségi tulajdonságoknak.</p>
+      <p class="trap"><b>Csapda</b> <code>Getter</code> nincs. Az <b>implicit</b> (kulcs nélküli) stílus érvényes minden adott típusú elemre, az explicitet kulccsal kell kiválasztani.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k83">
+    <div class="task-head"><p class="ask">Mit lehet animálni WPF-ben?</p><span class="kind">kvíz 83.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Bármely függőségi tulajdonságot.</p>
+      <p>Az animáció ennek folyamatos változtatása adott idő alatt.</p>
+      <p class="trap"><b>Csapda</b> A nézethez tartozik, nem a nézetmodellhez. Nem csak lineáris lehet, és a megjelenítést a grafikus kártya segíti.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k108">
+    <div class="task-head"><p class="ask">Hogyan indítasz animációt úgy, hogy az MVVM ne sérüljön?</p><span class="kind">kvíz 108.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">XAML-ben, <code>Storyboard</code>-dal, amelyet egy <code>EventTrigger</code> indít.</p>
+      <p>Így az animáció teljesen a nézetben marad, a nézetmodell nem tud róla.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="mvvm">
+  <div class="section-head">
+    <span class="label">7–8. előadás · 14 kérdés</span>
+    <h2>MVVM és adatkötés</h2>
+    <p>Binding, változáskövetés, parancsok.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k32">
+    <div class="task-head"><p class="ask">MVVM-ben melyik réteg hivatkozhat közvetlenül a másikra?</p><span class="kind">kvíz 32.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A nézetmodell a modellre.</p>
+      <p>A nézet a nézetmodellhez adatkötéssel kapcsolódik.</p>
+      <p class="trap"><b>Csapda</b> Visszafelé nincs hivatkozás: a modell nem ismeri a nézetmodellt, a nézetmodell nem ismeri a nézetet.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k60">
+    <div class="task-head"><p class="ask">Mi a modell feladata MVVM-ben?</p><span class="kind">kvíz 60.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Az üzleti logika és az adatok kezelése.</p>
+      <p>A megjelenítés a nézeté, a kettő közötti közvetítés a nézetmodellé.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k23">
+    <div class="task-head"><p class="ask">Mi <b>nem</b> a nézetmodell feladata?</p><span class="kind">kvíz 23.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Az üzleti logika.</p>
+      <p>Amit végezhet: adatot ad a nézetnek, előzetesen ellenőrzi a bemenetet (hossz, típus), és kezeli a nézetek közötti navigációt.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k84">
+    <div class="task-head"><p class="ask">Mi az adatkötés?</p><span class="kind">kvíz 84.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A megjelenített adat és a mögötte tárolt adat értesítésen alapuló összekapcsolása.</p>
+      <p>Ha az egyik változik, a másik értesítést kap és frissül.</p>
+      <p class="trap"><b>Csapda</b> Nem egyszeri kezdőérték-adás, és nem validáció.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k1">
+    <div class="task-head"><p class="ask">Melyik kulcsszó hoz létre adatkötést XAML-ben?</p><span class="kind">kvíz 1.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>Binding</code></p>
+      <p>A <code>Source</code>, a <code>Path</code> és az <code>ElementName</code> ennek a <b>paraméterei</b>, a <code>{Binding …}</code> belsejében állnak.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k54">
+    <div class="task-head"><p class="ask">Mi alapján találja meg a kötés, melyik tulajdonságot kell megjeleníteni?</p><span class="kind">kvíz 54.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A tulajdonság <b>neve</b> alapján.</p>
+      <p>A <code>{Binding UserName}</code> a <code>DataContext</code> objektum <code>UserName</code> nevű tulajdonságát keresi.</p>
+      <p class="trap"><b>Csapda</b> Elgépelt névnél WPF-ben nincs fordítási hiba, egyszerűen nem jelenik meg semmi.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k69">
+    <div class="task-head"><p class="ask">Hogyan lesz kétirányú a kötés?</p><span class="kind">kvíz 69.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>Mode=TwoWay</code> beállítással.</p>
+      <p>Ekkor a forrás és a cél változása is átmegy a másikba.</p>
+      <p class="trap"><b>Csapda</b> Nem csak gyűjteményekre működik.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k46">
+    <div class="task-head"><p class="ask">Melyik <b>két</b> <code>Binding</code> beállításon múlik, hogy a felületen beírt érték eljut-e a nézetmodellbe, és mikor?</p><span class="kind">kvíz 46.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>Mode</code> és <code>UpdateSourceTrigger</code>.</p>
+      <p>A <code>Mode</code> az irányt adja meg, az <code>UpdateSourceTrigger</code> az időpontot (minden változáskor vagy fókuszvesztéskor).</p>
+      <pre class="code">&lt;TextBox Text="{Binding UserName, Mode=TwoWay,
+                UpdateSourceTrigger=PropertyChanged}" /&gt;</pre>
+      <p class="trap"><b>Csapda</b> A <code>Path</code> és az <code>ElementName</code> csak azt mondja meg, <b>mihez</b> kötünk.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k18">
+    <div class="task-head"><p class="ask">Melyik attribútum adja át automatikusan a hívó tulajdonság nevét?</p><span class="kind">kvíz 18.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>[CallerMemberName]</code></p>
+      <p>Így az <code>OnPropertyChanged()</code> paraméter nélkül hívható a setterből.</p>
+      <pre class="code">void OnPropertyChanged([CallerMemberName] string? name = null)</pre>
+    </div></details>
+  </article>
+  <article class="task" id="k21">
+    <div class="task-head"><p class="ask">Melyik gyűjtemény valósítja meg az <code>INotifyCollectionChanged</code> interfészt?</p><span class="kind">kvíz 21.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Az <code>ObservableCollection&lt;T&gt;</code>.</p>
+      <p>A sima <code>List&lt;T&gt;</code> nem szól, ha változik a tartalma.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k27">
+    <div class="task-head"><p class="ask">Mit jelez az <code>ObservableCollection</code>?</p><span class="kind">kvíz 27., 114.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A gyűjtemény változását: hozzáadást, törlést, elem cseréjét.</p>
+      <p>A figyelő (observer) mintát valósítja meg: eseménnyel szól a feliratkozóknak, például a nézetnek.</p>
+      <p class="trap"><b>Csapda</b> Az elemeknek nem kötelező megvalósítaniuk az <code>INotifyPropertyChanged</code> interfészt.</p>
+      <div class="note"><b>Megjegyzés</b>A kvíz 114. válasza szerint az elemek „módosítását” is jelzi. Ez az elem <b>lecserélésére</b> igaz. Ha csak az elem egyik tulajdonsága változik, arról az elemnek kell szólnia (lásd a következő kérdést).</div>
+    </div></details>
+  </article>
+  <article class="task" id="k38">
+    <div class="task-head"><p class="ask">Miért nem frissül a lista, ha egy már benne lévő elem tulajdonságát módosítod?</p><span class="kind">kvíz 38.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Mert az <b>elem típusa</b> nem valósítja meg az <code>INotifyPropertyChanged</code> interfészt.</p>
+      <p>A gyűjtemény csak a saját változásairól szól, az elemek belsejéről nem.</p>
+      <p class="trap"><b>Csapda</b> Nem a nézetmodellel van baj.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k31">
+    <div class="task-head"><p class="ask">Hogyan kezeled egy gomb kattintását MVVM-ben (WPF-ben és Avaloniában is)?</p><span class="kind">kvíz 31.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A gomb <code>Command</code> tulajdonságát a nézetmodell egyik parancsához kötöd.</p>
+      <p>A parancs <code>ICommand</code> objektum: <code>Execute</code> végrehajt, <code>CanExecute</code> megmondja, lehet-e.</p>
+      <pre class="code">&lt;Button Content="Mentés" Command="{Binding SaveCommand}" /&gt;</pre>
+      <p class="trap"><b>Csapda</b> A <code>Click</code> eseménykezelő a háttérkódhoz kötné a nézetet.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k35">
+    <div class="task-head"><p class="ask">Mikor kell kiváltani a <code>CanExecuteChanged</code> eseményt?</p><span class="kind">kvíz 35.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Amikor a végrehajthatóság <b>lehet, hogy</b> megváltozott.</p>
+      <p>Az esemény hatására a vezérlő újra lekérdezi a <code>CanExecute</code>-ot, és ahhoz igazítja magát. Egy fölösleges jelzés nem okoz gondot.</p>
+      <p class="trap"><b>Csapda</b> Nem kell biztosnak lenni a változásban. Magától sem történik meg, hacsak nem a <code>CommandManager</code>-re bízod.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="avalonia">
+  <div class="section-head">
+    <span class="label">9–11. előadás · 7 kérdés</span>
+    <h2>Avalonia, mobil alkalmazások, reaktív programozás</h2>
+    <p>Platformok, életciklus, jogosultságok, Rx.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k67">
+    <div class="task-head"><p class="ask">Milyen platformokra készülhet Avalonia alkalmazás?</p><span class="kind">kvíz 67.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Asztalira és mobilra is: Windows, Linux, macOS, Android, iOS (és WebAssembly).</p>
+      <p>XAML szintaxist használ, és az MVVM az ajánlott architektúra.</p>
+      <p class="trap"><b>Csapda</b> Hamis, hogy csak mobilra való.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k8">
+    <div class="task-head"><p class="ask">Mit tartalmaz az alkalmazásleíró (manifest)?</p><span class="kind">kvíz 8.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A nevet, verziót, fejlesztői adatokat, logót és a kért engedélyeket. <b>A kezdőoldalt nem.</b></p>
+      <p>Androidon ez az <code>AndroidManifest.xml</code>. A kezdő nézetet az <code>App</code> osztály választja ki.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k95">
+    <div class="task-head"><p class="ask">Mikor kerülhet egy mobilalkalmazás felfüggesztett állapotba?</p><span class="kind">kvíz 95.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Ha nincs használatban (háttérbe került), és az operációs rendszer így dönt.</p>
+      <p>A célja a takarékosság. A futó és a leállított állapot mellett ez a harmadik.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k7">
+    <div class="task-head"><p class="ask">Mit tehet a rendszer egy felfüggesztett alkalmazással?</p><span class="kind">kvíz 7.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Értesítés nélkül leállíthatja.</p>
+      <p>Ezért már a felfüggesztéskor menteni kell az állapotot.</p>
+      <p class="trap"><b>Csapda</b> Felfüggesztéskor a memória még megmarad. Az alkalmazás meg tudja különböztetni, honnan indul újra.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k43">
+    <div class="task-head"><p class="ask">Mikor ellenőrizd egy jogosultság (pl. helymeghatározás) meglétét?</p><span class="kind">kvíz 43.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><b>Minden</b> használat előtt.</p>
+      <p>A felhasználó bármikor visszavonhatja a beállításokban.</p>
+      <p class="trap"><b>Csapda</b> Nem elég az első használatkor vagy indításkor.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k87">
+    <div class="task-head"><p class="ask">Hogyan mented a felhasználó adatait egy Avalonia mobilalkalmazásban?</p><span class="kind">kvíz 87.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Szerializálva, az alkalmazás saját lokális könyvtárába.</p>
+      <p>Ehhez nem kell külön jogosultság, és az alkalmazás törlésekor az adatok is törlődnek.</p>
+      <p class="trap"><b>Csapda</b> A formátum szabadon választható, és nem kötelező külső szerver.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k20">
+    <div class="task-head"><p class="ask">Mire való a <code>Publish()</code> az Rx.NET-ben?</p><span class="kind">kvíz 20.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Egy adatfolyamot több megfigyelő számára közössé tesz (multicast).</p>
+      <p>Nélküle minden feliratkozás újraindítaná a forrást. A <code>Publish()</code> után a <code>Connect()</code> indítja el, vagy automatikusan a <code>RefCount()</code>.</p>
+      <p class="trap"><b>Csapda</b> Az indítás tehát <b>nem</b> a <code>Publish()</code> dolga, és nem is több folyamot von össze.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="lokalizacio">
+  <div class="section-head">
+    <span class="label">12. előadás · 5 kérdés</span>
+    <h2>Lokalizáció</h2>
+    <p>CultureInfo és erőforrásfájlok.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k48">
+    <div class="task-head"><p class="ask">Mi a különbség a <code>CurrentCulture</code> és a <code>CurrentUICulture</code> között?</p><span class="kind">kvíz 48.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>CurrentCulture</code>: területi beállítás (szám-, dátumformátum). <code>CurrentUICulture</code>: a felület nyelve.</p>
+      <p>Megjegyezni: a <b>UI</b> a felület, tehát a szövegek nyelve.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k16">
+    <div class="task-head"><p class="ask">Hogyan váltasz nyelvet futás közben?</p><span class="kind">kvíz 16.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Beállítod a <code>CultureInfo.CurrentCulture</code> és a <code>CultureInfo.CurrentUICulture</code> értékét.</p>
+      <p>A megfelelő erőforrásfájlt ezután a rendszer választja ki.</p>
+      <p class="trap"><b>Csapda</b> <code>SetCulture()</code> metódus nincs.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k42">
+    <div class="task-head"><p class="ask">Milyen fájlban tároljuk a fordításokat?</p><span class="kind">kvíz 42.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>.resx</code> fájlban.</p>
+      <p>Nyelvenként egy: <code>AppText.resx</code> az alapértelmezett, <code>AppText.hu-HU.resx</code> a magyar.</p>
+      <p class="trap"><b>Csapda</b> A <code>.resx</code> belül XML, de a várt válasz a RESX.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k24">
+    <div class="task-head"><p class="ask">Mi történik, ha nincs erőforrásfájl a beállított nyelvhez?</p><span class="kind">kvíz 24.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Az alapértelmezett (nyelvjelölés nélküli) fájl tartalma jelenik meg.</p>
+      <p>Ugyanez történik, ha csak egy kulcs hiányzik a nyelvi fájlból.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k68">
+    <div class="task-head"><p class="ask">Mivel engedélyezed egy WinForms ablak lokalizációját?</p><span class="kind">kvíz 68.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">A <code>Localizable</code> beállítással: attribútumként <code>[Localizable(true)]</code>.</p>
+      <p>A tervezőben az ablak <code>Localizable</code> tulajdonsága <code>true</code>, utána a <code>Language</code> tulajdonsággal választasz nyelvet.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<section id="egyeb">
+  <div class="section-head">
+    <span class="label">nem szerepel a diákon · 4 kérdés</span>
+    <h2>Régebbi kérdések</h2>
+    <p>Ezekről az idei előadásdiákon semmi nincs, a kvízben mégis szerepelnek. Általános .NET ismeret alapján írtam le őket, elég egyszer átolvasni.</p>
+  </div>
+  <div class="taskgroup">
+  <article class="task" id="k15">
+    <div class="task-head"><p class="ask">Hogyan érhet el egy .NET program adatbázist?</p><span class="kind">kvíz 15.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Natív kapcsolattal, logikai relációs modellel vagy objektumrelációs modellel (pl. Entity Framework).</p>
+      <p>„Aggregációs modell” <b>nincs</b>.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k79">
+    <div class="task-head"><p class="ask">Milyen módon készíthetsz entitásmodellt Entity Frameworkben?</p><span class="kind">kvíz 79.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Code first, database first, model first.</p>
+      <p>„Object first” <b>nincs</b>. A név azt mondja meg, miből indulsz ki: kódból, kész adatbázisból vagy tervezett modellből.</p>
+    </div></details>
+  </article>
+  <article class="task" id="k104">
+    <div class="task-head"><p class="ask">Hogyan töltesz be kapcsolt adatokat a lekérdezéssel együtt Entity Frameworkben?</p><span class="kind">kvíz 104.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key"><code>Include</code></p>
+      <p>Például: <code>context.Orders.Include(o =&gt; o.Customer)</code>.</p>
+      <p class="trap"><b>Csapda</b> Az <code>Add</code> új elemet vesz fel, az <code>Attach</code> meglévő elemet kapcsol a kontextushoz.</p>
+      <div class="note"><b>Megjegyzés</b>A <code>Load</code> is betölthet kapcsolt adatot, de külön, utólagos lépésben. A kvíz az <code>Include</code>-ot várja.</div>
+    </div></details>
+  </article>
+  <article class="task" id="k85">
+    <div class="task-head"><p class="ask">Mire való Windowson a <code>RoamingFolder</code>?</p><span class="kind">kvíz 85.</span></div>
+    <details><summary>Válasz</summary><div class="sol">
+      <p class="key">Azokra az adatokra, amelyeket a felhasználó eszközei között szinkronizálnál.</p>
+      <p>A „roaming” itt az eszközök közötti vándorlásra utal, nem a mobilhálózatra.</p>
+    </div></details>
+  </article>
+  </div>
+</section>
+</div>
+<script>
+(function () {
+  var button = document.getElementById('toggle-all');
+  button.addEventListener('click', function () {
+    var open = button.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('.task > details').forEach(function (d) { d.open = open; });
+    button.setAttribute('aria-pressed', String(open));
+    button.textContent = open ? 'Minden válasz bezárása' : 'Minden válasz megnyitása';
+  });
+})();
+</script>
+<script>
+(function () {
+  // C# syntax highlighter for pre.code blocks (XML for .csproj)
+  var KW = 'abstract as async await base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach get goto if implicit in init int interface internal is lock long namespace new not null object operator out override params partial private protected public readonly record ref return sealed set short sizeof static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using value var virtual void volatile when where while yield nameof and or';
+  var TY = 'Random List Queue EventHandler EventArgs Button Color Form Point Size SizeF MessageBox MessageBoxButtons MessageBoxIcon Task Action Exception ArgumentOutOfRangeException IEnumerable Application Panel MenuStrip StatusStrip ToolStripMenuItem ToolStripStatusLabel ToolStripItem DockStyle FlatStyle FormBorderStyle FormStartPosition AutoScaleMode Environment STAThread SameGameModel SameGameEventArgs GameDifficulty GameForm';
+  var kw = {}, ty = {};
+  KW.split(' ').forEach(function (k) { kw[k] = 1; });
+  TY.split(' ').forEach(function (k) { ty[k] = 1; });
+  var re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\$?@?"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(#(?:region|endregion)\b[^\n]*|\[[A-Z]\w*(?:\([^\]\n]*\))?\])|(\b\d+(?:\.\d+)?[fFmMdDlLuU]?\b)|([A-Za-z_]\w*)/g;
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  document.querySelectorAll('pre.code').forEach(function (pre) {
+    var src = pre.textContent, outp = '', last = 0, m;
+    if (/^\s*</.test(src)) {
+      pre.innerHTML = esc(src)
+        .replace(/("[^"]*")/g, '<span class="tk-str">$1</span>')
+        .replace(/(&lt;\/?)([A-Za-z][\w.]*)/g, '$1<span class="tk-kw">$2</span>')
+        .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tk-com">$1</span>');
+      return;
+    }
+    re.lastIndex = 0;
+    while ((m = re.exec(src))) {
+      outp += esc(src.slice(last, m.index));
+      var t = m[0], cls = null;
+      if (m[1]) cls = 'com'; else if (m[2]) cls = 'str'; else if (m[3]) cls = 'pp'; else if (m[4]) cls = 'num'; else if (kw[t]) cls = 'kw'; else if (ty[t]) cls = 'type';
+      outp += cls ? '<span class="tk-' + cls + '">' + esc(t) + '</span>' : esc(t);
+      last = re.lastIndex;
+    }
+    pre.innerHTML = outp + esc(src.slice(last));
+  });
+})();
+</script>
+<script>
+(function () {
+  var nav = document.querySelector('nav.bar');
+  if (!nav) return;
+  var links = Array.prototype.filter.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    return a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1));
+  });
+  var current = null, ticking = false;
+  function sectionOf(a) { return document.getElementById(a.getAttribute('href').slice(1)); }
+  function update() {
+    ticking = false;
+    var line = nav.getBoundingClientRect().bottom + 12, active = null;
+    var visible = links.filter(function (a) { return sectionOf(a).offsetParent !== null; });
+    visible.forEach(function (a) { if (sectionOf(a).getBoundingClientRect().top <= line) active = a; });
+    // a lap alján az utolsó szakasz az aktuális akkor is, ha rövid
+    if (visible.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = visible[visible.length - 1];
+    if (active === current) return;
+    if (current) { current.classList.remove('active'); current.removeAttribute('aria-current'); }
+    current = active;
+    if (!active) return;
+    active.classList.add('active');
+    active.setAttribute('aria-current', 'location');
+    var ul = active.closest('ul'), ur = ul.getBoundingClientRect(), ar = active.getBoundingClientRect();
+    var left = ar.left - ur.left + ul.scrollLeft, right = left + ar.width;
+    if (left < ul.scrollLeft || right > ul.scrollLeft + ul.clientWidth) ul.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+  }
+  function schedule() { if (!ticking) { ticking = true; setTimeout(update, 40); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  document.addEventListener('input', schedule);
+  document.addEventListener('toggle', schedule, true);
+  update();
+})();
+</script>
+</body>
+</html>

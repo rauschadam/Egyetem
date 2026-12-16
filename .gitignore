@@ -26,8 +26,11 @@
 /EVA/Beadandó példa/
 /EVA/Gyak[0-9]*/
 /EVA/Gyakorlat munkák/
-# A saját minta ZH-megoldásaim sem
-/EVA/Minta ZH/
+# A saját minta ZH-megoldásaim sem, csak a feladatlapok (PDF)
+/EVA/Minta ZH/*
+!/EVA/Minta ZH/*/
+/EVA/Minta ZH/*/*
+!/EVA/Minta ZH/*/*.pdf
 
 # Build-szemét
 bin/
